@@ -310,6 +310,26 @@ import:
     sources:
       - https://github.com/bitwarden/clients/blob/web-v2026.11.0/libs/importer/src/importers/lastpass/lastpass-csv-importer.ts
 
+  - id: passbolt
+    name: Import a Passbolt export
+    method: file
+    formats: [lastpass-csv]
+    from: [passbolt]
+    steps:
+      - In Passbolt, select your passwords, select Export and choose csv (lastpass).
+      - On the web, select Tools --> Import, or Import on desktop. In the extension, it's Settings --> Vault options --> Import items.
+      - Pick Passbolt (csv) as the File format, choose the file and select Import (Import data outside the web app).
+    data:
+      included: [logins, secrets, secure-notes, other-items, groups]
+      excluded: [shared-vaults]
+    limitations:
+      - It's read with the LastPass importer, so Passbolt's notes and PIN codes on their own come in as logins.
+      - Importing a file twice gives you two of everything.
+    docs: https://bitwarden.com/help/import-data/
+    sources:
+      - https://github.com/bitwarden/clients/blob/web-v2026.11.0/libs/importer/src/services/import.service.ts
+      - https://github.com/bitwarden/clients/blob/web-v2026.11.0/libs/importer/src/importers/lastpass/lastpass-csv-importer.ts
+
   - id: roboform
     name: Import a RoboForm export
     method: file
