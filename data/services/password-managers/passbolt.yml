@@ -165,7 +165,7 @@ import:
 
 delete:
   steps:
-    - On your own server, an administrator deletes you from the cog icon --> Manage Users & Groups, by right-clicking your name and selecting Delete.
+    - On your own server, an administrator deletes you under the cog icon --> Manage Users & Groups: right-click your name, then Delete.
     - On Passbolt Cloud it's the same, and if you're the last administrator, email contact@passbolt.com to close the account.
   docs: https://www.passbolt.com/docs/admin/user-provisioning/delete-user/
   notes:
