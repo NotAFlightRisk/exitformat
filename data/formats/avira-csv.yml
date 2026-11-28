@@ -1,0 +1,6 @@
+name: Avira Password Manager CSV export
+extensions: [.csv]
+standard: false
+owner: avira-password-manager
+based_on: csv
+description: The .csv Avira Password Manager exports from its web dashboard. Bitwarden's importer reads name, website, username, secondary_username and password columns from it, one login a row. It isn't encrypted.
