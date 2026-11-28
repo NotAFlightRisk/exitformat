@@ -663,13 +663,13 @@ import:
     method: file
     formats: [avira-csv]
     steps:
-      - Export a .csv from Avira's web dashboard with Settings --> MY DATA --> Export data.
+      - Export a .csv from Avira's web dashboard with Settings --> MY DATA --> Export data --> Export CSV.
       - On the web, select Tools --> Import, or Import on desktop. In the extension, it's Settings --> Vault options --> Import items.
       - Pick Avira (csv) as the File format, choose the file and select Import (Import data outside the web app).
     data:
       included: [logins]
     limitations:
-      - Every row comes in as a login with its name, website, user name and password. With no user name, the secondary one fills it, and otherwise it goes in the note.
+      - Every row comes in as a login, named after its website if it has no name. With no user name, the secondary one fills it, and otherwise it goes in the note.
       - Importing a file twice gives you two of everything.
     docs: https://bitwarden.com/help/import-data/
     sources:
