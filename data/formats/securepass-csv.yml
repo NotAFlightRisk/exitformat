@@ -1,0 +1,6 @@
+name: Bitdefender SecurePass CSV
+extensions: [.csv]
+standard: false
+owner: bitdefender-securepass
+based_on: csv
+description: The .csv Bitdefender SecurePass exports and reads back in. Its import template has 44 columns, with a type column for each row (account, card, identity and others) and a path column for folders. It isn't encrypted.

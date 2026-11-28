@@ -1,0 +1,81 @@
+name: Bitdefender SecurePass
+website: https://www.bitdefender.com/en-us/consumer/password-manager
+description: Bitdefender's password manager, which took over from Bitdefender Password Manager in 2026. Your vault is end-to-end encrypted in Bitdefender's cloud.
+deployment: cloud
+platforms: [web, browser-extension, android, ios]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/35/a6/85/35a685c7-35f7-3c41-f824-e309bbf5abf0/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/128x128bb.png
+aliases: [SecurePass, Bitdefender Password Manager]
+
+export:
+  - id: file
+    name: Export your vault as CSV or JSON
+    method: file
+    formats: [securepass-csv, securepass-json]
+    steps:
+      - In the extension or at securepass.bitdefender.com, go to Settings --> Manage Vault data --> Export data.
+      - On a phone, tap Settings --> Export data instead.
+      - Turn on Include shared items if you want what other people have shared with you too.
+      - Pick CSV or JSON under File format, then select Export items and save the file.
+    data:
+      included: [logins]
+      unknown: [secrets, secure-notes, cards, identities, groups, shared-vaults, settings]
+    limitations:
+      - The CSV isn't encrypted, so delete it once you've imported it. Only the JSON can have Password protection.
+      - Items other people have shared with you are left out unless you turn on Include shared items.
+      - Once your subscription runs out, you've got 90 days to export, and you can't use the vault for anything else in that time.
+    docs: https://www.bitdefender.co.uk/consumer/support/answer/110089/
+    sources:
+      - https://www.bitdefender.com/content/dam/bitdefender/solutions/user-guide/securepass/SecurePass-en.pdf
+
+import:
+  - id: securepass
+    name: Import a SecurePass file or template
+    method: file
+    formats: [securepass-csv, securepass-json]
+    steps:
+      - For another app's .csv, copy its columns into Bitdefender's SecurePass CSV template, keeping the header row as it is.
+      - In the extension or web client, go to Settings --> Manage Vault data --> Import passwords. On a phone, tap Settings --> Import passwords.
+      - Pick Bitdefender SecurePass in Select file type, turn on Password protection if the file has one, then Choose file.
+      - Select Import items. Everything lands in a new folder called Import.
+    data:
+      included: [logins, cards, identities]
+      unknown: [secrets, secure-notes, other-items, groups]
+    limitations:
+      - The template's headers are case-sensitive and all 44 have to stay as they are.
+      - Delete the .csv once it's in, since it isn't encrypted.
+    docs: https://www.bitdefender.co.uk/consumer/support/answer/141474/
+    sources:
+      - https://download.bitdefender.com/resources/files/KnowledgeBase/file/Bitdefender_SecurePass_CSV_template.csv
+
+  - id: managers
+    name: Import another password manager or browser's export
+    method: file
+    formats: [chrome-csv, firefox-csv, lastpass-csv, dashlane-csv, roboform-csv]
+    steps:
+      - In the extension or web client, go to Settings --> Manage Vault data --> Import passwords. On a phone, tap Settings --> Import passwords.
+      - Pick the app the file came from in Select file type, and turn on Password protection if the file has one.
+      - Select Choose file, pick the file, then Import items. Everything lands in a new folder called Import.
+    data:
+      included: [logins]
+      unknown: [secrets, secure-notes, cards, identities, other-items, groups]
+    limitations:
+      - 1Password, Bitwarden, Kaspersky, KeePass, SaferPass and Bitdefender's own Password Manager and Wallet are on the list too, but Bitdefender doesn't say which of their files it wants.
+      - Each import makes a new Import folder, so move things out of it afterwards.
+    docs: https://www.bitdefender.co.uk/consumer/support/answer/109960/
+    sources:
+      - https://www.bitdefender.co.uk/consumer/support/answer/108124/
+
+delete:
+  steps:
+    - Sign in at central.bitdefender.com, select your username in the top right, then Bitdefender Account.
+    - Open Data & Privacy, then the Delete account tab.
+    - Pick a reason, select Continue, enter your password and select Delete account.
+  docs: https://www.bitdefender.co.uk/consumer/support/answer/88803/
+  notes:
+    - It deletes your whole Bitdefender account, with every product and subscription on it.
+    - If you've lost both your master password and recovery key, Bitdefender's support can reset the vault, which wipes everything in it.
+    - Bitdefender keeps an expired subscription's vault for 30 days after the 90-day export window, and support can restore it for a day at a time so you can export it.
+
+verification:
+  status: documented
+  checked_at: 2026-11-28
