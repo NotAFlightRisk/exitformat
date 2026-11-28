@@ -1,6 +1,9 @@
 {
-  "commit": "e655bf03f0cbaaaa40a181ccdeec6ed4633b8625",
+  "commit": "aac4ac30c0cc563a5434cca0d13e7f5c83510125",
   "entries": [
+    {"date":"2026-11-28","commit":"aac4ac3","pr":89,"id":"avira-password-manager","category":"password-managers","name":"Avira Password Manager","kind":"added"},
+    {"date":"2026-11-28","commit":"aac4ac3","pr":89,"id":"bitwarden","category":"password-managers","name":"Bitwarden","kind":"updated","sections":["import"]},
+    {"date":"2026-11-28","commit":"aac4ac3","pr":89,"id":"microsoft-password-manager","category":"password-managers","name":"Microsoft Password Manager","kind":"updated","sections":["import"]},
     {"date":"2026-11-26","commit":"e655bf0","pr":86,"id":"keepassdx","category":"password-managers","name":"KeePassDX","kind":"added"},
     {"date":"2026-11-26","commit":"f578fde","pr":85,"id":"bitwarden","category":"password-managers","name":"Bitwarden","kind":"updated","sections":["import"]},
     {"date":"2026-11-26","commit":"f578fde","pr":85,"id":"enpass","category":"password-managers","name":"Enpass","kind":"updated","sections":["import"]},
