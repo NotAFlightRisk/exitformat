@@ -1,6 +1,8 @@
 {
-  "commit": "7141fe0ae915ada0757b9f54525ac0a3bffb3018",
+  "commit": "b0e6195bd71b440c9b578030b91ff71e8ebfde50",
   "entries": [
+    {"date":"2026-11-28","commit":"b0e6195","pr":94,"id":"bitwarden","category":"password-managers","name":"Bitwarden","kind":"updated","sections":["import"]},
+    {"date":"2026-11-28","commit":"b0e6195","pr":94,"id":"vivaldi-password-manager","category":"password-managers","name":"Vivaldi Password Manager","kind":"added"},
     {"date":"2026-11-28","commit":"7141fe0","pr":93,"id":"bitwarden","category":"password-managers","name":"Bitwarden","kind":"updated","sections":["import"]},
     {"date":"2026-11-28","commit":"7141fe0","pr":93,"id":"lastpass","category":"password-managers","name":"LastPass","kind":"updated","sections":["import"]},
     {"date":"2026-11-28","commit":"7141fe0","pr":93,"id":"opera-password-manager","category":"password-managers","name":"Opera Password Manager","kind":"added"},
