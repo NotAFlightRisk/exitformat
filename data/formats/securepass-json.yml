@@ -3,4 +3,4 @@ extensions: [.json]
 standard: false
 owner: bitdefender-securepass
 based_on: json
-description: The .json Bitdefender SecurePass exports, which you can lock with a password of your own. Bitdefender doesn't publish its layout.
+description: The .json Bitdefender SecurePass exports, which you can lock with a password of your own. Bitdefender's help doesn't say what's in it.
