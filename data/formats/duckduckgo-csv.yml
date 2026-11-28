@@ -1,0 +1,6 @@
+name: DuckDuckGo passwords CSV
+extensions: [.csv]
+standard: false
+owner: duckduckgo-password-manager
+based_on: csv
+description: The .csv DuckDuckGo's Mac app exports, with title, url, username, password and notes columns, every field in quotes. It isn't encrypted.
