@@ -1,6 +1,8 @@
 {
-  "commit": "7ed177546eb73552bfc019c074373f7b4156b8e4",
+  "commit": "437cccb95b19b2ce44dd84bd079ac6d24e9b2e44",
   "entries": [
+    {"date":"2026-11-28","commit":"437cccb","pr":91,"id":"bitwarden","category":"password-managers","name":"Bitwarden","kind":"updated","sections":["import"]},
+    {"date":"2026-11-28","commit":"437cccb","pr":91,"id":"passbolt","category":"password-managers","name":"Passbolt","kind":"added"},
     {"date":"2026-11-28","commit":"7ed1775","pr":90,"id":"bitdefender-securepass","category":"password-managers","name":"Bitdefender SecurePass","kind":"added"},
     {"date":"2026-11-28","commit":"aac4ac3","pr":89,"id":"avira-password-manager","category":"password-managers","name":"Avira Password Manager","kind":"added"},
     {"date":"2026-11-28","commit":"aac4ac3","pr":89,"id":"bitwarden","category":"password-managers","name":"Bitwarden","kind":"updated","sections":["import"]},
