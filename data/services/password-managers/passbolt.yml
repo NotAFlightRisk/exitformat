@@ -1,6 +1,6 @@
 name: Passbolt
 website: https://www.passbolt.com/
-description: Open source password manager for teams. Most run it on their own server, and Passbolt Cloud hosts it for you, with everything encrypted to each user's key.
+description: Open source password manager for teams. You run it on your own server, or Passbolt Cloud hosts it for you, with everything encrypted to each user's key.
 deployment: self-hosted
 platforms: [web, browser-extension, android, ios, windows]
 source: https://github.com/passbolt/passbolt_api
@@ -20,7 +20,7 @@ export:
       included: [logins, secrets, secure-notes, other-items, custom-fields, groups]
       excluded: [tags, shared-vaults, history, favourites, dates, settings]
     limitations:
-      - The two kdbx choices only differ in how they write one-time codes. kdbx (keepass) uses KeePass's TimeOtp fields, which KeePassXC, Bitwarden and Proton Pass don't read.
+      - The two kdbx choices only differ in how they write one-time codes. kdbx (keepass) uses KeePass's TimeOtp fields, which not every app reads, so pick the other unless you're moving to KeePass.
       - A password with both a description and a note keeps only the note.
       - Shared passwords come out as plain entries, without who they were shared with, and only your current password goes in, not its history.
       - A note on its own comes out as an entry with no password, and a PIN code as an entry with the PIN as its password.
@@ -84,7 +84,7 @@ export:
       - Since Passbolt 5.10, CSV exports are off unless an administrator turns them on in the server's config.
       - One-time codes and folders stay behind, even in the safari and dashlane layouts, which have a column for codes.
       - The chromium and mozilla layouts drop notes too, and mozilla drops each password's name. A PIN code goes in the password column.
-      - There are 1password, nordpass, logmeonce and netwrix layouts too, with the same few columns.
+      - There are 1password, nordpass, logmeonce and netwrix layouts too.
       - It's never encrypted, so delete it once it's in.
     docs: https://www.passbolt.com/docs/user/basic-features/browser/export/
     sources:
@@ -101,10 +101,11 @@ import:
     steps:
       - In the browser extension, select Import next to Create.
       - Select Choose a file and pick the .kdbx, then select Import.
-      - Enter its password or add its key file when asked.
+      - Enter its password when asked.
     data:
       included: [logins, secrets, custom-fields, groups]
       excluded: [passkeys, attachments, tags, history, dates]
+      unknown: [secure-notes]
     limitations:
       - It reads one-time codes both ways KeePass apps write them, as an otp field or TimeOtp fields.
       - Any other field comes in as a custom field, passkeys included, so they arrive as text rather than passkeys.
@@ -145,8 +146,8 @@ import:
       - Select Choose a file and pick the .csv, then select Import. It works out which app wrote it from the column names.
     data:
       included: [logins, groups]
-      excluded: [secrets, cards, identities, custom-fields, favourites, tags, dates]
-      unknown: [secure-notes]
+      excluded: [secrets, custom-fields, favourites, tags, dates]
+      unknown: [secure-notes, cards, identities]
     limitations:
       - One-time codes are left out, though Apple's, 1Password's and Dashlane's files have a column for them.
       - Chrome's notes column is dropped too. Only NordPass's files have folders to bring.
@@ -164,11 +165,11 @@ import:
 
 delete:
   steps:
-    - On your own server, an administrator deletes you under ⚙ --> Manage Users & Groups, by right-clicking your name and selecting Delete.
+    - On your own server, an administrator deletes you from the cog icon --> Manage Users & Groups, by right-clicking your name and selecting Delete.
     - On Passbolt Cloud it's the same, and if you're the last administrator, email contact@passbolt.com to close the account.
   docs: https://www.passbolt.com/docs/admin/user-provisioning/delete-user/
   notes:
-    - Passwords only you could see go with your account. Shared ones move to whoever the administrator picks.
+    - Passwords only you could see go with your account. Shared ones you were the only owner of move to a user or group the administrator picks.
     - Passbolt says a closed Cloud account is purged from its backups after 60 days.
 
 verification:
