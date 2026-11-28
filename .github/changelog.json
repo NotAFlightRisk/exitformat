@@ -1,6 +1,9 @@
 {
-  "commit": "b3780698f984ad2ee15212eb2311954f48df99c8",
+  "commit": "7141fe0ae915ada0757b9f54525ac0a3bffb3018",
   "entries": [
+    {"date":"2026-11-28","commit":"7141fe0","pr":93,"id":"bitwarden","category":"password-managers","name":"Bitwarden","kind":"updated","sections":["import"]},
+    {"date":"2026-11-28","commit":"7141fe0","pr":93,"id":"lastpass","category":"password-managers","name":"LastPass","kind":"updated","sections":["import"]},
+    {"date":"2026-11-28","commit":"7141fe0","pr":93,"id":"opera-password-manager","category":"password-managers","name":"Opera Password Manager","kind":"added"},
     {"date":"2026-11-28","commit":"b378069","pr":92,"id":"bitwarden","category":"password-managers","name":"Bitwarden","kind":"updated","sections":["import"]},
     {"date":"2026-11-28","commit":"b378069","pr":92,"id":"brave-password-manager","category":"password-managers","name":"Brave Password Manager","kind":"added"},
     {"date":"2026-11-28","commit":"b378069","pr":92,"id":"proton-pass","category":"password-managers","name":"Proton Pass","kind":"updated","sections":["import"]},
