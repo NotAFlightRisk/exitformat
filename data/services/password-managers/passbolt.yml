@@ -1,0 +1,177 @@
+name: Passbolt
+website: https://www.passbolt.com/
+description: Open source password manager for teams. You run it on your own server, or Passbolt Cloud hosts it for you, with your passwords encrypted to each user's key.
+deployment: self-hosted
+platforms: [web, browser-extension, android, ios, windows]
+source: https://github.com/passbolt/passbolt_api
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/90/3a/96/903a9660-76f8-35b3-70da-18dd3a64d0ed/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/128x128bb.png
+aliases: [passbolt ce, passbolt pro, passbolt cloud]
+
+export:
+  - id: kdbx
+    name: Export to a KeePass file
+    method: file
+    formats: [kdbx]
+    steps:
+      - In the browser extension, select the passwords or folders to export and select Export, or use Export all from the menu next to Folders.
+      - Choose kdbx (keepassXC & others) for most apps, or kdbx (keepass) for KeePass itself, and select Export.
+      - Set a password, a key file or both to lock the file, then enter your passphrase to start the download.
+    data:
+      included: [logins, secrets, secure-notes, other-items, custom-fields, groups]
+      excluded: [tags, shared-vaults, history, favourites, dates, settings]
+    limitations:
+      - The two kdbx choices only differ in how they write one-time codes. kdbx (keepass) uses KeePass's TimeOtp fields, which not every app reads, so pick the other unless you're moving to KeePass.
+      - A password with both a description and a note keeps only the note.
+      - Shared passwords come out as plain entries, without who they were shared with, and only your current password goes in, not its history.
+      - A note on its own comes out as an entry with no password, and a PIN code as an entry with the PIN as its password.
+    docs: https://www.passbolt.com/docs/user/basic-features/browser/export/
+    sources:
+      - https://github.com/passbolt/passbolt_browser_extension/blob/v5.18.1/src/all/background_page/model/export/resources/resourcesKdbxExporter.js
+      - https://github.com/passbolt/passbolt_browser_extension/blob/v5.18.1/src/all/background_page/service/resource/export/exportResourcesService.js
+      - https://github.com/passbolt/passbolt_styleguide/blob/v5.18.2/src/react-extension/components/Resource/ExportResources/ExportResources.js
+
+  - id: csv
+    name: Export a CSV with folders and codes
+    method: file
+    formats: [keepassxc-csv, lastpass-csv, bitwarden-csv]
+    requirements: [CSV exports allowed by your administrator]
+    steps:
+      - In the browser extension, select the passwords or folders to export and select Export, or use Export all from the menu next to Folders.
+      - Choose csv (keepass), csv (lastpass) or csv (bitwarden), whichever your new app reads.
+      - Tick the box saying the file is unencrypted, select Export and enter your passphrase.
+    data:
+      included: [logins, secrets, secure-notes, other-items, groups]
+      excluded: [custom-fields, tags, shared-vaults, history, favourites, dates, settings]
+    limitations:
+      - Since Passbolt 5.10, CSV exports are off unless an administrator turns them on in the server's config, so you may only see the kdbx choices.
+      - It's never encrypted, so delete it once it's in.
+      - Only the bitwarden layout keeps every website on a password. The others take the first one.
+      - The lastpass layout writes each one-time code as its bare secret, so codes that aren't 6 digits every 30 seconds come out wrong.
+      - A note on its own comes out as a row with no password, so most apps file it as a login, and a PIN code goes in the password column.
+    docs: https://www.passbolt.com/docs/user/basic-features/browser/export/
+    sources:
+      - https://www.passbolt.com/docs/admin/resource-policies/export-policies/
+      - https://github.com/passbolt/passbolt_browser_extension/blob/v5.18.1/src/all/background_page/model/export/resources/resourcesCsvExporter.js
+      - https://github.com/passbolt/passbolt_browser_extension/blob/v5.18.1/src/all/background_page/model/export/resources/csvRowComposer/csvKdbxRowComposer.js
+      - https://github.com/passbolt/passbolt_browser_extension/blob/v5.18.1/src/all/background_page/model/export/resources/csvRowComposer/csvLastPassRowComposer.js
+      - https://github.com/passbolt/passbolt_browser_extension/blob/v5.18.1/src/all/background_page/model/export/resources/csvRowComposer/csvBitWardenRowComposer.js
+
+  - id: csv-browsers
+    name: Export a CSV for a browser
+    method: file
+    formats: [chrome-csv, firefox-csv, apple-passwords-csv, dashlane-csv]
+    requirements: [CSV exports allowed by your administrator]
+    steps:
+      - In the browser extension, select the passwords or folders to export and select Export, or use Export all from the menu next to Folders.
+      - Choose csv (chromium based browsers), csv (mozilla), csv (safari) or csv (dashlane).
+      - Tick the box saying the file is unencrypted, select Export and enter your passphrase.
+    data:
+      included: [logins, other-items]
+      excluded:
+        [
+          secrets,
+          secure-notes,
+          custom-fields,
+          groups,
+          tags,
+          shared-vaults,
+          history,
+          favourites,
+          dates,
+          settings
+        ]
+    limitations:
+      - Since Passbolt 5.10, CSV exports are off unless an administrator turns them on in the server's config.
+      - One-time codes and folders stay behind, even in the safari and dashlane layouts, which have a column for codes.
+      - The chromium and mozilla layouts drop notes too, and mozilla drops each password's name. A PIN code goes in the password column.
+      - There are 1password, nordpass, logmeonce and netwrix layouts too.
+      - It's never encrypted, so delete it once it's in.
+    docs: https://www.passbolt.com/docs/user/basic-features/browser/export/
+    sources:
+      - https://github.com/passbolt/passbolt_browser_extension/blob/v5.18.1/src/all/background_page/model/export/resources/csvRowComposer/csvChromiumRowComposer.js
+      - https://github.com/passbolt/passbolt_browser_extension/blob/v5.18.1/src/all/background_page/model/export/resources/csvRowComposer/csvMozillaPlatformRowComposer.js
+      - https://github.com/passbolt/passbolt_browser_extension/blob/v5.18.1/src/all/background_page/model/export/resources/csvRowComposer/csvSafariRowComposer.js
+      - https://github.com/passbolt/passbolt_browser_extension/blob/v5.18.1/src/all/background_page/model/export/resources/csvRowComposer/csvDashlaneRowComposer.js
+
+import:
+  - id: kdbx
+    name: Import a KeePass file
+    method: file
+    formats: [kdbx]
+    steps:
+      - In the browser extension, select Import next to Create.
+      - Select Choose a file and pick the .kdbx, then select Import.
+      - Enter its password when asked.
+    data:
+      included: [logins, secrets, custom-fields, groups]
+      excluded: [passkeys, attachments, tags, history, dates]
+      unknown: [secure-notes]
+    limitations:
+      - It reads one-time codes both ways KeePass apps write them, as an otp field or TimeOtp fields.
+      - Any other field comes in as a custom field, passkeys included, so they arrive as text rather than passkeys.
+      - Your folders land inside a new one named after the import.
+    docs: https://www.passbolt.com/docs/user/basic-features/browser/import/keepass-kdbx/
+    sources:
+      - https://github.com/passbolt/passbolt_browser_extension/blob/v5.18.1/src/all/background_page/model/import/resources/resourcesKdbxImportParser.js
+      - https://github.com/passbolt/passbolt_styleguide/blob/v5.18.2/src/react-extension/components/Resource/ImportResources/ImportResources.js
+
+  - id: csv
+    name: Import a Bitwarden, LastPass or KeePassXC CSV
+    method: file
+    formats: [bitwarden-csv, lastpass-csv, keepassxc-csv]
+    steps:
+      - In the browser extension, select Import next to Create.
+      - Select Choose a file and pick the .csv, then select Import. It works out which app wrote it from the column names.
+    data:
+      included: [logins, secrets, groups]
+      excluded: [custom-fields, favourites, tags, dates]
+      unknown: [secure-notes]
+    limitations:
+      - Each item's notes come across, but cards, identities and secure notes come in as passwords with their details in the note, if at all.
+      - Your folders land inside a new one named after the import.
+      - It isn't encrypted, so delete the file once it's in.
+    docs: https://www.passbolt.com/docs/user/basic-features/browser/import/
+    sources:
+      - https://github.com/passbolt/passbolt_browser_extension/blob/v5.18.1/src/all/background_page/model/import/resources/resourcesCsvImportParser.js
+      - https://github.com/passbolt/passbolt_browser_extension/blob/v5.18.1/src/all/background_page/model/import/resources/csvRowParser/csvBitWardenRowParser.js
+      - https://github.com/passbolt/passbolt_browser_extension/blob/v5.18.1/src/all/background_page/model/import/resources/csvRowParser/csvLastPassRowParser.js
+      - https://github.com/passbolt/passbolt_browser_extension/blob/v5.18.1/src/all/background_page/model/import/resources/csvRowParser/csvKdbxRowParser.js
+
+  - id: csv-others
+    name: Import a browser or another app's CSV
+    method: file
+    formats: [chrome-csv, firefox-csv, apple-passwords-csv, 1password-csv, dashlane-csv, nordpass-csv]
+    steps:
+      - In the browser extension, select Import next to Create.
+      - Select Choose a file and pick the .csv, then select Import. It works out which app wrote it from the column names.
+    data:
+      included: [logins, groups]
+      excluded: [secrets, custom-fields, favourites, tags, dates]
+      unknown: [secure-notes, cards, identities]
+    limitations:
+      - One-time codes are left out, though Apple's, 1Password's and Dashlane's files have a column for them.
+      - Chrome's notes column is dropped too. Only NordPass's files have folders to bring.
+      - Dashlane's export is several files, and only the logins one goes in.
+      - Your folders land inside a new one named after the import.
+      - It isn't encrypted, so delete the file once it's in.
+    docs: https://www.passbolt.com/docs/user/basic-features/browser/import/
+    sources:
+      - https://github.com/passbolt/passbolt_browser_extension/blob/v5.18.1/src/all/background_page/model/import/resources/csvRowParser/csvChromiumRowParser.js
+      - https://github.com/passbolt/passbolt_browser_extension/blob/v5.18.1/src/all/background_page/model/import/resources/csvRowParser/csvMozillaPlatformRowParser.js
+      - https://github.com/passbolt/passbolt_browser_extension/blob/v5.18.1/src/all/background_page/model/import/resources/csvRowParser/csvSafariRowParser.js
+      - https://github.com/passbolt/passbolt_browser_extension/blob/v5.18.1/src/all/background_page/model/import/resources/csvRowParser/csv1PasswordRowParser.js
+      - https://github.com/passbolt/passbolt_browser_extension/blob/v5.18.1/src/all/background_page/model/import/resources/csvRowParser/csvDashlaneRowParser.js
+      - https://github.com/passbolt/passbolt_browser_extension/blob/v5.18.1/src/all/background_page/model/import/resources/csvRowParser/csvNordpassRowParser.js
+
+delete:
+  steps:
+    - On your own server, an administrator deletes you in the cog icon --> Manage Users & Groups, by right-clicking your name and picking Delete.
+    - On Passbolt Cloud it's the same, and if you're the last administrator, email contact@passbolt.com to close the account.
+  docs: https://www.passbolt.com/docs/admin/user-provisioning/delete-user/
+  notes:
+    - Passwords only you could see go with your account. Shared ones you were the only owner of move to a user or group the administrator picks.
+    - Passbolt says a closed Cloud account is purged from its backups after 60 days.
+
+verification:
+  status: documented
+  checked_at: 2026-11-28
