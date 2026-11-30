@@ -1,0 +1,6 @@
+name: Flickr data export
+extensions: [.zip]
+standard: false
+owner: flickr
+based_on: zip
+description: What Request My Flickr Data sends - zips of your photos and videos, with the EXIF data they had when you uploaded them, plus a JSON file for each that holds its title, description, tags, albums, dates and place, along with fields for tagged people and comments.
