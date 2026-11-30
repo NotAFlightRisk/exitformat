@@ -1,6 +1,8 @@
 {
-  "commit": "92596d8b04d24c27da43bbcd5a68624730cbb306",
+  "commit": "e416b34692e203503e59aac6650f12f5f4f831a2",
   "entries": [
+    {"date":"2026-11-30","commit":"e416b34","pr":101,"id":"dropbox","category":"cloud-storage","name":"Dropbox","kind":"added"},
+    {"date":"2026-11-30","commit":"e416b34","pr":101,"id":"onedrive","category":"cloud-storage","name":"Microsoft OneDrive","kind":"updated","sections":["import"]},
     {"date":"2026-11-30","commit":"92596d8","pr":100,"id":"onedrive","category":"cloud-storage","name":"Microsoft OneDrive","kind":"added"},
     {"date":"2026-11-30","commit":"c7c4b55","pr":99,"id":"google-drive","category":"cloud-storage","name":"Google Drive","kind":"added"},
     {"date":"2026-11-30","commit":"93d56b0","pr":98,"id":"keepassium","category":"password-managers","name":"KeePassium","kind":"added"},
