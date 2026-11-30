@@ -1,0 +1,6 @@
+name: Ente Photos export
+standard: false
+owner: ente-photos
+based_on: photos-and-videos
+description: A folder per album with your original photos and videos, unencrypted, and a metadata folder holding a JSON file per photo in Google Takeout's style, with its file name, the dates it was taken and changed, and its caption and place where it has them. Nothing about favourites, hidden photos or people goes in it. Live Photos come out as an image and a video.
+spec: https://ente.com/help/photos/faq/metadata-and-editing#export-data-preserve-metadata

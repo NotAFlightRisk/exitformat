@@ -1,0 +1,187 @@
+name: Ente Photos
+website: https://ente.com/
+description: Open source photo and video backup for phones, computers and the web, end-to-end encrypted on Ente's servers or your own.
+deployment: cloud
+platforms: [android, ios, windows, macos, linux, web]
+source: https://github.com/ente/ente
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/df/25/df/df25dfce-cf79-2772-a693-59692dcdff3f/IconGreen-0-0-1x_U007epad-0-1-P3-85-220.png/128x128bb.png
+aliases: [ente, ente.io]
+
+export:
+  - id: desktop
+    name: Export your library from the desktop app
+    method: file
+    formats: [ente-photos-export, photos-and-videos]
+    steps:
+      - Install the desktop app and sign in, then select Settings --> Export data and confirm it's you when it asks.
+      - Under Export folder, select Select folder and pick where it goes. Ente makes an Ente Photos folder inside it.
+      - Select Start export. If it stops part-way, open Export data again and select Resync to carry on.
+    data:
+      included: [photos, edits, originals, live-photos, raw, albums, shared-albums, dates, locations, descriptions]
+      excluded: [favourites, hidden, people, comments, settings]
+    limitations:
+      - Only the desktop app exports. The web app just points you at the download, and the phone apps can't do it.
+      - It isn't encrypted, so anyone with the folder can see everything, hidden photos included.
+      - Each album is a folder, and a photo in several albums is copied into each one, so it can be much bigger than your storage use.
+      - Dates, places and captions go in a JSON file per photo in each album's metadata folder, like Google Takeout's. The photos aren't changed.
+      - Live Photos come out as an image and a video with the same name.
+      - Edits are separate copies in Ente, so you get the edited and the original file side by side.
+      - Favourites come out as a folder called Favorites and hidden photos as one called Hidden. Nothing marks them, or archived photos.
+      - People, comments and likes aren't exported.
+      - Before desktop 2.0.0, captions went in a caption field that other apps' Takeout readers can miss (Ente's own still reads it), and it doesn't rewrite files it's already exported.
+      - Continuous export keeps it up to date while the app's open. What you delete moves to the export's own Trash folder, which never empties.
+      - Don't export into a folder Ente's watching for uploads, or it all uploads again.
+    docs: https://ente.com/help/photos/migration/export/
+    sources:
+      - https://github.com/ente/ente/blob/photos-desktop-v2.0.0/web/apps/photos/src/services/export.ts
+      - https://github.com/ente/ente/blob/photos-desktop-v2.0.0/web/apps/photos/src/components/Export.tsx
+      - https://github.com/ente/ente/blob/photos-desktop-v2.0.0/web/apps/photos/src/components/sidebar/Sidebar.tsx
+      - https://github.com/ente/ente/blob/photos-desktop-v2.0.0/docs/docs/photos/features/backup-and-sync/export.md
+      - https://github.com/ente/ente/blob/photos-desktop-v2.0.0/docs/docs/photos/faq/metadata-and-editing.md
+      - https://github.com/ente/photos-desktop/releases/tag/v2.0.0
+
+  - id: cli
+    name: Export with the Ente CLI
+    method: file
+    formats: [ente-photos-export, photos-and-videos]
+    steps:
+      - Download the Ente CLI archive for your system from its GitHub releases, extract the ente program and put it on your PATH.
+      - Run ente account login --app photos and sign in.
+      - Run ente photos export with a folder, like ente photos export ~/Pictures/Ente. Run it again any time to pick up new photos.
+    data:
+      included: [photos, edits, originals, live-photos, raw, albums, shared-albums, dates, locations, descriptions, favourites, hidden]
+      excluded: [people, comments, settings]
+    limitations:
+      - It isn't encrypted, so anyone with the folder can see everything.
+      - It writes the same folders and metadata files as the desktop app, plus a favorited field and each album's name in a metadata.json.
+      - Archived and hidden photos are only marked in Ente's own part of each JSON file, which other apps ignore.
+      - A photo in several albums is copied into each one, unless you add --hardlinks.
+      - Add --album to pick albums, or --exclude-shared and --exclude-hidden to leave those out.
+      - Anything removed from Ente moves to the export's Trash folder rather than being deleted.
+      - These commands are the new CLI's, from 0.4.0. The previous CLI used ente export and wrote a .meta folder instead.
+      - On Linux, the desktop app may already own /usr/bin/ente, so put the CLI somewhere else.
+    docs: https://ente.com/help/cli/photos
+    sources:
+      - https://github.com/ente/ente/blob/ente-cli-v0.4.6/docs/docs/cli/index.md
+      - https://github.com/ente/ente/blob/ente-cli-v0.4.6/rust/crates/photos-export/src/metadata.rs
+      - https://github.com/ente/ente/blob/ente-cli-v0.4.6/rust/crates/photos-export/src/lib.rs
+      - https://github.com/ente/ente/releases/tag/ente-cli-v0.4.6
+
+  - id: download
+    name: Download photos or an album
+    method: file
+    formats: [photos-and-videos]
+    steps:
+      - On photos.ente.com or in the desktop app, open an album and select Download album from its menu, or select photos and select Download.
+      - On a phone, select photos and tap Download to save them to your phone's gallery.
+    data:
+      included: [photos, edits, live-photos, raw, dates, locations]
+      excluded: [descriptions, favourites, hidden, people, comments, settings]
+      unknown: [originals, albums]
+    limitations:
+      - You get the files as uploaded, with no metadata files, so dates and places fixed in Ente or brought in from Takeout stay behind.
+      - Captions you added in Ente aren't written into the files.
+      - Download keeps both parts of a Live Photo, but Share only saves the still image.
+      - It's an album or a selection at a time, so for a whole library use the desktop app or the CLI.
+    docs: https://ente.com/help/photos/faq/metadata-and-editing
+    sources:
+      - https://github.com/ente/ente/blob/photos-desktop-v2.0.0/web/apps/photos/src/components/collections/CollectionHeader.tsx
+      - https://github.com/ente/ente/blob/photos-desktop-v2.0.0/docs/docs/photos/faq/backup-and-sync.md
+
+import:
+  - id: upload
+    name: Upload files and folders
+    method: file
+    formats: [photos-and-videos]
+    steps:
+      - In the desktop app or on photos.ente.com, select Upload, then Files or Folder, or drag them into the window.
+      - For a folder with folders inside, pick Separate albums for an album each, or A single album, then select Start upload.
+      - On a phone, open an album, tap Add and pick photos from your device.
+    data:
+      included: [photos, edits, originals, live-photos, raw, albums, dates, locations, descriptions]
+      excluded: [favourites, hidden, people]
+    limitations:
+      - Files can be up to 10 GB each.
+      - Everything comes in visible, so hide anything private again afterwards.
+      - Dates come from the file's own metadata, then its name, then its date on disk. Places and captions come from the file's metadata.
+      - A Live Photo's image and video only pair up when they're in the same folder with the same name, each under 20 MB.
+      - RAW files upload, but Ente's support for showing them is still limited.
+      - It reads Takeout-style JSON next to the photos or in a metadata folder, so an Ente export comes back with its dates, places and captions.
+    docs: https://ente.com/help/photos/migration/from-local-hard-disk
+    sources:
+      - https://github.com/ente/ente/blob/photos-desktop-v2.0.0/web/packages/gallery/services/upload/upload-service.ts
+      - https://github.com/ente/ente/blob/photos-desktop-v2.0.0/web/packages/gallery/services/upload/index.ts
+      - https://github.com/ente/ente/blob/photos-desktop-v2.0.0/web/packages/gallery/components/upload/DefaultOptions.tsx
+      - https://github.com/ente/ente/blob/photos-desktop-v2.0.0/docs/docs/photos/faq/backup-and-sync.md
+
+  - id: google-takeout
+    name: Import a Google Takeout
+    method: file
+    formats: [google-photos-takeout]
+    steps:
+      - In Google Takeout, select only Google Photos, pick .zip and download every part of the export.
+      - In the desktop app, select Upload --> Google takeout, then Unzipped folder (unzip every part into one folder first) or ZIP files.
+      - For a folder, select Create albums --> Separate albums. Leave Favorites on, then select Start import.
+    data:
+      included: [photos, edits, originals, raw, albums, dates, locations, descriptions, favourites]
+      excluded: [hidden, people, shared-albums, comments]
+      unknown: [live-photos]
+    limitations:
+      - Only the desktop app takes the ZIP files. photos.ente.com takes an unzipped folder, and the phone apps can't import it at all.
+      - Ente recommends the unzipped folder over the ZIPs, since a photo and its JSON can land in different parts. Unzip them all into one folder, merging album folders.
+      - Each Takeout folder becomes an album, including Google's Photos from 2020 style year folders.
+      - Favourites go into Ente's Favorites, unless they land in a hidden album.
+      - Archived photos come in as ordinary ones, and named people and shared albums' sharing don't come across.
+      - Edited copies come in as separate photos next to their originals, with the original's date and place.
+      - A Live or Motion Photo's image and video only pair up when they're in the same folder with matching names, each under 20 MB, so Ente says to spot-check them.
+      - Photos a partner shared with you come in too, as ordinary photos of yours, unless you switch off Partner shared photos.
+      - Keep the Takeout files until you've checked the counts and dates in Ente.
+      - Importing again skips photos that are already in, without fixing their dates.
+    docs: https://ente.com/help/photos/migration/from-google-photos/
+    sources:
+      - https://github.com/ente/ente/blob/photos-desktop-v2.0.0/web/packages/gallery/services/upload/metadata-json.ts
+      - https://github.com/ente/ente/blob/photos-desktop-v2.0.0/web/apps/photos/src/services/upload-manager.ts
+      - https://github.com/ente/ente/blob/photos-desktop-v2.0.0/web/apps/photos/src/components/Upload.tsx
+      - https://github.com/ente/ente/blob/photos-desktop-v2.0.0/web/apps/photos/src/components/TakeoutOptions.tsx
+      - https://github.com/ente/ente/blob/photos-desktop-v2.0.0/docs/docs/photos/faq/migration.md
+
+  - id: iphone
+    name: Import from iCloud Photos on an iPhone
+    method: connect
+    from: [icloud-photos]
+    requirements: [iOS only]
+    steps:
+      - Install Ente on your iPhone or iPad, sign in and give it full access to your photo library.
+      - Open Settings --> Backup --> Backed up folders and switch on Recents, which holds everything.
+      - For a big library, tap Start backup mode under Settings --> Backup --> Backup settings and keep Ente open.
+    data:
+      included: [photos, edits, live-photos, raw, dates, locations]
+      excluded: [albums, shared-albums, favourites, people]
+      unknown: [originals, descriptions, hidden]
+    limitations:
+      - It backs up the full-size originals from iCloud, downloading each one first if Optimize iPhone Storage is on.
+      - Apple's albums don't come across. If you back up more albums than Recents, each photo still lands in just one Ente album, the smallest one it's in.
+      - Apple's editable Portrait effects don't come across, just how the photo looks now.
+      - Photos from iCloud Shared Albums made on iOS 26 or earlier are reduced copies.
+    docs: https://ente.com/help/photos/migration/from-apple-photos/
+    sources:
+      - https://github.com/ente/ente/blob/photos-desktop-v2.0.0/docs/docs/photos/faq/backup-and-sync.md
+      - https://github.com/ente/ente/blob/photos-desktop-v2.0.0/docs/docs/photos/faq/metadata-and-editing.md
+
+delete:
+  steps:
+    - Select the photos and select the bin icon, or press Delete. On a phone, long-press to select them and tap the bin icon.
+    - Open Trash and select Empty trash to delete them for good straight away.
+    - To go altogether, select Settings --> Account --> Delete account and follow the prompts.
+  docs: https://ente.com/help/photos/features/albums-and-organization/deleting
+  notes:
+    - Deleted photos sit in Trash for 30 days, counting towards your storage, then go for good.
+    - Deleting a photo on your phone doesn't delete it from Ente, so do it in the app.
+    - Deleting your account deletes your Ente Auth and Locker data too, since it's one account.
+    - Ente waits 7 days before clearing out a deleted account, and the email it sends has a link to undo it until then.
+    - Ente says a file's data is wiped from every copy it keeps about 45 days after it leaves Trash.
+    - If you pay through the App Store, cancel the subscription there as well.
+
+verification:
+  status: documented
+  checked_at: 2026-11-30
