@@ -16,17 +16,20 @@ export:
       - Under Your Flickr Data, select Request My Flickr Data.
       - When the email says it's ready, go back to Settings and select each Download Zip File link under Your Flickr Data.
     data:
-      included: [photos, albums, dates, locations, descriptions, tags, people, comments]
-      unknown: [edits, originals]
+      included: [photos, albums, dates, locations, descriptions, tags]
+      unknown: [edits, originals, people, comments]
     limitations:
-      - It can take anything from a few hours to a few weeks, and the links expire, so keep an eye on your email. If they do, just ask again.
+      - Free and Pro accounts can both use it, and it's the only way a free account gets its videos out.
+      - It can take anything from a few hours to a few weeks, and the links expire, so keep an eye on your email. You can ask again for anything that's still on your account.
       - With more than 500 photos and videos, it comes as several numbered zips, and each one needs downloading.
       - The photos only have the EXIF data they had when you uploaded them. Titles, descriptions, tags and anything else added on Flickr are in a JSON file next to each one, so only apps that read it pick them up.
-      - People are the Flickr members tagged in a photo, and your faves are just links to other people's photos.
+      - A free account with more than 1,000 photos and videos can be suspended, and what's over the limit deleted, so don't leave it long.
     docs: https://www.flickrhelp.com/hc/en-us/articles/4404079675156-Downloading-content-from-Flickr
     sources:
       - https://www.flickrhelp.com/hc/en-us/articles/4404078521108-EXIF-data-FAQ
       - https://www.flickrhelp.com/hc/en-us/articles/4404071661844-Opening-Your-Flickr-Data-Zip-Files
+      - https://www.flickrhelp.com/hc/en-us/articles/4404079715220-Download-permissions
+      - https://www.flickrhelp.com/hc/en-us/articles/13690320471060-Free-account-limits-and-enforcement
       - https://github.com/scripting/Scripting-News/blob/c8f9bc420f14d303333a11a5cec78332103b63e7/misc/flickrJsonFile.json
       - https://github.com/yaniv-golan/offlickr/tree/v0.1.1/tests/fixtures/mini-export
 
@@ -35,16 +38,16 @@ export:
     method: file
     formats: [photos-and-videos]
     steps:
-      - On flickr.com, hover over You, select Camera Roll and select up to 500 photos. For an album, open it and select its Download icon.
-      - Select Download, then Create .zip file.
+      - On flickr.com, hover over You, select Camera Roll, select up to 500 photos, then select Download --> Create .zip file.
+      - For an album, hover over You, select Albums, open the album, select its Download icon, then Create .zip file.
       - When the FlickrMail or email arrives, use its link to download the zip.
     data:
       included: [photos, dates]
       excluded: [albums, descriptions, tags, people, comments]
       unknown: [edits, originals, locations]
     limitations:
-      - Videos never come in a bulk download. On Pro you can download your own from each video's page, but on a free account Request My Flickr Data is the only way.
-      - Free accounts only get photos up to 1024px this way. Request My Flickr Data gets you the full size.
+      - Videos are left out of every bulk download. On Pro you can download your own from each video's page, but on a free account Request My Flickr Data is the only way.
+      - Free accounts only get photos up to 1024px this way. Flickr doesn't say whether Request My Flickr Data has the same cap.
       - The photos only have the EXIF data they had when you uploaded them, so a date taken you fixed on Flickr stays behind.
       - The apps can only save one photo at a time.
     docs: https://www.flickrhelp.com/hc/en-us/articles/4404079675156-Downloading-content-from-Flickr
@@ -59,7 +62,8 @@ import:
     steps:
       - On flickr.com, select the Upload icon, then Choose Photos and Videos, pick them and select Open.
       - Add titles, descriptions, tags, people or albums if you like, check the licence and privacy, then select Upload.
-      - In the app, tap the + icon on iOS or the Camera icon on Android, pick your photos, then tap Share or Upload.
+      - In the iOS app, tap the + icon, pick your photos, tap Next and the Arrow icon, add any details, then tap Share.
+      - On Android, tap the Camera icon, then the image in the bottom left, pick your photos, tap Done, then Upload.
     data:
       included: [photos, dates]
       excluded: [raw]
@@ -81,15 +85,16 @@ import:
     formats: [photos-and-videos]
     requirements: [Flickr Pro]
     steps:
-      - Install the Uploadr for Windows or Mac and connect it to your account with the code it shows.
-      - Select the Uploadr icon, then the Upload icon, then the Add Folder icon, and pick a folder.
-      - It uploads what's in the folder, and anything new you add to it later.
+      - Install the Uploadr for Windows or Mac and connect it to your Flickr account.
+      - On Windows, select the Uploadr icon in the system tray, then the Upload icon, then the Add Folder icon, and pick a folder.
+      - On a Mac, select the Uploadr icon in the menu bar, then Settings --> Preferences --> Upload, then Add Folder icon --> Add a folder.
+      - It uploads what's in each folder, and anything new you add to it later.
     data:
       included: [photos, albums]
       excluded: [raw]
       unknown: [edits, originals, dates, locations, descriptions, tags]
     limitations:
-      - It only takes JPEG and PNG photos, so no videos or HEIC.
+      - It only takes JPEG and PNG photos of 3 KB or more, so no videos or HEIC.
       - Each folder becomes an album named after it, and everything goes up as private.
       - It skips anything already on your account, but an edited copy can go up as a new photo.
     docs: https://www.flickrhelp.com/hc/en-us/articles/4404071263892-About-the-Flickr-Auto-Uploadr-for-Windows
@@ -98,7 +103,7 @@ import:
 
 delete:
   steps:
-    - To delete photos, hover over You, select Camera Roll, pick them and select Delete.
+    - To delete photos or videos, hover over You, select Camera Roll, pick them and select Delete.
     - To go altogether, select your profile photo, then Settings, and under Accounts & Subscription select Delete your Flickr account.
     - Select OK-NEXT, enter your password, then select Yes, I fully understand... and DELETE MY ACCOUNT.
   docs: https://www.flickrhelp.com/hc/en-us/articles/4404071373588-Delete-your-Flickr-account
