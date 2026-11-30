@@ -1,6 +1,7 @@
 {
-  "commit": "51852be97de8c5cd6857ff7ccbb8cd0c4ad99a66",
+  "commit": "93d56b00cfaa658542ff620d9a14986f19a2d2e2",
   "entries": [
+    {"date":"2026-11-30","commit":"93d56b0","pr":98,"id":"keepassium","category":"password-managers","name":"KeePassium","kind":"added"},
     {"date":"2026-11-30","commit":"51852be","pr":97,"id":"strongbox","category":"password-managers","name":"Strongbox","kind":"added"},
     {"date":"2026-11-30","commit":"9c29d4e","pr":96,"id":"keepass2android","category":"password-managers","name":"Keepass2Android","kind":"added"},
     {"date":"2026-11-28","commit":"e1476c5","pr":95,"id":"duckduckgo-password-manager","category":"password-managers","name":"DuckDuckGo Password Manager","kind":"added"},
