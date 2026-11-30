@@ -1,0 +1,134 @@
+name: Dropbox
+website: https://www.dropbox.com/
+description: Cloud storage that syncs a Dropbox folder across Windows, Mac, Linux, Android and iOS, with your files kept on Dropbox's servers.
+deployment: cloud
+platforms: [web, windows, macos, linux, android, ios]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/b0/6d/a3/b06da39b-fab4-1def-e328-369da6f3af9f/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/128x128bb.png
+aliases: [dropbox paper]
+
+export:
+  - id: download
+    name: Download files and folders
+    method: file
+    formats: [files]
+    steps:
+      - On dropbox.com, tick the box next to each file or folder you want, then select Download.
+      - A folder comes down as a .zip, so unzip it once it's saved.
+      - For a Paper doc, select More options --> Save as and pick a format first, then download the copy it makes.
+      - On iPhone, tap More options next to a file, then Save to device. On Android, it's More options --> Share --> Export --> Save to Device.
+    data:
+      included: [files, folders, cloud-docs, comments]
+      excluded: [sharing, history, modified]
+      unknown: [shared-with-you, created, properties]
+    limitations:
+      - A folder only downloads if it's under 250 GB and has fewer than 10,000 files in it, counting everything in its subfolders.
+      - Every file gets the download time as its modified date. The desktop app keeps the real one.
+      - Comments come out separately for each file, as a .txt, from Download comments in its comments panel.
+      - Google Docs, Sheets and Slides in Dropbox are only shortcuts (.web files), so the documents themselves have to come out of Google Drive.
+    docs: https://help.dropbox.com/sync/download-entire-folders
+    sources:
+      - https://help.dropbox.com/organize/modified-date
+      - https://help.dropbox.com/installs/export-files-mobile
+      - https://help.dropbox.com/integrations/create-google-docs-in-dropbox
+
+  - id: desktop
+    name: Copy the folder from the Dropbox app
+    method: folder
+    formats: [files]
+    steps:
+      - Install the Dropbox desktop app and sign in.
+      - Right-click your Dropbox folder and select Make available offline, so nothing's left online-only.
+      - Once it's synced, copy the Dropbox folder wherever you're taking it.
+    data:
+      included: [files, folders, modified]
+      excluded: [cloud-docs, sharing, history]
+      unknown: [shared-with-you, created, comments, properties]
+    limitations:
+      - Paper docs in the folder only open on dropbox.com, so save those as Word, Markdown or PDF there first.
+      - Your computer needs room for the whole of your Dropbox.
+    docs: https://help.dropbox.com/sync/make-files-online-only
+    sources:
+      - https://help.dropbox.com/organize/modified-date
+      - https://help.dropbox.com/view-edit/paper-faqs
+
+import:
+  - id: upload
+    name: Upload files and folders on dropbox.com
+    method: file
+    formats: [files]
+    steps:
+      - On dropbox.com, select Upload, then File or Folder.
+      - Pick what you want and select Open (or Upload, for a folder).
+    data:
+      included: [files, folders, cloud-docs, shared-with-you]
+      excluded: [modified]
+      unknown: [created]
+    limitations:
+      - Every file gets the upload time as its modified date. The desktop app keeps the real one.
+      - Each file or folder can be up to 350 GB.
+    docs: https://help.dropbox.com/create-upload/add-files
+    sources:
+      - https://help.dropbox.com/organize/modified-date
+
+  - id: desktop
+    name: Add them with the desktop app
+    method: folder
+    formats: [files]
+    steps:
+      - Open your Dropbox folder in File Explorer or Finder.
+      - Drag or paste your files and folders into it, and they'll sync up.
+    data:
+      included: [files, folders, cloud-docs, shared-with-you, modified]
+      unknown: [created]
+    limitations:
+      - Each file or folder can be up to 2 TB.
+    docs: https://help.dropbox.com/create-upload/add-files
+    sources:
+      - https://help.dropbox.com/organize/modified-date
+
+  - id: google-drive
+    name: Import from Google Drive
+    method: connect
+    from: [google-drive]
+    requirements: [Personal Dropbox account]
+    steps:
+      - On dropbox.com, select Upload --> Import from Google Drive, and let Dropbox into your Google account.
+      - Pick the files you want (it won't take folders), then select Select.
+      - Tick Keep folder structure to put them back in the same folders, then select Upload.
+    data:
+      included: [files, folders]
+      unknown: [cloud-docs, shared-with-you, sharing, history, comments, created, modified, properties]
+    limitations:
+      - It only takes the files you pick, not whole folders.
+      - Delete files from source deletes them from Google Drive once they're in Dropbox. Safer to leave it unticked and tidy up once you've checked.
+      - Overwrite files with same name replaces files already in Dropbox that have the same name.
+    docs: https://help.dropbox.com/create-upload/copy-from-google-drive
+
+  - id: onedrive
+    name: Import from OneDrive
+    method: connect
+    from: [onedrive]
+    steps:
+      - On dropbox.com, select Upload --> Import from Microsoft OneDrive and choose where it goes.
+      - Connect your Microsoft account, pick the files you want, then select Upload.
+    data:
+      included: [files]
+      unknown: [folders, cloud-docs, shared-with-you, sharing, history, comments, created, modified, properties]
+    limitations:
+      - Dropbox says it might only be on certain individual plans.
+    docs: https://help.dropbox.com/create-upload/add-files
+
+delete:
+  steps:
+    - On dropbox.com, select your avatar, then Settings.
+    - At the bottom of the General tab, select Delete account. You'll have to cancel any subscription first.
+  docs: https://help.dropbox.com/account-access/delete-account
+  notes:
+    - Files in your private folders are gone for good as soon as you delete the account, though anything already synced to your computer stays there.
+    - Files in shared folders stay with the other people in them.
+    - Files you delete (rather than the account) can be restored for 30 days on Basic, Plus and Family and 180 on Professional, then go within 90 days.
+    - Family accounts and team members delete their accounts differently, so check Dropbox's page for those.
+
+verification:
+  status: documented
+  checked_at: 2026-11-30

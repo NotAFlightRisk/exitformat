@@ -90,6 +90,7 @@ import:
   - id: dropbox
     name: Import from Dropbox
     method: connect
+    from: [dropbox]
     steps:
       - On onedrive.com, select Settings --> Import cloud photos and files.
       - Choose Dropbox, sign in and follow the steps to copy your files and folders across.
