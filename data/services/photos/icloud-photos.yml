@@ -1,0 +1,223 @@
+name: iCloud Photos
+website: https://www.apple.com/icloud/
+description: Apple's photo library in iCloud, synced to the Photos app on iPhone, iPad and Mac, with iCloud.com and iCloud for Windows for everywhere else.
+deployment: cloud
+platforms: [web, macos, ios, windows]
+icon: https://www.icloud.com/system/icloud.com/current/favicons/photos-favicon-light-180x180.png
+aliases: [icloud photo library, apple photos]
+
+export:
+  - id: download
+    name: Download from iCloud.com
+    method: file
+    formats: [photos-and-videos]
+    steps:
+      - Go to icloud.com/photos and select up to 1,000 photos and videos, holding Command on a Mac or Control on a PC to pick several.
+      - Select the More button, then More Download Options, pick Unmodified Originals and select Download.
+      - On a phone, tap Select, pick them, then tap the More button --> More Download Options.
+    data:
+      included: [photos, originals, raw]
+      excluded: [edits, comments]
+      unknown: [live-photos, albums, shared-albums, dates, locations, descriptions, people, favourites, hidden]
+    limitations:
+      - You can only select 1,000 at a time.
+      - Unmodified Originals come as you took or imported them, without your edits. Apple doesn't say whether Highest Resolution or Most Compatible (JPEG or MP4) keep them.
+      - On an iPhone or iPad they come as a .zip file in the Downloads folder in iCloud Drive.
+      - If you've turned off web access to your iCloud data, turn it back on from one of your devices. Advanced Data Protection turns it off, and then you approve access from a trusted device an hour at a time.
+      - Photos copied from a Shared Album may not be full resolution, and their comments and likes don't come with them.
+    docs: https://support.apple.com/en-us/111762
+    sources:
+      - https://support.apple.com/guide/icloud/upload-and-download-photos-mmb5dbaf376f/icloud
+      - https://support.apple.com/en-us/108306
+      - https://support.apple.com/en-us/102630
+
+  - id: export
+    name: Export from Photos on a Mac
+    method: file
+    formats: [photos-and-videos]
+    requirements: [A Mac]
+    steps:
+      - For places to come with them, tick Include location information in Photos --> Settings --> General first.
+      - Select what you want, then choose File --> Export --> Export [number] Photos (or Export [number] Videos for videos).
+      - Pick a Photo Kind (JPEG, HEIC, TIFF or PNG) or a Movie Quality, a File Name and a Subfolder Format, then select Export.
+      - Choose where to save them, then select Export.
+    data:
+      included: [photos, edits, locations]
+      excluded: [originals, live-photos, raw, comments]
+      unknown: [albums, shared-albums, dates, descriptions, people, favourites, hidden]
+    limitations:
+      - Photos come out with your edits as JPEG, HEIC, TIFF or PNG, so RAW files are converted and Live Photos come out as stills.
+      - Videos export at the Movie Quality you pick, from 480p to 4K.
+      - Photos in a Shared Album need saving to your library first (Control-click them, then Save to Library), and their comments and likes don't come with them.
+    docs: https://support.apple.com/guide/photos/export-photos-videos-slideshows-and-memories-pht6e157c5f/mac
+    sources:
+      - https://support.apple.com/guide/photos/photos-settings-pht5156cc968/mac
+      - https://support.apple.com/en-us/108306
+
+  - id: originals
+    name: Export unmodified originals on a Mac
+    method: file
+    formats: [photos-and-videos]
+    requirements: [A Mac]
+    steps:
+      - In Photos, choose Photos --> Settings --> iCloud and select Download Originals to this Mac, so the whole library's on your Mac.
+      - Select what you want, then choose File --> Export --> Export Unmodified Original.
+      - Tick Export IPTC as XMP to get your keywords in a sidecar file, pick a File Name and Subfolder Format, then select Export.
+      - Choose where to save them, then select Export Originals.
+    data:
+      included: [photos, originals, live-photos, raw]
+      excluded: [edits, comments]
+      unknown: [albums, shared-albums, dates, locations, descriptions, people, favourites, hidden]
+    limitations:
+      - You get each photo and video as it was taken or imported, without your edits.
+      - A Live Photo comes out as two files, a still and a video.
+      - Export IPTC as XMP puts keywords and other IPTC details in a separate .xmp file next to each photo, not in the photo itself.
+      - Photos in a Shared Album need saving to your library first (Control-click them, then Save to Library), and their comments and likes don't come with them.
+    docs: https://support.apple.com/guide/photos/export-photos-videos-slideshows-and-memories-pht6e157c5f/mac
+    sources:
+      - https://support.apple.com/en-us/111762
+      - https://support.apple.com/en-us/108306
+
+  - id: windows
+    name: Download them with iCloud for Windows
+    method: folder
+    formats: [photos-and-videos]
+    requirements: [iCloud for Windows]
+    steps:
+      - Open iCloud for Windows, select the arrow next to iCloud Photos, turn on iCloud Photos and Shared Albums, then select Done.
+      - In File Explorer, right-click iCloud Photos in the Navigation pane and choose Always keep on this device to download the lot.
+      - Photos show as thumbnails until they've downloaded. Once none do, copy (don't move) them to another folder before you go.
+    data:
+      included: [photos]
+      unknown: [edits, originals, live-photos, raw, albums, shared-albums, dates, locations, descriptions, people, favourites, hidden, comments]
+    limitations:
+      - You can't pin anything in iCloud for Windows version 7.
+      - Anything deleted on another device is deleted from your PC too, even if it's pinned, which is why you copy them elsewhere.
+      - Shared Albums are kept separately, on the C drive only, and Apple doesn't say pinning downloads them.
+      - iCloud for Windows 14.2 or later has tick boxes to download High-Efficiency (HEIC) photos and HDR videos.
+    docs: https://support.apple.com/guide/icloud-windows/download-and-view-photos-and-videos-icw2ed20ffd1/icloud
+    sources:
+      - https://support.apple.com/guide/icloud-windows/set-up-photos-icw9f0ba665f/icloud
+      - https://support.apple.com/guide/icloud-windows/keep-photos-and-videos-downloaded-icw524278130/icloud
+      - https://support.apple.com/en-us/108306
+
+  - id: iphone
+    name: Save originals from an iPhone or iPad
+    method: file
+    formats: [photos-and-videos]
+    requirements: [iPhone or iPad]
+    steps:
+      - Open Settings, tap your name --> iCloud --> Photos --> iPhone Storage, then tap Download and Keep Originals.
+      - In Photos, tap Select, pick your photos and videos, tap the Share button, then tap Export Unmodified Original.
+      - Pick somewhere under Locations, like an external drive, then tap Save.
+    data:
+      included: [photos, originals]
+      excluded: [edits, hidden, comments]
+      unknown: [live-photos, raw, albums, shared-albums, dates, locations, descriptions, people, favourites]
+    limitations:
+      - Edited photos and videos come out as they were before you edited them.
+      - Nothing in the Hidden album comes out while it's locked, so turn off Use Face ID, Use Touch ID or Use Passcode in Settings --> Apps --> Photos first. Even then, they come out as ordinary photos.
+      - Photos copied from a Shared Album may not be full resolution, and their comments and likes don't come with them.
+    docs: https://support.apple.com/guide/iphone/import-and-export-photos-and-videos-iph480caa1f3/ios
+    sources:
+      - https://support.apple.com/en-us/111762
+      - https://support.apple.com/guide/iphone/sync-photos-videos-icloud-iph961b96c4d/ios
+      - https://support.apple.com/en-us/108306
+
+  - id: data-copy
+    name: Request a copy of your data
+    method: account
+    formats: [photos-and-videos]
+    steps:
+      - Sign in at privacy.apple.com and select Request a copy of your data.
+      - Pick the data you want, including your photos and videos, then select Continue.
+      - When Apple says it's ready, download it from the same page.
+    data:
+      included: [photos, raw]
+      unknown: [edits, originals, live-photos, albums, shared-albums, dates, locations, descriptions, people, favourites, hidden, comments]
+    limitations:
+      - Apple checks the request is yours first, and the copy's only there to download for 14 days.
+      - Your photos only show up in the list while web access to your iCloud data is on, and never while Advanced Data Protection's on.
+      - It isn't available in every country or region.
+    docs: https://support.apple.com/en-us/102208
+    sources:
+      - https://support.apple.com/en-us/102630
+
+import:
+  - id: upload
+    name: Upload on iCloud.com or with iCloud for Windows
+    method: file
+    formats: [photos-and-videos]
+    steps:
+      - Go to icloud.com/photos, select Library or an album, then select the Add Photos to Album button.
+      - Select the Choose Files button, pick your photos and videos, then select Upload.
+      - With iCloud for Windows, drag them into iCloud Photos in File Explorer's Navigation pane instead.
+    data:
+      unknown: [live-photos, raw, albums, shared-albums, dates, locations, descriptions, people, favourites, hidden, comments]
+    limitations:
+      - To upload into an iCloud Shared Photo Library you need the Photos app on iOS 16.1, iPadOS 16, macOS 13 or later.
+      - Edits you make on a Windows PC don't sync, so upload an edited file as a new one.
+    docs: https://support.apple.com/guide/icloud/upload-and-download-photos-mmb5dbaf376f/icloud
+    sources:
+      - https://support.apple.com/guide/icloud-windows/upload-photos-and-videos-icw2c68705cc/icloud
+
+  - id: photos-app
+    name: Import into the Photos app
+    method: file
+    formats: [photos-and-videos]
+    requirements: [Mac, iPhone or iPad]
+    steps:
+      - On a Mac, choose File --> Import in Photos, select your files, then select Review for Import.
+      - Tick Keep Folder Organization for a folder of folders, then select Import All New Photos.
+      - On iPhone or iPad, connect the drive or card reader, open Photos, tap Import, then tap Import All.
+    data:
+      unknown: [live-photos, raw, albums, shared-albums, dates, locations, descriptions, people, favourites, hidden, comments]
+    limitations:
+      - On a Mac, leave Copy items to the Photos library ticked in Photos --> Settings --> General, or they stay where they are and never reach iCloud Photos.
+      - iCloud Photos only syncs the Mac's System Photo Library, so import into that one.
+      - An iPhone or iPad needs a camera adapter or card reader for a drive or card.
+    docs: https://support.apple.com/guide/photos/import-from-storage-devices-phtae4e05c67/mac
+    sources:
+      - https://support.apple.com/guide/iphone/import-and-export-photos-and-videos-iph480caa1f3/ios
+      - https://support.apple.com/guide/photos/photos-settings-pht5156cc968/mac
+      - https://support.apple.com/guide/icloud/set-up-icloud-photos-mm7e90c1ba48/icloud
+
+  - id: google-photos
+    name: Transfer from Google Photos
+    method: connect
+    from: [google-photos]
+    requirements: [iCloud Photos and iCloud Drive turned on, Advanced Data Protection off]
+    steps:
+      - Go to Google Takeout and start an export from Google Photos.
+      - Choose Apple - iCloud Photos as the destination, sign in to your Apple Account, then tap Allow.
+      - Check on it or cancel it at privacy.apple.com. Apple emails you when it starts and when it's done.
+      - Look for an Import from Google album in Photos, and a folder with the same name in iCloud Drive.
+    data:
+      included: [photos, raw, locations, descriptions]
+      excluded: [live-photos]
+      unknown: [edits, originals, albums, shared-albums, dates, people, favourites, hidden, comments]
+    limitations:
+      - Motion Photos and Memories don't come across, and RAW files and anything else Photos can't take go to an Import from Google folder in iCloud Drive instead.
+      - Photos come at whatever resolution Google makes available for export.
+      - It takes from several hours to a few days, and you need enough iCloud storage. Asking again after a storage error won't add duplicates.
+      - Turning off iCloud Photos part way stops it, so turn it back on and ask again for the rest.
+      - It isn't available for child accounts or Managed Apple Accounts.
+    docs: https://support.apple.com/en-us/120924
+
+delete:
+  steps:
+    - To delete the whole library, on a Mac open System Settings, select your name --> iCloud --> Manage --> iCloud Photos.
+    - Select Turn Off and Delete from iCloud. Or delete photos in Photos or on iCloud.com, then again in Recently Deleted.
+    - To go altogether, sign in at privacy.apple.com and select Request to delete your account.
+  docs: https://support.apple.com/guide/photos/use-icloud-photos-phtf5e48489c/mac
+  notes:
+    - Turning off iCloud Photos on all your devices deletes your library from iCloud after 30 days, and Undo Delete brings it back until then.
+    - Recently Deleted keeps things for 30 days, unless you're over your iCloud storage, when deletes happen straight away.
+    - Photos deleted from a Shared Album go straight away, and deleting a Shared Album deletes its photos for everyone in it, so save anything you want from one to your own library first.
+    - In an iCloud Shared Photo Library, anyone in it can move a photo to Recently Deleted for everyone, but only the person who added it can delete it for good before the 30 days are up.
+    - Deleting your Apple Account deletes everything you keep in iCloud, not just your photos. Apple checks it's you first and gives you a code to cancel while it's processing.
+    - Sign out of the account on every device before you delete it, or you might not be able to turn off Find My or use them afterwards.
+
+verification:
+  status: documented
+  checked_at: 2026-11-30
