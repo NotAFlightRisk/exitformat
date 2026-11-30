@@ -1,0 +1,133 @@
+name: Google Photos
+website: https://www.google.com/photos/about/
+description: Google's photo library and phone backup, kept in your Google Account, with apps for Android and iOS and a website.
+deployment: cloud
+platforms: [web, android, ios]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e1/07/64/e107640a-e1b5-2ddb-823a-2d3b65935dee/Photos-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-0-0-85-220.png/128x128bb.png
+aliases: [gphotos, google takeout photos, picasa web albums]
+
+export:
+  - id: takeout
+    name: Download everything with Google Takeout
+    method: account
+    formats: [google-photos-takeout]
+    steps:
+      - Go to Google Takeout and untick every product except Google Photos. To leave some albums out, select the button under it and untick them.
+      - Select Next step, pick Send download link via email, .zip and the biggest archive size, then select Create export.
+      - The email can take a few days. When it arrives, download every archive and unzip them all into one place.
+    data:
+      included: [photos, edits, originals, albums, dates, locations, descriptions, people, favourites, comments]
+      unknown: [live-photos, raw, shared-albums, hidden]
+    limitations:
+      - Dates, places and descriptions you've added or changed in Google Photos go in the JSON file next to each photo, not into the photo itself, so only apps built to read Takeout pick them up.
+      - A photo that's in an album usually comes twice, once in the album's folder and once in its year's.
+      - People only come as the names you've given them, listed on each photo.
+      - If your library's bigger than the archive size you pick (up to 50 GB), it comes as several archives.
+      - The download link expires after about 7 days, and each archive can only be downloaded 5 times.
+      - Photos or albums you add or delete after asking for it might not make it in, and nor do photos that are still being deleted.
+      - Add to Drive, Add to Dropbox, Add to OneDrive and Add to Box put the archives themselves there, still packed up, rather than your photos.
+      - Pick .zip if any file names have accents or emoji in them, since a .tgz can't hold them.
+      - With only Google Photos ticked, Scheduled exports makes a new archive every 2 months for a year.
+      - On a work or school account, your admin can switch it off.
+    docs: https://support.google.com/photos/answer/3024190
+    sources:
+      - https://github.com/simulot/immich-go/blob/v0.32.0/docs/misc/google-takeout.md
+      - https://github.com/simulot/immich-go/blob/v0.32.0/internal/fakefs/TESTDATA/small.lst
+      - https://github.com/simulot/immich-go/blob/v0.32.0/adapters/googlePhotos/json_test.go
+      - https://github.com/simulot/immich-go/tree/v0.32.0/app/upload/TEST_DATA/Takeout1/Google%20Photos/Album%20test%206-10-23
+
+  - id: download
+    name: Download photos one at a time
+    method: file
+    formats: [photos-and-videos]
+    steps:
+      - On photos.google.com, open a photo or video, then select More --> Download.
+      - In the Google Photos app, open it and tap More --> Download. It only shows up for photos that aren't already on your phone.
+    data:
+      included: [photos, dates]
+      excluded: [albums, people, favourites, comments]
+      unknown: [edits, originals, live-photos, raw, locations, descriptions]
+    limitations:
+      - Google only documents downloading one photo or video at a time, so use Takeout for a whole library.
+      - Your computer or phone can give the file the time you downloaded it as its date, but the date it was taken stays inside the photo.
+    docs: https://support.google.com/photos/answer/7652919
+    sources:
+      - https://support.google.com/photos/answer/3024190
+
+import:
+  - id: upload
+    name: Upload photos and videos
+    method: file
+    formats: [photos-and-videos]
+    steps:
+      - On photos.google.com, select Create and add photos, then Import photos under Add photos.
+      - Pick your photos and select Open, or drag them into the window. Dragging them onto an album puts them in that album.
+      - In Chrome or Edge, Create and add photos --> Back up folders keeps uploading a folder for as long as the tab's open.
+    data:
+      included: [photos, edits, originals, raw]
+      unknown: [live-photos, dates, locations, descriptions]
+    limitations:
+      - Photos can be up to 200 MB or 200 megapixels and videos up to 10 GB, and anything smaller than 256 x 256 won't go up.
+      - Google only lists most RAW files, not all of them, and only says Live Photos come across from its iPhone and iPad app.
+      - To keep photos in albums, make each album first and drag its photos onto it.
+      - Back up folders can't read an Apple Photos library. Use the Google Photos app on an iPhone or iPad for that instead.
+      - Everything you upload counts towards your Google Account storage, which Gmail and Drive share.
+    docs: https://support.google.com/photos/answer/6193313?co=GENIE.Platform%3DDesktop
+
+  - id: backup
+    name: Back up your phone's photos
+    method: file
+    formats: [photos-and-videos]
+    steps:
+      - In the Google Photos app, tap your profile picture, then Photos settings --> Backup, and turn Backup on.
+      - On an iPhone, it's Google Photos settings --> Backup. Keep the app open and the phone plugged in until it says Backup complete.
+      - On Android, Back up device folders in the same place picks other folders too.
+    data:
+      included: [photos, live-photos, raw]
+      unknown: [edits, originals, dates, locations, descriptions, albums, favourites, hidden]
+    limitations:
+      - Photos can be up to 200 MB or 200 megapixels and videos up to 10 GB, and anything smaller than 256 x 256 won't go up.
+      - It backs up to one Google Account at a time, and everything counts towards that account's storage.
+      - If an iPhone asks, open its Settings app, tap Privacy --> Photos and turn on Google Photos, or it can't see your photos.
+    docs: https://support.google.com/photos/answer/6193313
+
+  - id: icloud-photos
+    name: Transfer from iCloud Photos
+    method: connect
+    steps:
+      - Go to privacy.apple.com and sign in with your Apple Account.
+      - Under Transfer a copy of your data, select Request to transfer a copy of your data, then follow the prompts to send it to Google Photos.
+      - Apple emails you when it starts and again when it's done. Most take 3 to 7 days, some up to 30.
+    data:
+      included: [photos, edits, albums, raw]
+      excluded: [originals, live-photos, shared-albums]
+      unknown: [dates, locations, descriptions, people, favourites, hidden, comments]
+    limitations:
+      - Only the latest edit of each photo comes across, not its original, and duplicates come as one photo.
+      - Live Photos don't come across as Live Photos. Google says you get the photo without its video.
+      - Photos keep their albums where possible, but videos come across without theirs, and the names of albums and videos start with "Copy of".
+      - Shared albums, smart albums, My Photo Stream, some RAW files and anything that isn't in iCloud Photos don't come across. Apple says some metadata doesn't either, without saying which.
+      - A Google Photos album holds up to 20,000 photos, so any more are still copied but left out of the album.
+      - You need two-factor authentication on your Apple Account and Advanced Data Protection turned off. It's not open to child accounts or Managed Apple Accounts.
+      - If your Google storage runs out partway, the rest doesn't come across. Photos you add to iCloud once it's started might not either, and nothing new syncs over afterwards.
+    docs: https://support.google.com/photos/answer/10502587
+    sources:
+      - https://support.apple.com/en-us/118257
+
+delete:
+  steps:
+    - On photos.google.com, select what you want gone, then select Move to trash.
+    - Open Trash, then select Empty trash and Empty Trash again to delete it all for good straight away.
+    - To go altogether, open Data & privacy in your Google Account, then More options --> Delete your Google Account.
+  docs: https://support.google.com/photos/answer/6128858
+  notes:
+    - Deleted photos stay in the trash for 30 days, then they're gone for good.
+    - Deleting a photo also takes it off phones and tablets with backup on (including the copy in their own storage on iPhones and some Android phones), and out of your albums and any shared albums you added it to.
+    - Copies you've put in Drive, Gmail, Blogger or YouTube aren't deleted with it.
+    - If you don't use Google Photos for 2 years or more, Google may delete what's in it.
+    - Deleting your Google Account deletes your email, files and everything else in it too.
+    - Google says deleting takes around two months, and copies can stay in its encrypted backups for up to six months.
+
+verification:
+  status: documented
+  checked_at: 2026-11-30
