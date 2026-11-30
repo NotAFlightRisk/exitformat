@@ -1,0 +1,109 @@
+name: Keepass2Android
+website: https://github.com/PhilippC/keepass2android
+description: Free, open source KeePass app for Android. Your vault is one encrypted .kdbx file, kept on your phone or a cloud drive you pick.
+deployment: local
+platforms: [android]
+source: https://github.com/PhilippC/keepass2android
+icon: https://raw.githubusercontent.com/PhilippC/keepass2android/v1.15-r6/src/keepass2android-app/Resources/mipmap-xxxhdpi/ic_launcher_online.png
+aliases: [KP2A, Keepass2Android Offline]
+
+export:
+  - id: database
+    name: Export the database file
+    method: file
+    formats: [kdbx]
+    steps:
+      - With the database open, go to Settings --> Database settings --> Export database....
+      - Pick Keepass 2 database (.kdbx), select OK and choose where it goes.
+      - If the .kdbx is in a cloud drive or a folder you can get at, you can just copy it from there instead.
+      - The copy opens with the same master password and key file as before.
+    data:
+      included: [logins, secrets, custom-fields, attachments, groups, tags, history, dates]
+      excluded: [settings]
+    limitations:
+      - New databases go in the app's own folder by default, which other apps can't get at, so use the export rather than hunting for the file.
+      - If its key file is in the app's internal folder, get that out too with Export key file from internal folder, in the same settings.
+      - One-time codes you set up in Keepass2Android are saved as an otp field holding an otpauth link, the way KeePassXC does it, so apps that only read KeePass's TimeOtp fields won't see them as codes.
+      - If it unlocks with a YubiKey, the other app has to support that too. Password + OTP and Password + Challenge-Response also need their .xml file from next to the database, and only KeePass with a plugin reads those.
+    docs: https://github.com/PhilippC/keepass2android/wiki/Keepass2Android-file-handling
+    sources:
+      - https://github.com/PhilippC/keepass2android/wiki/Documentation
+      - https://github.com/PhilippC/keepass2android/wiki/Generating-TOTPs
+      - https://github.com/PhilippC/keepass2android/blob/v1.15-r6/src/keepass2android-app/ExportDatabaseActivity.cs
+      - https://github.com/PhilippC/keepass2android/blob/v1.15-r6/src/keepass2android-app/Resources/xml/pref_database.xml
+      - https://github.com/PhilippC/keepass2android/blob/v1.15-r6/src/keepass2android-app/Resources/values/strings.xml
+
+  - id: xml
+    name: Export as KeePass XML
+    method: file
+    formats: [keepass-xml]
+    steps:
+      - With the database open, go to Settings --> Database settings --> Export database....
+      - Pick Keepass 2 XML (unencrypted) (.xml), select OK and choose where it goes.
+    data:
+      included: [logins, secrets, custom-fields, attachments, groups, tags, history, dates]
+      excluded: [settings]
+    limitations:
+      - One-time codes come out however they were saved, so the ones you set up in Keepass2Android are otpauth links in an otp field.
+      - It isn't encrypted, so delete it once you're done with it.
+    sources:
+      - https://github.com/PhilippC/keepass2android/blob/v1.15-r6/src/keepass2android-app/ExportDatabaseActivity.cs
+      - https://github.com/PhilippC/keepass2android/blob/v1.15-r6/src/KeePassLib2Android/Serialization/KdbxFile.Write.cs
+
+  - id: csv
+    name: Export as KeePass CSV
+    method: file
+    formats: [keepass-csv]
+    steps:
+      - With the database open, go to Settings --> Database settings --> Export database....
+      - Pick Keepass CSV (unencrypted) (.csv), select OK and choose where it goes.
+    data:
+      included: [logins]
+      excluded: [secrets, custom-fields, attachments, groups, tags, history, dates, settings]
+    limitations:
+      - It only has each entry's title, user name, password, web address and notes, and entries in the Recycle Bin come out with the rest.
+      - Quotes and backslashes are escaped with a backslash, the KeePass 1 way, so another app may mangle passwords that have them.
+      - It isn't encrypted, so delete it once you're done with it.
+    sources:
+      - https://github.com/PhilippC/keepass2android/blob/v1.15-r6/src/keepass2android-app/ExportDatabaseActivity.cs
+      - https://github.com/PhilippC/keepass2android/blob/v1.15-r6/src/Kp2aBusinessLogic/DataExchange/Formats/KeePassCsv1x.cs
+
+import:
+  - id: database
+    name: Open a KeePass database
+    method: file
+    formats: [kdbx]
+    steps:
+      - On the start screen, select Open file... and pick where the .kdbx is, on your phone or in a cloud drive.
+      - Unlock it with its master password, and key file if it uses one.
+    data:
+      included: [logins, secrets, custom-fields, attachments, groups, tags, history, dates]
+      excluded: [passkeys]
+    limitations:
+      - It makes time-based codes from KeePass's TimeOtp fields, KeePassXC's otp field and the KeeOtp and TrayTotp plugins' fields. Counter-based (HOTP) codes don't work.
+      - Passkeys saved by KeePassXC stay in the file as KPEX_PASSKEY_ fields, but Keepass2Android can't sign in with them.
+      - A KeePassXC database locked with a YubiKey also needs the ykDroid app.
+      - It can't import other apps' files, only open KeePass databases.
+    docs: https://github.com/PhilippC/keepass2android/wiki/Documentation
+    sources:
+      - https://github.com/PhilippC/keepass2android/wiki/Generating-TOTPs
+      - https://github.com/PhilippC/keepass2android/blob/v1.15-r6/src/keepass2android-app/LockingActivity.cs
+
+  - id: kdb
+    name: Open a KeePass 1 database
+    method: file
+    formats: [keepass1-kdb]
+    steps:
+      - On the start screen, select Open file... and pick the .kdb file.
+      - Unlock it with its master password, and key file if it uses one.
+    data:
+      included: [logins, attachments, groups, dates]
+    limitations:
+      - Changes save back as KeePass 1. To turn it into a .kdbx, export it with Export database... and pick Keepass 2 database (.kdbx).
+    sources:
+      - https://github.com/PhilippC/keepass2android/blob/v1.15-r6/src/Kp2aBusinessLogic/database/KdbDatabaseFormat.cs
+      - https://github.com/PhilippC/keepass2android/blob/v1.15-r6/src/Kp2aBusinessLogic/database/edit/LoadDB.cs
+
+verification:
+  status: documented
+  checked_at: 2026-11-30
