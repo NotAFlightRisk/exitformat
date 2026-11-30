@@ -1,0 +1,3 @@
+name: Photos and videos
+standard: true
+description: Your photos and videos as plain files - JPEG, HEIC, PNG, RAW, MP4, MOV and the like - with whatever the camera wrote into each one, like the date, the place and the camera settings. It's what most photo apps hand back when you download and what they take when you upload. Anything an app keeps outside the files, like albums or favourites, doesn't come with them.

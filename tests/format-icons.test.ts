@@ -23,6 +23,7 @@ describe('markFor', () => {
 
   it('draws a format with no extension by its id', () => {
     expect(markFor({ id: 'files', extensions: [] })).toBe('folder');
+    expect(markFor({ id: 'photos-and-videos', extensions: [] })).toBe('media');
   });
 
   // the plain square still covers one without, but it's easy to miss adding a format here

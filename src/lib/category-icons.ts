@@ -10,7 +10,10 @@ const icons: Record<string, string> = {
   'password-managers':
     'M5.5 7.5a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM7.625 8.375 13.5 2.5M11.5 4.5 13.5 6.5M9.5 6.5 11 8',
   // a cloud, the usual fluffy sort
-  'cloud-storage': 'M4.5 12.25a2.75 2.75 0 0 1-.25-5.5a3.75 3.75 0 0 1 7.25-.5a3 3 0 0 1 .25 6Z'
+  'cloud-storage': 'M4.5 12.25a2.75 2.75 0 0 1-.25-5.5a3.75 3.75 0 0 1 7.25-.5a3 3 0 0 1 .25 6Z',
+  // a snap of some hills, sun out for once
+  photos:
+    'M1.75 2.75H14.25V13.25H1.75ZM1.75 12 5.75 8 9.75 12M8.5 10.75 10.75 8.5 14.25 12M9.5 5.5a1.25 1.25 0 1 0 2.5 0a1.25 1.25 0 1 0-2.5 0'
 };
 
 export const categoryIcon = (id: string): string | undefined => icons[id];

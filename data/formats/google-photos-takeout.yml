@@ -1,0 +1,6 @@
+name: Google Photos Takeout export
+extensions: [.zip, .tgz]
+standard: false
+owner: google-photos
+based_on: zip
+description: Your Google Photos library from Google Takeout - archives of your photos and videos in their original files, in a folder for each year and each album, with an edited copy next to anything you've edited. Each photo has a JSON file beside it with what Google Photos knows about it, like its description, date taken, location, the people you've named and whether it's a favourite, and each album folder has one too.
