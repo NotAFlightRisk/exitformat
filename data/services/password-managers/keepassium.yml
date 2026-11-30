@@ -1,0 +1,135 @@
+name: KeePassium
+website: https://keepassium.com/
+description: Open source KeePass app for iPhone, iPad and Mac. Your vault is one encrypted .kdbx file, kept on your device or in any cloud the Files app reaches.
+deployment: local
+platforms: [ios, macos]
+source: https://github.com/keepassium/KeePassium
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d5/db/8c/d5db8c62-03a1-6d79-edb3-2ca263378796/app-icon-0-0-1x_U007emarketing-0-0-0-7-0-0-85-220.png/128x128bb.png
+aliases: [KeePassium Pro]
+
+export:
+  - id: database
+    name: Export the database file
+    method: file
+    formats: [kdbx]
+    steps:
+      - Open the database in the KeePassium app once first, so any changes made in AutoFill get saved into it.
+      - On iPhone or iPad, long-press the database in your list and tap Export, then save or send it from the share sheet.
+      - On a Mac, right-click it in the list and select Reveal in Finder, then copy the file from there.
+      - Take its key file too if it uses one. The copy opens with the same master password and key file.
+    data:
+      included: [logins, passkeys, secrets, custom-fields, attachments, groups, tags, history, dates]
+      excluded: [settings]
+    limitations:
+      - KeePassium won't export a key file. On iPhone and iPad, find one you added to it in the Files app under On My iPhone (or iPad) --> KeePassium.
+      - One-time codes you set up in KeePassium are saved as an otp field holding an otpauth link, the way KeePassXC does it, so apps that only read KeePass's TimeOtp fields won't see them as codes.
+      - Passkeys are kept as KPEX_PASSKEY_ fields, so they only work as passkeys in apps that read those, like KeePassXC and KeePassDX.
+      - If it unlocks with a YubiKey, the other app has to support that too.
+      - A KeePass 1 (.kdb) database comes out as a .kdb, and KeePassium can't convert it.
+    docs: https://keepassium.com/articles/how-to-export-database/
+    sources:
+      - https://github.com/keepassium/KeePassium/blob/2.5.171/KeePassium/database/database-picker/DatabasePickerCoordinator+itemActions.swift
+      - https://github.com/keepassium/KeePassium/blob/2.5.171/KeePassium/database/entry-editor/EntryFieldEditorCoordinator.swift
+      - https://github.com/keepassium/KeePassium/blob/2.5.171/KeePassiumLib/KeePassiumLib/l10n/LString+database.swift
+
+  - id: csv
+    name: Export a CSV file
+    method: file
+    formats: [keepassxc-csv]
+    requirements: [KeePassium on a Mac or iPad]
+    steps:
+      - Open the database and select Databases --> Export --> CSV in the menu bar.
+      - Select Continue, then choose where to save it.
+    data:
+      included: [logins, secrets, groups, dates]
+      excluded: [passkeys, custom-fields, attachments, tags, history, settings]
+    limitations:
+      - It's only in the menu bar, so an iPhone can't do it.
+      - The columns are KeePassXC's. The TOTP column only has codes kept in an otp field, so codes in KeePass's TimeOtp fields come out empty.
+      - Entries in the Recycle Bin come out with the rest.
+      - It isn't encrypted, so delete it once you're done with it.
+    sources:
+      - https://github.com/keepassium/KeePassium/blob/2.5.171/KeePassium/database/export/DatabaseCSVExporter.swift
+      - https://github.com/keepassium/KeePassium/blob/2.5.171/KeePassium/database/database-viewer/DatabaseViewerCoordinator+actionsManager.swift
+      - https://github.com/keepassium/KeePassium/blob/2.5.171/KeePassium/general/main/MainCoordinator+mainMenu.swift
+
+import:
+  - id: database
+    name: Open a KeePass database
+    method: file
+    formats: [kdbx]
+    steps:
+      - Put the .kdbx file somewhere your iPhone, iPad or Mac can reach, like iCloud Drive or another app in Files.
+      - In KeePassium's database list, tap the More Actions (three dots) button and select Open Database, then pick the file.
+      - Unlock it with its master password, key file or both.
+    data:
+      included: [logins, passkeys, secrets, custom-fields, attachments, groups, tags, history, dates]
+    limitations:
+      - It reads one-time codes from an otp field, the TrayTotp plugin's fields or KeePass's TimeOtp-Secret-Base32 field. KeePass's other TimeOtp encodings and counter-based codes don't work.
+      - A second database, or unlocking with a YubiKey, needs a paid upgrade.
+    docs: https://keepassium.com/articles/how-to-export-database/
+    sources:
+      - https://github.com/keepassium/KeePassium/blob/2.5.171/KeePassiumLib/KeePassiumLib/db/totp/TOTPGeneratorFactory.swift
+      - https://github.com/keepassium/KeePassium/blob/2.5.171/KeePassium/database/database-picker/DatabasePickerCoordinator+toolbars.swift
+
+  - id: kdb
+    name: Open a KeePass 1 database
+    method: file
+    formats: [keepass1-kdb]
+    steps:
+      - Put the .kdb file somewhere your iPhone, iPad or Mac can reach.
+      - In KeePassium's database list, tap the More Actions (three dots) button, select Open Database and pick the file.
+    data:
+      included: [logins, attachments, groups, dates]
+    limitations:
+      - It stays a KeePass 1 file, with no room for one-time codes, passkeys, tags or custom fields, and KeePassium can't convert it.
+    sources:
+      - https://github.com/keepassium/KeePassium/blob/2.5.171/KeePassiumLib/KeePassiumLib/files/FileType.swift
+      - https://github.com/keepassium/KeePassium/blob/2.5.171/KeePassiumLib/KeePassiumLib/db/kp1/Database1.swift
+
+  - id: apple-passwords
+    name: Import from Apple Passwords
+    method: file
+    formats: [apple-passwords-csv]
+    requirements: [KeePassium on a Mac or iPad]
+    steps:
+      - Export your passwords as a .csv from the Passwords app or Safari on a Mac, and unzip Safari's.
+      - In KeePassium, open the database and the group you want them in, then select Databases --> Import --> Apple Passwords (.csv).
+      - Pick the file and select Done to add the entries.
+    data:
+      included: [logins, secrets]
+    limitations:
+      - It's only in the menu bar, so an iPhone can't do it.
+      - It only takes a file with Apple's six columns, in Apple's order.
+      - Everything lands in the group you had open, and the database saves straight away.
+      - It isn't encrypted, so delete the file once it's in.
+    sources:
+      - https://github.com/keepassium/KeePassium/blob/2.5.171/KeePassium/database/import/ApplePasswordsImporter.swift
+      - https://github.com/keepassium/KeePassium/blob/2.5.171/KeePassium/database/database-viewer/DatabaseViewerCoordinator+import.swift
+
+  - id: enpass
+    name: Import an Enpass export
+    method: file
+    formats: [enpass-json]
+    requirements: [KeePassium on a Mac or iPad]
+    steps:
+      - Export a .json from the Enpass desktop app with File --> Export.
+      - In KeePassium, open the database and the group you want it in, then select Databases --> Import --> Enpass (.json).
+      - Pick the file and select Done to add the entries.
+    data:
+      included: [logins, secrets, secure-notes, cards, identities, other-items, custom-fields, attachments, tags, dates]
+      excluded: [history, favourites]
+    limitations:
+      - It's only in the menu bar, so an iPhone can't do it.
+      - Items are grouped by Enpass's category, with their fields as custom fields. When an item has two fields with the same name, like two passwords or URLs, only the last one is kept.
+      - One-time codes only come across when Enpass saved them as a full otpauth link. Anything else is dropped.
+      - Items in Enpass's trash come in as ordinary entries with a bin emoji in front of their title, and archived ones come in like the rest.
+      - One broken attachment stops the whole import.
+      - It isn't encrypted, so delete the file once it's in.
+    sources:
+      - https://github.com/keepassium/KeePassium/blob/2.5.171/KeePassium/database/import/EnpassImporter.swift
+      - https://github.com/keepassium/KeePassium/blob/2.5.171/KeePassiumLib/KeePassiumLib/db/Entry.swift
+
+verification:
+  status: documented
+  checked_at: 2026-11-30
