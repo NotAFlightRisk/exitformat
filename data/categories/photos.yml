@@ -1,7 +1,8 @@
 name: Photos
-description: Photo libraries and the apps that back up your phone's camera roll - your photos and videos, plus the albums, dates, places and faces that go with them.
+description: Photo libraries and the apps that back up your phone's camera roll - your photos and videos, plus the edits, albums, dates, places and people that go with them.
 data:
   photos: Photos and videos
+  edits: Edited versions
   originals: Originals of edited photos
   live-photos: Live and Motion Photos
   raw: RAW files

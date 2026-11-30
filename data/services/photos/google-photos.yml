@@ -16,7 +16,7 @@ export:
       - Select Next step, pick Send download link via email, .zip and the biggest archive size, then select Create export.
       - The email can take a few days. When it arrives, download every archive and unzip them all into one place.
     data:
-      included: [photos, originals, albums, dates, locations, descriptions, people, favourites, comments]
+      included: [photos, edits, originals, albums, dates, locations, descriptions, people, favourites, comments]
       unknown: [live-photos, raw, shared-albums, hidden]
     limitations:
       - Dates, places and descriptions you've added or changed in Google Photos go in the JSON file next to each photo, not into the photo itself, so only apps built to read Takeout pick them up.
@@ -46,7 +46,7 @@ export:
     data:
       included: [photos, dates]
       excluded: [albums, people, favourites, comments]
-      unknown: [originals, live-photos, raw, locations, descriptions]
+      unknown: [edits, originals, live-photos, raw, locations, descriptions]
     limitations:
       - Google only documents downloading one photo or video at a time, so use Takeout for a whole library.
       - Your computer or phone can give the file the time you downloaded it as its date, but the date it was taken stays inside the photo.
@@ -64,8 +64,8 @@ import:
       - Pick your photos and select Open, or drag them into the window. Dragging them onto an album puts them in that album.
       - In Chrome or Edge, Create and add photos --> Back up folders keeps uploading a folder for as long as the tab's open.
     data:
-      included: [photos, raw]
-      unknown: [originals, live-photos, dates, locations, descriptions]
+      included: [photos, edits, originals, raw]
+      unknown: [live-photos, dates, locations, descriptions]
     limitations:
       - Photos can be up to 200 MB or 200 megapixels and videos up to 10 GB, and anything smaller than 256 x 256 won't go up.
       - Google only lists most RAW files, not all of them, and only says Live Photos come across from its iPhone and iPad app.
@@ -84,7 +84,7 @@ import:
       - On Android, Back up device folders in the same place picks other folders too.
     data:
       included: [photos, live-photos, raw]
-      unknown: [originals, dates, locations, descriptions, albums, favourites, hidden]
+      unknown: [edits, originals, dates, locations, descriptions, albums, favourites, hidden]
     limitations:
       - Photos can be up to 200 MB or 200 megapixels and videos up to 10 GB, and anything smaller than 256 x 256 won't go up.
       - It backs up to one Google Account at a time, and everything counts towards that account's storage.
@@ -99,7 +99,7 @@ import:
       - Under Transfer a copy of your data, select Request to transfer a copy of your data, then follow the prompts to send it to Google Photos.
       - Apple emails you when it starts and again when it's done. Most take 3 to 7 days, some up to 30.
     data:
-      included: [photos, albums, raw]
+      included: [photos, edits, albums, raw]
       excluded: [originals, live-photos, shared-albums]
       unknown: [dates, locations, descriptions, people, favourites, hidden, comments]
     limitations:
