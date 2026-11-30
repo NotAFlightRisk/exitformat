@@ -1,0 +1,122 @@
+name: Microsoft OneDrive
+website: https://www.microsoft.com/microsoft-365/onedrive/online-cloud-storage
+description: Microsoft's cloud storage, built into Windows and Microsoft 365, with apps for Mac, Android and iOS. This covers personal accounts, not work or school ones.
+deployment: cloud
+platforms: [web, windows, macos, android, ios]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a7/19/f5/a719f5e5-cd73-53db-75d2-9e9c91e07456/AppIcon-0-0-1x_U007epad-0-1-85-220.png/128x128bb.png
+aliases: [onedrive personal, skydrive]
+
+export:
+  - id: download
+    name: Download files and folders
+    method: file
+    formats: [files]
+    steps:
+      - On onedrive.com, tick the circle next to each file or folder you want, then select Download.
+      - To get everything in a folder, open it and select Download with nothing ticked.
+      - Several files or a folder come down as one zip, so unzip it once it's saved.
+    data:
+      included: [files, folders]
+      excluded: [cloud-docs, shared-with-you, sharing, history]
+      unknown: [created, modified]
+    limitations:
+      - OneNote notebooks can't be downloaded, and a zip with one in gets an error note in its place, so export those from OneNote itself.
+      - Files shared with you can't be downloaded from the Shared view. Open each one and save a copy somewhere first.
+      - A download tops out at 250 GB a file and 10,000 files. If it's mostly compressed files like .zip or .mp4, it's 10 GB a zip and 20 GB in all.
+    docs: https://support.microsoft.com/en-us/office/download-files-and-folders-from-onedrive-or-sharepoint-5c7397b7-19c7-4893-84fe-d02e8fa5df05
+    sources:
+      - https://support.microsoft.com/en-us/office/restore-a-previous-version-of-a-file-stored-in-onedrive-159cad6d-d76e-4981-88ef-de6e96c93893
+
+  - id: desktop
+    name: Copy the folder from the OneDrive app
+    method: folder
+    formats: [files]
+    steps:
+      - Install the OneDrive app on Windows or a Mac and sign in.
+      - Right-click your OneDrive folder and select Always keep on this device, so every file downloads rather than staying online-only.
+      - Once it's all downloaded, copy the folder wherever you're taking it.
+    data:
+      included: [files, folders]
+      excluded: [sharing, history]
+      unknown: [cloud-docs, shared-with-you, created, modified]
+    limitations:
+      - Folders shared with you only sync if you've added them to your own OneDrive.
+      - Your computer needs room for the whole of your OneDrive.
+    docs: https://support.microsoft.com/en-us/onedrive/save-disk-space-with-onedrive-files-on-demand-for-windows
+    sources:
+      - https://support.microsoft.com/en-us/onedrive/save-disk-space-with-onedrive-files-on-demand-for-mac
+      - https://support.microsoft.com/en-us/office/download-files-and-folders-from-onedrive-or-sharepoint-5c7397b7-19c7-4893-84fe-d02e8fa5df05
+
+import:
+  - id: upload
+    name: Upload files and folders
+    method: file
+    formats: [files]
+    steps:
+      - On onedrive.com, select Upload, pick your files and select Open, or drag them into the window.
+      - In Chrome or Edge, Upload --> Folder takes a whole folder.
+      - With the OneDrive app on a computer, copy them into your OneDrive folder instead.
+    data:
+      included: [files, folders, cloud-docs, shared-with-you]
+      unknown: [created, modified]
+    limitations:
+      - Files can be up to 250 GB each (the Mac app's own page says 20 GB), and Microsoft says to use the app rather than the website for anything over a few GB.
+      - 'File and folder names can''t have any of " * : < > ? / \ | in them.'
+      - Microsoft might limit how many files you can upload each month.
+    docs: https://support.microsoft.com/en-us/onedrive/upload-photos-and-files-to-onedrive
+    sources:
+      - https://support.microsoft.com/en-us/office/restrictions-and-limitations-in-onedrive-and-sharepoint-64883a5d-228e-48f5-b3d2-eb39e07630fa
+
+  - id: google-drive
+    name: Import from Google Drive
+    method: connect
+    from: [google-drive]
+    steps:
+      - On onedrive.com, select Settings --> Import cloud photos and files.
+      - Choose Google Drive, sign in and follow the steps to copy your files and folders across.
+      - In the OneDrive mobile app, it's your profile picture, then Settings --> Import Cloud Photos and Files.
+    data:
+      included: [files, folders, cloud-docs]
+      excluded: [sharing]
+      unknown: [shared-with-you, history, comments, created, modified, properties]
+    limitations:
+      - Google Docs, Sheets and Slides become Word, Excel and PowerPoint files, but Google Drawings, Forms, Sites and Maps don't come across.
+      - It skips files over 15 GB, empty files, files someone's marked as restricted or not copyable, names over 256 characters and paths over 400.
+      - 'Any " * : < > ? / \ | in a name is taken out.'
+      - It copies rather than moves, so everything stays in Google Drive too. Run it again later and it copies anything new, and overwrites files that have changed in Google Drive since.
+      - Everything it copies counts towards your OneDrive storage. A report of what it couldn't copy goes in the Imports folder, and the next run replaces it, so save it first.
+    docs: https://support.microsoft.com/en-us/onedrive/import-other-cloud-files-using-onedrive
+
+  - id: dropbox
+    name: Import from Dropbox
+    method: connect
+    steps:
+      - On onedrive.com, select Settings --> Import cloud photos and files.
+      - Choose Dropbox, sign in and follow the steps to copy your files and folders across.
+      - In the OneDrive mobile app, it's your profile picture, then Settings --> Import Cloud Photos and Files.
+    data:
+      included: [files, folders]
+      excluded: [cloud-docs, sharing]
+      unknown: [shared-with-you, history, comments, created, modified, properties]
+    limitations:
+      - Paper docs and templates, shortcuts and the Get Started with Dropbox file don't come across.
+      - It skips files over 15 GB, empty files, files someone's marked as restricted or not copyable, names over 256 characters and paths over 400.
+      - 'Any " * : < > ? / \ | in a name is taken out.'
+      - It copies rather than moves, so everything stays in Dropbox too. Run it again later and it copies anything new, and overwrites files that have changed in Dropbox since.
+      - Everything it copies counts towards your OneDrive storage. A report of what it couldn't copy goes in the Imports folder, and the next run replaces it, so save it first.
+    docs: https://support.microsoft.com/en-us/onedrive/import-other-cloud-files-using-onedrive
+
+delete:
+  steps:
+    - On onedrive.com, select what you want gone, then select Delete. It goes to the recycle bin.
+    - Open Recycle bin, select the same things and select Delete again to remove them for good.
+    - To go altogether, close your Microsoft account. Tick each box, pick a reopen window and a reason, then select Mark account for closure.
+  docs: https://support.microsoft.com/en-us/onedrive/delete-files-or-folders-in-onedrive
+  notes:
+    - You can restore things from the recycle bin for 30 days.
+    - Deleting something you've shared deletes it for everyone you shared it with.
+    - A closed account can be reopened for 30 or 60 days, whichever you pick. After that, Microsoft deletes your data, and not just what's in OneDrive.
+
+verification:
+  status: documented
+  checked_at: 2026-11-30
