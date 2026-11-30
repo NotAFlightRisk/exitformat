@@ -1,0 +1,131 @@
+name: MEGA
+website: https://mega.io/
+description: End-to-end encrypted cloud storage at mega.nz, with apps for Windows, Mac, Linux, Android and iOS.
+deployment: cloud
+platforms: [web, windows, macos, linux, android, ios]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/b3/e4/80/b3e48043-141a-d6f5-0d66-b28ec733d108/AppIcon-0-0-1x_U007epad-0-1-sRGB-85-220.png/128x128bb.png
+aliases: [mega.nz, megasync]
+
+export:
+  - id: download
+    name: Download files and folders
+    method: file
+    formats: [files]
+    steps:
+      - On mega.nz, select a file or folder, then the three-dot menu --> Download.
+      - In a browser, folders come down as a ZIP, so unzip it once it's saved.
+      - In the Android app, tap the three-dot icon next to a file or folder, then Download. On iPhone, it's the same for a file, then Save to Files.
+    data:
+      included: [files, folders, shared-with-you]
+      excluded: [sharing, history]
+      unknown: [created, modified]
+    limitations:
+      - MEGA decrypts files in your browser, so Firefox can only download files up to 6 GB (on 64-bit with enough memory) and Safari up to 2 GB. Chrome, Edge and the desktop app have no size limit.
+      - On iPhone, Safari stops at about 100 MB and Chrome or Firefox at 1 MB, so use the app there.
+      - MEGA's transfer quota only kicks in for a file that's been downloaded in full more than 10 times, so it shouldn't touch a one-off move.
+    docs: https://help.mega.io/files-folders/transfers/download-files-folders
+    sources:
+      - https://help.mega.io/files-folders/transfers/browser-download-limitations
+      - https://help.mega.io/plans-storage/space-storage/transfer-quota
+
+  - id: desktop
+    name: Sync it all down with the desktop app
+    method: folder
+    formats: [files]
+    steps:
+      - Install the MEGA desktop app and sign in.
+      - Select Add sync, pick a folder on your computer and the whole of your Cloud drive, then select Add.
+      - Once it's synced, copy that folder wherever you're taking it.
+    data:
+      included: [files, folders]
+      excluded: [sharing, history]
+      unknown: [shared-with-you, created, modified]
+    limitations:
+      - Your computer needs room for everything in your Cloud drive.
+    docs: https://help.mega.io/desktop-app/desktop-setup/set-up-syncs
+
+import:
+  - id: upload
+    name: Upload files and folders
+    method: file
+    formats: [files]
+    steps:
+      - On mega.nz, select Upload at the top of your Cloud drive and pick your files or a folder.
+      - With the desktop app, copy them into a folder it syncs instead.
+    data:
+      included: [files, folders, cloud-docs, shared-with-you]
+      excluded: [created]
+      unknown: [modified]
+    limitations:
+      - Uploading folders from the website needs Chrome, Edge or Opera, or MEGA's browser extension in Firefox.
+      - There's no size limit on files, just your storage.
+      - MEGA shows when a file was added to MEGA rather than when it was first created.
+    docs: https://help.mega.io/files-folders/transfers/no-file-size-limits
+    sources:
+      - https://help.mega.io/files-folders/transfers/browser-download-limitations
+      - https://help.mega.io/files-folders/view-move/different-file-dates
+
+  - id: google-drive
+    name: Import from Google Drive
+    method: connect
+    from: [google-drive]
+    requirements: [Desktop web browser]
+    steps:
+      - On mega.nz, select Upload at the top of your Cloud drive, then Import from another cloud service and I understand.
+      - Choose Google Drive, select Authorise and sign in, check what it's found, then select Start import.
+      - It runs in the background, and your files turn up in a folder named after Google Drive and the date and time.
+    data:
+      included: [files, folders]
+      unknown: [cloud-docs, shared-with-you, sharing, history, comments, created, modified, properties]
+    limitations:
+      - Files aren't end-to-end encrypted on the way over, since Google Drive doesn't do that. MEGA runs it on servers used only for imports and throws the keys away afterwards.
+      - It stops if your MEGA storage fills up partway through, until you free some up or upgrade.
+      - MEGA suggests not adding or changing files in Google Drive while it runs. Settings --> Transfers --> Import history shows how it's going.
+    docs: https://help.mega.io/files-folders/sharing/import-files-from-another-cloud-service
+
+  - id: dropbox
+    name: Import from Dropbox
+    method: connect
+    from: [dropbox]
+    requirements: [Desktop web browser]
+    steps:
+      - On mega.nz, select Upload at the top of your Cloud drive, then Import from another cloud service and I understand.
+      - Choose Dropbox, select Authorise and sign in, check what it's found, then select Start import.
+      - It runs in the background, and your files turn up in a folder named after Dropbox and the date and time.
+    data:
+      included: [files, folders]
+      unknown: [cloud-docs, shared-with-you, sharing, history, comments, created, modified, properties]
+    limitations:
+      - Files aren't end-to-end encrypted on the way over, since Dropbox doesn't do that. MEGA runs it on servers used only for imports and throws the keys away afterwards.
+      - It stops if your MEGA storage fills up partway through, until you free some up or upgrade.
+      - MEGA suggests not adding or changing files in Dropbox while it runs. Settings --> Transfers --> Import history shows how it's going.
+    docs: https://help.mega.io/files-folders/sharing/import-files-from-another-cloud-service
+
+  - id: box
+    name: Import from Box
+    method: connect
+    requirements: [Desktop web browser]
+    steps:
+      - On mega.nz, select Upload at the top of your Cloud drive, then Import from another cloud service and I understand.
+      - Choose Box, select Authorise and sign in, check what it's found, then select Start import.
+    data:
+      included: [files, folders]
+      unknown: [cloud-docs, shared-with-you, sharing, history, comments, created, modified, properties]
+    limitations:
+      - Files aren't end-to-end encrypted on the way over, since Box doesn't do that. MEGA runs it on servers used only for imports and throws the keys away afterwards.
+      - It stops if your MEGA storage fills up partway through, until you free some up or upgrade.
+    docs: https://help.mega.io/files-folders/sharing/import-files-from-another-cloud-service
+
+delete:
+  steps:
+    - On mega.nz, select your profile image --> Settings --> Delete account, then Yes.
+    - Open the account closure email, select Close my account and enter your password to confirm.
+  docs: https://help.mega.io/accounts/delete-account/delete-mega-account
+  notes:
+    - The account isn't deleted until you've confirmed from that email.
+    - Files you delete go to the Rubbish bin, which empties itself after a while. You can change how long in settings, and only paid plans can switch it off.
+    - MEGA keeps files you've deleted from the Rubbish bin on its servers for at least 30 days, though it doesn't promise you can get them back.
+
+verification:
+  status: documented
+  checked_at: 2026-11-30
