@@ -11,6 +11,8 @@
 
   let from = $state('');
   let to = $state('');
+  let view = $state<'table' | 'list'>('table');
+  const views = { table: 'Table', list: 'List' };
 
   const all = $derived(data.groups.flatMap((group) => group.migrations));
   const apps = (side: 'source' | 'destination') => new Set(all.map((move) => move[side].id)).size;
@@ -85,6 +87,15 @@
     <input type="search" bind:value={to} placeholder="Any app" autocomplete="off" />
   </label>
   <p class="shown" aria-live="polite">Showing {shown} of {all.length}</p>
+  <fieldset class="views">
+    <legend class="visually-hidden">Show the moves as</legend>
+    {#each Object.entries(views) as [id, label] (id)}
+      <label>
+        <input class="visually-hidden" type="radio" name="view" value={id} bind:group={view} />
+        {label}
+      </label>
+    {/each}
+  </fieldset>
 </form>
 
 {#each groups as group (group.category)}
@@ -92,33 +103,51 @@
     {#snippet aside()}
       <a href={group.category.href}>{group.category.name} apps</a>
     {/snippet}
-    <div class="board">
-      <p class="heads" aria-hidden="true"><span>Move from</span><span>Move to</span></p>
-      {#each group.rows as row (row.source)}
-        <div class="row">
-          <h3 class="from"><ServiceLink service={row.source} size="md" /></h3>
-          <ul class="to">
-            {#each row.moves as move (move)}
-              <li>
-                <a href={move.href}>
-                  <span class="lead"><Icon name="arrow" /></span>
-                  <Tile name={move.destination.name} icon={move.destination.icon} size="sm" />
-                  <span class="name">
-                    <span class="visually-hidden">Move from {row.source.name} to</span>
-                    {move.destination.name}
-                    {#if move.destination.category.id !== group.category.id}
-                      <span class="category">
-                        {move.destination.category.short ?? move.destination.category.name}
-                      </span>
-                    {/if}
-                  </span>
-                </a>
-              </li>
-            {/each}
-          </ul>
-        </div>
-      {/each}
-    </div>
+    {#if view === 'list'}
+      <ul class="list">
+        {#each group.rows.flatMap((row) => row.moves) as move (move)}
+          <li>
+            <a href={move.href}>
+              <Tile name={move.source.name} icon={move.source.icon} size="sm" />
+              <span class="visually-hidden">Move from</span>
+              {move.source.name}
+              <Icon name="arrow" />
+              <span class="visually-hidden">to</span>
+              <Tile name={move.destination.name} icon={move.destination.icon} size="sm" />
+              {move.destination.name}
+            </a>
+          </li>
+        {/each}
+      </ul>
+    {:else}
+      <div class="board">
+        <p class="heads" aria-hidden="true"><span>Move from</span><span>Move to</span></p>
+        {#each group.rows as row (row.source)}
+          <div class="row">
+            <h3 class="from"><ServiceLink service={row.source} size="md" /></h3>
+            <ul class="to">
+              {#each row.moves as move (move)}
+                <li>
+                  <a href={move.href}>
+                    <span class="lead"><Icon name="arrow" /></span>
+                    <Tile name={move.destination.name} icon={move.destination.icon} size="sm" />
+                    <span class="name">
+                      <span class="visually-hidden">Move from {row.source.name} to</span>
+                      {move.destination.name}
+                      {#if move.destination.category.id !== group.category.id}
+                        <span class="category">
+                          {move.destination.category.short ?? move.destination.category.name}
+                        </span>
+                      {/if}
+                    </span>
+                  </a>
+                </li>
+              {/each}
+            </ul>
+          </div>
+        {/each}
+      </div>
+    {/if}
   </Section>
 {:else}
   <p class="empty">
@@ -168,6 +197,71 @@
     padding-block-end: var(--space-2);
     color: var(--text-muted);
     font-size: var(--size-sm);
+  }
+
+  .views {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    border: 0;
+
+    label {
+      display: grid;
+      place-items: center;
+      block-size: 2.5rem;
+      padding-inline: var(--space-3);
+      border: var(--hairline) solid var(--control-edge);
+      font-size: var(--size-sm);
+      cursor: pointer;
+      transition: background-color var(--quick) var(--ease);
+
+      &:hover {
+        background: var(--surface-hover);
+      }
+
+      &:has(:checked) {
+        border-color: var(--text);
+        background: var(--text);
+        color: var(--surface-raised);
+      }
+
+      &:has(:focus-visible) {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      + label {
+        border-inline-start: 0;
+      }
+    }
+  }
+
+  .list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr));
+    gap: var(--space-1) var(--space-5);
+    padding: var(--space-3) var(--space-4);
+    border: var(--hairline) solid var(--rule);
+    background: var(--surface-raised);
+    list-style: none;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding-block: var(--space-1);
+      font-weight: 650;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline var(--accent) 2px;
+        text-underline-offset: 0.22em;
+
+        :global(.tile) {
+          border-color: var(--accent);
+        }
+      }
+    }
   }
 
   .board {

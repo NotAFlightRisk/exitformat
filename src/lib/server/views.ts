@@ -36,6 +36,7 @@ import {
 } from '#lib/data/types.ts';
 import { markFor } from '#lib/format-icons.ts';
 import {
+  categories,
   category,
   exporters,
   format,
@@ -202,13 +203,22 @@ export const openingView = ({ format, conversion, services, more }: Opening): Op
   more
 });
 
+/** The apps the most others can read first, which tend to be the big names people leave */
+const bestKnown = (list: Service[]) =>
+  list.toSorted((a, b) => migrationsFrom(b.id).length - migrationsFrom(a.id).length);
+
 export const categoryCard = (found: Category): CategoryCard => ({
   ...categoryLink(found),
   description: found.description,
   services: servicesIn(found.id).length,
   migrations: servicesIn(found.id).reduce((total, { id }) => total + migrationsFrom(id).length, 0),
-  examples: busiest(servicesIn(found.id)).slice(0, 12).map(serviceLink)
+  examples: bestKnown(servicesIn(found.id)).map(serviceLink)
 });
+
+export const categoryCards = () =>
+  categories()
+    .map(categoryCard)
+    .toSorted((a, b) => b.services - a.services);
 
 export const formatCard = ({ id, extensions, description }: Format): FormatCard => ({
   ...formatLink(id),

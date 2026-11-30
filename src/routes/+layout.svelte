@@ -5,6 +5,7 @@
   import Logo from '#lib/components/Logo.svelte';
   import SearchBox from '#lib/components/SearchBox.svelte';
   import Seo from '#lib/components/Seo.svelte';
+  import Tooltip from '#lib/components/Tooltip.svelte';
   import { ogCard, site } from '#lib/site.ts';
 
   let { children } = $props();
@@ -107,6 +108,8 @@
     </div>
   </div>
 </footer>
+
+<Tooltip />
 
 <style>
   .skip {

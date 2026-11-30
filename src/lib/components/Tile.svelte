@@ -32,7 +32,7 @@
     transition: border-color var(--quick) var(--ease);
 
     &.sm {
-      --size: 1.75rem;
+      --size: var(--tile-sm);
     }
 
     img {

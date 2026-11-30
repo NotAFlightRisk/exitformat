@@ -64,6 +64,7 @@
   --hairline: 1px;
   --rule-heavy: 3px;
   --tile: 2.25rem;
+  --tile-sm: 1.75rem;
   --quick: 120ms;
   --ease: cubic-bezier(0.2, 0, 0, 1);
 

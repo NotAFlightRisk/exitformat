@@ -42,9 +42,8 @@
     </ul>
   </div>
   <div class="featured">
-    <h2>Easiest moves</h2>
-    <div class="wide"><MigrationList moves={data.featured} key /></div>
-    <div class="narrow"><MigrationList moves={data.perCategory} key /></div>
+    <h2>Popular moves</h2>
+    <MigrationList moves={data.popular} key />
     <a class="more" href="/migrate">Every move guide</a>
   </div>
 </section>
@@ -146,20 +145,6 @@
 
     @media (width < 40rem) {
       padding-inline: var(--space-4);
-    }
-  }
-
-  .narrow {
-    display: none;
-  }
-
-  @media (width < 40rem) {
-    .wide {
-      display: none;
-    }
-
-    .narrow {
-      display: block;
     }
   }
 
