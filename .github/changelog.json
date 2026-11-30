@@ -1,6 +1,7 @@
 {
-  "commit": "445ca53cba22a3285c596b90876d0eebe7419427",
+  "commit": "280162bd575ec41e49b3955c18d40bde283a0a17",
   "entries": [
+    {"date":"2026-11-30","commit":"280162b","pr":103,"id":"icloud-drive","category":"cloud-storage","name":"iCloud Drive","kind":"added"},
     {"date":"2026-11-30","commit":"445ca53","pr":102,"id":"proton-drive","category":"cloud-storage","name":"Proton Drive","kind":"added"},
     {"date":"2026-11-30","commit":"e416b34","pr":101,"id":"dropbox","category":"cloud-storage","name":"Dropbox","kind":"added"},
     {"date":"2026-11-30","commit":"e416b34","pr":101,"id":"onedrive","category":"cloud-storage","name":"Microsoft OneDrive","kind":"updated","sections":["import"]},
