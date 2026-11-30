@@ -1,0 +1,284 @@
+name: Strongbox
+website: https://strongboxsafe.com/
+description: Password manager for iPhone, iPad and Mac. Your vault is a KeePass or Password Safe file, synced through Strongbox Sync on iCloud or a cloud drive you pick.
+deployment: hybrid
+platforms: [ios, macos]
+source: https://github.com/strongbox-password-safe/Strongbox
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c4/81/0c/c4810c38-8fda-3630-6409-4e1edf8d055e/strongboxicon-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-85-220.png/128x128bb.png
+aliases: [Strongbox Password Safe, Strongbox Pro]
+
+export:
+  - id: database
+    name: Export the database file
+    method: file
+    formats: [kdbx]
+    steps:
+      - On iPhone or iPad, long-tap the database in your list and tap Export, or pick Export Database from the three dots menu in an open one.
+      - Answer Zip Export? either way, then save the file or send it on from the share sheet.
+      - On a Mac, open the database and select File --> Save As... to save a copy of the file.
+      - The copy opens with the same master password, key file or YubiKey as before.
+    data:
+      included: [logins, passkeys, secrets, custom-fields, attachments, groups, tags, history, favourites, dates]
+      excluded: [settings]
+    limitations:
+      - One-time codes you add in Strongbox are saved both as KeePassXC's otp field and as KeePass's TimeOtp fields, so either kind of app reads them. Codes already in the file stay as they were.
+      - Passkeys are kept as KPEX_PASSKEY_ fields, so they only work as passkeys in apps that read those, like KeePassXC.
+      - Favourites are a Favorite tag, which other apps show as an ordinary tag.
+      - A database on Strongbox Sync has no file you can see anywhere else, so export it, or use Copy To... to put a copy somewhere you can get at.
+      - An older KeePass 1 or Password Safe database comes out in that format. On a Mac, File --> Export --> Export Database... and KeePass turns it into a .kdbx.
+      - That KeePass export is a new file rather than a copy, so everything sits inside an extra Database group, the Recycle Bin becomes an ordinary group and the history limit goes back to 10.
+    docs: https://strongbox.reamaze.com/kb/security-and-privacy/how-to-do-i-import-slash-add-or-export-databases-from-strongbox-zero
+    sources:
+      - https://strongbox.reamaze.com/kb/migrate-your-data/how-to-convert-your-database-from-password-safe-to-keepass-format
+      - https://strongbox.reamaze.com/kb/sync/strongbox-sync
+      - https://github.com/strongbox-password-safe/Strongbox/blob/c70fc7b021d9dfa2b18a6d7e13406e717dd5251a/model/ExportHelper.m
+      - https://github.com/strongbox-password-safe/Strongbox/blob/c70fc7b021d9dfa2b18a6d7e13406e717dd5251a/macbox/MacBox/WindowController.m
+      - https://github.com/strongbox-password-safe/Strongbox/blob/c70fc7b021d9dfa2b18a6d7e13406e717dd5251a/model/NodeFields.m
+
+  - id: csv
+    name: Export a CSV file
+    method: file
+    formats: [strongbox-csv]
+    steps:
+      - On a Mac, open the database, go to File --> Export --> Export Database... and pick CSV, then confirm your master password and save it.
+      - On iPhone or iPad, open it, tap the gear icon, then Advanced --> Export Database, and email or copy the CSV.
+    data:
+      included: [logins, secrets]
+      excluded: [passkeys, custom-fields, attachments, groups, tags, history, favourites, dates, settings]
+    limitations:
+      - On iPhone and iPad it only goes out as an email attachment or onto the clipboard, not as a file you save.
+      - Entries in the Recycle Bin come out with the rest, and only each entry's first web address is kept.
+      - On a Mac, you can export just the items you've selected, or one group, instead.
+      - It isn't encrypted, so delete it once you're done with it.
+    docs: https://strongbox.reamaze.com/kb/migrate-your-data/how-to-export-my-strongbox-database-to-a-csv-file
+    sources:
+      - https://github.com/strongbox-password-safe/Strongbox/blob/c70fc7b021d9dfa2b18a6d7e13406e717dd5251a/model/Csv.m
+      - https://github.com/strongbox-password-safe/Strongbox/blob/c70fc7b021d9dfa2b18a6d7e13406e717dd5251a/StrongBox/ExportOptionsTableViewController.m
+      - https://github.com/strongbox-password-safe/Strongbox/blob/c70fc7b021d9dfa2b18a6d7e13406e717dd5251a/StrongBox/DatabaseHomeView/SettingsNavBarButton.swift
+
+import:
+  - id: database
+    name: Open a KeePass database
+    method: file
+    formats: [kdbx]
+    steps:
+      - Put the .kdbx file somewhere your iPhone, iPad or Mac can reach, like iCloud Drive or a cloud drive.
+      - On iPhone or iPad, tap + --> Add Existing, pick where it's stored and choose it. On a Mac, select Add Database... in the Database Manager.
+      - Unlock it with its master password, key file or both.
+    data:
+      included: [logins, passkeys, secrets, custom-fields, attachments, groups, tags, history, favourites, dates]
+    limitations:
+      - It reads one-time codes from KeePassXC's otp field, KeePass's TimeOtp fields or an otpauth link in the notes.
+      - Strongbox works on the file where it is. To move it onto Strongbox Sync, long-tap it (right-click it in the Database Manager on a Mac) and pick Copy To....
+      - It opens Password Safe (.psafe3) files the same way.
+    docs: https://strongbox.reamaze.com/kb/getting-started/add-an-existing-database-to-strongbox
+    sources:
+      - https://strongbox.reamaze.com/kb/migrate-your-data/move-your-keepass-database-to-strongbox
+      - https://strongbox.reamaze.com/kb/sync/how-do-i-move-my-existing-database-onto-strongbox-sync
+      - https://github.com/strongbox-password-safe/Strongbox/blob/c70fc7b021d9dfa2b18a6d7e13406e717dd5251a/model/NodeFields.m
+
+  - id: kdb
+    name: Open a KeePass 1 database
+    method: file
+    formats: [keepass1-kdb]
+    steps:
+      - Put the .kdb file somewhere your iPhone, iPad or Mac can reach.
+      - On iPhone or iPad, tap + --> Add Existing, pick where it's stored and choose it. On a Mac, select Add Database... in the Database Manager.
+    data:
+      included: [logins, attachments, groups, dates]
+    limitations:
+      - It stays a KeePass 1 file, with no room for custom fields, tags or old versions, so one-time codes you add go in the notes as a link. On a Mac, exporting it as KeePass turns it into a .kdbx.
+    docs: https://strongbox.reamaze.com/kb/migrate-your-data/move-your-keepass-database-to-strongbox
+
+  - id: 1password
+    name: Import a 1Password export
+    method: file
+    formats: [1password-1pux]
+    steps:
+      - Export a .1pux from the 1Password desktop app.
+      - On iPhone or iPad, tap + --> More --> 1Password (1Pux).... On a Mac, select File --> Import --> 1Password --> 1Pux.
+      - Choose the file, then set a master password for the new database it makes and pick where to keep it.
+    data:
+      included: [logins, secrets, secure-notes, cards, identities, other-items, custom-fields, attachments, tags, shared-vaults, history, favourites, dates]
+    limitations:
+      - Items other than logins become entries with their details as custom fields, and a field only keeps its section's name when two fields share a name.
+      - Entries are grouped by type, like Logins and Credit Cards, with a group for each vault or account when the file has more than one.
+      - Favourites get a Favorite tag, archived items go in an _archived group and trashed ones in the Recycle Bin.
+      - It isn't encrypted, so delete the file once it's in.
+    docs: https://strongbox.reamaze.com/kb/migrate-your-data/move-your-data-from-1password-to-strongbox
+    sources:
+      - https://github.com/strongbox-password-safe/Strongbox/blob/c70fc7b021d9dfa2b18a6d7e13406e717dd5251a/model/import/1Pux/OnePassword1PuxImporter.swift
+
+  - id: 1password-1pif
+    name: Import a 1Password 7 export
+    method: file
+    formats: [1password-1pif]
+    steps:
+      - On iPhone or iPad, tap + --> More --> 1Password (1Pif).... On a Mac, it's under File --> Import --> 1Password.
+      - Choose the data.1pif file, then set a master password for the new database it makes and pick where to keep it.
+    data:
+      included: [logins, secrets, secure-notes, cards, identities, other-items, custom-fields, tags, favourites, dates]
+      excluded: [history]
+      unknown: [attachments]
+    limitations:
+      - A zip won't open, and attachments only come in if you can pick the whole folder 1Password 7 made rather than the data.1pif inside it.
+      - Entries are grouped by type, and each custom field gets its section's name in front.
+      - Favourites get a Favorite tag, and trashed items land in the Recycle Bin.
+      - It isn't encrypted, so delete the file once it's in.
+    docs: https://strongbox.reamaze.com/kb/migrate-your-data/move-your-data-from-1password-to-strongbox
+    sources:
+      - https://github.com/strongbox-password-safe/Strongbox/blob/c70fc7b021d9dfa2b18a6d7e13406e717dd5251a/model/import/OnePasswordImporter.swift
+      - https://github.com/strongbox-password-safe/Strongbox/blob/c70fc7b021d9dfa2b18a6d7e13406e717dd5251a/model/import/1Password/UnifiedRecord.swift
+
+  - id: apple-passwords
+    name: Import from Apple Passwords
+    method: file
+    formats: [apple-passwords-csv]
+    steps:
+      - Export your passwords as a .csv from the Passwords app or Safari on a Mac.
+      - On iPhone or iPad, tap + --> More --> iCloud Keychain (CSV). On a Mac, select File --> Import --> Apple/iCloud Keychain (CSV)....
+      - Choose the file, then set a master password for the new database it makes and pick where to keep it.
+    data:
+      included: [logins, secrets]
+    limitations:
+      - Everything lands at the top of the database.
+      - On an iPhone or iPad with iOS 26 or later, apps that support Credential Exchange, like Apple's Passwords, can hand logins, passkeys and codes straight to Strongbox with no file.
+      - It isn't encrypted, so delete the file once it's in.
+    docs: https://strongbox.reamaze.com/kb/migrate-your-data/move-your-data-from-safari-icloud-keychain-to-strongbox
+    sources:
+      - https://github.com/strongbox-password-safe/Strongbox/blob/c70fc7b021d9dfa2b18a6d7e13406e717dd5251a/model/import/iCloudImporter.swift
+      - https://github.com/strongbox-password-safe/Strongbox/blob/c70fc7b021d9dfa2b18a6d7e13406e717dd5251a/Apple%20Passwords/ApplePasswordsImporter.swift
+
+  - id: bitwarden
+    name: Import a Bitwarden export
+    method: file
+    formats: [bitwarden-json]
+    steps:
+      - Export your vault from Bitwarden as .json, not the encrypted kind.
+      - On iPhone or iPad, tap + --> More --> Bitwarden (JSON). On a Mac, select File --> Import --> Bitwarden (JSON)....
+      - Choose the file, then set a master password for the new database it makes and pick where to keep it.
+    data:
+      included: [logins, passkeys, secrets, secure-notes, cards, identities, custom-fields, groups, shared-vaults, history, favourites, dates]
+      excluded: [other-items]
+    limitations:
+      - An encrypted export won't import. It either fails or makes an empty database.
+      - Cards and identities become entries with their details as custom fields. SSH keys come in with just their name, notes and custom fields.
+      - Folders become groups, an organisation's collections become tags, and favourites get a Favorite tag.
+      - A login with more than one passkey becomes one entry per passkey, and items in the trash land in the Recycle Bin.
+    docs: https://strongbox.reamaze.com/kb/migrate-your-data/move-your-data-from-bitwarden-to-strongbox
+    sources:
+      - https://github.com/strongbox-password-safe/Strongbox/blob/c70fc7b021d9dfa2b18a6d7e13406e717dd5251a/model/import/Bitwarden/BitwardenImporter.swift
+
+  - id: enpass
+    name: Import an Enpass export
+    method: file
+    formats: [enpass-json]
+    steps:
+      - Export a .json from the Enpass desktop app with File --> Export.
+      - On iPhone or iPad, tap + --> More --> Enpass (JSON). On a Mac, select File --> Import --> Enpass (JSON)....
+      - Choose the file, then set a master password for the new database it makes and pick where to keep it.
+    data:
+      included: [logins, secrets, secure-notes, cards, identities, other-items, custom-fields, attachments, tags, favourites, dates]
+      excluded: [history]
+    limitations:
+      - Entries are grouped by Enpass's item type, like login and creditcard, with their fields as custom fields.
+      - Favourites get a Favorite tag, archived items go in an _archived group and trashed ones in the Recycle Bin.
+      - It isn't encrypted, so delete the file once it's in.
+    docs: https://strongbox.reamaze.com/kb/migrate-your-data/move-your-data-from-enpass-to-strongbox
+    sources:
+      - https://github.com/strongbox-password-safe/Strongbox/blob/c70fc7b021d9dfa2b18a6d7e13406e717dd5251a/model/import/Enpass/EnpassImporter.swift
+
+  - id: lastpass
+    name: Import a LastPass export
+    method: file
+    formats: [lastpass-csv]
+    steps:
+      - Export a .csv from LastPass's web vault with Advanced Options --> Export.
+      - On iPhone or iPad, tap + --> More --> LastPass (CSV). On a Mac, select File --> Import --> LastPass (CSV)....
+      - Choose the file, then set a master password for the new database it makes and pick where to keep it.
+    data:
+      included: [logins, secrets, secure-notes, cards, identities, other-items, groups, favourites]
+    limitations:
+      - Plain secure notes keep their text as notes. Cards, addresses and LastPass's other note types become custom fields, one per line, so a field that runs over several lines gets split up.
+      - Folders become groups, and favourites get a Favorite tag.
+      - It isn't encrypted, so delete the file once it's in.
+    docs: https://strongbox.reamaze.com/kb/migrate-your-data/move-your-data-from-lastpass-to-strongbox
+    sources:
+      - https://github.com/strongbox-password-safe/Strongbox/blob/c70fc7b021d9dfa2b18a6d7e13406e717dd5251a/model/import/LastPassImporter.swift
+
+  - id: msecure
+    name: Import an mSecure export
+    method: file
+    formats: [msecure-csv]
+    steps:
+      - Export a CSV from the mSecure Mac or Windows app.
+      - On iPhone or iPad, tap + --> More and pick mSecure. On a Mac, it's under File --> Import.
+      - Choose the file, then set a master password for the new database it makes and pick where to keep it.
+    data:
+      included: [logins, secure-notes, cards, groups]
+      excluded: [custom-fields, tags]
+    limitations:
+      - A login takes its first three fields as website, user name and password, whatever they're called, and drops the rest.
+      - A card's PIN, phone number and billing address replace its note, so the note itself is lost, and its issuing bank becomes the brand.
+      - Anything that isn't a login or a card comes in as a note titled with its type, with its fields pasted in as mSecure wrote them.
+      - A record's tags become one group named after all of them, so Travel and Work land in a group called Travel,Work.
+      - It isn't encrypted, so delete the file once it's in.
+    sources:
+      - https://github.com/strongbox-password-safe/Strongbox/blob/c70fc7b021d9dfa2b18a6d7e13406e717dd5251a/model/import/mSecure/mSecureImporter.swift
+
+  - id: proton-pass
+    name: Import a Proton Pass export
+    method: file
+    formats: [proton-pass-zip]
+    steps:
+      - Export a ZIP from Proton Pass, without PGP encryption.
+      - On iPhone or iPad, tap + --> More and pick Proton Pass. On a Mac, it's under File --> Import.
+      - Choose the .zip, then set a master password for the new database it makes and pick where to keep it.
+    data:
+      included: [logins, secrets, secure-notes, cards, custom-fields, groups]
+      excluded: [passkeys, identities, other-items, favourites, dates]
+      unknown: [attachments]
+    limitations:
+      - Each vault becomes a group. A login with both an email and a username comes in with the email as its user name, and the username is lost.
+      - "Custom fields come in with Content: in front of each value, and extra one-time codes become plain fields. Cards lose their expiry date and PIN."
+      - Identities keep only their title, email and notes. SSH keys lose the keys themselves, Wi-Fi items their network name, and custom items their sections.
+      - Pinned items, dates and passkeys are left behind, and items in the trash come in with the rest.
+      - It isn't encrypted, so delete the file once it's in. A PGP-encrypted one just comes in empty.
+    sources:
+      - https://github.com/strongbox-password-safe/Strongbox/blob/c70fc7b021d9dfa2b18a6d7e13406e717dd5251a/model/import/Proton/ProtonPassImporter.swift
+      - https://github.com/bitwarden/clients/blob/web-v2026.11.0/libs/importer/src/importers/spec-data/protonpass-json/protonpass.json.ts
+
+  - id: csv
+    name: Import a CSV file
+    method: file
+    formats: [strongbox-csv]
+    steps:
+      - Make sure the file's header row uses Strongbox's column names. Its own CSV export already does.
+      - On iPhone or iPad, tap + --> More --> Generic CSV.... On a Mac, select File --> Import --> Generic CSV....
+      - Choose the file, then set a master password for the new database it makes and pick where to keep it.
+    data:
+      included: [logins, secrets]
+    limitations:
+      - It only reads columns called exactly Title, Username, Email, Password, URL, OTPAuth and Notes, capitals and all, and ignores the rest.
+      - Strongbox's guides send Chrome, Firefox and Dashlane exports here, but none of their column names match, so it fails until you rename the header row.
+      - A row with more or fewer fields than the header stops the whole import, and everything lands at the top of the database.
+      - It isn't encrypted, so delete the file once it's in.
+    docs: https://strongbox.reamaze.com/kb/migrate-your-data/how-do-i-import-a-csv-file
+    sources:
+      - https://github.com/strongbox-password-safe/Strongbox/blob/c70fc7b021d9dfa2b18a6d7e13406e717dd5251a/model/import/CSV/CSVImporter.m
+      - https://github.com/strongbox-password-safe/Strongbox/blob/c70fc7b021d9dfa2b18a6d7e13406e717dd5251a/model/Csv.h
+
+delete:
+  steps:
+    - Export a copy first if you want one. Removing a local, iCloud or Strongbox Sync database from your list deletes the file itself.
+    - For a Strongbox Sync one, you type delete to confirm, and it's gone from all your devices for good.
+    - A database on a cloud drive or your own server stays there after you remove it, so delete it there too.
+  docs: https://strongbox.reamaze.com/kb/sync/how-do-i-delete-all-strongbox-sync-data-from-the-cloud
+  notes:
+    - Without the app, Strongbox's entry in your iCloud storage settings has Delete Data from iCloud.
+    - Deleting the app on iPhone or iPad deletes its local backups. On a Mac, run Preferences --> Advanced --> Factory Reset first, since deleting the app can leave them behind.
+    - There's no Strongbox account to close. Strongbox Sync runs on your Apple account, and a Pro subscription is cancelled through Apple's subscriptions settings.
+
+verification:
+  status: documented
+  checked_at: 2026-11-30

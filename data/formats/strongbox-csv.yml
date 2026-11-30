@@ -1,0 +1,6 @@
+name: Strongbox CSV
+extensions: [.csv]
+standard: false
+owner: strongbox
+based_on: csv
+description: The .csv Strongbox exports and reads back, with Title, Username, Email, Password, URL, OTPAuth and Notes columns, where OTPAuth holds a one-time code as an otpauth link. There are no columns for groups, tags or custom fields, and it isn't encrypted.
