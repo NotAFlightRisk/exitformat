@@ -20,7 +20,8 @@ export:
       excluded: [albums, people, favourites, hidden, shared-albums]
       unknown: [edits, originals, live-photos, raw, dates, locations]
     limitations:
-      - Amazon only documents this route in its Amazon Drive closure FAQ, for getting everything out at once.
+      - Amazon only documents this in its Amazon Drive FAQ, and its folder help says the desktop app doesn't show folders, so if you never used Amazon Drive, check the All folder holds every photo before you rely on it.
+      - Hidden photos live in a private Hidden album, so check they've come down too.
     docs: https://www.amazon.com/b?ie=UTF8&node=23943055011
 
   - id: download
@@ -29,7 +30,7 @@ export:
     formats: [photos-and-videos]
     steps:
       - On the Amazon Photos website, select the photos or videos you want, then select Download.
-      - In the app, press and hold a photo until a check mark appears, select any others, then the ... icon --> Download.
+      - In the app, press and hold a photo until a check mark appears, tap any others, then tap the ... icon --> Download.
     data:
       included: [photos]
       excluded: [albums, people, favourites, hidden, shared-albums]
@@ -38,6 +39,7 @@ export:
       - The website downloads up to 1,000 files or 5 GB at a time, so use the desktop app for more.
       - You can't download a whole album. Open it and select everything in it instead.
       - In the app, Download doesn't show for photos that are already on your phone.
+      - Hidden photos are in the Hidden album (Hidden in the website's side navigation), so select those too.
     docs: https://www.amazon.com/gp/help/customer/display.html?nodeId=GVCELKY5JW77VE7W
     sources:
       - https://www.amazon.com/gp/help/customer/display.html?nodeId=GFM5MCG64V2K4BMK
@@ -55,9 +57,12 @@ import:
       - From the Backup tab, select Add backup folder, pick the unzipped folder and confirm to start the upload.
     data:
       included: [photos, edits, originals, raw]
-      unknown: [albums, live-photos, dates, locations]
+      excluded: [albums, live-photos]
+      unknown: [dates, locations]
     limitations:
       - Amazon's steps just back up the unzipped folder and don't say anything reads the JSON files next to each photo, so expect only what's inside the photos themselves.
+      - Folders don't become albums, and Amazon doesn't support Google's Motion Photos.
+      - Edited photos come in as separate photos next to their originals, since Takeout has both.
     docs: https://www.amazon.com/gp/help/customer/display.html?nodeId=GQFQXL85XKLKS6QE
 
   - id: upload
@@ -69,9 +74,11 @@ import:
       - Or in the desktop app, select Add a folder to backup from the Backup tab, pick the folder and select Save.
     data:
       included: [photos, edits, originals, raw]
-      unknown: [live-photos, albums, dates, locations]
+      excluded: [albums]
+      unknown: [live-photos, dates, locations]
     limitations:
-      - Amazon lists most common types, including iOS Live Photos and a list of RAW formats, but says the list isn't complete. DNG support is limited.
+      - Amazon lists most common types, including iOS Live Photos and a list of RAW formats, but says the list isn't complete. DNG support is limited, and Google and Samsung Motion Photos aren't supported.
+      - Folders don't become albums. Make albums afterwards from Albums --> Create Album.
       - Prime gets unlimited full-resolution photos but only 5 GB of videos. Everyone else gets 5 GB in all, then it's a paid plan.
     docs: https://www.amazon.com/gp/help/customer/display.html?nodeId=GYXQJHRDJAFS7HF4
     sources:
@@ -79,23 +86,25 @@ import:
       - https://www.amazon.com/gp/help/customer/display.html?nodeId=GGU2SU8Y22DZYRMQ
       - https://www.amazon.com/gp/help/customer/display.html?nodeId=G6PT8TMLM9NVZCSL
 
-  - id: auto-save
-    name: Auto-Save your phone's photos
-    method: file
-    formats: [photos-and-videos]
+  - id: icloud-photos
+    name: Transfer from iCloud Photos on an iPhone
+    method: connect
+    from: [icloud-photos]
+    requirements: [iPhone or iPad]
     steps:
-      - In the Amazon Photos app on Android, tap the Profile icon, the Settings icon, then Upload Settings, and switch Save on.
-      - On an iPhone, it's the Profile icon, Uploads, the three dots, then Uploads settings. Keep the app open while it saves.
+      - Install Amazon Photos on your iPhone and sign in.
+      - Tap the Profile icon, then Uploads, the three dots and Uploads settings, and switch Save on for photos and videos.
+      - Open the app and leave it to save everything in your iPhone's Photos library, iCloud photos included.
     data:
-      included: [photos, live-photos]
-      unknown: [edits, originals, raw, albums, dates, locations]
+      included: [photos]
+      unknown: [edits, originals, live-photos, raw, albums, dates, locations]
     limitations:
-      - Photos only save while the app's open.
-      - Amazon's iCloud move is this on an iPhone, which saves what's in the phone's Photos library, iCloud photos included.
-    docs: https://www.amazon.com/gp/help/customer/display.html?nodeId=GTPNKDGX2ZJ3H43U
+      - You need to open the app before photos save.
+      - Amazon doesn't say whether it keeps Apple's albums, edits or Live Photos this way, though it supports iOS Live Photos as files.
+    docs: https://www.amazon.com/gp/help/customer/display.html?nodeId=GQFQXL85XKLKS6QE
     sources:
-      - https://www.amazon.com/gp/help/customer/display.html?nodeId=GMXWPGJQT2UCNCM8
-      - https://www.amazon.com/gp/help/customer/display.html?nodeId=GQFQXL85XKLKS6QE
+      - https://www.amazon.com/gp/help/customer/display.html?nodeId=GTPNKDGX2ZJ3H43U
+      - https://www.amazon.com/gp/help/customer/display.html?nodeId=GGU2SU8Y22DZYRMQ
 
 delete:
   steps:
@@ -106,6 +115,7 @@ delete:
   notes:
     - Anything left in the Trash is deleted for good after 90 days, and Amazon has no other backup to bring it back from.
     - Closing your Amazon account closes it on every Amazon site, and you need to reply to Amazon's email or text within five days to confirm.
+    - If you're only leaving Prime, you're down to 5 GB, and Amazon's help doesn't say what happens to anything over that.
 
 verification:
   status: documented
