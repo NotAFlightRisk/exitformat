@@ -24,7 +24,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "changelog": "node scripts/build-changelog.ts",
-    "icons": "node scripts/icons.ts"
+    "icons": "node scripts/icons.ts",
+    "dataset": "node scripts/dataset.ts"
   },
   "imports": {
     "#lib/*": "./src/lib/*"

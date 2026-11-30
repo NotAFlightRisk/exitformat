@@ -92,3 +92,17 @@ jobs:
       tag: ${{ needs.tag.outputs.tag }}
     secrets:
       DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+
+  dataset:
+    name: 📚 Dataset
+    needs: [tag, release]
+    if: github.repository_owner == 'NotAFlightRisk'
+    permissions:
+      contents: read
+    uses: NotAFlightRisk/.github/.github/workflows/dataset.yml@826582509fe212cb8172ab100032d27dcebe50b4
+    with:
+      to: huggingface
+      hf-repo: NotAFlightRisk/exitformat-data-exports
+      tag: ${{ needs.tag.outputs.tag }}
+    secrets:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}

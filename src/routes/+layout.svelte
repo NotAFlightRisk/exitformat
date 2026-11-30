@@ -6,7 +6,7 @@
   import SearchBox from '#lib/components/SearchBox.svelte';
   import Seo from '#lib/components/Seo.svelte';
   import Tooltip from '#lib/components/Tooltip.svelte';
-  import { ogCard, site } from '#lib/site.ts';
+  import { dataset, ogCard, site } from '#lib/site.ts';
 
   let { children } = $props();
 
@@ -97,8 +97,8 @@
       </nav>
       <div class="base">
         <p>
-          The code and the data are <a href="{site.repo}/blob/main/LICENSE">MIT licensed</a>, so
-          take them wherever you like.
+          The data's <a href={dataset.licence.file}>{dataset.licence.name}</a> and the code's
+          <a href="{site.repo}/blob/main/LICENSE">MIT</a>, so take them wherever you like.
         </p>
         <a class="star" href={site.repo} rel="external">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d={githubMark} /></svg>

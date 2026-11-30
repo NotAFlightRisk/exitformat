@@ -37,7 +37,7 @@ describe('api', () => {
     expect(routesJson(guides, '2026-11-20')).toEqual({
       name: 'Exit Format',
       url: 'https://exitformat.peng.ly',
-      licence: expect.stringMatching(/^MIT/),
+      licence: expect.stringMatching(/^CC BY 4.0/),
       updated: '2026-11-20',
       routes: [
         guide('otpvault', 'jotter', [2, 0, 1]),

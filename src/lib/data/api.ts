@@ -1,12 +1,12 @@
 import type { Directory, Format, Migration, Service } from '#lib/data/types.ts';
-import { absolute, href, site } from '#lib/site.ts';
+import { absolute, dataset, href, site } from '#lib/site.ts';
 
 type Icon = (service: string) => string | null;
 
 const about = (updated: string) => ({
   name: site.name,
   url: site.url,
-  licence: `MIT, ${site.repo}/blob/main/LICENSE`,
+  licence: `${dataset.licence.name}, ${dataset.licence.file}`,
   updated
 });
 

@@ -142,4 +142,4 @@ Don't worry about getting it perfect first time, we're happy to help get it over
 
 ## Licensing
 
-By contributing, you agree that your work is licensed under the [MIT License](../LICENSE) that covers this project.
+By contributing, you agree that your code is licensed under the [MIT License](../LICENSE), and your data under [CC BY 4.0](../data/LICENSE), like the rest of this project.
