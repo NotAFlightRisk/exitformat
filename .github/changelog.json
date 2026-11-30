@@ -1,6 +1,8 @@
 {
-  "commit": "f30418bf132d24a94202ebbe30a867fcda33156a",
+  "commit": "aa4c73b53912d5275dd1db4a89847db2c610e9cd",
   "entries": [
+    {"date":"2026-11-30","commit":"aa4c73b","pr":108,"id":"google-photos","category":"photos","name":"Google Photos","kind":"updated","sections":["export","import"]},
+    {"date":"2026-11-30","commit":"aa4c73b","pr":108,"id":"icloud-photos","category":"photos","name":"iCloud Photos","kind":"added"},
     {"date":"2026-11-30","commit":"f30418b","pr":107,"id":"google-photos","category":"photos","name":"Google Photos","kind":"added"},
     {"date":"2026-11-30","commit":"40f6a5d","pr":105,"id":"google-drive","category":"cloud-storage","name":"Google Drive","kind":"updated","sections":["export"]},
     {"date":"2026-11-30","commit":"b8a14ba","pr":106,"id":"nextcloud","category":"cloud-storage","name":"Nextcloud","kind":"added"},
