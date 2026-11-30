@@ -38,7 +38,7 @@ Not keen on YAML? Just [suggest a service](https://github.com/NotAFlightRisk/exi
 
 It's all built from YAML in [`data/`](../data), one file per entry. Services live in `data/services/<category>/`, and a file's path is its page, so `data/services/notes/obsidian.yml` is [/notes/obsidian](https://exitformat.peng.ly/notes/obsidian). File formats are in `data/formats/`, and categories, with the list of things their services can export, are in `data/categories/`.
 
-The same data's served as JSON too, if you want it for your own project:
+Get the data as CSVs from [Hugging Face](https://huggingface.co/datasets/NotAFlightRisk/exitformat-data-exports), or as JSON from the site, if you want it for your own project:
 
 | URL                                                                                                | What's in it                                                                                                                                                                                  |
 | -------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -46,6 +46,8 @@ The same data's served as JSON too, if you want it for your own project:
 | [`/api/routes.json`](https://exitformat.peng.ly/api/routes.json)                                   | Every move with a step-by-step guide, its link, and how much of your data makes it across                                                                                                     |
 | [`/api/services/notes/obsidian.json`](https://exitformat.peng.ly/api/services/notes/obsidian.json) | One service at `/api/services/<category>/<id>.json`, with the formats it reads and writes and its guided moves in and out                                                                     |
 | [`/schema/service.json`](https://exitformat.peng.ly/schema/service.json)                           | The JSON Schema for a service file, with [`category.json`](https://exitformat.peng.ly/schema/category.json) and [`format.json`](https://exitformat.peng.ly/schema/format.json) for the others |
+
+The data's [CC BY 4.0](../data/LICENSE), so use it for anything, as long as you credit Exit Format, link to the licence and say if you changed anything.
 
 ---
 
@@ -101,7 +103,7 @@ Most of this was written from the apps' own help pages and source code, so thank
 <p  align="center">
   <a href="https://github.com/NotAFlightRisk"><img width="64" src="https://pixelflare.cc/iain/gif/penguin-dance.gif" /></a><br>
   <sup>
-    <i>Licensed under <a href="../LICENSE">MIT</a>, © <a href="https://peng.ly">NotAFlightRisk</a> 2026</i>
+    <i>Code licensed under <a href="../LICENSE">MIT</a>, data under <a href="../data/LICENSE">CC BY 4.0</a>, © <a href="https://peng.ly">NotAFlightRisk</a> 2026</i>
   </sup>
 </p>
 

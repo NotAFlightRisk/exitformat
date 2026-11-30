@@ -8,7 +8,7 @@ import {
   servicesIn
 } from '#lib/server/directory.ts';
 import { andList, serviceCard } from '#lib/server/views.ts';
-import { absolute, href, site } from '#lib/site.ts';
+import { absolute, dataset, href, site } from '#lib/site.ts';
 import type { Service } from '#lib/data/types.ts';
 
 export const prerender = true;
@@ -100,7 +100,7 @@ export const GET = () => {
     '',
     '## Optional',
     '',
-    `- [Source and data on GitHub](${site.repo}): MIT licensed, and anyone can add or fix a service`,
+    `- [Source and data on GitHub](${site.repo}): the data's ${dataset.licence.name}, the code's MIT, and anyone can add or fix a service`,
     link('Changelog', '/changelog', 'every service added, updated or taken out, also at /feed.xml'),
     ''
   ];

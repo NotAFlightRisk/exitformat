@@ -1,11 +1,12 @@
 <script lang="ts">
   import Facts from '#lib/components/Facts.svelte';
+  import JsonLd from '#lib/components/JsonLd.svelte';
   import PageHead from '#lib/components/PageHead.svelte';
   import PathBadge from '#lib/components/PathBadge.svelte';
   import Section from '#lib/components/Section.svelte';
   import StateMark, { type State } from '#lib/components/StateMark.svelte';
   import { pathKinds, terms } from '#lib/data/types.ts';
-  import { relatedApps, site } from '#lib/site.ts';
+  import { absolute, dataset, relatedApps, site } from '#lib/site.ts';
   import { formatDate } from '#lib/text.ts';
 
   let { data } = $props();
@@ -17,8 +18,30 @@
     { label: 'File formats', value: data.counts.formats, href: '/formats' },
     { label: 'Move guides', value: data.counts.migrations, href: '/migrate' },
     { label: 'Last checked', value: formatDate(data.checked) },
-    { label: 'Licence', value: 'MIT', href: `${site.repo}/blob/main/LICENSE` }
+    { label: 'Licence', value: dataset.licence.name, href: dataset.licence.file }
   ]);
+
+  const lede =
+    'An open directory of how to get your data out of online services, what comes with it, and where it can go next.';
+
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    name: site.name,
+    description: lede,
+    url: absolute('/about'),
+    license: dataset.licence.url,
+    isAccessibleForFree: true,
+    creator: { '@type': 'Organization', name: site.name, url: site.url },
+    sameAs: dataset.huggingface,
+    distribution: [
+      {
+        '@type': 'DataDownload',
+        encodingFormat: 'application/json',
+        contentUrl: absolute('/api/directory.json')
+      }
+    ]
+  };
 
   const checks: Row[] = [
     {
@@ -71,10 +94,9 @@
   </dl>
 {/snippet}
 
-<PageHead
-  title={data.meta.title}
-  lede="An open directory of how to get your data out of online services, what comes with it, and where it can go next."
->
+<JsonLd data={schema} />
+
+<PageHead title={data.meta.title} {lede}>
   <Facts items={facts} />
 </PageHead>
 
@@ -172,10 +194,15 @@
   <Section id="licence" title="Licence">
     <div class="prose">
       <p>
-        The code and the data are both
-        <a href="{site.repo}/blob/main/LICENSE" rel="external">MIT licensed</a>, so take them
-        wherever you like. A site about leaving that locked up its own data would be a bit rich. The
-        whole directory's in one file at <a href="/api/directory.json">/api/directory.json</a> too.
+        The data's <a href={dataset.licence.file} rel="external">{dataset.licence.name}</a>, so take
+        it wherever you like, as long as you credit Exit Format, link to the licence and say if you
+        changed anything. A site about leaving that locked up its own data would be a bit rich. The
+        code's
+        <a href="{site.repo}/blob/main/LICENSE" rel="external">MIT</a>.
+      </p>
+      <p>
+        The whole directory's in one file at <a href="/api/directory.json">/api/directory.json</a>,
+        and as CSVs on <a href={dataset.huggingface} rel="external">Hugging Face</a>.
       </p>
     </div>
   </Section>
