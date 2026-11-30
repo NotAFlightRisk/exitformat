@@ -1,0 +1,122 @@
+name: Amazon Photos
+website: https://www.amazon.com/Amazon-Photos/b?node=13234696011
+description: Amazon's photo storage, with unlimited full-resolution photos for Prime members and apps for Windows, Mac, Android, iOS and Fire devices.
+deployment: cloud
+platforms: [web, windows, macos, android, ios]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ef/9d/a4/ef9da495-c60a-0814-86ca-a88aa7661b75/AppIconRelease-0-0-1x_U007emarketing-0-8-0-85-220.png/128x128bb.png
+aliases: [prime photos, amazon drive]
+
+export:
+  - id: desktop
+    name: Download everything with the desktop app
+    method: file
+    formats: [photos-and-videos]
+    steps:
+      - Install the Amazon Photos desktop app for Windows or Mac and sign in.
+      - Select Download in the left navigation, then Download folder(s).
+      - Select the All folder, then select Download to and pick where to save it all.
+    data:
+      included: [photos]
+      excluded: [albums, people, favourites, hidden, shared-albums]
+      unknown: [edits, originals, live-photos, raw, dates, locations]
+    limitations:
+      - Amazon only documents this in its Amazon Drive FAQ, and its folder help says the desktop app doesn't show folders, so if you never used Amazon Drive, check the All folder holds every photo before you rely on it.
+      - Hidden photos live in a private Hidden album, so check they've come down too.
+    docs: https://www.amazon.com/b?ie=UTF8&node=23943055011
+
+  - id: download
+    name: Download photos and videos
+    method: file
+    formats: [photos-and-videos]
+    steps:
+      - On the Amazon Photos website, select the photos or videos you want, then select Download.
+      - In the app, press and hold a photo until a check mark appears, tap any others, then tap the ... icon --> Download.
+    data:
+      included: [photos]
+      excluded: [albums, people, favourites, hidden, shared-albums]
+      unknown: [edits, originals, live-photos, raw, dates, locations]
+    limitations:
+      - The website downloads up to 1,000 files or 5 GB at a time, so use the desktop app for more.
+      - You can't download a whole album. Open it and select everything in it instead.
+      - In the app, Download doesn't show for photos that are already on your phone.
+      - Hidden photos are in the Hidden album (Hidden in the website's side navigation), so select those too.
+    docs: https://www.amazon.com/gp/help/customer/display.html?nodeId=GVCELKY5JW77VE7W
+    sources:
+      - https://www.amazon.com/gp/help/customer/display.html?nodeId=GFM5MCG64V2K4BMK
+      - https://www.amazon.com/gp/help/customer/display.html?nodeId=GKQWUWJ7B2M64USS
+      - https://www.amazon.com/b?ie=UTF8&node=23943055011
+
+import:
+  - id: google-takeout
+    name: Transfer from Google Photos
+    method: file
+    formats: [google-photos-takeout]
+    steps:
+      - Ask Google Takeout for a Google Photos export, download the archives and unzip them on your computer.
+      - Install the Amazon Photos desktop app for Windows or Mac and sign in.
+      - From the Backup tab, select Add backup folder, pick the unzipped folder and confirm to start the upload.
+    data:
+      included: [photos, edits, originals, raw]
+      excluded: [albums, live-photos]
+      unknown: [dates, locations]
+    limitations:
+      - Amazon's steps just back up the unzipped folder and don't say anything reads the JSON files next to each photo, so expect only what's inside the photos themselves.
+      - Folders don't become albums, and Amazon doesn't support Google's Motion Photos.
+      - Edited photos come in as separate photos next to their originals, since Takeout has both.
+    docs: https://www.amazon.com/gp/help/customer/display.html?nodeId=GQFQXL85XKLKS6QE
+
+  - id: upload
+    name: Upload photos and videos
+    method: file
+    formats: [photos-and-videos]
+    steps:
+      - On the Amazon Photos website, select the Add icon at the top right, then Upload photos or Upload folder.
+      - Or in the desktop app, select Add a folder to backup from the Backup tab, pick the folder and select Save.
+    data:
+      included: [photos, edits, originals, raw]
+      excluded: [albums]
+      unknown: [live-photos, dates, locations]
+    limitations:
+      - Amazon lists most common types, including iOS Live Photos and a list of RAW formats, but says the list isn't complete. DNG support is limited, and Google and Samsung Motion Photos aren't supported.
+      - Folders don't become albums. Make albums afterwards from Albums --> Create Album.
+      - Prime gets unlimited full-resolution photos but only 5 GB of videos. Everyone else gets 5 GB in all, then it's a paid plan.
+    docs: https://www.amazon.com/gp/help/customer/display.html?nodeId=GYXQJHRDJAFS7HF4
+    sources:
+      - https://www.amazon.com/gp/help/customer/display.html?nodeId=G5HFC9N4ETM8RLWJ
+      - https://www.amazon.com/gp/help/customer/display.html?nodeId=GGU2SU8Y22DZYRMQ
+      - https://www.amazon.com/gp/help/customer/display.html?nodeId=G6PT8TMLM9NVZCSL
+
+  - id: icloud-photos
+    name: Transfer from iCloud Photos on an iPhone
+    method: connect
+    from: [icloud-photos]
+    requirements: [iPhone or iPad]
+    steps:
+      - Install Amazon Photos on your iPhone and sign in.
+      - Tap the Profile icon, then Uploads, the three dots and Uploads settings, and switch Save on for photos and videos.
+      - Open the app and leave it to save everything in your iPhone's Photos library, iCloud photos included.
+    data:
+      included: [photos]
+      unknown: [edits, originals, live-photos, raw, albums, dates, locations]
+    limitations:
+      - You need to open the app before photos save.
+      - Amazon doesn't say whether it keeps Apple's albums, edits or Live Photos this way, though it supports iOS Live Photos as files.
+    docs: https://www.amazon.com/gp/help/customer/display.html?nodeId=GQFQXL85XKLKS6QE
+    sources:
+      - https://www.amazon.com/gp/help/customer/display.html?nodeId=GTPNKDGX2ZJ3H43U
+      - https://www.amazon.com/gp/help/customer/display.html?nodeId=GGU2SU8Y22DZYRMQ
+
+delete:
+  steps:
+    - On the Amazon Photos website, select what you want gone, then Move to Trash --> Delete.
+    - Select the Trash icon, choose what's in it and select Permanently Delete, then Delete.
+    - To go altogether, close your Amazon account at Close Your Amazon Account, which takes everything else on Amazon with it.
+  docs: https://www.amazon.com/gp/help/customer/display.html?nodeId=GBNSKUBQ3QQDEUN7
+  notes:
+    - Anything left in the Trash is deleted for good after 90 days, and Amazon has no other backup to bring it back from.
+    - Closing your Amazon account closes it on every Amazon site, and you need to reply to Amazon's email or text within five days to confirm.
+    - If you're only leaving Prime, you're down to 5 GB, and Amazon's help doesn't say what happens to anything over that.
+
+verification:
+  status: documented
+  checked_at: 2026-11-30
