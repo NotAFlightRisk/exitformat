@@ -1,6 +1,7 @@
 {
-  "commit": "aa4c73b53912d5275dd1db4a89847db2c610e9cd",
+  "commit": "0e5b94cacafb499bcd779959e124cad4bf142a4a",
   "entries": [
+    {"date":"2026-11-30","commit":"0e5b94c","pr":109,"id":"amazon-photos","category":"photos","name":"Amazon Photos","kind":"added"},
     {"date":"2026-11-30","commit":"aa4c73b","pr":108,"id":"google-photos","category":"photos","name":"Google Photos","kind":"updated","sections":["export","import"]},
     {"date":"2026-11-30","commit":"aa4c73b","pr":108,"id":"icloud-photos","category":"photos","name":"iCloud Photos","kind":"added"},
     {"date":"2026-11-30","commit":"f30418b","pr":107,"id":"google-photos","category":"photos","name":"Google Photos","kind":"added"},
