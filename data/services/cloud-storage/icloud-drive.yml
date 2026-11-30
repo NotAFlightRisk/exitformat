@@ -1,0 +1,91 @@
+name: iCloud Drive
+website: https://www.apple.com/icloud/
+description: Apple's cloud storage, built into Finder on a Mac and the Files app on iPhone and iPad, with iCloud for Windows and iCloud.com for everywhere else.
+deployment: cloud
+platforms: [web, macos, ios, windows]
+icon: https://www.icloud.com/system/icloud.com/current/favicons/iclouddrive-favicon-light-180x180.png
+aliases: [icloud, icloud files]
+
+export:
+  - id: download
+    name: Download files from iCloud.com
+    method: file
+    formats: [files]
+    steps:
+      - Go to icloud.com/iclouddrive and sign in to your Apple Account.
+      - Select the files you want, then select the Download button in the toolbar.
+    data:
+      included: [files]
+      excluded: [sharing]
+      unknown: [folders, shared-with-you, created, modified]
+    limitations:
+      - If you've turned off web access to your iCloud data you'll need to turn it back on from one of your devices, and with Advanced Data Protection you approve access from a device each time.
+      - Files and documents can also be in the copy of your data you ask for at privacy.apple.com, but only while web access is on and Advanced Data Protection is off.
+    docs: https://support.apple.com/guide/icloud/upload-and-download-files-mmad632d1df2/icloud
+    sources:
+      - https://support.apple.com/en-us/102630
+
+  - id: copy
+    name: Copy them out in Finder or the Files app
+    method: folder
+    formats: [files]
+    steps:
+      - On a Mac, select iCloud Drive in a Finder window's sidebar, select your files, choose Copy from the Edit menu, then paste them elsewhere.
+      - On iPhone or iPad, open Files --> Browse --> iCloud Drive. Tap More --> Select, pick your files, then More --> Copy Items.
+      - Go to On my Device (On My iPad on an iPad) or another cloud service under Locations, touch and hold a folder, then tap Paste.
+    data:
+      included: [files, folders]
+      excluded: [sharing]
+      unknown: [shared-with-you, created, modified]
+    limitations:
+      - Files iCloud Drive has optimised off your device download before they're copied, so you'll need the room for them.
+      - Copying a file out of a shared folder doesn't copy who it's shared with.
+    docs: https://support.apple.com/en-us/108306
+
+import:
+  - id: upload
+    name: Upload files on iCloud.com
+    method: file
+    formats: [files]
+    steps:
+      - Go to icloud.com/iclouddrive and select the Upload button in the toolbar.
+      - Select the files you want, then select Upload, or drag them into the iCloud Drive window.
+    data:
+      included: [files, cloud-docs, shared-with-you]
+      unknown: [folders, created, modified]
+    limitations:
+      - Files can be up to 50 GB each.
+      - There's no Upload button in Recently Deleted or Shared, so open another folder first.
+      - Apps like Pages, Numbers and Keynote have their own folders, which only take files that app can open.
+    docs: https://support.apple.com/guide/icloud/upload-and-download-files-mmad632d1df2/icloud
+    sources:
+      - https://support.apple.com/guide/mac-help/mchlc994344b/mac
+
+  - id: copy
+    name: Copy them into Finder or the Files app
+    method: folder
+    formats: [files]
+    steps:
+      - On a Mac, drag or paste your files and folders into iCloud Drive in a Finder window's sidebar.
+      - On iPhone or iPad, use Copy Items in Files, then paste them into a folder in iCloud Drive.
+    data:
+      included: [files, folders, cloud-docs, shared-with-you]
+      unknown: [created, modified]
+    limitations:
+      - Files and folders over 50 GB usually show as Ineligible and aren't stored in iCloud, and Out of Space means your iCloud storage is full.
+    docs: https://support.apple.com/en-us/108306
+    sources:
+      - https://support.apple.com/guide/mac-help/mchlc994344b/mac
+
+delete:
+  steps:
+    - Delete the files in Finder, the Files app or on iCloud.com. They go to Recently Deleted (or the Trash on a Mac) first.
+    - To go altogether, sign in at privacy.apple.com and follow the steps to delete your Apple Account.
+  docs: https://support.apple.com/en-us/102283
+  notes:
+    - Anything in Recently Deleted is removed after 30 days.
+    - Deleting your Apple Account deletes all the data that goes with it, not just what's in iCloud Drive.
+
+verification:
+  status: documented
+  checked_at: 2026-11-30
