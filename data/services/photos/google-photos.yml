@@ -94,6 +94,7 @@ import:
   - id: icloud-photos
     name: Transfer from iCloud Photos
     method: connect
+    from: [icloud-photos]
     steps:
       - Go to privacy.apple.com and sign in with your Apple Account.
       - Under Transfer a copy of your data, select Request to transfer a copy of your data, then follow the prompts to send it to Google Photos.
