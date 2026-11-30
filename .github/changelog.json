@@ -1,6 +1,8 @@
 {
-  "commit": "bad54d8bec7a8ce4830d4f524678f3563e78e32a",
+  "commit": "40f6a5d6e7e71239b9ee3eb47411001620fa8379",
   "entries": [
+    {"date":"2026-11-30","commit":"40f6a5d","pr":105,"id":"google-drive","category":"cloud-storage","name":"Google Drive","kind":"updated","sections":["export"]},
+    {"date":"2026-11-30","commit":"b8a14ba","pr":106,"id":"nextcloud","category":"cloud-storage","name":"Nextcloud","kind":"added"},
     {"date":"2026-11-30","commit":"bad54d8","pr":104,"id":"mega","category":"cloud-storage","name":"MEGA","kind":"added"},
     {"date":"2026-11-30","commit":"280162b","pr":103,"id":"icloud-drive","category":"cloud-storage","name":"iCloud Drive","kind":"added"},
     {"date":"2026-11-30","commit":"445ca53","pr":102,"id":"proton-drive","category":"cloud-storage","name":"Proton Drive","kind":"added"},
