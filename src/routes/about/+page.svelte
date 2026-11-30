@@ -196,8 +196,9 @@
     <div class="prose">
       <p>
         The data's <a href={dataset.licence.file} rel="external">{dataset.licence.name}</a>, so take
-        it wherever you like, just credit Exit Format and link back here. A site about leaving that
-        locked up its own data would be a bit rich. The code's
+        it wherever you like, as long as you credit Exit Format, link to the licence and say if you
+        changed anything. A site about leaving that locked up its own data would be a bit rich. The
+        code's
         <a href="{site.repo}/blob/main/LICENSE" rel="external">MIT</a>.
       </p>
       <p>

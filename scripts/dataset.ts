@@ -162,7 +162,7 @@ Hugging Face gets a new copy with every release of the site, and Zenodo once a m
 
 ## Licence and citing
 
-The data's [${dataset.licence.name}](${dataset.licence.url}), so use it for anything, just credit Exit Format and link back to ${site.url}. The code that builds the site is MIT. To cite it, use the DOI, [${dataset.doi}](${doiUrl}), which always points at the latest version.
+The data's [${dataset.licence.name}](${dataset.licence.url}), so use it for anything, as long as you credit Exit Format (${site.url}), link to the licence and say if you changed anything. The code that builds the site is MIT. To cite it, use the DOI, [${dataset.doi}](${doiUrl}), which always points at the latest version.
 `;
 
 writeFileSync(`${out}/README.md`, card);

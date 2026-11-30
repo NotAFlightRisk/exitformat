@@ -48,7 +48,7 @@ Get the data as CSVs from [Hugging Face](https://huggingface.co/datasets/NotAFli
 | [`/api/services/notes/obsidian.json`](https://exitformat.peng.ly/api/services/notes/obsidian.json) | One service at `/api/services/<category>/<id>.json`, with the formats it reads and writes and its guided moves in and out                                                                     |
 | [`/schema/service.json`](https://exitformat.peng.ly/schema/service.json)                           | The JSON Schema for a service file, with [`category.json`](https://exitformat.peng.ly/schema/category.json) and [`format.json`](https://exitformat.peng.ly/schema/format.json) for the others |
 
-The data's [CC BY 4.0](../data/LICENSE), so use it for anything, just credit Exit Format and link back. To cite it, use the DOI, [10.5281/zenodo.24696079](https://doi.org/10.5281/zenodo.24696079).
+The data's [CC BY 4.0](../data/LICENSE), so use it for anything, as long as you credit Exit Format, link to the licence and say if you changed anything. To cite it, use the DOI, [10.5281/zenodo.24696079](https://doi.org/10.5281/zenodo.24696079).
 
 ---
 
