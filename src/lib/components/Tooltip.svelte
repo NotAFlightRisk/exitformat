@@ -1,6 +1,6 @@
 <script lang="ts">
   import { innerWidth } from 'svelte/reactivity/window';
-  import { hideTip, tip } from '#lib/tooltip.svelte.ts';
+  import { followTip, hideTip, holdTip, tip } from '#lib/tooltip.svelte.ts';
 
   const gap = 8;
 
@@ -10,7 +10,7 @@
   // above the anchor if there's room, below if not, and never off the side of the screen
   const spot = $derived.by(() => {
     if (!tip.shown) return { top: 0, left: 0 };
-    const { top, bottom, left, width: across } = tip.shown.anchor.getBoundingClientRect();
+    const { top, bottom, left, width: across } = tip.shown.box;
     const centred = left + across / 2 - width / 2;
     return {
       top: top - height - gap < 0 ? bottom + gap : top - height - gap,
@@ -21,7 +21,7 @@
 
 <svelte:document
   onkeydown={(event) => event.key === 'Escape' && hideTip()}
-  onscrollcapture={hideTip}
+  onscrollcapture={followTip}
 />
 
 {#if tip.shown}
@@ -32,6 +32,8 @@
     bind:clientHeight={height}
     style:top="{spot.top}px"
     style:left="{spot.left}px"
+    onpointerenter={holdTip}
+    onpointerleave={hideTip}
   >
     <strong>{tip.shown.title}</strong>
     {#if tip.shown.text}<span>{tip.shown.text}</span>{/if}
@@ -49,6 +51,5 @@
     color: var(--surface-raised);
     font-size: var(--size-xs);
     line-height: 1.4;
-    pointer-events: none;
   }
 </style>
