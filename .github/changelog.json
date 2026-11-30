@@ -1,6 +1,7 @@
 {
-  "commit": "54acacf57900116b521b1282fa3bb73ab1f877de",
+  "commit": "b2afb8504d7f25847ffb505a2b9708395d370140",
   "entries": [
+    {"date":"2026-11-30","commit":"b2afb85","pr":111,"id":"flickr","category":"photos","name":"Flickr","kind":"added"},
     {"date":"2026-11-30","commit":"54acacf","pr":110,"id":"ente-photos","category":"photos","name":"Ente Photos","kind":"added"},
     {"date":"2026-11-30","commit":"0e5b94c","pr":109,"id":"amazon-photos","category":"photos","name":"Amazon Photos","kind":"added"},
     {"date":"2026-11-30","commit":"aa4c73b","pr":108,"id":"google-photos","category":"photos","name":"Google Photos","kind":"updated","sections":["export","import"]},
