@@ -1,0 +1,114 @@
+name: Google Drive
+website: https://workspace.google.com/products/drive/
+description: Google's cloud storage for your files and Google Docs, kept in your Google Account, with apps for Windows, Mac, Android and iOS.
+deployment: cloud
+platforms: [web, windows, macos, android, ios]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/7c/33/fd/7c33fd8a-ca02-0ecc-331b-facb6af758e3/drive_2026_ios-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-0-0-85-220.png/128x128bb.png
+aliases: [gdrive, google drive for desktop, backup and sync]
+
+export:
+  - id: download
+    name: Download files and folders
+    method: file
+    formats: [files]
+    steps:
+      - Go to drive.google.com, select what you want (Ctrl or Command-click to pick several), then right-click and select Download.
+      - Several files or a folder come down as one or more zips, so unzip them all into one place.
+      - For a Google Doc, Sheet or Slides file, open it and use File --> Download to pick a format, like Microsoft Word (.docx).
+      - On a phone, tap More next to a file, then Download.
+    data:
+      included: [files, folders, cloud-docs, shared-with-you]
+      excluded: [sharing, history, properties]
+      unknown: [comments, created, modified]
+    limitations:
+      - The owner of a file shared with you can stop people with comment or view access from downloading it.
+      - Blocking third-party cookies in Chrome stops downloads from Drive on the web, unless you allow them for drive.google.com.
+    docs: https://support.google.com/drive/answer/2423534
+    sources:
+      - https://workspaceupdates.googleblog.com/2016/08/improvements-to-downloading-files-and-folders-in-Drive.html
+
+  - id: takeout
+    name: Download everything with Google Takeout
+    method: account
+    formats: [files]
+    steps:
+      - Go to Google Takeout, untick every product except Drive, then select Next step.
+      - Pick a delivery method, a file type (.zip or .tgz) and an archive size, then select Create export.
+      - When the email arrives, select Download archive, then unzip every part into one place.
+    data:
+      included: [files, folders, cloud-docs, history, comments, properties]
+      unknown: [shared-with-you, sharing, created, modified]
+    limitations:
+      - Only versions you've marked Keep forever, plus named and published versions of Google Docs, Sheets, Slides and Drawings, come with it, not the whole history.
+      - Stars, descriptions and folder colours come as extra metadata, not as part of the files themselves.
+      - Anything bigger than the archive size you pick (up to 50 GB) is split into several archives.
+      - The download link expires after about 7 days, and each archive can only be downloaded 5 times.
+      - Add to Dropbox, Add to OneDrive and Add to Box send the archive there still zipped up, not as your files.
+      - Changes you make after asking for it might not make it in.
+      - Pick .zip if any file names have accents or emoji in them, since a .tgz can't hold them.
+      - Files over Google's size limits can make the whole export fail, and images in Docs, Sheets and Slides might come out at lower quality.
+      - On a work or school account, your admin can switch it off or leave things out.
+    docs: https://support.google.com/drive/answer/9759608
+    sources:
+      - https://support.google.com/accounts/answer/3024190
+
+  - id: desktop
+    name: Copy the folder from Drive for desktop
+    method: folder
+    formats: [files]
+    steps:
+      - Install Drive for desktop and sign in.
+      - Select Settings --> Preferences, then Mirror files under My Drive syncing options, so a full copy of My Drive downloads.
+      - Once it's synced, copy (don't move) the My Drive folder wherever you're taking it.
+    data:
+      included: [files, folders]
+      excluded: [cloud-docs, sharing, history, comments, properties]
+      unknown: [shared-with-you, created, modified]
+    limitations:
+      - Google Docs, Sheets and Slides in the folder only open in your browser, so download those as files separately.
+      - Mirroring only covers My Drive. Shared drives and your other computers' backups are only streamed, so copy those out separately.
+      - Anything you delete from the folder goes in the bin in Google Drive too, so leave it alone until you've finished moving.
+      - Mirroring needs room on your computer for the whole of My Drive.
+    docs: https://support.google.com/drive/answer/13401938
+    sources:
+      - https://support.google.com/drive/answer/10838124
+      - https://support.google.com/drive/answer/16631477
+      - https://support.google.com/drive/answer/2375102
+
+import:
+  - id: upload
+    name: Upload files and folders
+    method: file
+    formats: [files]
+    steps:
+      - Go to drive.google.com and select New --> File upload or Folder upload, or drag them into the window.
+      - With Drive for desktop, drag them into the Google Drive folder instead.
+      - To turn Word files and the like into Google Docs as they go, tick Convert uploads to Google Docs editor format in Drive's settings.
+    data:
+      included: [files, folders, cloud-docs, shared-with-you, modified]
+      excluded: [created]
+    limitations:
+      - Every file gets the upload time as its created date, though it keeps its modified date.
+      - Files can be up to 5 TB, but a document converted to Google Docs can only be 50 MB.
+      - A file with the same name as one already there goes in as a new version of it, unless you select Keep both files.
+      - Everything you upload counts towards your storage, even in a folder someone else owns.
+    docs: https://support.google.com/drive/answer/2424368
+    sources:
+      - https://support.google.com/drive/answer/37603
+
+delete:
+  steps:
+    - On drive.google.com, right-click what you want gone and select Move to bin. For files someone else owns, it's Remove.
+    - Open Bin and select Empty bin --> Delete forever to delete them for good straight away.
+    - To go altogether, open Data & privacy in your Google Account, then More options --> Delete your Google Account.
+  docs: https://support.google.com/drive/answer/2375102
+  notes:
+    - Files in the bin are deleted for good after 30 days, and count towards your storage until then.
+    - Anyone you've shared a file with can still open it until it's deleted for good, then loses it, so make someone else the owner of anything they need first.
+    - Deleting your Google Account deletes your email, photos and everything else in it too.
+    - If you sent a Takeout archive to Drive, move it somewhere else before you delete the account.
+    - Google says deleting takes around two months, and copies can stay in its encrypted backups for up to six months.
+
+verification:
+  status: documented
+  checked_at: 2026-11-30

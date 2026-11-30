@@ -3,27 +3,33 @@ import { loadSources, toDirectory } from '#lib/data/load.ts';
 import { formatMark, markFor, viewBox } from '#lib/format-icons.ts';
 
 describe('markFor', () => {
+  const mark = (...extensions: string[]) => markFor({ id: 'whatever', extensions });
+
   it('gives files of the same kind the same mark', () => {
-    expect(markFor(['.csv'])).toBe('table');
-    expect(markFor(['.xlsx'])).toBe('table');
-    expect(markFor(['.json'])).toBe('json');
+    expect(mark('.csv')).toBe('table');
+    expect(mark('.xlsx')).toBe('table');
+    expect(mark('.json')).toBe('json');
   });
 
   it('goes by the first extension it knows', () => {
-    expect(markFor(['.md', '.markdown'])).toBe('markdown');
-    expect(markFor(['.backup', '.html'])).toBe('html');
+    expect(mark('.md', '.markdown')).toBe('markdown');
+    expect(mark('.backup', '.html')).toBe('html');
   });
 
   it('has nothing for an extension it has never heard of, or none at all', () => {
-    expect(markFor(['.bear2bk'])).toBeNull();
-    expect(markFor([])).toBeNull();
+    expect(mark('.bear2bk')).toBeNull();
+    expect(mark()).toBeNull();
+  });
+
+  it('draws a format with no extension by its id', () => {
+    expect(markFor({ id: 'files', extensions: [] })).toBe('folder');
   });
 
   // the plain square still covers one without, but it's easy to miss adding a format here
   it('has a mark for every open format in the directory', () => {
     const { formats } = toDirectory(loadSources('data'), new Date());
     const bare = formats
-      .filter(({ standard, extensions }) => standard && !markFor(extensions))
+      .filter((format) => format.standard && !markFor(format))
       .map(({ id }) => id);
     expect(bare).toEqual([]);
   });

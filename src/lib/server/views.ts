@@ -75,7 +75,7 @@ export function formatLink(id: string): FormatLink {
     standard,
     href: href.format(id),
     // only open formats wear a mark, so one app's JSON doesn't pass for an open format
-    mark: standard ? markFor(extensions) : null,
+    mark: standard ? markFor({ id, extensions }) : null,
     icon: owner ? icon(owner) : null
   };
 }
