@@ -28,7 +28,7 @@ export:
       - Edits are separate copies in Ente, so you get the edited and the original file side by side.
       - Favourites come out as a folder called Favorites and hidden photos as one called Hidden. Nothing marks them, or archived photos.
       - People, comments and likes aren't exported.
-      - Before desktop 2.0.0, captions went in a caption field that Takeout readers skip, and it doesn't rewrite files it's already exported.
+      - Before desktop 2.0.0, captions went in a caption field that other apps' Takeout readers can miss (Ente's own still reads it), and it doesn't rewrite files it's already exported.
       - Continuous export keeps it up to date while the app's open. What you delete moves to the export's own Trash folder, which never empties.
       - Don't export into a folder Ente's watching for uploads, or it all uploads again.
     docs: https://ente.com/help/photos/migration/export/
@@ -45,7 +45,7 @@ export:
     method: file
     formats: [ente-photos-export, photos-and-videos]
     steps:
-      - Download the Ente CLI for Windows, macOS or Linux from its GitHub releases and put it on your PATH.
+      - Download the Ente CLI archive for your system from its GitHub releases, extract the ente program and put it on your PATH.
       - Run ente account login --app photos and sign in.
       - Run ente photos export with a folder, like ente photos export ~/Pictures/Ente. Run it again any time to pick up new photos.
     data:
@@ -59,6 +59,7 @@ export:
       - Add --album to pick albums, or --exclude-shared and --exclude-hidden to leave those out.
       - Anything removed from Ente moves to the export's Trash folder rather than being deleted.
       - These commands are the new CLI's, from 0.4.0. The previous CLI used ente export and wrote a .meta folder instead.
+      - On Linux, the desktop app may already own /usr/bin/ente, so put the CLI somewhere else.
     docs: https://ente.com/help/cli/photos
     sources:
       - https://github.com/ente/ente/blob/ente-cli-v0.4.6/docs/docs/cli/index.md
@@ -74,9 +75,9 @@ export:
       - On photos.ente.com or in the desktop app, open an album and select Download album from its menu, or select photos and select Download.
       - On a phone, select photos and tap Download to save them to your phone's gallery.
     data:
-      included: [photos, edits, originals, live-photos, raw, dates, locations]
+      included: [photos, edits, live-photos, raw, dates, locations]
       excluded: [descriptions, favourites, hidden, people, comments, settings]
-      unknown: [albums]
+      unknown: [originals, albums]
     limitations:
       - You get the files as uploaded, with no metadata files, so dates and places fixed in Ente or brought in from Takeout stay behind.
       - Captions you added in Ente aren't written into the files.
@@ -122,17 +123,19 @@ import:
       - In the desktop app, select Upload --> Google takeout, then Unzipped folder (unzip every part into one folder first) or ZIP files.
       - For a folder, select Create albums --> Separate albums. Leave Favorites on, then select Start import.
     data:
-      included: [photos, edits, originals, live-photos, raw, albums, dates, locations, descriptions, favourites]
+      included: [photos, edits, originals, raw, albums, dates, locations, descriptions, favourites]
       excluded: [hidden, people, shared-albums, comments]
+      unknown: [live-photos]
     limitations:
       - Only the desktop app takes the ZIP files. photos.ente.com takes an unzipped folder, and the phone apps can't import it at all.
-      - Unzip every part into one folder, merging album folders, or photos whose JSON is in another part lose their dates.
+      - Ente recommends the unzipped folder over the ZIPs, since a photo and its JSON can land in different parts. Unzip them all into one folder, merging album folders.
       - Each Takeout folder becomes an album, including Google's Photos from 2020 style year folders.
       - Favourites go into Ente's Favorites, unless they land in a hidden album.
       - Archived photos come in as ordinary ones, and named people and shared albums' sharing don't come across.
       - Edited copies come in as separate photos next to their originals, with the original's date and place.
-      - A Live Photo's image and video only pair up when they're in the same folder with matching names, each under 20 MB.
-      - Photos a partner shared with you come in too, unless you switch off Partner shared photos.
+      - A Live or Motion Photo's image and video only pair up when they're in the same folder with matching names, each under 20 MB, so Ente says to spot-check them.
+      - Photos a partner shared with you come in too, as ordinary photos of yours, unless you switch off Partner shared photos.
+      - Keep the Takeout files until you've checked the counts and dates in Ente.
       - Importing again skips photos that are already in, without fixing their dates.
     docs: https://ente.com/help/photos/migration/from-google-photos/
     sources:
@@ -152,12 +155,12 @@ import:
       - Open Settings --> Backup --> Backed up folders and switch on Recents, which holds everything.
       - For a big library, tap Start backup mode under Settings --> Backup --> Backup settings and keep Ente open.
     data:
-      included: [photos, edits, live-photos, albums, dates, locations]
-      excluded: [favourites, people]
-      unknown: [originals, raw, descriptions, hidden, shared-albums]
+      included: [photos, edits, live-photos, raw, dates, locations]
+      excluded: [albums, shared-albums, favourites, people]
+      unknown: [originals, descriptions, hidden]
     limitations:
       - It backs up the full-size originals from iCloud, downloading each one first if Optimize iPhone Storage is on.
-      - Each photo goes in only one Ente album, the smallest of the albums you back up that it's in.
+      - Apple's albums don't come across. If you back up more albums than Recents, each photo still lands in just one Ente album, the smallest one it's in.
       - Apple's editable Portrait effects don't come across, just how the photo looks now.
       - Photos from iCloud Shared Albums made on iOS 26 or earlier are reduced copies.
     docs: https://ente.com/help/photos/migration/from-apple-photos/
