@@ -10,7 +10,7 @@ import {
   type Service
 } from '#lib/data/types.ts';
 import { categories, category, formats, services } from '#lib/server/directory.ts';
-import { absolute, dataset, doiUrl, href, site } from '#lib/site.ts';
+import { absolute, dataset, href, site } from '#lib/site.ts';
 
 type Cell = string | boolean | string[] | undefined;
 type Option = { service: Service; option: ExportOption | ImportOption };
@@ -146,7 +146,6 @@ How to get your data out of ${services().length} apps and online services, what 
 
 - Site: ${site.url}
 - Source: ${site.repo}
-- DOI: [${dataset.doi}](${doiUrl})
 
 ## Files
 
@@ -158,11 +157,11 @@ Lists in a cell are split with \`; \`. \`service\`, \`category\`, \`formats\` an
 
 ## Updates
 
-Hugging Face gets a new copy with every release of the site, and Zenodo once a month.
+It's updated with every release of the site.
 
 ## Licence and citing
 
-The data's [${dataset.licence.name}](${dataset.licence.url}), so use it for anything, as long as you credit Exit Format (${site.url}), link to the licence and say if you changed anything. The code that builds the site is MIT. To cite it, use the DOI, [${dataset.doi}](${doiUrl}), which always points at the latest version.
+The data's [${dataset.licence.name}](${dataset.licence.url}), so use it for anything, as long as you credit Exit Format (${site.url}), link to the licence and say if you changed anything. The code that builds the site is MIT. To cite it, use [\`CITATION.cff\`](${site.repo}/blob/main/CITATION.cff) (or Cite this repository on GitHub).
 `;
 
 writeFileSync(`${out}/README.md`, card);

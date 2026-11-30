@@ -6,7 +6,7 @@
   import Section from '#lib/components/Section.svelte';
   import StateMark, { type State } from '#lib/components/StateMark.svelte';
   import { pathKinds, terms } from '#lib/data/types.ts';
-  import { absolute, dataset, doiUrl, relatedApps, site } from '#lib/site.ts';
+  import { absolute, dataset, relatedApps, site } from '#lib/site.ts';
   import { formatDate } from '#lib/text.ts';
 
   let { data } = $props();
@@ -33,8 +33,7 @@
     license: dataset.licence.url,
     isAccessibleForFree: true,
     creator: { '@type': 'Organization', name: site.name, url: site.url },
-    identifier: doiUrl,
-    sameAs: [doiUrl, dataset.huggingface],
+    sameAs: dataset.huggingface,
     distribution: [
       {
         '@type': 'DataDownload',
@@ -203,9 +202,7 @@
       </p>
       <p>
         The whole directory's in one file at <a href="/api/directory.json">/api/directory.json</a>,
-        and as CSVs on <a href={dataset.huggingface} rel="external">Hugging Face</a> and
-        <a href={doiUrl} rel="external">Zenodo</a>. To cite it, use its DOI,
-        <a href={doiUrl} rel="external">{dataset.doi}</a>.
+        and as CSVs on <a href={dataset.huggingface} rel="external">Hugging Face</a>.
       </p>
     </div>
   </Section>

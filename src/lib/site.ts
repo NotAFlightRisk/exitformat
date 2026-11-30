@@ -8,7 +8,6 @@ export const site = {
 };
 
 export const dataset = {
-  doi: '10.5281/zenodo.24696079',
   huggingface: 'https://huggingface.co/datasets/NotAFlightRisk/exitformat-data-exports',
   licence: {
     name: 'CC BY 4.0',
@@ -16,8 +15,6 @@ export const dataset = {
     file: `${site.repo}/blob/main/data/LICENSE`
   }
 };
-
-export const doiUrl = `https://doi.org/${dataset.doi}`;
 
 // every page lives at its path with no trailing slash, and the home page at /
 export const absolute = (path: string) => new URL(path, site.url).href;
