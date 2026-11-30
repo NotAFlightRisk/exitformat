@@ -1,0 +1,103 @@
+name: Proton Drive
+website: https://proton.me/drive
+description: Proton's end-to-end encrypted cloud storage, with apps for Windows, Mac, Android and iOS and a command-line tool that runs on Linux too.
+deployment: cloud
+platforms: [web, windows, macos, linux, android, ios]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/04/43/73/0443738e-17ea-3dff-a5e5-06e77ddc7528/AppIcon-Release-External-0-0-1x_U007epad-0-1-0-85-220.png/128x128bb.png
+
+export:
+  - id: download
+    name: Download files and folders
+    method: file
+    formats: [files]
+    steps:
+      - On drive.proton.me, select the files or folders you want, then select Download.
+      - Select more than one thing and it comes down as a ZIP, so unzip it once it's saved.
+      - For a Proton Doc, open it and select the Docs icon --> Download, then pick a format. For a Sheet, it's File --> Download.
+      - On iPhone, open a file and tap the share icon, then Save to Files. On Android, it's the three dots next to it --> Download.
+    data:
+      included: [files, folders, cloud-docs, shared-with-you]
+      excluded: [sharing, history]
+      unknown: [comments, created, modified]
+    limitations:
+      - Proton Docs and Sheets are only placeholders in the desktop app's folder. Copying one out leaves an empty file and sends the real one to Trash, so download them instead.
+      - Older versions of a file only come out one at a time, from its version history.
+    docs: https://proton.me/support/drive-web-guide
+    sources:
+      - https://proton.me/support/drive-import-export-docs
+      - https://proton.me/support/sheets-import-export
+      - https://proton.me/support/proton-drive-mobile-upload-download
+      - https://proton.me/support/version-history
+
+  - id: cli
+    name: Download folders with the Proton Drive CLI
+    method: api
+    formats: [files]
+    steps:
+      - Download the Proton Drive CLI for Windows, Mac or Linux and sign in with ./proton-drive auth login.
+      - List what's in your drive with ./proton-drive filesystem list /my-files.
+      - Download each folder with ./proton-drive filesystem download /my-files/Documents ./ (swapping in its name).
+    data:
+      included: [files, folders]
+      excluded: [sharing, history]
+      unknown: [cloud-docs, shared-with-you, comments, created, modified]
+    docs: https://proton.me/support/drive-cli
+
+import:
+  - id: upload
+    name: Upload files and folders
+    method: file
+    formats: [files]
+    steps:
+      - On drive.proton.me, drag your files and folders into the window, or select Upload and pick them.
+      - With the Windows or Mac app, drag them into the Proton Drive folder instead.
+    data:
+      included: [files, folders, cloud-docs, shared-with-you]
+      unknown: [created, modified]
+    limitations:
+      - A file with the same name as one already there asks whether to replace it (keeping the old one as a version), keep both or skip it.
+      - Proton says the desktop app copes better with big uploads, since it retries anything that fails.
+    docs: https://proton.me/support/drive-web-guide
+    sources:
+      - https://proton.me/support/import-files-google-drive
+      - https://proton.me/support/version-history
+
+  - id: google-drive
+    name: Import from Google Drive with Easy Switch
+    method: connect
+    from: [google-drive]
+    steps:
+      - On drive.proton.me, go to Settings --> See all settings --> Import via Easy Switch and select Google.
+      - Select Continue, sign in to Google and let Proton in. It copies everything it supports in the background.
+      - When the email says it's done, your files are in a new folder in My files named after the import's date and time, with your folders inside.
+    data:
+      included: [files, folders, cloud-docs]
+      excluded: [shared-with-you, sharing]
+      unknown: [history, comments, created, modified, properties]
+    limitations:
+      - Google Docs, Sheets and Slides arrive as .docx, .xlsx and .pptx files, not Proton Docs or Sheets, and any over 10 MB are skipped.
+      - It's all or nothing, since you can't pick which files or folders to bring.
+      - One import can be up to 100,000 files, 100 GB and 100 folders deep, with no file over 50 GB.
+      - It only brings files you own in a personal Google Drive, so no Workspace accounts, Google Photos or shortcuts.
+      - Nothing shows up until the whole import's finished, and you can only start it on the web, not from the phone app.
+      - If your Proton storage fills up it pauses, and fails if you haven't made room or upgraded within 7 days.
+      - Changes you make in Google Drive while it runs might not make it, and running it again copies everything a second time.
+      - Cancelling it deletes everything it's copied so far. Anything it skips is listed in a CSV it emails you.
+    docs: https://proton.me/support/import-files-google-drive
+    sources:
+      - https://proton.me/support/drive-easy-switch-troubleshooting
+
+delete:
+  steps:
+    - On drive.proton.me, select what you want gone and select Move to Trash. It's not deleted for good while it's still in Trash.
+    - To go altogether, sign in at account.proton.me, open Settings --> All settings --> Account and password and select Delete your account.
+    - Give a reason and select Continue, tick Yes, I want to permanently delete this account and all its data, then select Delete account.
+    - Enter your password, plus a 2FA code if you use one, to confirm.
+  docs: https://proton.me/support/delete-account
+  notes:
+    - Files in Trash still count towards your storage until you delete them from there.
+    - Deleting your account deletes Proton Mail, Pass, VPN and everything else on it too, and it can't be recovered.
+
+verification:
+  status: documented
+  checked_at: 2026-11-30
