@@ -1,0 +1,75 @@
+name: Nextcloud
+website: https://nextcloud.com/files/
+description: Open source cloud storage you run on your own server, or get from a hosting provider, with apps for every desktop and phone.
+deployment: self-hosted
+platforms: [web, windows, macos, linux, android, ios]
+source: https://github.com/nextcloud/server
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e8/d3/8e/e8d38e12-815d-43f1-d606-c416947b01e7/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-85-220.png/128x128bb.png
+aliases: [nextcloud files, nextcloud hub]
+
+export:
+  - id: download
+    name: Download files and folders
+    method: file
+    formats: [files]
+    steps:
+      - In Files on your Nextcloud, tick the box next to each file or folder you want, then select Download.
+      - Select more than one thing and it comes down as a ZIP, so unzip it once it's saved.
+    data:
+      included: [files, folders, shared-with-you]
+      excluded: [sharing, history]
+      unknown: [created, modified]
+    limitations:
+      - If there's no Download button, your admin has switched downloads off.
+    docs: https://docs.nextcloud.com/server/latest/user_manual/en/files/access_webgui.html
+
+import:
+  - id: upload
+    name: Upload files and folders
+    method: file
+    formats: [files]
+    steps:
+      - In Files on your Nextcloud, select the + button, then Upload file or Upload folder.
+      - Or drag files from your computer straight onto the file list.
+    data:
+      included: [files, folders, cloud-docs, shared-with-you]
+      unknown: [created, modified]
+    docs: https://docs.nextcloud.com/server/latest/user_manual/en/files/access_webgui.html
+
+  - id: google-drive
+    name: Import from Google Drive
+    method: connect
+    from: [google-drive]
+    requirements: [Google integration app, set up by your admin]
+    steps:
+      - Open Personal settings --> Data migration and select Sign in with Google.
+      - Under Drive, pick the Google documents import format and an Import directory. To bring files shared with you, untick Ignore shared files.
+      - Select Import Google Drive files. It runs in the background and tells you when it's done.
+    data:
+      included: [files, folders, cloud-docs, shared-with-you, modified]
+      excluded: [sharing, history, created, properties]
+      unknown: [comments]
+    limitations:
+      - Google Docs, Sheets and Slides become Office or OpenDocument files, whichever you pick (or a PDF if that export fails), and Drawings become PDFs.
+      - Files shared with you only come if you untick Ignore shared files, and go in their own Shared files import directory.
+      - It won't start if your Google Drive is bigger than the space you've got left on Nextcloud.
+      - Files it can't download are skipped and listed in a failed-downloads.md, and files with the same name get part of their Google ID added.
+      - It's a one-off copy, so changes in Google Drive afterwards don't follow. Running it again re-downloads any file that's newer in Google Drive than your copy.
+      - Nextcloud only maintains the app with limited effort, fixing critical bugs and leaving new features to the community.
+    docs: https://github.com/nextcloud/integration_google/blob/v4.4.0/README.md
+    sources:
+      - https://apps.nextcloud.com/apps/integration_google
+      - https://github.com/nextcloud/integration_google/blob/v4.4.0/lib/Service/GoogleDriveAPIService.php
+      - https://github.com/nextcloud/integration_google/blob/v4.4.0/src/components/PersonalSettings.vue
+
+delete:
+  steps:
+    - Delete files from Files, then select Delete permanently in Deleted files to remove them for good.
+    - Deleting your account depends on how your Nextcloud's set up, so ask whoever runs it if you can't find a way.
+  docs: https://docs.nextcloud.com/server/latest/user_manual/en/files/deleted_file_management.html
+  notes:
+    - Deleted files stay in Deleted files until you remove them, your admin's retention rules clear them, or the bin goes over its size limit and the oldest go first.
+
+verification:
+  status: documented
+  checked_at: 2026-11-30
