@@ -9,6 +9,7 @@
     type ServiceLink as Service,
     type Term
   } from '#lib/data/types.ts';
+  import { tooltip } from '#lib/tooltip.svelte.ts';
 
   // via is the format a cell links to when there's no guide for the move
   type Cell = { href: string; kind: Term<PathKind>; via?: string } | null;
@@ -22,6 +23,10 @@
   let lit = $state<{ row: number; col: number } | null>(null);
   const on = (row: number, col: number) => () => (lit = { row, col });
   const off = () => (lit = null);
+
+  const route = (from: Service, to: Service) => `${from.name} to ${to.name}`;
+  const hint = ({ kind, via }: NonNullable<Cell>) =>
+    via ? `${kind.label}, through ${via}. Click to see how` : `${kind.label}. Click for the guide`;
 </script>
 
 <div class="scroller">
@@ -33,7 +38,7 @@
       <tr>
         <td class="corner">From, to</td>
         {#each services as service, col (service)}
-          <th scope="col" class:lit={lit?.col === col}>
+          <th scope="col" class:lit={lit?.col === col} {@attach tooltip({ title: service.name })}>
             <Tile name={service.name} icon={service.icon} size="sm" />
             <span class="visually-hidden">To {service.name}</span>
           </th>
@@ -56,7 +61,13 @@
               onpointerenter={on(rowIndex, col)}
             >
               {#if cell}
-                <a class="spot" href={cell.href} onfocus={on(rowIndex, col)} onblur={off}>
+                <a
+                  class="spot"
+                  href={cell.href}
+                  onfocus={on(rowIndex, col)}
+                  onblur={off}
+                  {@attach tooltip({ title: route(from, to), text: hint(cell) })}
+                >
                   <span class="visually-hidden">
                     {#if cell.via}
                       {from.name} to {to.name} through {cell.via}:
@@ -69,7 +80,7 @@
               {:else if rowIndex === col}
                 <span class="spot"><PathBadge kind={self} bare /></span>
               {:else}
-                <span class="spot">
+                <span class="spot" {@attach tooltip({ title: route(from, to), text: none.label })}>
                   <span class="visually-hidden">From {from.name} to {to.name}:</span>
                   <PathBadge kind={none} bare />
                 </span>

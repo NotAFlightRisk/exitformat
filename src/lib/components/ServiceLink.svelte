@@ -1,6 +1,7 @@
 <script lang="ts">
   import Tile from '#lib/components/Tile.svelte';
   import type { ServiceLink } from '#lib/data/types.ts';
+  import { tooltip } from '#lib/tooltip.svelte.ts';
 
   // unnamed, it shows just the icon, and keeps the name for screen readers and as a tooltip
   let {
@@ -11,7 +12,12 @@
   }: { service: ServiceLink; size?: 'sm' | 'md'; category?: boolean; named?: boolean } = $props();
 </script>
 
-<a class="service" class:bare={!named} href={service.href} title={named ? undefined : service.name}>
+<a
+  class="service"
+  class:bare={!named}
+  href={service.href}
+  {@attach !named && tooltip({ title: service.name })}
+>
   <Tile name={service.name} icon={service.icon} {size} />
   <span class="name" class:visually-hidden={!named}>{service.name}</span>
   {#if category}

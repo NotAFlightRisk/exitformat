@@ -1,5 +1,4 @@
-import { categories } from '#lib/server/directory.ts';
-import { categoryCard, crumbs } from '#lib/server/views.ts';
+import { categoryCards, crumbs } from '#lib/server/views.ts';
 
 export const load = () => ({
   meta: {
@@ -9,5 +8,5 @@ export const load = () => ({
     noindex: true
   },
   crumbs: crumbs({ name: 'Search', href: '/search' }),
-  categories: categories().map(categoryCard)
+  categories: categoryCards()
 });

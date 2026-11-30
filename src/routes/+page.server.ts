@@ -1,30 +1,45 @@
-import { better } from '#lib/data/compat.ts';
-import { categories, changelog, formats, migrations, services } from '#lib/server/directory.ts';
-import { categoryCard, changeView, migrationCard, serviceCard } from '#lib/server/views.ts';
+import {
+  categories,
+  changelog,
+  formats,
+  migration,
+  migrations,
+  services
+} from '#lib/server/directory.ts';
+import { categoryCards, changeView, migrationCard, serviceCard } from '#lib/server/views.ts';
 import { site } from '#lib/site.ts';
 
 const few = 6;
 
-export const load = () => {
-  const ranked = migrations().toSorted((a, b) => better(a.paths[0], b.paths[0]));
-  return {
-    meta: { title: `${site.name} - ${site.tagline.slice(0, -1)}`, description: site.description },
-    counts: {
-      categories: categories().length,
-      services: services().length,
-      formats: formats().length,
-      migrations: migrations().length
-    },
-    categories: categories().map(categoryCard),
-    featured: ranked.slice(0, few).map(migrationCard),
-    // phones get the best move from each category instead
-    perCategory: [...Map.groupBy(ranked, ({ source }) => source.category).values()]
-      .slice(0, few)
-      .map(([best]) => migrationCard(best)),
-    recent: services()
-      .toSorted((a, b) => b.verification.checked_at.localeCompare(a.verification.checked_at))
-      .slice(0, few)
-      .map(serviceCard),
-    changes: changelog().slice(0, few).map(changeView)
-  };
-};
+// big names people tend to leave, each paired with an open or cheaper app that reads it well
+const popular = [
+  ['1password', 'bitwarden'],
+  ['lastpass', 'proton-pass'],
+  ['google-authenticator', 'ente-auth'],
+  ['evernote', 'obsidian'],
+  ['google-photos', 'ente-photos'],
+  ['google-drive', 'proton-drive']
+];
+
+function picked([source, destination]: string[]) {
+  const found = migration(source, destination);
+  if (!found) throw new Error(`No move guide from ${source} to ${destination} for the home page`);
+  return migrationCard(found);
+}
+
+export const load = () => ({
+  meta: { title: `${site.name} - ${site.tagline.slice(0, -1)}`, description: site.description },
+  counts: {
+    categories: categories().length,
+    services: services().length,
+    formats: formats().length,
+    migrations: migrations().length
+  },
+  categories: categoryCards(),
+  popular: popular.map(picked),
+  recent: services()
+    .toSorted((a, b) => b.verification.checked_at.localeCompare(a.verification.checked_at))
+    .slice(0, few)
+    .map(serviceCard),
+  changes: changelog().slice(0, few).map(changeView)
+});

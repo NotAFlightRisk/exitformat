@@ -1,5 +1,4 @@
-import { categories } from '#lib/server/directory.ts';
-import { categoryCard } from '#lib/server/views.ts';
+import { categoryCards } from '#lib/server/views.ts';
 import { site } from '#lib/site.ts';
 
 // prerendered as 404.html, which Cloudflare and nginx hand out for any page that isn't there,
@@ -7,5 +6,5 @@ import { site } from '#lib/site.ts';
 export const load = () => ({
   status: 404,
   meta: { title: 'Page not found', description: site.description },
-  categories: categories().map(categoryCard)
+  categories: categoryCards()
 });
