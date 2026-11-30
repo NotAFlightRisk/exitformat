@@ -33,7 +33,7 @@ export:
     formats: [files]
     steps:
       - Go to Google Takeout, untick every product except Drive, then select Next step.
-      - Pick a delivery method, a file type (.zip or .tgz) and an archive size, then select Create export.
+      - Pick Send download link via email, a file type (.zip or .tgz) and an archive size, then select Create export.
       - When the email arrives, select Download archive, then unzip every part into one place.
     data:
       included: [files, folders, cloud-docs, history, comments, properties]
@@ -41,9 +41,10 @@ export:
     limitations:
       - Only versions you've marked Keep forever, plus named and published versions of Google Docs, Sheets, Slides and Drawings, come with it, not the whole history.
       - Stars, descriptions and folder colours come as extra metadata, not as part of the files themselves.
-      - Anything bigger than the archive size you pick (up to 50 GB) is split into several archives.
+      - If your Drive's bigger than the archive size you pick (up to 50 GB), it comes as several archives.
+      - What's in your bin comes with it too.
       - The download link expires after about 7 days, and each archive can only be downloaded 5 times.
-      - Add to Dropbox, Add to OneDrive and Add to Box send the archive there still zipped up, not as your files.
+      - Add to Dropbox, Add to OneDrive and Add to Box put the archive itself there, still packed up, rather than your files.
       - Changes you make after asking for it might not make it in.
       - Pick .zip if any file names have accents or emoji in them, since a .tgz can't hold them.
       - Files over Google's size limits can make the whole export fail, and images in Docs, Sheets and Slides might come out at lower quality.
