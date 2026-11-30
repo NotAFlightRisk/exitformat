@@ -1,0 +1,14 @@
+name: Cloud storage
+short: Storage
+description: Cloud drives and the apps that sync them - where your files and folders live so you can get at them from anywhere.
+data:
+  files: Files
+  folders: Folder structure
+  cloud-docs: Google Docs, Paper docs and the like
+  shared-with-you: Files others shared with you
+  sharing: Sharing and share links
+  history: Version history
+  comments: Comments
+  created: Created dates
+  modified: Modified dates
+  properties: Stars, tags and descriptions

@@ -33,7 +33,7 @@
       formats: sharedFormats(index, from, to).map((format) => ({
         ...format,
         href: href.format(format.id),
-        mark: format.standard ? markFor(format.extensions) : null,
+        mark: format.standard ? markFor(format) : null,
         icon: null
       }))
     };

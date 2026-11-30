@@ -169,10 +169,10 @@ const openSquare = (size: number) =>
   div({ width: size, height: size, flexShrink: 0, background: colour.accent });
 
 // FormatMark.svelte as a picture: the app's icon, or an open format's green mark
-function markOf({ standard, owner, extensions }: Format) {
+function markOf({ id, standard, owner, extensions }: Format) {
   const app = owner && iconOf(owner);
   if (app) return app;
-  const name = standard && markFor(extensions);
+  const name = standard && markFor({ id, extensions });
   if (!name) return null;
   const mark = formatMark(name);
   const paint = mark.filled
@@ -422,7 +422,7 @@ function formatImage(found: Format) {
       element(
         found.extensions[0] ?? symbol(found.name),
         // the mark's green already, so the square's only for an open format without one
-        found.standard && !markFor(found.extensions) && openSquare(22),
+        found.standard && !markFor(found) && openSquare(22),
         markOf(found),
         ...(found.extensions.length > 1 ? [found.extensions.join(' ')] : [])
       ),

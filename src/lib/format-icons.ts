@@ -56,7 +56,9 @@ const marks = {
   lock: {
     size: 16,
     d: 'M3.25 7.25H12.75V14.25H3.25ZM5.25 7.25V5a2.75 2.75 0 0 1 5.5 0V7.25M8 10V11.5'
-  }
+  },
+  // a folder with its tab sticking up, for files that come back just as they went in
+  folder: { size: 16, d: 'M1.75 3.25H6L7.5 4.75H14.25V12.75H1.75Z' }
 } satisfies Record<string, FormatMark>;
 
 export type MarkName = keyof typeof marks;
@@ -85,9 +87,14 @@ const kinds: Record<string, MarkName> = {
   '.kdbx': 'lock'
 };
 
-/** The mark for the first of a format's extensions that has one */
-export const markFor = (extensions: string[]): MarkName | null =>
-  extensions.map((extension) => kinds[extension]).find(Boolean) ?? null;
+type Marked = { id: string; extensions: string[] };
+
+// open formats with no extension to go by
+const named: Record<string, MarkName> = { files: 'folder' };
+
+/** The mark for a format by its id, or else the first of its extensions that has one */
+export const markFor = ({ id, extensions }: Marked): MarkName | null =>
+  named[id] ?? extensions.map((extension) => kinds[extension]).find(Boolean) ?? null;
 
 export const formatMark = (name: MarkName): FormatMark => marks[name];
 
