@@ -11,6 +11,7 @@ data:
   dates: Dates taken
   locations: Locations
   descriptions: Captions and descriptions
+  tags: Tags and keywords
   people: Named people
   favourites: Favourites
   hidden: Hidden and locked photos
