@@ -10,7 +10,7 @@ export:
   - id: takeout
     name: Download everything with Google Takeout
     method: account
-    formats: [google-photos-takeout]
+    formats: [google-photos-takeout, photos-and-videos]
     steps:
       - Go to Google Takeout and untick every product except Google Photos. To leave some albums out, select the button under it and untick them.
       - Select Next step, pick Send download link via email, .zip and the biggest archive size, then select Create export.

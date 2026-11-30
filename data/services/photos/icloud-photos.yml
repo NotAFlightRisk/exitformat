@@ -23,7 +23,7 @@ export:
       - You can only select 1,000 at a time.
       - Unmodified Originals come as you took or imported them, without your edits. Apple doesn't say whether Highest Resolution or Most Compatible (JPEG or MP4) keep them.
       - On an iPhone or iPad they come as a .zip file in the Downloads folder in iCloud Drive.
-      - If you've turned off web access to your iCloud data you'll need to turn it back on from one of your devices, and with Advanced Data Protection you approve access from a device each time.
+      - If you've turned off web access to your iCloud data, turn it back on from one of your devices. Advanced Data Protection turns it off, and then you approve access from a trusted device an hour at a time.
       - Photos copied from a Shared Album may not be full resolution, and their comments and likes don't come with them.
     docs: https://support.apple.com/en-us/111762
     sources:
@@ -37,8 +37,9 @@ export:
     formats: [photos-and-videos]
     requirements: [A Mac]
     steps:
-      - In Photos, select what you want, then choose File --> Export --> Export [number] Photos.
-      - Pick a Photo Kind (JPEG, HEIC, TIFF or PNG), a File Name and a Subfolder Format, then select Export.
+      - For places to come with them, tick Include location information in Photos --> Settings --> General first.
+      - Select what you want, then choose File --> Export --> Export [number] Photos (or Export [number] Videos for videos).
+      - Pick a Photo Kind (JPEG, HEIC, TIFF or PNG) or a Movie Quality, a File Name and a Subfolder Format, then select Export.
       - Choose where to save them, then select Export.
     data:
       included: [photos, edits, locations]
@@ -46,7 +47,6 @@ export:
       unknown: [albums, shared-albums, dates, descriptions, people, favourites, hidden]
     limitations:
       - Photos come out with your edits as JPEG, HEIC, TIFF or PNG, so RAW files are converted and Live Photos come out as stills.
-      - Locations only come with them while Include location information is ticked in Photos --> Settings --> General.
       - Videos export at the Movie Quality you pick, from 480p to 4K.
       - Photos in a Shared Album need saving to your library first (Control-click them, then Save to Library), and their comments and likes don't come with them.
     docs: https://support.apple.com/guide/photos/export-photos-videos-slideshows-and-memories-pht6e157c5f/mac
@@ -86,15 +86,14 @@ export:
     steps:
       - Open iCloud for Windows, select the arrow next to iCloud Photos, turn on iCloud Photos and Shared Albums, then select Done.
       - In File Explorer, right-click iCloud Photos in the Navigation pane and choose Always keep on this device to download the lot.
-      - Once it's all downloaded, copy (don't move) the photos to another folder before you go.
+      - Photos show as thumbnails until they've downloaded. Once none do, copy (don't move) them to another folder before you go.
     data:
-      included: [photos, shared-albums]
-      excluded: [comments]
-      unknown: [edits, originals, live-photos, raw, albums, dates, locations, descriptions, people, favourites, hidden]
+      included: [photos]
+      unknown: [edits, originals, live-photos, raw, albums, shared-albums, dates, locations, descriptions, people, favourites, hidden, comments]
     limitations:
-      - Photos show as thumbnails until they download, and you can't pin anything in iCloud for Windows version 7.
+      - You can't pin anything in iCloud for Windows version 7.
       - Anything deleted on another device is deleted from your PC too, even if it's pinned, which is why you copy them elsewhere.
-      - Shared Albums can only be stored on the C drive, not an external one.
+      - Shared Albums are kept separately, on the C drive only, and Apple doesn't say pinning downloads them.
       - iCloud for Windows 14.2 or later has tick boxes to download High-Efficiency (HEIC) photos and HDR videos.
     docs: https://support.apple.com/guide/icloud-windows/download-and-view-photos-and-videos-icw2ed20ffd1/icloud
     sources:
@@ -112,12 +111,12 @@ export:
       - In Photos, tap Select, pick your photos and videos, tap the Share button, then tap Export Unmodified Original.
       - Pick somewhere under Locations, like an external drive, then tap Save.
     data:
-      included: [photos, originals, hidden]
-      excluded: [edits, comments]
+      included: [photos, originals]
+      excluded: [edits, hidden, comments]
       unknown: [live-photos, raw, albums, shared-albums, dates, locations, descriptions, people, favourites]
     limitations:
       - Edited photos and videos come out as they were before you edited them.
-      - Nothing in the Hidden album comes out while it's locked, so turn off Use Face ID, Use Touch ID or Use Passcode in Settings --> Apps --> Photos first.
+      - Nothing in the Hidden album comes out while it's locked, so turn off Use Face ID, Use Touch ID or Use Passcode in Settings --> Apps --> Photos first. Even then, they come out as ordinary photos.
       - Photos copied from a Shared Album may not be full resolution, and their comments and likes don't come with them.
     docs: https://support.apple.com/guide/iphone/import-and-export-photos-and-videos-iph480caa1f3/ios
     sources:
@@ -134,8 +133,8 @@ export:
       - Pick the data you want, including your photos and videos, then select Continue.
       - When Apple says it's ready, download it from the same page.
     data:
-      included: [photos]
-      unknown: [edits, originals, live-photos, raw, albums, shared-albums, dates, locations, descriptions, people, favourites, hidden, comments]
+      included: [photos, raw]
+      unknown: [edits, originals, live-photos, albums, shared-albums, dates, locations, descriptions, people, favourites, hidden, comments]
     limitations:
       - Apple checks the request is yours first, and the copy's only there to download for 14 days.
       - Your photos only show up in the list while web access to your iCloud data is on, and never while Advanced Data Protection's on.
@@ -214,9 +213,10 @@ delete:
   notes:
     - Turning off iCloud Photos on all your devices deletes your library from iCloud after 30 days, and Undo Delete brings it back until then.
     - Recently Deleted keeps things for 30 days, unless you're over your iCloud storage, when deletes happen straight away.
-    - Photos deleted from a Shared Album go straight away, and deleting a Shared Album deletes its photos for everyone in it.
-    - In an iCloud Shared Photo Library, only the person who added a photo can delete it for good before the 30 days are up.
+    - Photos deleted from a Shared Album go straight away, and deleting a Shared Album deletes its photos for everyone in it, so save anything you want from one to your own library first.
+    - In an iCloud Shared Photo Library, anyone in it can move a photo to Recently Deleted for everyone, but only the person who added it can delete it for good before the 30 days are up.
     - Deleting your Apple Account deletes everything you keep in iCloud, not just your photos. Apple checks it's you first and gives you a code to cancel while it's processing.
+    - Sign out of the account on every device before you delete it, or you might not be able to turn off Find My or use them afterwards.
 
 verification:
   status: documented
