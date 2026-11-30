@@ -2,7 +2,7 @@ name: Photos
 description: Photo libraries and the apps that back up your phone's camera roll - your photos and videos, plus the albums, dates, places and faces that go with them.
 data:
   photos: Photos and videos
-  originals: Unedited originals
+  originals: Originals of edited photos
   live-photos: Live and Motion Photos
   raw: RAW files
   albums: Albums
@@ -10,7 +10,7 @@ data:
   dates: Dates taken
   locations: Locations
   descriptions: Captions and descriptions
-  people: People and faces
+  people: Named people
   favourites: Favourites
-  hidden: Hidden and archived photos
+  hidden: Hidden and locked photos
   comments: Comments and likes
