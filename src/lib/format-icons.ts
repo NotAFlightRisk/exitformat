@@ -63,6 +63,11 @@ const marks = {
   media: {
     size: 16,
     d: 'M1.75 5.25H10.75V14.25H1.75ZM4.75 5.25V2.25H13.75V11.25H10.75M4.75 8.25 8 10.25 4.75 12.25Z'
+  },
+  // a lone note with its flag out
+  audio: {
+    size: 16,
+    d: 'M3.75 12.25a2 2 0 1 0 4 0a2 2 0 1 0-4 0ZM7.75 12.25V1.75C9 4 12.25 4.5 12.25 7.25'
   }
 } satisfies Record<string, FormatMark>;
 
@@ -95,7 +100,11 @@ const kinds: Record<string, MarkName> = {
 type Marked = { id: string; extensions: string[] };
 
 // open formats with no extension to go by
-const named: Record<string, MarkName> = { files: 'folder', 'photos-and-videos': 'media' };
+const named: Record<string, MarkName> = {
+  files: 'folder',
+  'photos-and-videos': 'media',
+  'music-files': 'audio'
+};
 
 /** The mark for a format by its id, or else the first of its extensions that has one */
 export const markFor = ({ id, extensions }: Marked): MarkName | null =>

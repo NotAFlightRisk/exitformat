@@ -1,0 +1,112 @@
+name: Spotify
+website: https://www.spotify.com/
+description: A music streaming service with podcasts and audiobooks too, free with ads or on Premium. Your playlists and library live in your Spotify account.
+deployment: cloud
+platforms: [web, android, ios, windows, macos, linux]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/76/df/5e/76df5eff-d126-1510-5157-995180675613/AppIcon-0-0-1x_U007epad-0-1-0-0-85-220.png/128x128bb.png
+aliases: [spotify premium, spotify playlists]
+
+export:
+  - id: download-your-data
+    name: Download your data
+    method: account
+    formats: [spotify-data]
+    steps:
+      - Sign in at spotify.com/account and open Account Privacy.
+      - Under Download your data, ask for Account data, plus Extended streaming history if you want every play since you signed up.
+      - Spotify gets it ready and gives you a ZIP file to download.
+    data:
+      included: [playlists, followed-playlists, descriptions, liked-songs, albums, artists, podcasts, history]
+      unknown: [folders, dislikes]
+    limitations:
+      - Playlists come as the names of each song, artist and album, not the music, so whatever reads them has to find each song again in its own catalogue.
+      - Account data only has the past year of listening. Extended streaming history has every play, but it's a separate package.
+      - Songs from your own local files come as just their names.
+    docs: https://support.spotify.com/uk/article/understanding-your-data/
+    sources:
+      - https://support.spotify.com/uk/article/data-rights-and-privacy-settings/
+      - https://www.spotify.com/uk/legal/privacy-policy/
+
+  - id: api
+    name: Read your library through the Web API
+    method: api
+    formats: [json]
+    requirements: [Spotify Premium, A Spotify developer app]
+    steps:
+      - Create an app in Spotify's Developer Dashboard. It starts in development mode, which is all you need for your own account.
+      - Sign in through it with the playlist-read-private, user-library-read and user-follow-read scopes.
+      - Fetch your playlists, saved tracks, albums, shows and followed artists, or hand it to a tool that does that for you.
+    data:
+      included: [playlists, liked-songs, albums, artists, podcasts]
+      excluded: [followed-playlists]
+      unknown: [descriptions, folders, history, dislikes]
+    limitations:
+      - It's the developer route, so you'll need some code or a tool built on it.
+      - The app's owner needs Spotify Premium for a development mode app to work, and up to 5 people can use it once they're on its allowlist.
+      - You can only read the songs in playlists you own or collaborate on. Playlists you follow come back as just their names.
+      - To keep the songs in a playlist you follow, open it, select the three dots and Add to other playlist to copy them into one of your own.
+      - Playlist descriptions only come back for some playlists, and are empty for the rest.
+    docs: https://developer.spotify.com/documentation/web-api
+    sources:
+      - https://developer.spotify.com/documentation/web-api/concepts/quota-modes
+      - https://developer.spotify.com/documentation/web-api/reference/get-playlists-items
+      - https://developer.spotify.com/documentation/web-api/reference/get-a-list-of-current-users-playlists
+      - https://developer.spotify.com/documentation/web-api/reference/get-users-saved-tracks
+      - https://developer.spotify.com/documentation/web-api/reference/get-users-saved-albums
+      - https://developer.spotify.com/documentation/web-api/reference/get-users-saved-shows
+      - https://developer.spotify.com/documentation/web-api/reference/get-followed
+      - https://developer.spotify.com/documentation/web-api/references/changes/february-2026
+
+import:
+  - id: tune-my-music
+    name: Import your music from other apps
+    method: connect
+    steps:
+      - In the Spotify app on your phone, go to Your Library and tap Import your music from other apps.
+      - Pick the service you're leaving, sign in to it and tap Allow.
+      - Choose the tracks or playlists you want, tap Transfer to Spotify, then sign in to Spotify to finish.
+      - On a computer, spotify.com/import-music sends you to Tune My Music's own site instead.
+    data:
+      included: [playlists]
+      unknown: [liked-songs, albums, artists, descriptions, folders]
+    limitations:
+      - Tune My Music runs it, not Spotify, so if it goes wrong it's their support you need.
+      - Spotify names Apple Music, YouTube and Amazon Music among the services it can bring music from, but not the full list.
+      - It's only in the phone and tablet apps.
+    docs: https://support.spotify.com/uk/article/importing-your-playlists-to-spotify/
+    sources:
+      - https://www.spotify.com/uk/import-music/
+      - https://newsroom.spotify.com/2025-11-20/spotify-playlists-guide-transfer/
+
+  - id: local-files
+    name: Play your own music files
+    method: file
+    formats: [music-files]
+    steps:
+      - On a computer, select your profile picture, then Settings, and turn on Show Local Files under Library.
+      - Under Show songs from, turn on the folders your music's in, or select Add a source to pick another one.
+      - On a phone, tap your profile picture, then Settings and privacy --> Apps and devices, and turn on Local audio files.
+      - Your songs show up under Local Files in Your Library, and you can add them to playlists.
+    data:
+      included: [uploads]
+    limitations:
+      - Spotify plays the files from your own device, so each computer or phone needs its own copy.
+      - On an iPhone, put the files in the Spotify folder under On My iPhone in the Files app.
+    docs: https://support.spotify.com/uk/article/local-files/
+
+delete:
+  steps:
+    - Download your data first if you want a copy, since it goes with your account.
+    - To stop paying but keep your playlists, cancel Premium and you drop to the free plan.
+    - To go altogether, use Close your account and delete your data in Spotify's help, at spotify.com/account/close.
+  docs: https://support.spotify.com/uk/article/how-can-i-close-my-spotify-account/
+  notes:
+    - Spotify emails you a link to reopen your account for 7 days. After that it's gone for good and Spotify starts deleting your data.
+    - You'll lose any audiobooks you bought and tickets for events you haven't been to yet.
+    - You can sign up again with the same email address 14 days after closing.
+    - Your listening history is kept for as long as your account is, then deleted or de-identified. Spotify keeps some data longer where the law makes it.
+    - Deleted playlists can be brought back from spotify.com/account/recover-playlists for 90 days.
+
+verification:
+  status: documented
+  checked_at: 2026-12-02

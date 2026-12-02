@@ -1,0 +1,6 @@
+name: Spotify data download
+extensions: [.zip]
+standard: false
+owner: spotify
+based_on: zip
+description: The ZIP file Spotify's Download your data gives you, full of JSON files. Your playlists come as lists of song, artist and album names with any descriptions you wrote, Your Library has your liked songs, albums, artists and podcasts with their Spotify links, and there's a year of listening history, or every play since you signed up if you ask for the extended history. It also holds your account details, searches, messages and Wrapped. There's no music in it.
