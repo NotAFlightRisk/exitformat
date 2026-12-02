@@ -1,0 +1,88 @@
+name: Apple Music
+website: https://www.apple.com/apple-music/
+description: Apple's music streaming service. With Sync Library on, your library and playlists are kept in the cloud and match on all your devices.
+deployment: cloud
+platforms: [ios, macos, windows, android, web]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ef/cf/1e/efcf1ef2-c20a-0363-c9eb-4f1de6bad7ec/musicValkyrie-0-0-1x_U007epad-0-1-0-85-220.png/128x128bb.png
+aliases: [itunes, itunes match, icloud music library, sync library]
+
+export:
+  - id: export-library
+    name: Export your library on a Mac
+    method: file
+    formats: [apple-music-library-xml]
+    requirements: [A Mac]
+    steps:
+      - In the Music app on a Mac, choose File --> Library --> Export Library to save all your playlists as one XML file.
+      - For one playlist, select it, choose File --> Library --> Export Playlist and pick XML in the Format pop-up menu.
+    data:
+      included: [playlists]
+      excluded: [uploads]
+      unknown: [followed-playlists, descriptions, folders, liked-songs, albums, artists, history, dislikes]
+    limitations:
+      - It's only the information about your songs and playlists, never the music itself.
+      - Export Playlist can also save a text file with every detail from each song's Info window, for a spreadsheet or another app.
+      - To get your playlists into YouTube Music instead, privacy.apple.com can copy the ones you made straight across.
+    docs: https://support.apple.com/en-gb/guide/music/mus27cd5060f/mac
+    sources:
+      - https://support.apple.com/en-gb/120030
+
+import:
+  - id: transfer
+    name: Transfer Music from Other Services
+    method: connect
+    requirements: [Apple Music subscription]
+    steps:
+      - On an iPhone or iPad, open Music, tap your profile, then Transfer Music from Other Services. On Android, it's under More --> Settings.
+      - On music.apple.com, select your photo or monogram, then Transfer Music.
+      - Pick the service, sign in, choose all or selected items, then tap Add to Library.
+      - If it says Some Music Needs Review, tap Review Now and pick the versions to add instead.
+    data:
+      included: [playlists, liked-songs, albums, artists]
+      excluded: [followed-playlists]
+      unknown: [descriptions, folders]
+    limitations:
+      - It's provided by SongShift, and what you can bring over depends on the service you're leaving. Apple doesn't list which ones it takes.
+      - Only playlists you made come across, not ones the other service made. Songs you liked there end up in Favourite Songs.
+      - You've got 30 days to review songs it couldn't match exactly, and you can't start another transfer on that device until you're done.
+      - Sync Library has to be on, and an iPhone or iPad needs iOS 18.4 or later. It's not available in mainland China, Myanmar or Russia.
+      - Explicit songs are greyed out if you've turned explicit content off.
+      - It copies rather than moves, so everything stays in the other service too.
+    docs: https://support.apple.com/en-gb/118249
+    sources:
+      - https://support.apple.com/en-gb/guide/iphone/iph103c19002/ios
+      - https://support.apple.com/en-gb/guide/music-web/u75rwmrz4n6k/web
+      - https://www.songshift.com/faq
+
+  - id: add-files
+    name: Add your own music files
+    method: file
+    formats: [music-files]
+    steps:
+      - In the Music app on a Mac, choose File --> Add To Library, or File --> Import if Music is set to copy files to its Media folder.
+      - Pick a file or a folder and select Open, or drag them into the Music window.
+      - With Sync Library on, songs Apple Music doesn't have are uploaded to your cloud library, so your other devices can play them.
+    data:
+      included: [uploads]
+    limitations:
+      - Add To Library leaves the files where they are, so moving them afterwards can stop them playing.
+      - Uploading needs Sync Library, which needs an Apple Music or iTunes Match subscription.
+      - Apple says Apple Music isn't a backup service, so keep your own copy of your music.
+    docs: https://support.apple.com/en-gb/guide/music/mus3081/mac
+    sources:
+      - https://www.apple.com/legal/privacy/data/en/apple-music/
+      - https://support.apple.com/en-gb/118285
+
+delete:
+  steps:
+    - To stop paying, open Settings on an iPhone, tap your name, then Subscriptions --> Apple Music --> Cancel Subscription.
+    - To go altogether, sign in at privacy.apple.com and select Request to delete your account.
+  docs: https://support.apple.com/en-gb/118428
+  notes:
+    - Apple keeps your listening activity, library, playlists and searches while you're subscribed and for up to two years after your account's cancelled.
+    - When your subscription ends, songs and playlists from the Apple Music catalogue may stay for a grace period, then may stop working.
+    - Deleting your Apple Account deletes everything you keep with Apple, not just your music, apart from anything Apple has to keep by law or for security.
+
+verification:
+  status: documented
+  checked_at: 2026-12-02
