@@ -1,6 +1,7 @@
 {
-  "commit": "8111b6c94082b56027231f07fcbacfa6af1e1895",
+  "commit": "8915fde1c6ed43083b3b51ed4ae576ce80ca814b",
   "entries": [
+    {"date":"2026-12-02","commit":"8915fde","pr":116,"id":"apple-music","category":"music","name":"Apple Music","kind":"added"},
     {"date":"2026-12-02","commit":"8111b6c","pr":115,"id":"deezer","category":"music","name":"Deezer","kind":"added"},
     {"date":"2026-12-02","commit":"bdbde3a","pr":114,"id":"spotify","category":"music","name":"Spotify","kind":"added"},
     {"date":"2026-11-30","commit":"b2afb85","pr":111,"id":"flickr","category":"photos","name":"Flickr","kind":"added"},
