@@ -1,6 +1,7 @@
 {
-  "commit": "b2afb8504d7f25847ffb505a2b9708395d370140",
+  "commit": "bdbde3a9f2dd85bf70377f914c6bd7002096453f",
   "entries": [
+    {"date":"2026-12-02","commit":"bdbde3a","pr":114,"id":"spotify","category":"music","name":"Spotify","kind":"added"},
     {"date":"2026-11-30","commit":"b2afb85","pr":111,"id":"flickr","category":"photos","name":"Flickr","kind":"added"},
     {"date":"2026-11-30","commit":"54acacf","pr":110,"id":"ente-photos","category":"photos","name":"Ente Photos","kind":"added"},
     {"date":"2026-11-30","commit":"0e5b94c","pr":109,"id":"amazon-photos","category":"photos","name":"Amazon Photos","kind":"added"},
