@@ -1,0 +1,5 @@
+name: Apple Music library XML
+extensions: [.xml]
+standard: false
+owner: apple-music
+description: The XML file the Music app on a Mac saves when you export your library or a playlist. It lists your playlists and information about the songs in them, and the Music app can import a playlist back from it. There's no music in it, just the information about the songs.
