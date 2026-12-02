@@ -22,7 +22,6 @@ export:
     limitations:
       - It's only the information about your songs and playlists, never the music itself.
       - Export Playlist can also save a text file with every detail from each song's Info window, for a spreadsheet or another app.
-      - To get your playlists into YouTube Music instead, privacy.apple.com can copy the ones you made straight across.
     docs: https://support.apple.com/en-gb/guide/music/mus27cd5060f/mac
     sources:
       - https://support.apple.com/en-gb/120030
@@ -53,6 +52,28 @@ import:
       - https://support.apple.com/en-gb/guide/iphone/iph103c19002/ios
       - https://support.apple.com/en-gb/guide/music-web/u75rwmrz4n6k/web
       - https://www.songshift.com/faq
+
+  - id: youtube-music
+    name: Copy your playlists from YouTube Music
+    method: connect
+    from: [youtube-music]
+    requirements: [Apple Music subscription]
+    steps:
+      - Go to Google Takeout's transfer page for YouTube Music, or in your Google Account's dashboard, find YouTube and select Transfer data.
+      - Choose Apple Music, sign in to your Apple Account and select Allow.
+      - Select Agree and continue. Apple emails you when it's done, and the playlists show up at the top of Recently Added.
+    data:
+      included: [playlists]
+      excluded: [followed-playlists, liked-songs, albums, artists, uploads, podcasts]
+      unknown: [descriptions]
+    limitations:
+      - Only playlists you made come across, and all of them, since you can't pick. Your Liked music playlist, YouTube Music's own and other people's don't.
+      - Songs Apple Music doesn't have are left out, and so are podcasts and anything you uploaded.
+      - It's a one-off copy that can't be undone. To cancel one, stop it in Takeout and on privacy.apple.com too.
+      - It doesn't work with a work or school Google Account, or one with Advanced Protection.
+    docs: https://support.google.com/accounts/answer/14792019
+    sources:
+      - https://support.apple.com/en-gb/107776
 
   - id: add-files
     name: Add your own music files

@@ -1,0 +1,99 @@
+name: YouTube Music
+website: https://music.youtube.com/
+description: YouTube's music streaming service, free with ads or on Premium. Your playlists, library and uploads live in your Google Account, alongside YouTube.
+deployment: cloud
+platforms: [web, android, ios]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/bb/ae/84/bbae8447-05ac-1058-54d4-306f9073d8ec/logo_youtube_music_2024_q4_color-0-0-1x_U007emarketing-0-0-0-7-0-0-0-85-220.png/128x128bb.png
+aliases: [yt music, youtube music premium]
+
+export:
+  - id: takeout
+    name: Download your data with Google Takeout
+    method: account
+    formats: [youtube-music-takeout]
+    steps:
+      - Go to Google Takeout, untick every product except YouTube and YouTube Music, then select Next step.
+      - Pick Send download link via email and .zip, then select Create export.
+      - When the email arrives, select Download archive, then unzip every part into one place.
+    data:
+      included: [playlists, descriptions, artists, uploads]
+      excluded: [followed-playlists]
+      unknown: [liked-songs, albums, history, podcasts, dislikes]
+    limitations:
+      - Playlists list each song by its YouTube video ID rather than its name, so another app has to match the IDs itself.
+      - Your library comes as one list of songs, with no way to tell which ones you liked or which albums you saved.
+      - Artists you follow are in the list of every YouTube channel you subscribe to, mixed in with the rest.
+      - It brings your YouTube videos, comments and channel too, unless you untick them in YouTube's list of what's included.
+    docs: https://support.google.com/accounts/answer/3024190
+    sources:
+      - https://developers.google.com/data-portability/schema-reference/youtube
+      - https://support.google.com/youtubemusic/answer/6313542
+      - https://support.google.com/youtube/answer/7636475
+
+import:
+  - id: transfer
+    name: Transfer playlists from other apps
+    method: connect
+    steps:
+      - In the YouTube Music app, tap your profile icon, then Settings --> Privacy and data --> Transfer playlists from other apps.
+      - Tap Let's start and sign in to the service you're leaving.
+      - Choose the playlists you want, tap Transfer to YouTube Music, then sign in to your Google Account when it asks.
+    data:
+      included: [playlists]
+      excluded: [podcasts]
+      unknown: [followed-playlists, descriptions, folders, liked-songs, albums, artists]
+    limitations:
+      - It's run by a third party, and Google doesn't say which services it takes.
+      - Songs YouTube Music doesn't have are left out, and podcasts can't be moved in or out at all.
+      - It's a one-off copy, so later changes on the other service don't follow.
+    docs: https://support.google.com/youtubemusic/answer/14729358
+
+  - id: apple-music
+    name: Transfer a copy of your data from Apple
+    method: connect
+    from: [apple-music]
+    requirements: [Apple Music or iTunes Match subscription]
+    steps:
+      - Go to privacy.apple.com, sign in and select Transfer a copy of your data.
+      - Follow the steps and sign in to YouTube Music when it asks.
+      - Apple emails you when it starts and when it's done, and your playlists turn up on the Library tab.
+    data:
+      included: [playlists]
+      excluded: [followed-playlists, folders, liked-songs, albums, artists, uploads]
+      unknown: [descriptions]
+    limitations:
+      - Only playlists you made come across, including collaborative ones you own. Shared playlists you don't own, Apple's own playlists and your folders don't.
+      - Songs YouTube Music doesn't have are left out, and so are podcasts, audiobooks and songs you uploaded yourself.
+      - It's a one-off copy that usually takes a few minutes, or a few hours for a big library. Playlists already copied stay if you cancel.
+      - It's not open to child accounts or Managed Apple Accounts.
+    docs: https://support.apple.com/en-gb/120030
+
+  - id: upload
+    name: Upload music
+    method: file
+    formats: [music-files]
+    steps:
+      - On a computer, go to music.youtube.com, select your profile picture, then Upload music, and pick your files.
+      - Or drag the files onto music.youtube.com.
+      - Find them later under Library --> Songs --> Uploads, or Library --> Albums --> Uploads.
+    data:
+      included: [uploads]
+    limitations:
+      - It takes FLAC, M4A, MP3, OGG and WMA files, up to 100,000 songs.
+      - You can't upload from the phone app, or to a channel on a Brand Account.
+      - Only you can play your uploads, even in a playlist you've shared.
+    docs: https://support.google.com/youtubemusic/answer/9716522
+
+delete:
+  steps:
+    - To clear what you've played, tap your profile picture, then Settings --> Privacy and data (Privacy on iOS) --> Manage watch history.
+    - To go altogether, open Data & privacy in your Google Account, then More options --> Delete your Google Account.
+  docs: https://support.google.com/accounts/answer/32046
+  notes:
+    - YouTube Music shares its watch history settings with YouTube, so pausing it in one pauses it in both.
+    - Deleting your Google Account deletes your email, files, YouTube channel and everything else in it too, and you lose anything you bought on YouTube or Google Play.
+    - Google says deleting takes around two months, and copies can stay in its encrypted backups for up to six months.
+
+verification:
+  status: documented
+  checked_at: 2026-12-04
