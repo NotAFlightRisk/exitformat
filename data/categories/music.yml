@@ -1,0 +1,14 @@
+name: Music
+description: Music streaming services - your playlists, liked songs, saved albums and followed artists, plus your listening history and any music of your own you've added.
+data:
+  playlists: Playlists you made
+  followed-playlists: Playlists you follow or saved
+  descriptions: Playlist descriptions
+  folders: Playlist folders
+  liked-songs: Liked songs
+  albums: Saved albums
+  artists: Followed artists
+  podcasts: Podcasts
+  history: Listening history
+  uploads: Your own music files
+  dislikes: Hidden and disliked songs
