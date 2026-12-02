@@ -1,0 +1,6 @@
+name: Deezer data download
+extensions: [.xlsx]
+standard: false
+owner: deezer
+based_on: xlsx
+description: The spreadsheet Deezer sends when you ask for your personal data. Its listening history sheet has the title and artist of every song you played and when, often with the album and ISRC too. Deezer doesn't publish what else is in it.

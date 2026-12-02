@@ -1,0 +1,84 @@
+name: Deezer
+website: https://www.deezer.com/
+description: A music streaming service with podcasts too, on a free plan or a paid one. Your playlists and favourites live in your Deezer account.
+deployment: cloud
+platforms: [web, android, ios, windows, macos]
+icon: https://cdn-files.dzcdn.net/cache/images/common/favicon/favicon-144x144.07ae81558433f1009494.png
+
+export:
+  - id: personal-data
+    name: Request your data
+    method: account
+    formats: [deezer-data]
+    steps:
+      - Sign in on deezer.com, open Account settings and select Personal Data under your private information.
+      - Check what the pop-up says it'll include, then select request my data and enter the code Deezer emails you.
+      - About 7 days later you'll get a link to download it.
+    data:
+      included: [history]
+      unknown: [playlists, followed-playlists, descriptions, liked-songs, albums, artists, podcasts, uploads, dislikes]
+    limitations:
+      - The download link only works for 30 days.
+      - Deezer only says what's in it in the pop-up you get when you ask. Apps that read it use its listening history sheet, which has the title and artist of every song you played and when.
+    docs: https://support.deezer.com/hc/en-gb/articles/17652312506653
+    sources:
+      - https://support.deezer.com/hc/en-gb/articles/360016118958
+      - https://www.deezer.com/legal/personal-datas
+      - https://github.com/avinaxhroy/Tempo/blob/f47fe4ada7dddd50493f5c8cdc092182c647007c/app/src/main/java/me/avinas/tempo/data/deezer/DeezerXlsxParser.kt
+
+import:
+  - id: tune-my-music
+    name: Import my music
+    method: connect
+    from: [spotify]
+    steps:
+      - In the app, tap your profile icon, then the Settings cog, then Music under Preferences, then Import my music.
+      - On deezer.com it's your profile --> Account settings --> Transfer your library --> SELECT A SERVICE.
+      - Pick the service you're leaving, sign in, choose what to bring and select Transfer to Deezer.
+      - Select Go back to Deezer once it's done.
+    data:
+      included: [playlists, liked-songs, albums, artists]
+      excluded: [podcasts]
+      unknown: [followed-playlists, descriptions, folders]
+    limitations:
+      - Tune My Music runs it, not Deezer, so if it goes wrong it's their help you need.
+      - It's free and unlimited when you start it from Deezer. Go to Tune My Music's own site instead and the free plan stops at 500 tracks.
+      - Songs Deezer doesn't have are marked Missing in a report you can download as a CSV.
+      - Playlists over 5,000 songs get split into parts. Deezer also stops showing anything past 10,000 favourite tracks, 2,000 playlists of your own, 4,000 saved playlists, or 4,000 albums or artists.
+      - Podcasts don't come across, and it doesn't work on kid profiles.
+    docs: https://support.deezer.com/hc/en-gb/articles/360020762638
+    sources:
+      - https://www.tunemymusic.com/transfer/spotify-to-deezer
+      - https://www.tunemymusic.com/help
+      - https://support.deezer.com/hc/en-gb/articles/115004522449
+
+  - id: mp3s
+    name: Upload MP3s
+    method: file
+    formats: [music-files]
+    steps:
+      - On deezer.com or in the desktop app, go to Library --> Playlists --> Other --> My MP3s.
+      - Select Select MP3s to upload and pick the files on your computer.
+      - They show up under My MP3s on your phone too, and you can add them to playlists.
+    data:
+      included: [uploads]
+    limitations:
+      - It only takes MP3s, each under 200 MB, and 2,000 at most.
+      - You can't upload from a phone, and you can't play them on the free plan.
+      - Deezer never lets you download them again, so keep your own copies.
+    docs: https://support.deezer.com/hc/en-gb/articles/115004221605
+
+delete:
+  steps:
+    - Cancel any paid plan first and wait until you're back on Deezer Free, since an account with a subscription can't be deleted.
+    - In the app, tap your profile icon, then the Settings cog --> Account, and Delete my account at the bottom.
+    - Select Send code, enter the 6-digit code from your email, tick the box and select Delete everything.
+  docs: https://support.deezer.com/hc/en-gb/articles/201168742
+  notes:
+    - It can't be undone. Your favourites, playlists, settings and any subscription time left are all deleted.
+    - On deezer.com it's Account settings --> Delete my account, then your password and a link Deezer emails you.
+    - Deezer's privacy notice says most of your data is kept for 3 years from when you last used Deezer and transactions for 10, and some can then be archived for up to 5 more.
+
+verification:
+  status: documented
+  checked_at: 2026-12-02
