@@ -1,0 +1,6 @@
+name: YouTube Music Takeout export
+extensions: [.zip]
+standard: false
+owner: youtube-music
+based_on: zip
+description: The ZIP file Google Takeout gives you for YouTube and YouTube Music. Each playlist you made is a CSV of YouTube video IDs and when each was added, with the playlist's title and description in another. Your library is a CSV of song titles, albums and artists, the channels you subscribe to (artists included) are another, and songs you uploaded come back as the files you uploaded, with a CSV of their details.
