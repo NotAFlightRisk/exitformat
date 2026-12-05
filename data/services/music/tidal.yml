@@ -1,0 +1,87 @@
+name: TIDAL
+website: https://tidal.com/
+description: A music streaming service with hi-res audio and music videos, on paid plans. Your playlists and favourites live in your TIDAL account.
+deployment: cloud
+platforms: [web, android, ios, windows, macos]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/54/4c/54/544c5406-a939-3dc4-62d4-bf97fe0e873f/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/128x128bb.png
+aliases: [tidal hifi, tidal music]
+
+export:
+  - id: api
+    name: Read your collection through the TIDAL API
+    method: api
+    formats: [json]
+    requirements: [A TIDAL developer app]
+    steps:
+      - Sign in to the Dashboard at developer.tidal.com with your TIDAL account and create an app.
+      - In the app's Settings, select Edit, turn on the collection.read and playlists.read scopes and select Save.
+      - Sign in through your app and fetch your playlists and My Collection, or hand it to a tool that does that for you.
+    data:
+      included: [playlists, followed-playlists, descriptions, liked-songs, albums, artists]
+      excluded: [history, dislikes]
+      unknown: [folders, uploads]
+    limitations:
+      - It's the developer route, so you'll need some code or a tool built on it.
+      - Songs come back as TIDAL's own IDs with each one's ISRC, so whatever reads them has to find each song again in its own catalogue.
+      - Apps outside TIDAL can't read your listening history or the tracks and artists you've blocked. TIDAL keeps its folder endpoints for its own apps too, so your playlist folders may not come across.
+      - TIDAL's help doesn't offer a download of your data. Its privacy notice says you can ask support@tidal.com for a copy in a machine-readable format, but not what's in it.
+    docs: https://developer.tidal.com/documentation/api-sdk/api-sdk-quick-start
+    sources:
+      - https://developer.tidal.com/documentation/api-sdk/api-sdk-authorization
+      - https://developer.tidal.com/documentation/api-sdk/api-sdk-manage-apps
+      - https://github.com/tidal-music/tidal-sdk-web/blob/api-0.66.0/packages/api/bin/tidal-api-oas.json
+      - https://web.archive.org/web/20261203154627/https://tidal.com/privacy
+
+import:
+  - id: tune-my-music
+    name: Transfer your music to TIDAL
+    method: connect
+    steps:
+      - Go to tidal.com/transfer-music, select the service your music's on, then sign in to it and let Tune My Music in.
+      - Select Load from Spotify account (or whichever you're leaving), then pick the playlists, favourite songs, albums and artists you want.
+      - Choose TIDAL as the destination, sign in to TIDAL and select Start transfer.
+    data:
+      included: [playlists, liked-songs, albums, artists]
+      unknown: [followed-playlists, descriptions, folders]
+    limitations:
+      - Tune My Music runs it, not TIDAL.
+      - It's free for up to 500 tracks. Anything more needs a Tune My Music Premium subscription.
+      - TIDAL doesn't list the services it can bring music from, but Tune My Music's own pages name Spotify, Apple Music, YouTube Music, Amazon Music, Deezer and Qobuz among them.
+      - Songs TIDAL doesn't have are marked Missing in a report you can download as a CSV.
+      - To disconnect it from your TIDAL account afterwards, go to Connections in your account settings on tunemymusic.com.
+    docs: https://support.tidal.com/hc/en-us/articles/360004689717
+    sources:
+      - https://www.tunemymusic.com/transfer/spotify-to-tidal
+
+  - id: upload
+    name: Upload your own music
+    method: file
+    formats: [music-files]
+    requirements: [Music you hold the rights to, Aged 18 or over]
+    steps:
+      - Select the Upload icon, then the Add icon (+), and choose one or more audio files.
+      - Add them to one of your albums or upload them as a single, change the details if you like and select Done.
+    data:
+      included: [uploads]
+    limitations:
+      - It's only for music you own and control all the necessary rights to. Covers, remixes and uncleared samples can get flagged, and a flagged track can't be published or shared.
+      - Upload is only in the US, UK, EEA, Switzerland and Canada.
+      - Each track can be up to 5 GB, with 200 tracks per account and 50 per album.
+      - New uploads are Unlisted, so only people with the link can play them until you change their access.
+    docs: https://support.tidal.com/hc/en-us/articles/26542012438673
+
+delete:
+  steps:
+    - If you pay through Apple or Google, cancel with them too, since deleting your TIDAL account doesn't stop their charges.
+    - In the app, go to Settings --> Manage Account and tap Delete account. On the web, select Delete account at account.tidal.com/profile.
+    - Follow the steps on screen. TIDAL emails you once your account's gone.
+  docs: https://support.tidal.com/hc/en-us/articles/44745598330385
+  notes:
+    - It's permanent. Your playlists, favourites, listening history, profile, uploads and anything you bought on TIDAL all go, and so does any subscription time you've paid for.
+    - To stop paying but keep your account, cancel your subscription at account.tidal.com instead.
+    - If you can't finish it yourself, TIDAL Support can delete it for you.
+    - TIDAL's privacy notice says it deletes or anonymises your data afterwards, but can keep some where the law requires it or to prevent fraud.
+
+verification:
+  status: documented
+  checked_at: 2026-12-05
