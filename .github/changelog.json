@@ -1,6 +1,8 @@
 {
-  "commit": "24d70ce2cfa977b22a303b6209f6ea422e42898b",
+  "commit": "1feaf4bff74dab169875b5f50af2aeb4e9be6b0c",
   "entries": [
+    {"date":"2026-12-05","commit":"1feaf4b","pr":119,"id":"deezer","category":"music","name":"Deezer","kind":"updated","sections":["import"]},
+    {"date":"2026-12-05","commit":"1feaf4b","pr":119,"id":"tidal","category":"music","name":"TIDAL","kind":"added"},
     {"date":"2026-12-04","commit":"24d70ce","pr":118,"id":"apple-music","category":"music","name":"Apple Music","kind":"updated","sections":["export","import"]},
     {"date":"2026-12-04","commit":"24d70ce","pr":118,"id":"youtube-music","category":"music","name":"YouTube Music","kind":"added"},
     {"date":"2026-12-02","commit":"8915fde","pr":116,"id":"apple-music","category":"music","name":"Apple Music","kind":"added"},
