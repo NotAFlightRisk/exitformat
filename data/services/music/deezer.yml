@@ -30,7 +30,7 @@ import:
   - id: tune-my-music
     name: Import my music
     method: connect
-    from: [spotify]
+    from: [spotify, tidal]
     steps:
       - In the app, tap your profile icon, then the Settings cog, then Music under Preferences, then Import my music.
       - On deezer.com it's your profile --> Account settings --> Transfer your library --> SELECT A SERVICE.
@@ -49,6 +49,7 @@ import:
     docs: https://support.deezer.com/hc/en-gb/articles/360020762638
     sources:
       - https://www.tunemymusic.com/transfer/spotify-to-deezer
+      - https://www.tunemymusic.com/transfer/tidal-to-deezer
       - https://www.tunemymusic.com/help
       - https://support.deezer.com/hc/en-gb/articles/115004522449
 
