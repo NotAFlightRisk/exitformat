@@ -30,7 +30,7 @@ import:
   - id: tune-my-music
     name: Import my music
     method: connect
-    from: [spotify, tidal]
+    from: [spotify, apple-music, youtube-music, tidal]
     steps:
       - In the app, tap your profile icon, then the Settings cog, then Music under Preferences, then Import my music.
       - On deezer.com it's your profile --> Account settings --> Transfer your library --> SELECT A SERVICE.
@@ -50,6 +50,8 @@ import:
     sources:
       - https://www.tunemymusic.com/transfer/spotify-to-deezer
       - https://www.tunemymusic.com/transfer/tidal-to-deezer
+      - https://www.tunemymusic.com/transfer/apple-music-to-deezer
+      - https://www.tunemymusic.com/transfer/youtube-music-to-deezer
       - https://www.tunemymusic.com/help
       - https://support.deezer.com/hc/en-gb/articles/115004522449
 
