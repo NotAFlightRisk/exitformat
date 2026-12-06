@@ -1,0 +1,6 @@
+name: WhatsApp chat export
+extensions: [.txt, .zip]
+standard: false
+owner: whatsapp
+based_on: txt
+description: One chat or group chat exported from WhatsApp - a .txt of its messages, plus any media you included. iPhone and WhatsApp Web zip it all up, while Android sends the media as separate attachments. Telegram reads the .txt, or a .zip with the .txt inside.
