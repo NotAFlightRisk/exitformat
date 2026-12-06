@@ -1,0 +1,6 @@
+name: Telegram JSON export
+extensions: [.json]
+standard: false
+owner: telegram
+based_on: json
+description: Telegram Desktop's export as JSON. Everything you ticked goes in one result.json, with each message's date, sender and text, and the photos, videos, voice messages and files sit in folders next to it.
