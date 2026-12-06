@@ -1,0 +1,47 @@
+name: Claude
+website: https://claude.com/
+description: Anthropic's AI chatbot. You can export your chats from the website or the desktop app, but not from the phone apps.
+deployment: cloud
+platforms: [web, android, ios, windows, macos]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a5/38/01/a5380188-5d6b-e765-4625-ae037eadb389/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-85-220.png/128x128bb.png
+aliases: [anthropic, claude ai, claude by anthropic]
+
+export:
+  - id: export-data
+    name: Export your data
+    method: account
+    formats: [claude-export]
+    steps:
+      - On claude.ai or in Claude Desktop, go to Settings --> Privacy and select Export data.
+      - Once it's ready, Claude emails you a link. Download it straight away, while you're signed in.
+    data:
+      included: [chats, voice]
+      excluded: [uploads, artifacts]
+      unknown: [projects, memory, instructions, shared-links]
+    limitations:
+      - You can't export from the iOS or Android apps, only the website and Claude Desktop.
+      - The link expires 24 hours after it's made and may only work once. You can ask for another, but not once your account's closed.
+      - It doesn't include the files you uploaded. Artifacts are only a list of links, and those stop opening once your account's gone, so save any you want first.
+      - A big export can come as several zips. Unzip each into its own folder, since they can overwrite each other.
+      - On a Team or Enterprise plan, you can only export once an owner turns on Allow members to export their own data. Primary Owners export the whole organisation instead.
+      - Nothing can import it back into Claude, not even into another personal account.
+    docs: https://support.claude.com/en/articles/9450526-export-your-claude-data
+    sources:
+      - https://support.claude.com/en/articles/12123587-import-and-export-your-memory-from-claude
+
+import: []
+
+delete:
+  steps:
+    - On a Pro, Max or Ultra plan, cancel it in your Billing settings first and wait for the current period to end.
+    - On claude.ai, select your initials or name in the lower left corner, then Settings --> Account --> Delete account.
+    - In the app, open the menu and tap the gear, then Profile (or Account) --> Delete account. On Android, tap I understand, then Delete.
+  docs: https://support.claude.com/en/articles/9028421-delete-your-claude-account
+  notes:
+    - It's permanent, and your chats, projects, account details and any usage credits go with it.
+    - Export first on the website or desktop app, and save your artifacts, since the links in an export stop working once the account's gone.
+    - If your settings say to contact support, you'll need their help to delete it.
+
+verification:
+  status: documented
+  checked_at: 2026-12-06

@@ -1,5 +1,6 @@
 name: Claude data export
 extensions: [.zip]
 standard: false
+owner: claude
 based_on: zip
 description: What you download from the link Claude emails you when you export your data. It has your chats and account data, along with any voice recordings you've shared, but not the files you uploaded, and artifacts are only a list of links. A big export can come as several zips.
