@@ -61,7 +61,7 @@ import:
   - id: tune-my-music
     name: Import your music from other apps
     method: connect
-    from: [apple-music]
+    from: [apple-music, amazon-music]
     steps:
       - In the Spotify app on your phone, go to Your Library and tap Import your music from other apps.
       - Pick the service you're leaving, sign in to it and tap Allow.
@@ -79,6 +79,7 @@ import:
       - https://www.spotify.com/uk/import-music/
       - https://newsroom.spotify.com/2025-11-20/spotify-playlists-guide-transfer/
       - https://www.tunemymusic.com/transfer/apple-music-to-spotify
+      - https://www.tunemymusic.com/transfer/amazon-music-to-spotify
 
   - id: local-files
     name: Play your own music files
