@@ -1,0 +1,37 @@
+name: Audible
+website: https://www.audible.com/
+description: Amazon's audiobook store and apps. Bought audiobooks only download as files through AudibleSync on Windows, and only play on supported players.
+deployment: cloud
+platforms: [android, ios, windows, web]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/20/f4/da/20f4da59-d92e-a353-29f5-14138197ab27/AppIcon-0-0-1x_U007emarketing-0-0-0-8-0-0-0-85-220.png/128x128bb.png
+aliases: [audible audiobooks]
+
+export:
+  - id: audiblesync
+    name: Download audiobooks with AudibleSync
+    method: file
+    formats: [audible-enhanced-audio]
+    requirements:
+      - Windows 10 or 11
+      - A compatible MP3 player or accessibility device to play them on
+    steps:
+      - Install the AudibleSync app on a Windows 10 or 11 PC and sign in with your Amazon account.
+      - Select Download next to each title you want.
+      - Connect a compatible MP3 player or accessibility device, select its device icon, then Activate Device.
+      - Select a title, then Copy to Device, or drag it onto the device.
+    data:
+      included: [book-files]
+    limitations:
+      - The files only play on a compatible MP3 player or accessibility device you've activated, not on the computer itself, and there's no MP3 option.
+      - It only downloads titles you bought with an Audible credit or a credit card.
+      - Downloads in the Audible apps are only for listening offline in the app.
+      - Audible took the download button off its US website in 2026, and its help points you to AudibleSync instead.
+    docs: https://www.audible.co.uk/help/article/listen-with-audiblesync
+    sources:
+      - https://www.audible.co.uk/help/article/download-titles
+
+import: []
+
+verification:
+  status: documented
+  checked_at: 2026-12-06
