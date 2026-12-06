@@ -1,6 +1,7 @@
 {
-  "commit": "07a09f8bef10d3b79107a89f2cfb53300d6ca77b",
+  "commit": "d50f9ded356ed16b500e047e4bfca48924ae933d",
   "entries": [
+    {"date":"2026-12-06","commit":"d50f9de","pr":133,"id":"reddit","category":"social-media","name":"Reddit","kind":"added"},
     {"date":"2026-12-06","commit":"07a09f8","pr":132,"id":"goodreads","category":"books","name":"Goodreads","kind":"added"},
     {"date":"2026-12-06","commit":"682457d","pr":131,"id":"x","category":"social-media","name":"X","kind":"added"},
     {"date":"2026-12-06","commit":"27b625d","pr":130,"id":"photobucket","category":"photos","name":"Groupsy by Photobucket","kind":"updated","sections":["import"]},
