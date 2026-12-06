@@ -1,0 +1,68 @@
+name: Gemini
+website: https://gemini.google.com/
+description: Google's AI chatbot. With History on, your chats are kept in your Google account's Gemini history, which Google Takeout can download.
+deployment: cloud
+platforms: [web, android, ios]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/07/ef/4b/07ef4b11-a0a3-c1ef-8fb0-0b3c7700926d/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-0-0-85-220.png/128x128bb.png
+aliases: [google gemini, bard, gemini apps]
+
+export:
+  - id: takeout
+    name: Download your Gemini data with Takeout
+    method: account
+    formats: [gemini-takeout]
+    steps:
+      - Go to takeout.google.com, select Deselect all, then tick Gemini to include your Gems.
+      - Tick My Activity, select All activity data included, then Deselect all, tick Gemini Apps and select OK.
+      - Select Next step, choose how it's delivered, the file type and size, then select Create export.
+    data:
+      included: [chats, uploads, generated, assistants]
+      unknown: [projects, memory, instructions, artifacts, shared-links, voice, tasks]
+    limitations:
+      - It can take anything from a few hours to a few days, and an emailed link lasts 7 days.
+      - Gemini deletes history older than 18 months unless you've changed the auto-delete setting, so anything older is already gone.
+      - With History turned off, Google keeps your chats for about two months, but they don't show in your Gemini history.
+      - On a work or school account, your administrator decides what's kept.
+      - Downloading it doesn't delete anything from Google.
+    docs: https://support.google.com/gemini/answer/16920332?hl=en
+    sources:
+      - https://support.google.com/gemini/answer/13278892?hl=en
+
+import:
+  - id: ai-chats
+    name: Import chats from ChatGPT or Claude
+    method: file
+    formats: [chatgpt-export, claude-export]
+    steps:
+      - Export your data from ChatGPT or Claude first, and keep the zip as it comes.
+      - Select Settings --> Import memory to Gemini on the web. In the app, tap Menu --> your profile picture --> Import memory to Gemini.
+      - Under Import chats, select Add, then pick the .zip.
+    data:
+      included: [chats]
+      unknown: [uploads, generated, projects, memory, instructions, assistants, artifacts]
+    limitations:
+      - It isn't available in the EEA, Switzerland or the UK, or on work, school or supervised Google accounts, and you need to be 18 or over.
+      - Each zip can be up to 5 GB, you can add up to 5 a day, and it can take up to a day.
+      - Claude's export email gives you a file of links, so download the zips from the export_url links under conversations.
+      - Adding the same zip again brings in new chats and overwrites the ones it imported before.
+      - Imported chats go in your Gemini history, so they can be used to train Google's models like your other chats.
+      - For memory rather than chats, Import memory to Gemini gives you a prompt to paste into the other chatbot, then you paste its answer back and select Add memory.
+    docs: https://support.google.com/gemini/answer/16868299?hl=en
+    sources:
+      - https://support.google.com/gemini/answer/13594961?hl=en
+
+delete:
+  steps:
+    - On gemini.google.com, select Gemini History, or go to myactivity.google.com/product/gemini.
+    - Above your history, select Delete --> All time, or pick a shorter range.
+    - To stop it saving anything new, select On --> Turn off or Turn off and delete history.
+  docs: https://support.google.com/gemini/answer/13278892?hl=en
+  notes:
+    - Deleting a chat you shared doesn't delete its public link, so delete those separately.
+    - Deleting a Gemini Live chat deletes its audio, transcript, video and screen shares too.
+    - Even with History off, Google keeps chats with your account for about two months.
+    - Chats a human reviewer has looked at are kept for up to 3 years, even after you delete them.
+
+verification:
+  status: documented
+  checked_at: 2026-12-06

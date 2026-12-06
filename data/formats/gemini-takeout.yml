@@ -1,0 +1,6 @@
+name: Gemini Takeout
+extensions: [.zip, .tgz]
+standard: false
+owner: gemini
+based_on: zip
+description: Google Takeout's archive of your Gemini data, as a zip or a .tgz, split into several if it's big. It has your chats with the files you uploaded and what Gemini made, from My Activity's Gemini Apps, and your Gems if you ticked Gemini.
