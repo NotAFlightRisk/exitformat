@@ -1,0 +1,51 @@
+name: The StoryGraph
+website: https://www.thestorygraph.com/
+description: Tracks the books you read and recommends more by mood and pace, on the web and in apps for Android and iOS.
+deployment: cloud
+platforms: [web, android, ios]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/6b/29/f4/6b29f4c7-c2ba-5620-630b-9e091928b93d/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/128x128bb.png
+aliases: [storygraph, tsg]
+
+export:
+  - id: library
+    name: Export your library
+    method: file
+    formats: [storygraph-csv]
+    steps:
+      - On StoryGraph, open Manage Account from the menu in the top right corner.
+      - Go to the User Export page and export your library as a CSV.
+    data:
+      included: [library, statuses, shelves, ratings, reviews, dates-read, owned]
+      excluded: [challenges]
+      unknown: [progress, friends]
+    limitations:
+      - Only the tags you added come out, not the genres StoryGraph gives each book.
+      - Your reading challenges aren't in it.
+    docs: https://roadmap.thestorygraph.com/requests-ideas/posts/export-csv
+    sources:
+      - https://roadmap.thestorygraph.com/requests-ideas/posts/add-genres-to-tsg-library-export
+      - https://github.com/bookwyrm-social/bookwyrm/blob/v0.10.1/bookwyrm/tests/data/storygraph.csv
+
+import:
+  - id: goodreads
+    name: Import your Goodreads library
+    method: file
+    formats: [goodreads-csv]
+    steps:
+      - Export your library from Goodreads first, from My Books --> Import and export --> Export Library.
+      - On StoryGraph, open Manage Account from the menu in the top right corner, then go to the Import Goodreads page.
+      - Upload the CSV and follow the steps there, which include mapping your custom shelves to tags.
+    data:
+      included: [library, statuses, shelves, ratings, reviews, dates-read, owned]
+      unknown: [private-notes]
+    limitations:
+      - Custom shelves become tags, unless you map one to an exclusive shelf of its own.
+      - Books that arrive without a read date are under Profile --> Read Recently --> View All --> No Date, so you can add them by hand.
+      - A spreadsheet from anywhere else works too, if it uses Goodreads' exact headings. StoryGraph's Bulk Import Template article has a sample.
+    docs: https://thestorygraph.freshdesk.com/support/solutions/articles/79000142013-getting-started-with-storygraph
+    sources:
+      - https://thestorygraph.freshdesk.com/support/solutions/articles/79000146300-bulk-import-template
+
+verification:
+  status: documented
+  checked_at: 2026-12-06
