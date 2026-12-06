@@ -1,0 +1,103 @@
+name: FreeTube
+website: https://freetubeapp.io/
+description: A desktop app for watching YouTube without a Google account, with its own subscriptions, history and playlists.
+deployment: local
+platforms: [windows, macos, linux]
+icon: https://raw.githubusercontent.com/FreeTubeApp/FreeTube/v0.26.0-beta/_icons/icon.svg
+aliases: [free tube]
+
+export:
+  - id: subscriptions
+    name: Export subscriptions
+    method: file
+    formats: [youtube-subscriptions-csv, opml, newpipe-subscriptions]
+    steps:
+      - Open Settings --> Data and select Export Subscriptions.
+      - Pick Export YouTube (.csv), Export YouTube (.opml) or Export NewPipe (.json), then choose where to save it.
+    data:
+      included: [subscriptions]
+    limitations:
+      - These have every channel in your main profile. Your other profiles only come in Export FreeTube (.db), which nothing else reads.
+      - Playlists and settings only import and export as FreeTube's own .db files, so they can only go back into FreeTube.
+    docs: https://docs.freetubeapp.io/usage/importing-subscriptions/
+    sources:
+      - https://github.com/FreeTubeApp/FreeTube/blob/v0.26.0-beta/src/renderer/components/DataSettings/DataSettings.vue
+
+  - id: history
+    name: Export watch history
+    method: file
+    formats: [youtube-history-json]
+    steps:
+      - Open Settings --> Data and select Export History.
+      - Pick Export YouTube (.json), then choose where to save it.
+    data:
+      included: [history]
+    limitations:
+      - The YouTube file has each video's title, link and channel and when you watched it. How far you got only comes in Export FreeTube (.db).
+    sources:
+      - https://github.com/FreeTubeApp/FreeTube/blob/v0.26.0-beta/src/renderer/components/DataSettings/DataSettings.vue
+
+  - id: search-history
+    name: Export search history
+    method: file
+    formats: [youtube-history-json]
+    steps:
+      - Open Settings --> Data and select Export search history.
+      - Pick Export YouTube (.json), then choose where to save it.
+    data:
+      included: [searches]
+    sources:
+      - https://github.com/FreeTubeApp/FreeTube/blob/v0.26.0-beta/src/renderer/components/DataSettings/DataSettings.vue
+
+import:
+  - id: subscriptions
+    name: Import subscriptions
+    method: file
+    formats: [youtube-subscriptions-csv, opml, newpipe-subscriptions]
+    steps:
+      - Get your subscriptions.csv from a YouTube Takeout, or export your subscriptions from NewPipe or Invidious.
+      - Open Settings --> Data, select Import Subscriptions and pick the file.
+    data:
+      included: [subscriptions]
+    limitations:
+      - Everything goes into your main profile, and it skips channels you already follow or that are in the file twice.
+      - From a NewPipe file it only takes YouTube channels, so anything from SoundCloud, PeerTube and the rest is left out.
+      - From an OPML file it only understands YouTube channels, from their YouTube or Invidious feed links.
+    docs: https://docs.freetubeapp.io/usage/importing-subscriptions/
+    sources:
+      - https://github.com/FreeTubeApp/FreeTube/blob/v0.26.0-beta/src/renderer/components/DataSettings/DataSettings.vue
+
+  - id: history
+    name: Import watch history
+    method: file
+    formats: [youtube-history-json]
+    steps:
+      - Download your YouTube history with Takeout as JSON, and find watch-history.json in its history folder.
+      - Open Settings --> Data, select Import History and pick watch-history.json.
+    data:
+      included: [history]
+    limitations:
+      - Apart from FreeTube's own .db, it only reads YouTube's JSON, so a Takeout left on HTML won't import.
+      - It adds to the history you've got. Each video comes in once however many times you watched it, marked as watched all the way through.
+      - It skips ads, and videos that have been taken down since.
+    docs: https://docs.freetubeapp.io/usage/importing-history/
+    sources:
+      - https://github.com/FreeTubeApp/FreeTube/blob/v0.26.0-beta/src/renderer/components/DataSettings/DataSettings.vue
+
+  - id: search-history
+    name: Import search history
+    method: file
+    formats: [youtube-history-json]
+    steps:
+      - Download your YouTube history with Takeout as JSON, and find your search history next to watch-history.json.
+      - Open Settings --> Data, select Import search history and pick it.
+    data:
+      included: [searches]
+    limitations:
+      - Each search comes in once, with the last time you searched for it.
+    sources:
+      - https://github.com/FreeTubeApp/FreeTube/blob/v0.26.0-beta/src/renderer/components/DataSettings/DataSettings.vue
+
+verification:
+  status: documented
+  checked_at: 2026-12-06
