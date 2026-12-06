@@ -1,6 +1,7 @@
 {
-  "commit": "87d0661755c5b3ece2e99e9ac88155016b9bce9a",
+  "commit": "8e0aa8656a0e030daa22ab779d028687a57015ca",
   "entries": [
+    {"date":"2026-12-06","commit":"a2f2834","pr":149,"id":"garmin-connect","category":"fitness","name":"Garmin Connect","kind":"added"},
     {"date":"2026-12-06","commit":"87d0661","pr":147,"id":"youtube","category":"video","name":"YouTube","kind":"added"},
     {"date":"2026-12-06","commit":"06c48fa","pr":148,"id":"firefox","category":"browsers","name":"Firefox","kind":"added"},
     {"date":"2026-12-06","commit":"06c48fa","pr":148,"id":"chrome","category":"browsers","name":"Google Chrome","kind":"updated","sections":["import"]},
