@@ -1,0 +1,84 @@
+name: Zulip
+website: https://zulip.com/
+description: Open-source team chat that keeps every conversation in its own topic. You can use Zulip Cloud or run it on your own server.
+deployment: cloud
+platforms: [web, windows, macos, linux, android, ios]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/07/7d/3e/077d3e8a-bbad-e98a-dd58-a5788afe4b5c/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/128x128bb.png
+aliases: [zulip cloud, zulipchat]
+
+export:
+  - id: export
+    name: Export your organisation
+    method: account
+    formats: [zulip-export]
+    requirements: [Organisation owner or admin]
+    steps:
+      - Select the gear icon in the top right, then Organization settings --> Data exports.
+      - Select Start export, pick the Export type, then select Start export again.
+      - After a few minutes, download it from the list of data exports.
+    data:
+      included: [public-channels, threads, files, members, reactions, custom-emoji, settings]
+      excluded: [private-channels, direct-messages]
+      unknown: [edits]
+    limitations:
+      - Public data only leaves out private channels and direct messages. Public and private data (with consent) adds them for members who've turned on Let administrators export my private data.
+      - Only another Zulip server can import it.
+      - It can take up to an hour for an organisation with lots of messages or files.
+      - On your own server, its administrator can make the same exports.
+      - For a copy you can read, Standard and Plus customers can ask support for a compliance export in CSV or JSON.
+    docs: https://zulip.com/help/export-your-organization
+
+  - id: export-all
+    name: Export all public and private data
+    method: account
+    formats: [zulip-export]
+    requirements: [Zulip Cloud Standard or Plus, Organisation owner]
+    steps:
+      - Email support@zulip.com from the address you sign in with, and ask for the export of all public and private data.
+      - Once it's switched on, follow the steps above and pick it as the Export type.
+    data:
+      included: [public-channels, private-channels, direct-messages, threads, files, members, reactions, custom-emoji, settings]
+      unknown: [edits]
+    limitations:
+      - It's only for paid Zulip Cloud Standard and Plus customers (with rare exceptions for legal process), and it's up to you to have the right employment agreements and policies in place.
+    docs: https://zulip.com/help/export-your-organization
+
+import:
+  - id: slack
+    name: Import from Slack
+    method: file
+    formats: [slack-export]
+    steps:
+      - Export your Slack workspace, then follow Zulip's guide to make a Slack app with a bot user, and copy its Bot User OAuth Token.
+      - At zulip.com/new, under Import chat history?, select Import from Slack, then Complete registration from the email.
+      - Enter the token and select Submit, select Start upload for the .zip, set who can see email addresses, then select Start import.
+    data:
+      included: [public-channels, private-channels, direct-messages, threads, files, members, reactions, custom-emoji]
+      excluded: [pins, edits, canvases]
+    limitations:
+      - It only makes a new organisation. Imported into one that already exists, it overwrites everything there.
+      - Threads become topics named after the date and the start of the first message, like "2023-05-30 Hi, can anyone reply if you're o…".
+      - It uses the token to fetch members' details and your custom emoji from Slack, and downloads files from the export's links, so do it before you delete the Slack workspace.
+      - Slack's join and leave messages don't come across, and nor do pins, canvases or edit history.
+      - On your own server, run manage.py convert_slack_data on the zip with the token, then manage.py import.
+      - Members don't get passwords, so they'll need a password reset or another way to log in.
+      - Delete the Slack app afterwards, so nobody can use its token again.
+    docs: https://zulip.com/help/import-from-slack
+    sources:
+      - https://github.com/zulip/zulip/blob/13.3/zerver/data_import/slack.py
+
+delete:
+  steps:
+    - To close the whole organisation, an owner selects the gear icon, then Organization settings --> Organization profile.
+    - Under Deactivate organization, select Deactivate organization, choose when its data gets deleted, then select Confirm.
+    - To leave on your own, select the gear icon, then Personal settings --> Account & privacy --> Deactivate account, then Confirm.
+  docs: https://zulip.com/help/deactivate-your-organization
+  notes:
+    - A deactivated organisation can be restored until its data is deleted, so email support@zulip.com quickly if it was a mistake.
+    - You have a separate account in each organisation, so deactivating one leaves the others alone.
+    - If you're the only owner, add another owner before you deactivate your account.
+    - Once you're deactivated, you can't sign up to the same organisation with that email again. An admin has to reactivate you.
+
+verification:
+  status: documented
+  checked_at: 2026-12-06
