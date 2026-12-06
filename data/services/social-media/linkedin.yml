@@ -1,0 +1,51 @@
+name: LinkedIn
+website: https://www.linkedin.com/
+description: Microsoft's professional social network, where your profile, connections, posts and messages live on LinkedIn's servers.
+deployment: cloud
+platforms: [web, android, ios]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/27/56/29/27562988-2cdd-a865-0c08-c6971a9a02a1/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/128x128bb.png
+
+export:
+  - id: download-your-data
+    name: Download your data
+    method: account
+    formats: [linkedin-data]
+    steps:
+      - On linkedin.com, select the Me icon, then Settings & Privacy --> Data Privacy.
+      - Under How LinkedIn uses your data, select Download your data.
+      - Pick the kinds of data you want, or the larger data archive, then select Request archive.
+      - When the email arrives, use its link to download it.
+    data:
+      included: [profile, posts, comments, likes, messages, friends, following, groups, saved]
+      excluded: [photos]
+      unknown: [followers, blocks]
+    limitations:
+      - It's only on the website, not the apps.
+      - A few kinds of data come within minutes, but the larger archive can take up to 48 hours, and its link only works for 72 hours.
+      - Photos, videos and documents you shared come as links, not the files, so save any you want while you can still sign in.
+      - From 20 December 2026 your connections come with just their names, profile links and when you connected, without their email addresses, companies or job titles. Until then, email addresses only come when they've allowed it.
+      - Who's viewed your profile and People You May Know aren't in it. LinkedIn's Data Access Request Form is for anything that's missing.
+      - LinkedIn says its CSV files can't hold every character, so names written in Chinese, Japanese or Hebrew may not come out right.
+    docs: https://www.linkedin.com/help/linkedin/answer/a1339364
+    sources:
+      - https://www.linkedin.com/help/linkedin/answer/a566336
+
+import: []
+
+delete:
+  steps:
+    - On linkedin.com, select the Me icon, then Settings & Privacy --> Account preferences.
+    - Under Account management, select Change next to Close account.
+    - In the apps, tap your profile picture --> Settings --> Account preferences --> Close account, then Continue.
+    - Pick a reason, select Next, then enter your password and select Close account (Done in the apps).
+  docs: https://www.linkedin.com/help/linkedin/answer/a1379064
+  notes:
+    - Download your data first, since you can't get at any of it once the account's closed.
+    - Closing it deletes your messages, connections, recommendations and endorsements, and search engines can show your profile for a while after.
+    - You can usually reopen it within 14 days, but your recommendations, endorsements, follows, group memberships and ignored or pending invitations don't come back.
+    - Sort out any Premium subscription or licence and any groups you own first, since you can't close the account until you do.
+    - Signed up with Google, Apple or Microsoft? Unlink LinkedIn on their side as well.
+
+verification:
+  status: documented
+  checked_at: 2026-12-06

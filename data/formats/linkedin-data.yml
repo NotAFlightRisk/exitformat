@@ -1,0 +1,5 @@
+name: LinkedIn data download
+standard: false
+owner: linkedin
+based_on: csv
+description: What LinkedIn's Download your data sends - a file for each kind of information you asked for, like your profile, positions, connections, messages, posts and reactions, with your connections as CSV. You only get a file for things you actually have on LinkedIn. Photos, videos and documents you shared come as links rather than the files.
