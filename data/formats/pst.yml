@@ -1,0 +1,6 @@
+name: Outlook Data File (PST)
+extensions: [.pst]
+standard: false
+owner: outlook
+description: Outlook's own file for a mailbox, with the emails it exports and their attachments in their folders, plus your contacts and calendar when classic Outlook makes it. Microsoft publishes how it's laid out.
+spec: https://learn.microsoft.com/en-us/openspecs/office_file_formats/ms-pst/141923d5-15ab-4ef1-a524-6dce75aae546
