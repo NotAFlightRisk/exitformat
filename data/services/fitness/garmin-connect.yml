@@ -1,0 +1,78 @@
+name: Garmin Connect
+website: https://connect.garmin.com/
+description: Garmin's app and website for its watches and bike computers, where your activities, steps, sleep and health stats sync to your Garmin account.
+deployment: cloud
+platforms: [web, android, ios]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f3/0a/7c/f30a7c88-0601-b61b-49c4-ed49d7e3898e/AppIcon-0-0-1x_U007ephone-0-1-0-0-85-220.png/128x128bb.png
+aliases: [garmin]
+
+export:
+  - id: archive
+    name: Export all your Garmin data
+    method: account
+    formats: [garmin-connect-archive, fit]
+    steps:
+      - Go to garmin.com/account/datamanagement and sign in.
+      - Select Export Your Data, then Request Data Export.
+      - When the email arrives, download the zip from its link.
+    data:
+      included: [activities, gps, sensor-data, daily-activity, health, sleep]
+      unknown: [descriptions, photos, gear, routes, segments, followers, comments, body, food]
+    limitations:
+      - It usually takes about 48 hours, but Garmin says it can take up to 30 days.
+      - Your activity files are in DI_CONNECT --> DI-Connect-Uploaded-Files (or DI-Connect-Fitness-Uploaded-Files), packed into more zips and mixed in with monitoring and settings files that aren't activities.
+      - Daily totals and sleep come as JSON files in Garmin's own layout, which few apps can read.
+    docs: https://support.garmin.com/en-US/?faq=W1TvTPW8JZ6LfJSfK512Q8
+    sources:
+      - https://support.garmin.com/en-US/?faq=q22kMdCbU23NUT2Wmspz16
+      - https://github.com/fiddur/aurboda/blob/496c3a49dfd7d1ac671f30c121d5240b0d7b51ca/docs/data-import.md
+      - https://github.com/EchoCodeGhost/Kyoro-HealthHub/blob/864597eb49ba2ba39c0ae01ad96dc044b7a61642/docs/GARMIN_GDPR.md
+
+  - id: activity
+    name: Export one activity
+    method: file
+    formats: [fit, tcx, gpx]
+    steps:
+      - On connect.garmin.com, select Activities --> All Activities, then the name of the activity.
+      - Select the gear icon in the top right, then Export File, Export to TCX or Export to GPX.
+    data:
+      included: [activities, gps]
+      unknown: [sensor-data, descriptions]
+    limitations:
+      - It's one activity at a time, on the Garmin Connect website.
+      - Export File gives you the original file from your device, usually FIT, which keeps the most. It comes zipped, so unzip it before you upload it anywhere.
+    docs: https://support.garmin.com/en-US/?faq=W1TvTPW8JZ6LfJSfK512Q8
+    sources:
+      - https://support.strava.com/en-us/articles/15402167-exporting-files-from-garmin-connect
+
+import:
+  - id: upload
+    name: Import activity files
+    method: file
+    formats: [fit, gpx, tcx]
+    steps:
+      - On connect.garmin.com, select the cloud icon with the up arrow in the top right, then Import Data.
+      - Select Browse, pick your file and select Open, then select Import.
+    data:
+      included: [activities]
+      unknown: [gps, sensor-data, descriptions]
+    limitations:
+      - FIT files can be up to 50 MB and GPX or TCX files up to 25 MB, each with fewer than 99,999 data points.
+      - You'll need a computer, as it's done on the Garmin Connect website.
+    docs: https://support.garmin.com/en-US/?faq=Ht3ZP52Kju075uKvqTqu99
+
+delete:
+  steps:
+    - Go to garmin.com/account/datamanagement and sign in.
+    - Under Data Management, select Delete Your Data, read what goes, then select Continue.
+    - Enter your password and select Yes, Delete.
+  docs: https://support.garmin.com/en-US/?faq=lBWQm0sVAK06RRRXFECFv6
+  notes:
+    - It deletes your whole Garmin account, for every Garmin app and site like Connect IQ, inReach and Navionics, and it can't be stopped or undone once it's in.
+    - Subscriptions, credits and map purchases on the account go with it, with no refunds.
+    - Delete any child accounts you look after first.
+    - It usually takes about 48 hours, but can take up to 30 days, and Garmin emails you when it's done.
+
+verification:
+  status: documented
+  checked_at: 2026-12-06
