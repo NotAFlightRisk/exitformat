@@ -65,6 +65,7 @@ import:
   - id: firefox
     name: Import from Firefox
     method: connect
+    from: [firefox]
     steps:
       - Close Firefox, then in Chrome on the same computer select More --> Bookmarks and lists --> Import bookmarks and settings.
       - Pick Mozilla Firefox from the list, tick what you want under Select items to import, then select Import.

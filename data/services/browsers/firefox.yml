@@ -1,0 +1,87 @@
+name: Firefox
+website: https://www.firefox.com/
+description: Mozilla's open-source web browser. Sign in to a Mozilla account and it syncs your bookmarks, passwords and more between your devices.
+deployment: hybrid
+platforms: [windows, macos, linux, android, ios]
+source: https://github.com/mozilla-firefox/firefox
+aliases: [Mozilla Firefox]
+
+export:
+  - id: bookmarks
+    name: Export bookmarks to HTML
+    method: file
+    formats: [bookmarks-html]
+    steps:
+      - On a computer, open Firefox's menu and select Bookmarks, then Manage bookmarks at the bottom to open the Library.
+      - Select Import and Backup --> Export Bookmarks to HTML…, then save bookmarks.html.
+    data:
+      included: [bookmarks]
+      excluded: [history, passwords]
+    limitations:
+      - Android and iPhone can't export bookmarks, so sync them to Firefox on a computer and export from there.
+      - Backup… in the same menu saves a .json file that only Firefox can restore.
+      - It's just your bookmarks. Saved passwords export as a .csv from Firefox's password manager instead, which has its own entry.
+    docs: https://support.mozilla.org/kb/export-firefox-bookmarks-to-backup-or-transfer
+    sources:
+      - https://web.archive.org/web/20260619021439/https://support.mozilla.org/en-US/kb/export-firefox-bookmarks-to-backup-or-transfer
+      - https://github.com/mozilla-firefox/firefox/blob/FIREFOX_161_0_1_RELEASE/toolkit/components/places/BookmarkHTMLUtils.sys.mjs
+      - https://github.com/mozilla-firefox/firefox/blob/FIREFOX_161_0_1_RELEASE/browser/locales/en-US/browser/places.ftl
+
+import:
+  - id: chrome
+    name: Import from Chrome
+    method: connect
+    from: [chrome]
+    steps:
+      - On Windows, first open Chrome's menu --> Passwords and Autofill --> Google Password Manager --> Settings and select Download file.
+      - In Firefox on the same computer, open Settings and select Import data under Import browser data.
+      - Pick Chrome and its profile, tick what you want, then select Import, and enter your system password if it asks.
+      - On Windows, choose Select file when it asks for Chrome's passwords, pick the .csv you saved, then select Done.
+    data:
+      included: [bookmarks, history, form-history, passwords, payment-methods, extensions]
+      excluded: [search-engines, addresses, reading-list, tabs, settings]
+    limitations:
+      - Passwords only come straight across on a Mac. On Windows you go through Chrome's password .csv instead, and on Linux they don't come at all, so use Google Password Manager's export.
+      - Payment methods only come across on a Mac, as Mozilla dropped them on Windows after Chrome changed its encryption.
+      - History only goes back 180 days, and stops at the 2,000 pages you visited most recently.
+      - Extensions only come across when Firefox has a matching add-on.
+      - Chrome's bookmarks bar lands on Firefox's Bookmarks Toolbar, and the rest go into Other Bookmarks.
+      - The same wizard reads Edge, Brave, Opera, Vivaldi and Safari too.
+    docs: https://support.mozilla.org/kb/import-data-another-browser
+    sources:
+      - https://web.archive.org/web/20260708162016/https://support.mozilla.org/en-US/kb/import-data-another-browser
+      - https://github.com/mozilla-firefox/firefox/blob/FIREFOX_161_0_1_RELEASE/browser/components/migration/ChromeProfileMigrator.sys.mjs
+      - https://github.com/mozilla-firefox/firefox/blob/FIREFOX_161_0_1_RELEASE/browser/components/migration/ChromeMigrationUtils.sys.mjs
+      - https://github.com/mozilla-firefox/firefox/blob/FIREFOX_161_0_1_RELEASE/browser/app/profile/firefox.js
+      - https://github.com/mozilla-firefox/firefox/blob/FIREFOX_161_0_1_RELEASE/browser/locales/en-US/browser/migrationWizard.ftl
+
+  - id: bookmarks
+    name: Import bookmarks from HTML
+    method: file
+    formats: [bookmarks-html]
+    steps:
+      - On a computer, open Firefox's menu and select Bookmarks, then Manage bookmarks at the bottom to open the Library.
+      - Select Import and Backup --> Import Bookmarks from HTML…, pick the file and select Open.
+    data:
+      included: [bookmarks]
+    limitations:
+      - Everything lands in your Bookmarks Menu, toolbar folder and all, next to the bookmarks you've already got, so you might end up with duplicates.
+      - Restore --> Choose File… in the same menu reads a bookmarks file too, but it replaces all your bookmarks instead of adding to them.
+    docs: https://support.mozilla.org/kb/import-bookmarks-html-file
+    sources:
+      - https://web.archive.org/web/20260722133016/https://support.mozilla.org/en-US/kb/import-bookmarks-html-file
+      - https://web.archive.org/web/20260717045356/https://support.mozilla.org/en-US/kb/restore-bookmarks-from-backup-or-move-them
+
+delete:
+  steps:
+    - Go to accounts.firefox.com and sign in to your Mozilla account.
+    - Scroll to the bottom, select Delete Account, tick the boxes and select Continue.
+    - Enter your password, then select Delete Account.
+  docs: https://support.mozilla.org/kb/how-do-i-delete-my-firefox-account
+  notes:
+    - Add-ons or themes you've made go with it, unless someone else shares ownership of them.
+    - To clear just what's synced, you can delete synced data from a signed-in device instead.
+
+verification:
+  status: documented
+  checked_at: 2026-12-06
