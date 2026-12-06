@@ -1,0 +1,73 @@
+name: Amazon Music
+website: https://music.amazon.com/
+description: Amazon's music streaming service, free with ads, with Prime or on a paid plan, plus any music you've bought from Amazon. It all lives in your Amazon account.
+deployment: cloud
+platforms: [web, android, ios, windows, macos]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/b4/70/8b/b4708b67-e828-d56f-1555-3f57f35c7d29/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/128x128bb.png
+aliases: [amazon mp3, amazon music unlimited, prime music, amazon cloud player]
+
+export:
+  - id: purchased-music
+    name: Download the music you bought
+    method: file
+    formats: [music-files]
+    steps:
+      - On music.amazon.com, select Library, then Purchased. In the PC and Mac app, it's Library --> Songs or Albums --> Purchased.
+      - Select the three dots next to a song or album and choose Download.
+      - A browser saves them to your Downloads folder, and the PC and Mac app to an Amazon Music folder in your Music folder.
+      - On Android, it's Library --> Purchased in the app too. Copy the files off its Amazon Music folder over USB rather than moving them.
+    data:
+      included: [uploads]
+      excluded: [playlists, descriptions, liked-songs, albums, artists, podcasts, history]
+    limitations:
+      - It's only music you bought from Amazon, as MP3s, including the free MP3 copies of AutoRip CDs and vinyl. Anything you stream only downloads for offline listening inside the Amazon Music app.
+      - Amazon's help has no way to save your playlists or likes as a file. Its API is only open to developers Amazon approves, so getting them out means a transfer tool like Tune My Music.
+      - Amazon's Request your data doesn't say what it holds for Amazon Music.
+      - Some record companies' MP3s carry identifiers in the file's details that can tie it to your order, like a number for your copy and when you bought it.
+    docs: https://www.amazon.com/gp/help/customer/display.html?nodeId=G6S668ZHKA8MK6T7
+    sources:
+      - https://www.amazon.com/gp/help/customer/display.html?nodeId=GNU4WQUKXAFLKMKD
+      - https://www.amazon.com/gp/help/customer/display.html?nodeId=GUW62GZFBPEDU7B6
+      - https://www.amazon.com/gp/help/customer/display.html?nodeId=G4PKCR76YF6ALNQU
+      - https://www.amazon.com/gp/help/customer/display.html?nodeId=G201420350
+      - https://www.amazon.com/gp/help/customer/display.html?nodeId=201380010
+      - https://www.amazon.com/gp/help/customer/display.html?nodeId=TP1zlemejtTn6pwYKS
+      - https://developer.amazon.com/docs/music/API_web_overview.html
+
+import:
+  - id: playlist-import
+    name: Import your playlists
+    method: connect
+    from: [spotify, apple-music, tidal, deezer]
+    steps:
+      - On a computer, go to amazon.com/music/i/playlist-import and scan the QR code with your phone to open the importer in the Amazon Music app.
+      - Follow the steps on screen to find your playlists on the service you're leaving and import them.
+      - Your imported playlists show up in your Library in the app.
+    data:
+      included: [playlists]
+      unknown: [followed-playlists, descriptions, folders, liked-songs, albums, artists]
+    limitations:
+      - It's only in the Android and iOS apps.
+      - Amazon names Spotify, Apple Music, YouTube, Tidal, SoundCloud and Deezer among the services it takes, but not the full list.
+      - Amazon says tracks are subject to availability, so songs it doesn't have may not come across.
+    docs: https://www.amazon.com/music/i/playlist-import
+    sources:
+      - https://www.amazon.com/gp/help/customer/display.html?nodeId=GSC84ZE725QPVRBU
+
+delete:
+  steps:
+    - To stop paying for Unlimited or Standard, go to Your Amazon Music Settings and select Cancel in your Subscription Renewal details.
+    - If you signed up through Apple, Google or your mobile provider, cancel with them instead.
+    - To go altogether, go to Close Your Amazon Account, tick the box to permanently close your account and select Close my Account.
+    - Reply to the email or text Amazon sends within five days to confirm.
+  docs: https://www.amazon.com/gp/help/customer/display.html?nodeId=GDK92DNLSGWTV6MP
+  notes:
+    - Once Unlimited or Standard ends, its songs and podcasts in your Library are greyed out and won't play.
+    - Closing your Amazon account closes it on every Amazon site and can't be undone. Your Amazon Music purchases and playlists go with it, so download what you bought first.
+    - You lose access to your order history and invoices too, so download any invoices you need first.
+    - You can't remove music you bought from Library --> Purchased, on any platform.
+    - Amazon keeps some data after you close, like your order history, where the law requires it.
+
+verification:
+  status: documented
+  checked_at: 2026-12-06
