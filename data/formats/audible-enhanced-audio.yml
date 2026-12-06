@@ -1,0 +1,4 @@
+name: Audible Enhanced Audio
+standard: false
+owner: audible
+description: The audiobook files AudibleSync downloads. They won't play on the computer you download them to, only once they're copied to a compatible MP3 player or accessibility device you've activated in AudibleSync.
