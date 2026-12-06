@@ -1,0 +1,53 @@
+name: Instagram
+website: https://www.instagram.com/
+description: Meta's photo and video sharing app, where your posts, stories and messages live on Meta's servers.
+deployment: cloud
+platforms: [web, android, ios]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/db/76/ee/db76ee81-ca18-c6f1-0641-24e41a2e6007/Prod-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-85-220.png/128x128bb.png
+aliases: [insta, ig]
+
+export:
+  - id: export-your-information
+    name: Export your information to your device
+    method: account
+    formats: [instagram-html, instagram-json]
+    steps:
+      - Select More (the three lines), then Settings --> Meta Account --> Your information and permissions.
+      - Select Export your information --> Create export, pick the profile, select Next, then Export to device.
+      - Choose what to include, the date range, HTML or JSON and the media quality, then select Start export.
+      - When the email or notification says it's ready, download it from Available downloads.
+    data:
+      included: [profile, posts, photos, messages]
+      unknown: [stories, comments, likes, followers, following, saved, blocks]
+    limitations:
+      - The download only lasts 4 days once it's ready, then you have to ask again.
+      - It doesn't include anything someone else shared, so photos of you on other people's accounts stay behind, even when you're tagged.
+      - High-quality videos make it a lot bigger, so pick a lower media quality or less information if you're short of space.
+      - Pick JSON if another app's going to read it. HTML is for looking through yourself.
+      - A deactivated profile, or one waiting to be deleted, can't be exported until you reactivate it or cancel the deletion.
+      - Meta's gradually moving people from Accounts Center to Meta Account settings, so you might still see Accounts Center instead.
+      - Export to external service can send a copy of the original photos and videos you shared straight to another service, once or on a schedule.
+    docs: https://help.instagram.com/181231772500920
+    sources:
+      - https://web.archive.org/web/20261128222647/https://help.instagram.com/181231772500920
+      - https://web.archive.org/web/20260814092516/https://help.instagram.com/6947552812036899
+      - https://github.com/pixelfed/pixelfed/blob/v0.15.2/resources/assets/components/AccountImport.vue
+
+import: []
+
+delete:
+  steps:
+    - Select More (the three lines), then Settings --> Accounts Center (or Meta Account).
+    - Select Personal details --> Account ownership and control --> Deactivation or deletion, then pick the profile.
+    - If you see Manage accounts at the bottom instead, select Profiles and personal details --> Manage --> Deactivation or deletion.
+    - Select Delete account, then Continue, and follow the instructions to confirm.
+  docs: https://help.instagram.com/139886812848894
+  notes:
+    - Export your information first, since you can't get at the export tool once the profile's deleted.
+    - It's gone for good after 30 days, along with your photos, videos, comments, likes and followers. How long you get to change your mind varies by region.
+    - It can take up to 90 days to delete everything, and copies can stay in Meta's backups after that.
+    - You have to be able to log in to delete it, since Instagram won't do it for you.
+
+verification:
+  status: documented
+  checked_at: 2026-12-06

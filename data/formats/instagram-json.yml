@@ -1,0 +1,6 @@
+name: Instagram JSON export
+extensions: [.zip]
+standard: false
+owner: instagram
+based_on: zip
+description: The ZIP file Instagram's Export your information gives you when you pick JSON. Your information comes as JSON files instead of web pages. Your posts are in a posts_1.json with each one's caption, date and the photos or videos that go with it, which are in the ZIP as ordinary files. Accented letters and emoji in it are written oddly, so whatever reads it has to put them right.

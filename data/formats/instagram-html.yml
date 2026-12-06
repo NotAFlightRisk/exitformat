@@ -1,0 +1,6 @@
+name: Instagram HTML export
+extensions: [.zip]
+standard: false
+owner: instagram
+based_on: zip
+description: The ZIP file Instagram's Export your information gives you when you pick HTML. It opens as web pages in your browser, with the photos and videos you asked for as ordinary files in its folders. Easy to look through, but meant for people rather than other apps.
