@@ -1,6 +1,7 @@
 {
-  "commit": "12f179800429c940c855b5ff993e6a807516c32c",
+  "commit": "7d6cf619f4957d1b9183472e27316c45940e2756",
   "entries": [
+    {"date":"2026-12-06","commit":"7d6cf61","pr":144,"id":"strava","category":"fitness","name":"Strava","kind":"added"},
     {"date":"2026-12-06","commit":"12f1798","pr":143,"id":"telegram","category":"messaging","name":"Telegram","kind":"added"},
     {"date":"2026-12-06","commit":"892fcfc","pr":142,"id":"whatsapp","category":"messaging","name":"WhatsApp","kind":"added"},
     {"date":"2026-12-06","commit":"f582298","pr":141,"id":"outlook","category":"email","name":"Outlook.com","kind":"added"},
