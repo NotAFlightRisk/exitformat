@@ -1,0 +1,63 @@
+name: Telegram
+website: https://telegram.org/
+description: A messaging app that keeps your chats in its cloud, so they're on every device you sign in on. Telegram Desktop can export some or all of it.
+deployment: cloud
+platforms: [android, ios, windows, macos, linux, web]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/56/ac/ad/56acad2f-4fe5-20f6-3ef3-e6a4f7de6a30/Telegram-0-0-1x_U007epad-0-1-0-85-220.png/128x128bb.png
+aliases: [telegram messenger, telegram desktop]
+
+export:
+  - id: export-telegram-data
+    name: Export Telegram data
+    method: folder
+    formats: [telegram-json, telegram-html]
+    steps:
+      - In Telegram Desktop, go to Settings --> Advanced --> Export Telegram data.
+      - Tick what you want, like Personal chats, Private groups, Photos, Voice messages and Contacts list, and set a size limit for files.
+      - Under Location and format, pick Human-readable HTML, Machine-readable JSON or Both, then select Export.
+    data:
+      included: [chats, groups, channels, media, voice, stickers, dates, contacts, stories, profile]
+    limitations:
+      - It's only in Telegram Desktop, so you need it on a computer.
+      - For security, it can make you wait before you can download, and it tells your other devices. Come back when it says and ask again on the same device.
+      - Big files only come if they're under the Size limit you set. You can close the export window, but don't quit Telegram until it's done.
+      - Secret chats only live on the device they were started on, so they're not in it.
+      - For just one chat, open its ... menu and choose Export chat history.
+    docs: https://telegram.org/blog/export-and-more
+    sources:
+      - https://github.com/telegramdesktop/tdesktop/blob/v7.5.1/Telegram/Resources/langs/lang.strings
+
+import:
+  - id: whatsapp
+    name: Import chats from WhatsApp
+    method: file
+    formats: [whatsapp-chat]
+    steps:
+      - In WhatsApp, export the chat and choose Telegram in the Share menu.
+      - Choose the Telegram chat or group to import it into, then confirm with IMPORT.
+    data:
+      included: [chats, groups, media, dates]
+      unknown: [voice, stickers]
+    limitations:
+      - You can only import into a chat with someone who's a mutual contact, or into a group where you're an admin.
+      - Imported messages land on the day you import them, still showing their original times, and everyone in the chat sees them.
+      - Each one's marked as imported from another app, and Telegram says it can't guarantee they're real.
+      - Keep Telegram open until it's done. It works from Telegram's phone apps, and it also imports chats exported from LINE and KakaoTalk.
+    docs: https://telegram.org/blog/move-history
+    sources:
+      - https://core.telegram.org/api/import
+      - https://github.com/DrKLO/Telegram/blob/7606ec2c479e52973bb7f6bee76ce30dfa925370/TMessagesProj/src/main/res/values/strings.xml
+
+delete:
+  steps:
+    - On a computer, go to telegram.org/deactivate, enter your phone number and select Next.
+    - Enter the code Telegram sends to your app (not by text), select Sign in, and delete your account from there.
+  docs: https://telegram.org/faq#q-how-do-i-delete-my-account
+  notes:
+    - It's permanent. Your messages, contacts and groups go, though people keep their copies of what you sent them, and groups and channels you made carry on without you.
+    - If you don't come online for 18 months (or whatever you've set in Settings), the account deletes itself anyway.
+    - You can delete chats, call history, stories and profile photos without deleting the account.
+
+verification:
+  status: documented
+  checked_at: 2026-12-06

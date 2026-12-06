@@ -1,0 +1,6 @@
+name: Telegram HTML export
+extensions: [.html]
+standard: false
+owner: telegram
+based_on: html
+description: Telegram Desktop's export as web pages to read in your browser, starting from export_results.html. Each chat gets its own messages.html pages, with its photos, videos and files in folders next to them.
