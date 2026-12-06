@@ -1,0 +1,6 @@
+name: Mattermost bulk export
+extensions: [.zip]
+standard: false
+owner: mattermost
+based_on: zip
+description: Mattermost's bulk export, a zip holding a JSONL file (one line per team, channel, user, post and so on, the same format its bulk import reads) and the files people shared (on servers older than 7.3, only if you ask for them). It's made for moving to another Mattermost server.
