@@ -1,0 +1,52 @@
+name: ChatGPT
+website: https://chatgpt.com/
+description: OpenAI's AI chatbot. Your chats live on OpenAI's servers, and a personal account can export them as a zip.
+deployment: cloud
+platforms: [web, android, ios, windows, macos]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a6/8c/a1/a68ca110-de41-87b1-6257-82370719a85f/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-85-220.png/128x128bb.png
+aliases: [openai, chat gpt]
+
+export:
+  - id: export-data
+    name: Export your data
+    method: account
+    formats: [chatgpt-export]
+    steps:
+      - On chatgpt.com, open your profile menu, then Settings --> Data controls, and under Export data select Export --> Confirm export.
+      - In the app, tap Settings --> Data controls --> Export data, then confirm. If it offers Open ChatGPT on web instead, export there.
+      - When the email or text arrives, select Download data export while you're signed in to the same account.
+    data:
+      included: [chats, uploads, shared-links]
+      excluded: [tasks]
+      unknown: [generated, projects, memory, instructions, assistants, artifacts, voice]
+    limitations:
+      - It can take up to 7 days to arrive, and the link stops working 24 hours after you get it.
+      - Business, Enterprise and ChatGPT for Healthcare workspaces can't export, so ask the workspace owner. In an Edu workspace, it depends on your role and the admin's settings.
+      - Shared links come as a list (each one's title, IDs and whether it's anonymous), not what they show. Scheduled tasks and their shared links aren't in it at all.
+      - It can't bring back chats you've already deleted. Moving into a Business, Enterprise or Edu workspace removes your personal one, so download and check the export first.
+      - If you can't sign in, or the zip won't open, ask for it through OpenAI's Privacy Portal instead (Make a Privacy Request --> I have a consumer ChatGPT account --> Download my data).
+      - Uploading conversations.json to a chat in another account only gives that chat a file to refer to. ChatGPT doesn't turn it back into chats.
+    docs: https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data
+    sources:
+      - https://help.openai.com/en/articles/20001279-exporting-data-from-a-chatgpt-edu-workspace
+      - https://help.openai.com/en/articles/7925741-sharing-conversations-and-scheduled-tasks-in-chatgpt
+      - https://help.openai.com/en/articles/9106926-transferring-conversations-from-1-chatgpt-account-to-another-chatgpt-account
+
+import: []
+
+delete:
+  steps:
+    - Cancel an Apple or Google Play subscription first, since deleting the account only cancels one you pay ChatGPT for directly.
+    - On chatgpt.com, open your account menu, then Settings --> Account, and next to Delete account select Delete.
+    - Enter your email or phone number, type DELETE, then select Permanently delete my account.
+    - In the app, it's Settings --> Data controls --> Delete account (Delete OpenAI account on Android), then confirm.
+  docs: https://help.openai.com/en/articles/6378407-deleting-your-chatgpt-account
+  notes:
+    - If you can't sign in, ask through the Privacy Portal (Make a Privacy Request --> I have a consumer ChatGPT account --> Delete my ChatGPT account).
+    - OpenAI deletes your data within 30 days, apart from a little it can keep longer where the law requires or allows it.
+    - It's permanent, and it cuts you off from the OpenAI API too. You can sign up again with the same email after 30 days.
+    - Business, Enterprise, Edu and ChatGPT for Healthcare accounts can't delete themselves, so ask your organisation.
+
+verification:
+  status: documented
+  checked_at: 2026-12-06

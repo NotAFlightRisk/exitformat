@@ -1,0 +1,6 @@
+name: ChatGPT data export
+extensions: [.zip]
+standard: false
+owner: chatgpt
+based_on: zip
+description: The zip ChatGPT sends you when you export your data. Your chats are JSON, in one conversations.json or numbered files for a bigger export, next to files used in your chats, other account data (some of it CSV) and an index.html viewer for searching your chats and previewing files in your browser. Older exports have a chat.html instead.
