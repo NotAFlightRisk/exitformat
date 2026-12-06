@@ -1,0 +1,60 @@
+name: Kindle
+website: https://www.amazon.com/kindle/
+description: Amazon's e-readers, reading apps and ebook store. Since February 2025 you can't download a book you bought as a file, only read it in Kindle apps.
+deployment: cloud
+platforms: [android, ios, windows, macos, web]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/46/1f/48/461f4817-447d-d990-c522-85eae6fc69f7/AppIcon-0-0-1x_U007emarketing-0-7-0-sRGB-0-0-85-220.png/128x128bb.png
+aliases: [amazon kindle, kindle store, kindle app]
+
+export:
+  - id: notes
+    name: Export a book's notes and highlights
+    method: file
+    formats: [pdf]
+    steps:
+      - On a Kindle or in the iOS app, open the book and tap the book-shaped icon at the top to list its notes and highlights.
+      - Tap the Share icon, then Export.
+      - Type your email address and tap the Send icon, and they arrive as a PDF.
+    data:
+      included: [annotations]
+    limitations:
+      - It's one book at a time.
+      - It only works with Sync on, which it is unless you've turned it off. Notes, highlights and bookmarks made while Sync was off can be lost when you turn it back on.
+      - The Android app (Notes icon, Share icon, Export notebook) and Kindle for Mac (Command-Option-E in a book's Notebook) export them too, but Amazon doesn't say in what format.
+      - You can't download the books you bought as files, since Amazon took Download & Transfer via USB away on 26 February 2025.
+    docs: https://help.goodreads.com/s/article/000001752
+    sources:
+      - https://www.amazon.com/gp/help/customer/display.html?nodeId=GGFEXXS8Z7DPJSTN
+      - https://www.amazon.com/gp/help/customer/display.html?nodeId=GFBT6Y7AFLJY947N
+
+import:
+  - id: send-to-kindle
+    name: Send documents to your library
+    method: file
+    formats: [epub, pdf, html, txt]
+    steps:
+      - Go to amazon.com/sendtokindle and drop in your files, with Add to your library turned on.
+      - Or email them as attachments to your Send to Kindle address, or use the Send to Kindle app for Mac or Windows.
+      - They land in your library as personal documents, ready on any Kindle or Kindle app on your account.
+    data:
+      included: [documents]
+      unknown: [book-files]
+    limitations:
+      - On the web, each file has to be 200 MB or smaller.
+      - It also takes RTF files and JPEG, GIF, PNG and BMP images.
+    docs: https://www.amazon.com/gp/help/customer/display.html?nodeId=G5WYD9SAF7PGXRNA
+
+delete:
+  steps:
+    - To delete a book for good, go to Manage Your Content and Devices, tick it on the Content tab and select Delete.
+    - To close your Amazon account, go to Close Your Amazon Account, tick Yes, I want to permanently close my Amazon account and delete my data.
+    - Select Close my Account, then reply to the email or text within five days to confirm.
+  docs: https://www.amazon.com/gp/help/customer/display.html?nodeId=GDK92DNLSGWTV6MP
+  notes:
+    - A deleted title goes from every device and from Amazon's cloud.
+    - Closing it shuts your account on every Amazon site, everything you got through it stops being available, Kindle books included, and it can't be restored.
+    - Amazon's Request your data sends a copy of personal information that isn't in Your Account, but Amazon doesn't say whether any of your Kindle library is in it.
+
+verification:
+  status: documented
+  checked_at: 2026-12-06

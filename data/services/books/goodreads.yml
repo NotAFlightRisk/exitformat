@@ -48,6 +48,7 @@ import:
   - id: amazon
     name: Add your Amazon books
     method: connect
+    from: [kindle]
     requirements:
       - An account in the US, Canada, India or Australia
     steps:
