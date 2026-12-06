@@ -1,0 +1,4 @@
+name: Yahoo Get my data download
+standard: false
+owner: yahoo-mail
+description: The copy of your emails, contacts and more that Yahoo's Get my data page gives you. Yahoo doesn't say how it's laid out or what format the emails come in.

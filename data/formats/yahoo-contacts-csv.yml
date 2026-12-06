@@ -1,0 +1,6 @@
+name: Yahoo Mail contacts CSV
+extensions: [.csv]
+standard: false
+owner: yahoo-mail
+based_on: csv
+description: The CSV file of contacts that Yahoo Mail's Export to CSV file saves. Yahoo doesn't publish its columns.
