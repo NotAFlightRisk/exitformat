@@ -1,6 +1,7 @@
 {
-  "commit": "d0e455a89cc34baaca0ab776ba3c2867aa60d67f",
+  "commit": "76d6b996cf1120cd2e824d326f58cccf9d6ac44a",
   "entries": [
+    {"date":"2026-12-06","commit":"76d6b99","pr":123,"id":"photobucket","category":"photos","name":"Groupsy by Photobucket","kind":"added"},
     {"date":"2026-12-06","commit":"d0e455a","pr":122,"id":"amazon-music","category":"music","name":"Amazon Music","kind":"added"},
     {"date":"2026-12-06","commit":"d0e455a","pr":122,"id":"deezer","category":"music","name":"Deezer","kind":"updated","sections":["import"]},
     {"date":"2026-12-06","commit":"d0e455a","pr":122,"id":"spotify","category":"music","name":"Spotify","kind":"updated","sections":["import"]},
