@@ -1,0 +1,6 @@
+name: Google Health Takeout export
+extensions: [.zip]
+standard: false
+owner: fitbit
+based_on: zip
+description: Your Fitbit and Google Health data from Google Takeout, in a Google Health folder of CSV files by type, like steps, heart rate, weight, sleeps and exercises, plus the old Fitbit export's JSON files in Global Export Data.
