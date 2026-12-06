@@ -1,6 +1,8 @@
 {
-  "commit": "6a085af4bb5f02617dda17717f75d98884d81f7b",
+  "commit": "f582298e1c0703cef2bffa348e989fbd656f322c",
   "entries": [
+    {"date":"2026-12-06","commit":"f582298","pr":141,"id":"outlook","category":"email","name":"Outlook.com","kind":"added"},
+    {"date":"2026-12-06","commit":"f582298","pr":141,"id":"proton-mail","category":"email","name":"Proton Mail","kind":"updated","sections":["import"]},
     {"date":"2026-12-06","commit":"df646ff","pr":140,"id":"proton-mail","category":"email","name":"Proton Mail","kind":"updated","sections":["import"]},
     {"date":"2026-12-06","commit":"df646ff","pr":140,"id":"yahoo-mail","category":"email","name":"Yahoo Mail","kind":"added"},
     {"date":"2026-12-06","commit":"81d05d9","pr":139,"id":"audible","category":"books","name":"Audible","kind":"added"},
