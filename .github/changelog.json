@@ -1,6 +1,8 @@
 {
-  "commit": "81d05d960fb9fa49a725580e53c25a09e85c9d0c",
+  "commit": "6a085af4bb5f02617dda17717f75d98884d81f7b",
   "entries": [
+    {"date":"2026-12-06","commit":"df646ff","pr":140,"id":"proton-mail","category":"email","name":"Proton Mail","kind":"updated","sections":["import"]},
+    {"date":"2026-12-06","commit":"df646ff","pr":140,"id":"yahoo-mail","category":"email","name":"Yahoo Mail","kind":"added"},
     {"date":"2026-12-06","commit":"81d05d9","pr":139,"id":"audible","category":"books","name":"Audible","kind":"added"},
     {"date":"2026-12-06","commit":"e1579dc","pr":138,"id":"proton-mail","category":"email","name":"Proton Mail","kind":"added"},
     {"date":"2026-12-06","commit":"6043015","pr":137,"id":"storygraph","category":"books","name":"The StoryGraph","kind":"added"},
