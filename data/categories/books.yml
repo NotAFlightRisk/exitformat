@@ -1,0 +1,17 @@
+name: Books
+description: Ebook and audiobook stores and reading trackers - the books you bought, plus your shelves, ratings, reviews, highlights and what you've read.
+data:
+  library: Your list of books
+  book-files: Bought ebooks and audiobooks, as files
+  documents: Your own documents
+  statuses: Read, reading and want to read
+  shelves: Custom shelves and tags
+  ratings: Ratings
+  reviews: Reviews
+  dates-read: Dates read
+  progress: Reading progress
+  annotations: Highlights and notes
+  private-notes: Private notes on books
+  owned: Copies you own
+  challenges: Reading challenges
+  friends: Friends and followers

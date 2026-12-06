@@ -1,0 +1,78 @@
+name: Goodreads
+website: https://www.goodreads.com/
+description: Amazon's site for tracking and reviewing the books you read, with apps for Android and iOS. Your shelves, ratings and reviews live on Goodreads' servers.
+deployment: cloud
+platforms: [web, android, ios]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/82/2f/6d/822f6d51-e431-9dc1-067b-3dbdbd7fa718/PolarisAppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/128x128bb.png
+
+export:
+  - id: library
+    name: Export your library
+    method: file
+    formats: [goodreads-csv]
+    steps:
+      - On goodreads.com, go to My Books, then select Import and export under Tools on the left.
+      - Under Export, select Export Library. A big library can take a few minutes.
+      - When the Your export from... link appears, select it to download the CSV.
+    data:
+      included: [library, statuses, shelves, ratings, reviews, dates-read, private-notes, owned]
+      excluded: [progress, annotations, challenges, friends]
+    limitations:
+      - It's only on the desktop website, not in the apps.
+      - Each book gets one Date Read and a Read Count, so there's no room for the dates you started reading, or the dates of other reads.
+      - Reading progress updates, Kindle notes and highlights, your Reading Challenge and friends aren't in it.
+    docs: https://help.goodreads.com/s/article/000001100
+    sources:
+      - https://github.com/bookwyrm-social/bookwyrm/blob/v0.10.1/bookwyrm/tests/data/goodreads.csv
+
+import:
+  - id: file
+    name: Import books from a file
+    method: file
+    formats: [goodreads-csv, csv]
+    steps:
+      - Export your books from the other service as a CSV, with an ISBN for every book.
+      - On goodreads.com, go to My Books, then select Import and export under Tools on the left.
+      - Under Import from a File, select Choose file and pick your file, then select Import Books.
+    data:
+      included: [library, shelves, ratings, reviews]
+      unknown: [statuses, dates-read, private-notes, owned]
+    limitations:
+      - It's only on the desktop website, not in the apps.
+      - Every book needs an ISBN, so a file with only titles and authors won't import. It takes .txt and .xls files as well as CSV.
+      - You can't import from Audible, OverDrive or Libby.
+      - For a big library, Goodreads suggests splitting the file into files of under 500 books each, laid out like the sample under File Import Tips.
+      - If you see "invalid byte sequence in UTF-8", save the file again as UTF-8 in your spreadsheet app.
+    docs: https://help.goodreads.com/s/article/000001100
+
+  - id: amazon
+    name: Add your Amazon books
+    method: connect
+    requirements:
+      - An account in the US, Canada, India or Australia
+    steps:
+      - On goodreads.com, select your profile photo, then Account settings, then the Apps tab.
+      - In the Amazon box, select Add Amazon Account if it isn't linked yet, then Add your Amazon book purchases.
+      - In the iOS app, once your accounts are linked, tap My Books, then the + symbol, then Add your Amazon books.
+      - On Android, once they're linked, tap My Books, then Add your Amazon books under Reading Activity.
+    data:
+      included: [library]
+      excluded: [documents]
+    limitations:
+      - Only books bought from Amazon come across, paperbacks and free ebooks included. Borrowed books (like Prime Reading), samples, previews and personal documents don't.
+    docs: https://help.goodreads.com/s/article/000001100
+
+delete:
+  steps:
+    - On goodreads.com, select your profile photo, then Account settings.
+    - Select the Profile tab, then Delete my Account below your profile photo, then Confirm.
+    - In the apps, go to More --> Settings, then Account Settings --> Account on iOS or Settings --> Account on Android.
+    - Tap Delete my account, then Confirm.
+  docs: https://help.goodreads.com/s/article/000001119
+  notes:
+    - It can't be undone, and your shelved books and friends list go with it, so export your library first.
+    - If you're a Goodreads Author, your author profile and the reviews of your books stay up.
+
+verification:
+  status: documented
+  checked_at: 2026-12-06

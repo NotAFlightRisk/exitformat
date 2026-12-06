@@ -22,7 +22,10 @@ const icons: Record<string, string> = {
     'M6.5 4.5Q7.25 8.75 11.5 9.5Q7.25 10.25 6.5 14.5Q5.75 10.25 1.5 9.5Q5.75 8.75 6.5 4.5ZM12 1.5Q12.4 3.6 14.5 4Q12.4 4.4 12 6.5Q11.6 4.4 9.5 4Q11.6 3.6 12 1.5Z',
   // a speech bubble, everyone talking at once
   'social-media':
-    'M2.25 2.75H13.75V10.75H7.25L4.25 13.5V10.75H2.25ZM5.25 6.75h0M8 6.75h0M10.75 6.75h0'
+    'M2.25 2.75H13.75V10.75H7.25L4.25 13.5V10.75H2.25ZM5.25 6.75h0M8 6.75h0M10.75 6.75h0',
+  // a book with its ribbon in, so you don't lose your place
+  books:
+    'M3.25 2.75A1.25 1.25 0 0 1 4.5 1.5H12.75V12.5H4.5A1.25 1.25 0 0 0 3.25 13.75ZM3.25 13.75A1.25 1.25 0 0 0 4.5 15H12.75V12.5M9.25 1.5V6.5L10.5 5.25L11.75 6.5V1.5'
 };
 
 export const categoryIcon = (id: string): string | undefined => icons[id];
