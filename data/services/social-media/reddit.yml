@@ -1,0 +1,47 @@
+name: Reddit
+website: https://www.reddit.com/
+description: A social network of communities (subreddits), where your posts, comments, votes and messages live on Reddit's servers.
+deployment: cloud
+platforms: [web, android, ios]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/85/1b/f9/851bf92c-131e-9a01-4733-fcd0db4e21dd/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/128x128bb.png
+
+export:
+  - id: data-request
+    name: Request a copy of your data
+    method: account
+    formats: [reddit-data]
+    steps:
+      - On a computer, go to reddit.com/settings/data-request and log in to the account you want.
+      - Follow the instructions and select Submit.
+      - When it's ready, Reddit sends a download link to your Reddit inbox, or sometimes to your verified email.
+    data:
+      included: [posts, comments, likes, messages, saved, groups]
+      unknown: [profile, photos, friends, followers, following, blocks]
+    limitations:
+      - It can take up to 30 days to be ready.
+      - If you can't get into your account, email redditdatarequests@reddit.com from the address you verified on it.
+    docs: https://support.reddithelp.com/hc/en-us/articles/360043048352-How-do-I-request-a-copy-of-my-Reddit-data-and-information
+    sources:
+      - https://support.reddithelp.com/hc/en-us/articles/360043483511-Where-and-how-can-I-access-my-Reddit-data-and-information
+      - https://github.com/guilamu/reddit-gdpr-export-viewer/blob/e3c335574c1ea93eecd3475323b676ea4389876d/config.json
+      - https://github.com/humandataincome/hudi-packages-connectors/blob/00eeaa422dcc787cfa5418cf043010e6b085cb89/src/source/reddit/enum.reddit.ts
+
+import: []
+
+delete:
+  steps:
+    - On reddit.com, go to your account settings, scroll to Advanced and select Delete Account.
+    - Enter your details, tick I understand that deleted accounts aren't recoverable, then select Delete.
+    - On iOS, tap your avatar, then the three lines --> Settings --> Delete account, under Support.
+    - On Android, tap your avatar, then the three lines --> Settings --> Account settings for u/<you> --> Delete account.
+  docs: https://support.reddithelp.com/hc/en-us/articles/204579509-How-do-I-delete-my-account
+  notes:
+    - Deleting your account doesn't delete your posts or comments, so delete those first if you want them gone.
+    - It can't be undone, nobody can use your username again, and Reddit can't delete it for you, so you need to be able to sign in.
+    - Signed up with Google or Apple? Disconnect it under Account authorization in your settings first, and set a password when asked.
+    - It doesn't cancel Reddit Premium, so cancel that first. Reddit's deletion process starts within 90 days of your request.
+    - Reddit can keep deleted data when it has a legal or business reason to. Apps and companies it lets use public posts have to stop using deleted ones.
+
+verification:
+  status: documented
+  checked_at: 2026-12-06
