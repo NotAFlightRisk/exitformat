@@ -1,0 +1,6 @@
+name: Garmin account data export
+extensions: [.zip]
+standard: false
+owner: garmin-connect
+based_on: zip
+description: The zip Garmin emails you when you ask for all your data, from every Garmin app and site. Your fitness data is in the DI_CONNECT folder, with the original activity files (mostly FIT) packed into more zips, and JSON files for your activity list, daily totals and sleep.
