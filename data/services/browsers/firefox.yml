@@ -55,6 +55,27 @@ import:
       - https://github.com/mozilla-firefox/firefox/blob/FIREFOX_161_0_1_RELEASE/browser/app/profile/firefox.js
       - https://github.com/mozilla-firefox/firefox/blob/FIREFOX_161_0_1_RELEASE/browser/locales/en-US/browser/migrationWizard.ftl
 
+  - id: safari
+    name: Import from Safari
+    method: connect
+    from: [safari]
+    steps:
+      - In Firefox on your Mac, open Settings and select Import data under Import browser data.
+      - Pick Safari, and when it asks, select Continue, then the Safari folder and Open, so Firefox can read it.
+      - Tick what you want, then select Import.
+      - For passwords, select File --> Export All Passwords to File… in the Passwords app, then pick that file when Firefox asks.
+    data:
+      included: [bookmarks, reading-list, history, passwords]
+      excluded: [payment-methods, extensions]
+    limitations:
+      - Safari's Reading List comes across as a bookmarks folder called Reading List (From Safari).
+      - History only goes back 180 days.
+      - Before macOS Sequoia, passwords export from Safari --> Preferences --> Passwords instead.
+    docs: https://support.mozilla.org/kb/import-data-another-browser
+    sources:
+      - https://github.com/mozilla-firefox/firefox/blob/FIREFOX_161_0_1_RELEASE/browser/components/migration/SafariProfileMigrator.sys.mjs
+      - https://github.com/mozilla-firefox/firefox/blob/FIREFOX_161_0_1_RELEASE/browser/locales/en-US/browser/migrationWizard.ftl
+
   - id: bookmarks
     name: Import bookmarks from HTML
     method: file
