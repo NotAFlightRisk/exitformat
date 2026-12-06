@@ -1,6 +1,7 @@
 {
-  "commit": "17837a90866aa61b3dbd5699ba2610c6ef516a3d",
+  "commit": "fcd7b646022b91e969f7a5d3ba032c3bfb6d41a7",
   "entries": [
+    {"date":"2026-12-06","commit":"fcd7b64","pr":125,"id":"chatgpt","category":"ai-chatbots","name":"ChatGPT","kind":"added"},
     {"date":"2026-12-06","commit":"17837a9","pr":124,"id":"imgur","category":"photos","name":"Imgur","kind":"added"},
     {"date":"2026-12-06","commit":"76d6b99","pr":123,"id":"photobucket","category":"photos","name":"Groupsy by Photobucket","kind":"added"},
     {"date":"2026-12-06","commit":"d0e455a","pr":122,"id":"amazon-music","category":"music","name":"Amazon Music","kind":"added"},
