@@ -1,0 +1,6 @@
+name: Facebook HTML export
+extensions: [.zip]
+standard: false
+owner: facebook
+based_on: zip
+description: The ZIP file Facebook's Export your information gives you when you pick HTML. Open the index file in it and it reads like a web page in your browser, with the photos and videos you asked for as ordinary files in its folders. Easy to look through, but meant for people rather than other apps.

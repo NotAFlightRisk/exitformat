@@ -1,0 +1,6 @@
+name: Facebook JSON export
+extensions: [.zip]
+standard: false
+owner: facebook
+based_on: zip
+description: The ZIP file Facebook's Export your information gives you when you pick JSON. Your information comes as JSON files instead of web pages. Meta calls it the machine-readable one, for moving your information to another service. Accented letters and emoji in it are written oddly, so whatever reads it has to put them right.
