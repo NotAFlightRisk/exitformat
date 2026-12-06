@@ -1,0 +1,112 @@
+name: Groupsy by Photobucket
+website: https://photobucket.com/
+description: Photo and video storage and sharing, called Photobucket until its 2026 rename. A lapsed account is locked until you pay again.
+deployment: cloud
+platforms: [web, android, ios]
+icon: https://photobucket.com/logo192.png
+aliases: [photobucket, groupsy]
+
+export:
+  - id: download
+    name: Download photos and albums
+    method: file
+    formats: [photos-and-videos]
+    requirements: [Paid plan]
+    steps:
+      - On photobucket.com, open your Library, an album or a Group, select the Select button, pick photos and videos, then select Download.
+      - For a whole album, open it, select the 3 dots in the top right corner, then Download Album.
+      - More than one item comes as a zip emailed to your account's address, so download it from the email and unzip it.
+    data:
+      included: [photos, edits, originals, dates]
+      excluded: [favourites, shared-albums]
+      unknown: [albums, locations]
+    limitations:
+      - The free plan only lets you download one photo at a time, and only ones you uploaded yourself.
+      - You get each file in the format and size you uploaded it, except anything a free account uploaded before April 2019, which was only ever kept as a smaller web-sized copy.
+      - The image editor saves each edit as a new copy next to the original, so you get both as separate photos.
+      - Saving a photo from the browser's right-click menu only gets a web-sized copy, and the apps only save one photo or video at a time.
+      - Cancelling your plan locks the account once the billing period ends, so download everything before you cancel.
+    docs: https://support.photobucket.com/hc/en-us/articles/46644805093652-Downloading-photos-and-videos
+    sources:
+      - https://support.photobucket.com/hc/en-us/articles/41903275412884-Free-Plan
+      - https://support.photobucket.com/hc/en-us/articles/51350992723476-Downloading-photos-and-videos-that-other-Group-members-uploaded
+      - https://support.photobucket.com/hc/en-us/articles/4405405632788-EXIF-data
+      - https://support.photobucket.com/hc/en-us/articles/49993044071060-Image-editor-on-a-browser
+      - https://support.photobucket.com/hc/en-us/articles/48500887051540-How-to-cancel-your-subscription
+
+  - id: download-link
+    name: Request a download link
+    method: account
+    formats: [photos-and-videos]
+    steps:
+      - Sign in at photobucket.com, even if your account's locked, then open my.photobucket.com/photobucket-account-deletion-step1.
+      - On step 2, select Request download link, then leave without selecting Confirm account deletion.
+      - When the email arrives, download everything from its link.
+    data:
+      included: [photos]
+      unknown: [edits, originals, albums, dates, locations, favourites, shared-albums]
+    limitations:
+      - It works on a locked account, so you don't have to pay for a plan again to get your photos out. Support can help if it doesn't.
+      - It only lives inside the delete-account flow, but nothing's deleted unless you select Confirm account deletion.
+      - Photobucket says the link has everything stored on your account, but not how the download's laid out.
+    docs: https://support.photobucket.com/hc/en-us/articles/19626379105300-My-account-is-deactivated
+    sources:
+      - https://support.photobucket.com/hc/en-us/articles/28311907879572-Privacy-Rights-GDPR
+      - https://support.photobucket.com/hc/en-us/articles/360039780614-Delete-my-account
+
+import:
+  - id: upload
+    name: Upload photos and videos
+    method: file
+    formats: [photos-and-videos]
+    steps:
+      - On photobucket.com, select Library at the top or My Uploads on the left, then Upload Media, or drag files into your Library.
+      - In the app, tap the + button, then Upload Media, pick your photos and videos and choose Library.
+      - To keep backing up your phone, tap Account --> Application Settings in the app and turn on Autobackup.
+    data:
+      included: [photos, dates]
+      excluded: [raw]
+      unknown: [edits, originals, albums, locations]
+    limitations:
+      - It takes JPEG, PNG, GIF and HEIC photos, so no RAW, and most video formats, though only MP4, MOV and WebM play back.
+      - The apps take files up to 1 GB. On the web, photos can be up to 5 GB and videos up to 20 GB.
+      - The date taken comes from each photo's EXIF data, and it falls back to the upload date when there isn't any.
+      - The free plan only shows the 50 newest photos and videos in each Group. The rest stay stored, but you can't see them without paying.
+    docs: https://support.photobucket.com/hc/en-us/articles/49993371259796-Uploading-to-your-Library
+    sources:
+      - https://support.photobucket.com/hc/en-us/articles/360040821074-Upload-limits-and-supported-file-types
+      - https://support.photobucket.com/hc/en-us/articles/4405405632788-EXIF-data
+      - https://support.photobucket.com/hc/en-us/articles/4402328953108-How-to-enable-auto-backup
+      - https://support.photobucket.com/hc/en-us/articles/41903275412884-Free-Plan
+
+  - id: meta
+    name: Import from Facebook or Instagram
+    method: connect
+    steps:
+      - In Facebook or Instagram, open Accounts Center, then Your information and permissions --> Export your information --> Create export.
+      - Choose your profile, select Export to external service --> Photobucket, and choose how often it runs.
+      - Select Connect, sign in to Photobucket and allow access, pick a Group and select Continue, then Start export.
+    data:
+      included: [photos]
+      unknown: [albums, dates, locations, descriptions, comments]
+    limitations:
+      - It copies the photos, videos, stories and reels you posted yourself, not ones other people posted.
+      - Photobucket says it all lands in an album in your Library called Facebook photos, Instagram media or similar.
+      - The first export can take up to two days. Running it again copies everything again, so you end up with duplicates.
+    docs: https://support.photobucket.com/hc/en-us/articles/4402939062164-Transfer-from-Meta-Facebook-and-Instagram
+
+delete:
+  steps:
+    - If you pay for a plan, cancel it first under your Profile icon --> Membership --> Cancel Membership, or through Apple or Google.
+    - On photobucket.com, select your Profile icon --> Membership --> Delete Account. In the app, tap Account --> Profile --> Delete Account.
+    - On a locked account, sign in and select Delete Account on the page that asks you to reactivate.
+    - Request your download link on step 2 if you want one, then select Confirm account deletion.
+  docs: https://support.photobucket.com/hc/en-us/articles/360039780614-Delete-my-account
+  notes:
+    - Nothing can be recovered once the account's gone.
+    - Photos you delete sit in Recently Deleted for 30 days before they go for good.
+    - You can also ask for a copy or deletion in writing at policies@photobucket.com, with ID and proof of your address.
+
+verification:
+  status: documented
+  checked_at: 2026-12-06
