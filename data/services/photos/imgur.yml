@@ -1,0 +1,73 @@
+name: Imgur
+website: https://imgur.com/
+description: Image hosting and sharing community. It strips each photo's details on upload, and it's been blocked in the UK since September 2025.
+deployment: cloud
+platforms: [web, android, ios]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/42/09/f6/4209f60d-369c-6286-b6c0-881dfdf62fc5/AppIcon-0-1x_U007epad-0-1-0-85-220-0.png/128x128bb.png
+
+export:
+  - id: account-images
+    name: Download all your images
+    method: file
+    formats: [photos-and-videos]
+    steps:
+      - On imgur.com, select your username in the top right corner, then Settings.
+      - Select download account images at the bottom of the page, and it saves one zip of everything you've uploaded.
+      - For a single post, select the options menu at the top of it and download it from there.
+    data:
+      included: [photos]
+      excluded: [comments]
+      unknown: [albums, descriptions, tags]
+    limitations:
+      - It can take a while to put the zip together if you've uploaded a lot.
+      - You may not get your originals back, since Imgur compresses photos over 5 MB when they're uploaded (1 MB without an account), and turns PNGs over 5 MB into JPEGs and GIFs and videos over 2 MB into GIFVs.
+      - Imgur strips the EXIF data, including the date taken and the location, from every image when it's uploaded, so the files don't have them.
+      - It only covers what you uploaded while signed in. Imgur has been removing old, unused uploads that aren't tied to an account since May 2023, so save any of those you still want from their links.
+      - Imgur has blocked the UK since 30 September 2025, so you can't sign in to download from there. Support can send your account details and a list of your uploads, but not the images.
+      - The apps only save one image, GIF or video at a time.
+    docs: https://help.imgur.com/hc/en-us/articles/26516791688219-Image-Downloads
+    sources:
+      - https://help.imgur.com/hc/en-us/articles/26511665959579-What-files-can-I-upload-Is-there-a-size-limit
+      - https://help.imgur.com/hc/en-us/articles/26480452090779-Post-Privacy-Settings
+      - https://help.imgur.com/hc/en-us/articles/41592665292443-Imgur-access-in-the-United-Kingdom
+      - https://help.imgur.com/hc/en-us/articles/40877222990491-Managing-Account-Data
+      - https://web.archive.org/web/20230502032424/https://help.imgur.com/hc/en-us/articles/14415587638029
+
+import:
+  - id: upload
+    name: Upload photos and videos
+    method: file
+    formats: [photos-and-videos]
+    steps:
+      - On imgur.com, select New post at the top, then browse to pick your images, or drag them onto the page.
+      - In the app, tap the + icon, pick photos and videos from your gallery, then tap next in the top right.
+    data:
+      included: [photos]
+      excluded: [dates, locations, raw]
+      unknown: [albums]
+    limitations:
+      - Imgur strips the EXIF data from every image on upload, so the date taken and location are gone, and there's no setting to keep them.
+      - Photos can be up to 50 MB and are compressed over 5 MB, and PNGs over 5 MB become JPEGs. GIFs and videos can be up to 200 MB and 180 seconds, and become GIFVs over 2 MB.
+      - It takes JPEG, PNG, GIF, APNG and TIFF photos, so no RAW, and you can only upload 50 images an hour.
+      - The Android app strips the sound from videos unless you unmute them before you post.
+    docs: https://help.imgur.com/hc/en-us/articles/26512175044763-Uploading-Content
+    sources:
+      - https://help.imgur.com/hc/en-us/articles/26511665959579-What-files-can-I-upload-Is-there-a-size-limit
+      - https://help.imgur.com/hc/en-us/articles/26480452090779-Post-Privacy-Settings
+
+delete:
+  steps:
+    - On imgur.com, select your username in the top right corner, then Settings, then delete my account at the bottom.
+    - In the apps, go to your profile, then the settings gear --> Edit Profile (Profile on iOS) --> Delete Account.
+    - Confirm your password, and tick the box to delete your images as well if you want them gone.
+  docs: https://help.imgur.com/hc/en-us/articles/26513357802651-Delete-an-Account
+  notes:
+    - You only get one chance to delete your images. If you don't tick the box when you delete the account, Imgur can't delete them later.
+    - Your public posts, comments, messages and reputation go with the account, and someone else can take your username.
+    - If you signed up with Google or Facebook, use Imgur's password reset to give the account a password first, since deleting it needs one. If that fails, Support can set one.
+    - Remove from this Post leaves an image on Imgur at its direct link, so pick Delete Image from Account for anything you want gone before you go.
+    - From the UK, ask for a copy or deletion through the request form in Imgur's help centre, since you can't sign in.
+
+verification:
+  status: documented
+  checked_at: 2026-12-06
