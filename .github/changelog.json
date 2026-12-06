@@ -1,6 +1,8 @@
 {
-  "commit": "a6fbfd240edd1d4111f98b2a66c032415a3b74d9",
+  "commit": "e1579dc0b8d9d8cf88b6e6d80df1cc3ff69f956a",
   "entries": [
+    {"date":"2026-12-06","commit":"e1579dc","pr":138,"id":"proton-mail","category":"email","name":"Proton Mail","kind":"added"},
+    {"date":"2026-12-06","commit":"6043015","pr":137,"id":"storygraph","category":"books","name":"The StoryGraph","kind":"added"},
     {"date":"2026-12-06","commit":"a6fbfd2","pr":136,"id":"linkedin","category":"social-media","name":"LinkedIn","kind":"added"},
     {"date":"2026-12-06","commit":"7b0c4e6","pr":135,"id":"gmail","category":"email","name":"Gmail","kind":"added"},
     {"date":"2026-12-06","commit":"67d4855","pr":134,"id":"goodreads","category":"books","name":"Goodreads","kind":"updated","sections":["import"]},
