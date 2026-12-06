@@ -1,0 +1,6 @@
+name: Goodreads library export
+extensions: [.csv]
+standard: false
+owner: goodreads
+based_on: csv
+description: The CSV that Goodreads' Export Library writes, one row per book with your shelves, rating, review, date read, read count, private notes and owned copies. ISBNs come wrapped as ="..." so spreadsheets keep their leading zeros.
