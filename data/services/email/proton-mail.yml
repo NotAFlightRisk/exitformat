@@ -1,0 +1,157 @@
+name: Proton Mail
+website: https://proton.me/mail
+description: End-to-end encrypted email from Proton in Switzerland, with apps for Android, iOS, Windows, Mac and Linux and a website.
+deployment: cloud
+platforms: [web, android, ios, windows, macos, linux]
+source: https://github.com/ProtonMail/WebClients
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/48/49/65/4849657e-5160-3c63-cf23-353a7fa05d1f/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/128x128bb.png
+aliases: [protonmail, proton.me mail, pm.me]
+
+export:
+  - id: export-tool
+    name: Back up every email with the Proton Mail Export Tool
+    method: file
+    formats: [proton-mail-export, eml]
+    steps:
+      - Download the Proton Mail Export Tool for Windows, macOS or Linux, extract it and open proton-mail-export-cli.
+      - Sign in with your Proton username, password and any 2FA code, then type B for Backup.
+      - Type yes to save it in a folder next to the tool, or no to pick another, then wait for Export finished.
+    data:
+      included: [emails, attachments, folders, read-status, starred, drafts]
+      excluded: [contacts, calendars, filters, signatures]
+      unknown: [spam-trash]
+    limitations:
+      - Each email is an EML file any mail app can open. Its folder, labels and read state are in a JSON file beside it, which the tool uses to put a backup back into Proton Mail.
+      - It only exports emails.
+      - The emails come out decrypted, so keep the folder somewhere safe.
+      - It runs in a terminal window, can't be paused, and takes from a few minutes to a few hours.
+    docs: https://proton.me/support/proton-mail-export-tool
+    sources:
+      - https://github.com/ProtonMail/proton-mail-export/blob/v1.0.7/go-lib/internal/mail/export.go
+      - https://github.com/ProtonMail/proton-mail-export/blob/v1.0.7/go-lib/internal/mail/export_stage_metadata.go
+      - https://github.com/ProtonMail/proton-mail-export/blob/v1.0.7/go-lib/internal/mail/export_stage_write.go
+
+  - id: contacts
+    name: Export your contacts
+    method: file
+    formats: [vcard]
+    steps:
+      - In Proton Mail on the web, select the Contacts icon in the right sidebar, then the check box to select every contact.
+      - Select the three dots, then Export selection as .VCF, and save the file.
+    data:
+      included: [contacts]
+    limitations:
+      - Your contacts are decrypted in the browser on the way out, so keep the file somewhere safe.
+    docs: https://proton.me/support/proton-contacts
+
+import:
+  - id: google
+    name: Import from Google with Easy Switch
+    method: connect
+    from: [gmail]
+    steps:
+      - On mail.proton.me, open Settings --> All settings --> Import via Easy Switch, then select More import options and Google.
+      - Pick Emails, Contacts and Calendars, sign in to Google and select Select all, then Continue.
+      - Check the summary, select Customize to change the time range or leave folders out, then select Start import.
+    data:
+      included: [emails, attachments, folders, drafts, contacts, calendars]
+      excluded: [spam-trash]
+      unknown: [read-status, starred, filters, signatures]
+    limitations:
+      - Spam and anything in the bin stay behind.
+      - Nested Gmail labels become one flat label, like Work - Invoices, and folders more than three deep get rearranged.
+      - It takes up to 10,000 contacts. Proton holds up to 20 calendars, or three on the free plan, where a Google calendar gets merged into one you've already got.
+      - The quick setup (Google, then Connect to Gmail) only brings your newest mail, up to 80% of your Proton storage. Run More import options afterwards for the rest, and it skips anything already in.
+      - The quick setup also connects your Gmail address, so new mail to it arrives in Proton Mail and you can send from it. The free plan connects one Gmail account and paid plans up to three.
+    docs: https://proton.me/support/switch-from-gmail-to-proton
+    sources:
+      - https://proton.me/support/easy-switch
+      - https://proton.me/support/troubleshooting-easy-switch
+      - https://proton.me/support/easy-switch-calendars
+      - https://github.com/ProtonMail/WebClients/blob/2c6b60879b9819e4cf20f9e2faab52d12ed1e5d0/packages/activation/src/components/Modals/ProductSelectionModal/ProductSelectionModal.tsx
+
+  - id: yahoo
+    name: Import from Yahoo Mail with Easy Switch
+    method: connect
+    steps:
+      - In your Yahoo account's security settings, generate an app password for Proton.
+      - On mail.proton.me, open Settings --> All settings --> Import via Easy Switch, select Yahoo Mail, then Emails.
+      - Enter your Yahoo address and the app password, check the summary, then select Start import.
+    data:
+      included: [emails, attachments, folders, drafts]
+      excluded: [spam-trash]
+      unknown: [read-status, starred, filters, signatures]
+    limitations:
+      - It brings your emails. Proton's Yahoo guide moves contacts as a CSV file you export from Yahoo, and a calendar from anywhere but Google comes in as an ICS file.
+      - Spam and anything in the bin stay behind, and folders more than three deep get rearranged.
+    docs: https://proton.me/support/switch-from-yahoo-to-proton
+    sources:
+      - https://proton.me/support/easy-switch
+      - https://proton.me/support/easy-switch-contacts
+      - https://proton.me/support/easy-switch-calendars
+      - https://proton.me/support/troubleshooting-easy-switch
+      - https://github.com/ProtonMail/WebClients/blob/2c6b60879b9819e4cf20f9e2faab52d12ed1e5d0/packages/activation/src/components/Modals/ProductSelectionModal/ProductSelectionModal.tsx
+
+  - id: imap
+    name: Import from another provider over IMAP
+    method: connect
+    steps:
+      - Turn on IMAP in your old account, and make an app password if it asks for one.
+      - On mail.proton.me, open Settings --> All settings --> Import via Easy Switch, select Import from other, then Emails.
+      - Enter your old address, password and IMAP server, check the summary, then select Start import.
+    data:
+      included: [emails, folders, drafts]
+      excluded: [spam-trash]
+      unknown: [attachments, read-status, starred, filters, signatures]
+    limitations:
+      - Spam and anything in the bin stay behind, and folders more than three deep get rearranged.
+      - An MBOX or EML file can't go in this way. Proton's route for those needs Proton Mail Bridge, which is on paid plans only, and a mail app like Thunderbird.
+    docs: https://proton.me/support/easy-switch
+    sources:
+      - https://proton.me/support/troubleshooting-easy-switch
+      - https://proton.me/support/import-export-mbox-eml-using-proton-mail-bridge
+
+  - id: contacts
+    name: Import contacts from a file
+    method: file
+    formats: [vcard]
+    steps:
+      - In Proton Mail on the web, select the Contacts icon in the right sidebar, then Import contacts.
+      - Select Import from .csv or vCard and pick your file.
+    data:
+      included: [contacts]
+    limitations:
+      - Each file can be up to 10 MB and 10,000 contacts, so split anything bigger.
+      - Profile pictures only come in if they're in the vCard file.
+    docs: https://proton.me/support/adding-contacts
+    sources:
+      - https://proton.me/support/easy-switch-contacts
+
+  - id: calendar
+    name: Import a calendar file
+    method: file
+    formats: [ics]
+    steps:
+      - On calendar.proton.me, open Settings --> All settings --> Import/export.
+      - Select Import from ICS, pick the file and the calendar to add it to, then select Import.
+    data:
+      included: [calendars]
+    limitations:
+      - Each file can be up to 10 MB and 15,000 events.
+      - To-dos, tasks and journals don't come in, nor do events before 1970 or after 2037, and imported events lose their guest lists.
+    docs: https://proton.me/support/how-to-import-calendar-to-proton-calendar
+
+delete:
+  steps:
+    - Sign in at account.proton.me and open Settings --> All settings --> Account and password.
+    - Under Delete account, select Delete your account, give a reason and select Continue.
+    - Tick Yes, I want to permanently delete this account and all its data, then select Delete account.
+  docs: https://proton.me/support/delete-account
+  notes:
+    - It deletes your whole Proton account, so Calendar, Drive, Pass, VPN and anything else in it go too.
+    - There's no getting it back, and nobody can use your username again, you included.
+    - You can only do it on the website or the desktop app.
+
+verification:
+  status: documented
+  checked_at: 2026-12-06

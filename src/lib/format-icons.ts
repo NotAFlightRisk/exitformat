@@ -92,6 +92,7 @@ const kinds: Record<string, MarkName> = {
   '.epub': 'book',
   '.opml': 'outline',
   '.mbox': 'archive',
+  '.eml': 'document',
   '.vcf': 'text',
   '.ics': 'text',
   '.zip': 'archive',

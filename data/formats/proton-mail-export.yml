@@ -1,0 +1,4 @@
+name: Proton Mail Export Tool backup
+standard: false
+owner: proton-mail
+description: The folder the Proton Mail Export Tool saves, decrypted. Each email is an EML file, or its body and attachments as separate files if it couldn't be put back together, with a JSON file beside it listing its label IDs and whether it's unread, replied to or forwarded. A labels.json names your own folders and labels. Any mail app can open the EML files, and the tool reads the whole folder back into Proton Mail.
