@@ -1,0 +1,65 @@
+name: Fitbit
+website: https://www.fitbit.com/
+description: Fitbit's trackers and the app that goes with them, now called Google Health, which keeps your steps, sleep, heart rate and workouts in your Google account.
+deployment: cloud
+platforms: [android, ios]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/2f/48/9f/2f489f11-4ca4-9192-2926-6a017a8beb24/google_health_ios-0-0-1x_U007ephone-0-0-0-1-0-0-0-85-220.png/128x128bb.png
+aliases: [google health, fitbit app]
+
+export:
+  - id: takeout
+    name: Download everything with Google Takeout
+    method: account
+    formats: [fitbit-takeout]
+    steps:
+      - Go to Google Takeout and untick every product except Google Health.
+      - Select Next step, choose Send download link via email, then select Create export.
+      - In the email that arrives, select Download archive, then unzip it. The link expires after about 7 days.
+    data:
+      included: [activities, daily-activity, health, sleep, body, food]
+      unknown: [gps, sensor-data, descriptions, followers]
+    limitations:
+      - Each workout comes as one row of totals, like time, distance and average heart rate, so export the ones with a map from the app as well.
+      - It's CSV and JSON files laid out Google's way, which few apps can read as they are.
+      - Since 19 May 2026 you can't use Fitbit with a Fitbit login, and from 15 July 2026 the data of accounts that hadn't moved to Google started being deleted. If yours is still there, sign in to the Google Health app with it and move it to Google first.
+    docs: https://support.google.com/googlehealth/answer/14236615
+    sources:
+      - https://support.google.com/accounts/answer/3024190
+      - https://support.google.com/googlehealth/answer/14237024
+      - https://github.com/blakster/air-health/blob/aaba592f4202dd21df6ff04d72f3361aa8b20f3d/docs/takeout-format.md
+      - https://github.com/incognitojam/timeline/blob/c007a0a9698bce007516810a15b06e5155218828/docs/internals/fitbit-data-formats.md
+
+  - id: tcx
+    name: Export an activity as TCX
+    method: file
+    formats: [tcx]
+    steps:
+      - In the Google Health app, tap the Fitness tab, then the activity you want to export.
+      - Tap More --> Export, then share or save the file.
+    data:
+      included: [activities, gps]
+      unknown: [sensor-data, descriptions]
+    limitations:
+      - It only works for activities with GPS, one at a time.
+      - Linking Strava in the Google Health app only sends new activities, so older ones have to go over as files like this.
+    docs: https://support.google.com/googlehealth/answer/14236615
+    sources:
+      - https://support.google.com/googlehealth/answer/14236613
+
+import: []
+
+delete:
+  steps:
+    - In the Google Health app, tap your Profile picture or Initial --> Your data in Google Health.
+    - Tap Delete Google Health from your Google Account, sign in, then tap Delete next to Google Health under Delete a Google service.
+    - Read what gets deleted, tap the check box, then select Delete Google Health service.
+  docs: https://support.google.com/googlehealth/answer/14236723
+  notes:
+    - It only removes Google Health, not the rest of your Google account. Sign back in within 30 days to undo it, after which your data's gone for good.
+    - Download your data first, as it can't be exported from a deleted account, and remove any child accounts, as yours can't go while they're on it.
+    - A Google Health Premium subscription has to be cancelled separately, in the store you bought it from.
+    - Deleting the account doesn't wipe your Fitbit, so erase it first if you're passing it on.
+
+verification:
+  status: documented
+  checked_at: 2026-12-06
