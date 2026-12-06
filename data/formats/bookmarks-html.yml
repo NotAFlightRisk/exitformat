@@ -1,0 +1,6 @@
+name: Bookmarks HTML
+extensions: [.html]
+standard: true
+based_on: html
+description: The bookmarks file desktop browsers save and open, in the old Netscape format. It keeps your folders and when you added each bookmark, and opens in any browser as a page of links.
+spec: https://learn.microsoft.com/en-us/previous-versions/windows/internet-explorer/ie-developer/platform-apis/aa753582(v=vs.85)

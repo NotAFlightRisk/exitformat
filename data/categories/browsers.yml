@@ -1,0 +1,15 @@
+name: Browsers
+short: Browsers
+description: Web browsers on your computer and phone - where your bookmarks, history, saved passwords and the rest of your browsing live.
+data:
+  bookmarks: Bookmarks
+  history: Browsing history
+  passwords: Saved passwords
+  payment-methods: Payment methods
+  addresses: Saved addresses
+  form-history: Form history
+  search-engines: Search engines
+  extensions: Extensions
+  reading-list: Reading list
+  tabs: Open tabs
+  dictionary: Dictionary words

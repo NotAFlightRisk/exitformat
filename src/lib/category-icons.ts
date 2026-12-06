@@ -32,7 +32,10 @@ const icons: Record<string, string> = {
   messaging:
     'M5.5 6.25H14.25V12.25H12.75V14.25L10.5 12.25H5.5ZM10.5 6.25V1.75H1.75V7.75H2.75V9.75L4.75 7.75H5.5',
   // a pulse, still a bit quick after the stairs
-  fitness: 'M1.5 8.5H4.5L6.25 5.25L8.75 12.25L10.75 3.75L12.25 8.5H14.5'
+  fitness: 'M1.5 8.5H4.5L6.25 5.25L8.75 12.25L10.75 3.75L12.25 8.5H14.5',
+  // a globe, as the web's a big old place
+  browsers:
+    'M8 1.75a6.25 6.25 0 1 0 0 12.5a6.25 6.25 0 1 0 0-12.5ZM1.75 8H14.25M8 1.75C6.25 3.5 5.25 5.6 5.25 8S6.25 12.5 8 14.25M8 1.75C9.75 3.5 10.75 5.6 10.75 8S9.75 12.5 8 14.25'
 };
 
 export const categoryIcon = (id: string): string | undefined => icons[id];
