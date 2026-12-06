@@ -82,9 +82,10 @@ import:
   - id: meta
     name: Import from Facebook or Instagram
     method: connect
+    from: [facebook, instagram]
     steps:
-      - In Facebook or Instagram, open Accounts Center, then Your information and permissions --> Export your information --> Create export.
-      - Choose your profile, select Export to external service --> Photobucket, and choose how often it runs.
+      - In Facebook or Instagram's Meta Account (or Accounts Center), select Your information and permissions --> Export your information.
+      - Select Create export, choose your profile, select Export to external service --> Photobucket, and choose how often it runs.
       - Select Connect, sign in to Photobucket and allow access, pick a Group and select Continue, then Start export.
     data:
       included: [photos]
