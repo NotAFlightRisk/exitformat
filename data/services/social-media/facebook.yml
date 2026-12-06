@@ -1,0 +1,54 @@
+name: Facebook
+website: https://www.facebook.com/
+description: Meta's social network, where your posts, photos, friends and groups all live on Meta's servers.
+deployment: cloud
+platforms: [web, android, ios]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/06/43/96/064396d5-4537-e2f2-8c34-3fc506f180b6/Icon-Production-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/128x128bb.png
+aliases: [fb]
+
+export:
+  - id: export-your-information
+    name: Export your information to your device
+    method: account
+    formats: [facebook-html, facebook-json]
+    steps:
+      - Select your profile picture, then Settings & privacy --> Settings --> Meta Account --> Your information and permissions.
+      - Select Export your information --> Create export, pick the profile, then select Export to device.
+      - Choose what to include, the date range, HTML or JSON and the media quality, then select Start export.
+      - When the email or notification says it's ready, download it from Available downloads.
+    data:
+      included: [profile, posts, photos, friends, followers, groups]
+      unknown: [stories, comments, likes, messages, following, saved, blocks]
+    limitations:
+      - The download only lasts 4 days once it's ready, then you have to ask again.
+      - High-quality videos make it a lot bigger, so pick a lower media quality or less information if you're short of space.
+      - Each extra profile has its own export, and some things, like your ads information, only come with your main profile.
+      - Anything you deleted is gone from it, and Meta only keeps some information for a while, so it may not go back to when you joined.
+      - A deactivated profile, or one waiting to be deleted, can't be exported until you reactivate it or cancel the deletion.
+      - Meta's gradually moving people from Accounts Center to Meta Account settings, so you might still see Accounts Center instead.
+      - Export to external service can send a copy straight to another service, once or on a schedule, and each service only takes some kinds of information.
+    docs: https://www.facebook.com/help/212802592074644
+    sources:
+      - https://web.archive.org/web/20261118074722/https://www.facebook.com/help/212802592074644
+      - https://web.archive.org/web/20241002162312/https://en-gb.facebook.com/help/930396167085762
+
+import: []
+
+delete:
+  steps:
+    - Select your profile picture, then Settings & privacy --> Settings --> Meta Account (or Accounts Center).
+    - Select Personal details --> Account ownership and control --> Deactivation or deletion, then pick the profile.
+    - If you see Manage accounts at the bottom instead, select Manage accounts --> Manage --> Deactivation or deletion.
+    - Select Continue and follow the instructions to confirm.
+  docs: https://www.facebook.com/help/224562897555674
+  notes:
+    - Export your information first, since nothing you added can be got back once it's deleted.
+    - You can usually change your mind within 30 days by logging back in and selecting Cancel deletion, though how long you get varies by region.
+    - It can take up to 90 days to delete everything you posted, and copies can stay in Meta's backups after that.
+    - Messages you sent stay in your friends' inboxes, and any app you sign in to with Facebook needs another way in.
+    - If you sign in to Meta Quest with it, your Quest purchases and achievements go too.
+    - Pages only you manage are deleted with it, so give someone else full control of any you want to keep.
+
+verification:
+  status: documented
+  checked_at: 2026-12-06

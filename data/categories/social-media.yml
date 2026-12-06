@@ -1,0 +1,18 @@
+name: Social media
+short: Social
+description: Social networks and their apps - your posts, photos and videos, plus the comments, likes, messages and connections that go with them.
+data:
+  profile: Profile details
+  posts: Posts
+  photos: Photos and videos
+  stories: Stories
+  comments: Comments
+  likes: Likes and reactions
+  messages: Messages
+  friends: Friends and connections
+  followers: Followers
+  following: Accounts you follow
+  groups: Groups and communities
+  lists: Lists
+  saved: Saved posts and bookmarks
+  blocks: Blocked and muted accounts
