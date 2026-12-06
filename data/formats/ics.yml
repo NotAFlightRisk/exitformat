@@ -1,0 +1,5 @@
+name: iCalendar
+extensions: [.ics]
+standard: true
+description: Calendar events as plain text, with their times, places, descriptions and repeats where they have them. It's the usual way to move events from one calendar app to another, often as one file per calendar.
+spec: https://www.rfc-editor.org/rfc/rfc5545

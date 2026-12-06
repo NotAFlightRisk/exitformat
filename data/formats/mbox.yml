@@ -1,0 +1,5 @@
+name: MBOX
+extensions: [.mbox]
+standard: true
+description: A whole mailbox in one plain text file, every email one after the next with its attachments inside. Lots of mail apps can import one, but there's no standard place in it for folders, labels or what you've read, so each app that writes one adds those its own way, if at all.
+spec: https://www.rfc-editor.org/rfc/rfc4155
