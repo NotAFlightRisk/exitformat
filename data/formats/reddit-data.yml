@@ -1,0 +1,5 @@
+name: Reddit data request export
+standard: false
+owner: reddit
+based_on: csv
+description: What Reddit sends when your data request is ready - a set of CSV files covering things like your posts, comments, votes, saved posts and comments, messages and the communities you've joined.
