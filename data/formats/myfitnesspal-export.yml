@@ -1,0 +1,6 @@
+name: MyFitnessPal data export
+extensions: [.zip]
+standard: false
+owner: myfitnesspal
+based_on: zip
+description: The zip MyFitnessPal emails Premium and Premium+ members, with three CSV files - Your Nutrition (calories, nutrients, times and notes for each meal), Your Progress (weight and other measurements) and Your Exercise (workouts, steps, calories burned and notes).
