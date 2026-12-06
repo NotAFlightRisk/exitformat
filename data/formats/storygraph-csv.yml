@@ -1,0 +1,6 @@
+name: StoryGraph library export
+extensions: [.csv]
+standard: false
+owner: storygraph
+based_on: csv
+description: The CSV StoryGraph's User Export writes, one row per book with its read status, every date you read it, read count, star rating, review, your own tags, owned or not, and the moods and pace you picked. StoryGraph's own genres aren't in it.
