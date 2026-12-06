@@ -1,0 +1,10 @@
+name: Video
+description: Video sites and the apps people watch them in - the channels you subscribe to, your playlists and watch history, and any videos of your own you've uploaded.
+data:
+  subscriptions: Subscriptions
+  playlists: Playlists you made
+  likes: Liked videos
+  watch-later: Watch later
+  history: Watch history
+  searches: Search history
+  uploads: Your own videos

@@ -1,0 +1,6 @@
+name: YouTube history JSON
+extensions: [.json]
+standard: false
+owner: youtube
+based_on: json
+description: Your YouTube watch and search history from Google Takeout, in Google's My Activity format, if you pick JSON instead of the HTML it gives you by default. Each entry has what you watched or searched for, its link and when, and usually the channel.

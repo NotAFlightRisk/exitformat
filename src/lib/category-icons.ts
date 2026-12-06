@@ -35,7 +35,10 @@ const icons: Record<string, string> = {
   fitness: 'M1.5 8.5H4.5L6.25 5.25L8.75 12.25L10.75 3.75L12.25 8.5H14.5',
   // a globe, as the web's a big old place
   browsers:
-    'M8 1.75a6.25 6.25 0 1 0 0 12.5a6.25 6.25 0 1 0 0-12.5ZM1.75 8H14.25M8 1.75C6.25 3.5 5.25 5.6 5.25 8S6.25 12.5 8 14.25M8 1.75C9.75 3.5 10.75 5.6 10.75 8S9.75 12.5 8 14.25'
+    'M8 1.75a6.25 6.25 0 1 0 0 12.5a6.25 6.25 0 1 0 0-12.5ZM1.75 8H14.25M8 1.75C6.25 3.5 5.25 5.6 5.25 8S6.25 12.5 8 14.25M8 1.75C9.75 3.5 10.75 5.6 10.75 8S9.75 12.5 8 14.25',
+  // a telly with a play button on it, the international sign for one more episode
+  video:
+    'M3.25 3H12.75A1.5 1.5 0 0 1 14.25 4.5V11.5A1.5 1.5 0 0 1 12.75 13H3.25A1.5 1.5 0 0 1 1.75 11.5V4.5A1.5 1.5 0 0 1 3.25 3ZM6.75 5.75V10.25L10.5 8Z'
 };
 
 export const categoryIcon = (id: string): string | undefined => icons[id];
