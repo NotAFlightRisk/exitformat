@@ -1,0 +1,5 @@
+name: FIT
+extensions: [.fit]
+standard: true
+description: Flexible and Interoperable Data Transfer, the compact binary file most watches and bike computers record activities in. It can hold everything from GPS and heart rate to power, laps and device details, and Garmin publishes the protocol with an SDK for reading and writing it.
+spec: https://developer.garmin.com/fit/protocol/

@@ -1,0 +1,5 @@
+name: GPX
+extensions: [.gpx]
+standard: true
+description: The GPS Exchange Format, the open XML standard for tracks, routes and waypoints that hundreds of map and fitness apps read and write. It's built for where you went, so heart rate, cadence and power only come along when the app that writes it adds them.
+spec: https://www.topografix.com/gpx.asp

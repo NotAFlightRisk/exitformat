@@ -1,0 +1,107 @@
+name: Strava
+website: https://www.strava.com/
+description: Social network for runners, cyclists and other athletes, where your activities, routes and photos live on Strava's servers.
+deployment: cloud
+platforms: [web, android, ios]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/2a/20/e4/2a20e460-3a85-e284-6894-74bbf8a22c12/AppIcon-Primary-0-0-1x_U007ephone-0-1-0-0-sRGB-85-220.png/128x128bb.png
+
+export:
+  - id: archive
+    name: Download your account archive
+    method: account
+    formats: [strava-archive, fit, gpx, tcx]
+    steps:
+      - On strava.com, hover over your name in the top right and select Settings --> My Account.
+      - Select Get Started under Download your account, then Request download on the next page.
+      - When the email arrives, download the zip from its link.
+    data:
+      included:
+        [activities, gps, sensor-data, descriptions, photos, gear, routes, segments, followers, comments]
+    limitations:
+      - It can take a few hours, and the link only goes to your account's email address, so make sure you can still get into it.
+      - Each activity's file sits in the activities folder as it was uploaded, often gzipped (like .fit.gz), so unzip them before another app will take them.
+      - Activities you added by hand have no file, just their row in activities.csv.
+      - Titles, descriptions, private notes and the gear for each activity are only in activities.csv, so an app that just reads the files won't pick them up.
+      - It only works on the website, not in the apps.
+    docs: https://support.strava.com/en-us/articles/15401919-how-do-i-export-my-strava-data
+    sources:
+      - https://support.strava.com/en-us/articles/15401793-how-does-strava-handle-my-data-and-privacy
+      - https://github.com/martin-ueding/geo-activity-playground/blob/1.57.0/docs/moving-from-strava.md
+      - https://github.com/martin-ueding/geo-activity-playground/blob/1.57.0/src/geo_activity_playground/features/strava/strava-csv-mapping.json
+
+  - id: activity
+    name: Export one activity
+    method: file
+    formats: [fit, gpx, tcx]
+    steps:
+      - On strava.com, open one of your activities and select More (...) --> Export Original, or Export GPX.
+      - For TCX, add /export_tcx to the end of the activity's address, like strava.com/activities/123/export_tcx.
+    data:
+      included: [activities, gps, sensor-data]
+      excluded: [photos, comments]
+      unknown: [descriptions]
+    limitations:
+      - It's one activity at a time, and only on the website.
+      - Export Original gives you the file as it was uploaded, usually FIT, which keeps the most.
+      - GPX and TCX need GPS, so an indoor activity comes out empty or not at all. GPX keeps heart rate, cadence and power from a power meter, but not Strava's estimated power.
+    docs: https://support.strava.com/en-us/articles/15401919-how-do-i-export-my-strava-data
+
+  - id: api
+    name: Read your activities through the Strava API
+    method: api
+    formats: [json]
+    requirements: [A Strava subscription, A Strava API app]
+    steps:
+      - Create an app at strava.com/settings/api. A new one can only reach your own account, which is all you need.
+      - Sign in through it with the activity:read_all scope and fetch your activities and their streams, or run a tool that does it.
+    data:
+      included: [activities, gps, sensor-data, descriptions, gear, routes, segments, comments]
+      excluded: [photos, followers]
+    limitations:
+      - It's the developer route, so you'll need some code or a tool built on it.
+      - Reads are capped at 100 every 15 minutes and 1,000 a day, so years of activities with their streams can take days.
+      - Strava's rules don't let you put your app's keys into a website that fetches the data for you, so it has to be code you run yourself.
+      - You only get a link to each activity's main photo, no private notes, and none of the original files.
+    docs: https://developers.strava.com/docs/reference/
+    sources:
+      - https://communityhub.strava.com/developers-knowledge-base-14/strava-api-faq-12906
+      - https://developers.strava.com/docs/rate-limits/
+      - https://developers.strava.com/docs/getting-started/
+
+import:
+  - id: upload
+    name: Upload activity files
+    method: file
+    formats: [fit, gpx, tcx]
+    steps:
+      - On strava.com, select the orange + icon in the top right, then Upload Activity --> File.
+      - Select Choose files and pick up to 25 files at a time, or 15 without a subscription.
+    data:
+      included: [activities, gps, sensor-data]
+      unknown: [descriptions]
+    limitations:
+      - Each file can be up to 25 MB and needs real workout data in it, or it won't go in.
+      - Strava keeps the heart rate from your files either way, but only uses it if you've allowed health data in Settings --> Data Permissions. Allowing it later won't add it to activities you uploaded before.
+      - It only works on the website. Watches and apps that sync to Strava only send new activities, so old ones have to come in as files.
+    docs: https://support.strava.com/en-us/articles/15402173-how-do-i-bulk-upload-activities-to-strava
+    sources:
+      - https://support.strava.com/en-us/articles/15402066-how-do-i-get-my-activities-to-strava
+      - https://support.strava.com/en-us/articles/15401896-how-does-strava-use-my-health-data
+      - https://support.strava.com/en-us/articles/15401903-garmin-and-strava
+
+delete:
+  steps:
+    - On strava.com, hover over your profile photo and select Settings --> My Account, then Get Started under Delete your account.
+    - In the app, tap the Settings icon on the You tab, then Help --> Delete Your Account on iOS, or Delete Your Account on Android.
+    - Request your archive on the next page if you haven't, tick the box, then select Request Account Deletion.
+    - Select the Delete Your Account link in the email Strava sends you to finish.
+  docs: https://support.strava.com/en-us/articles/15401906-how-do-i-delete-my-strava-account
+  notes:
+    - Cancelling your subscription doesn't delete anything, and Strava can't bring a deleted account back.
+    - Public segments and routes you made stay on Strava for good, so delete them first if you want them gone.
+    - Clubs you created stay too, so hand them over to someone else first.
+    - You'll need your password and the account's email to finish. If you can't get into either, Strava's support team can check it's yours and delete it.
+
+verification:
+  status: documented
+  checked_at: 2026-12-06

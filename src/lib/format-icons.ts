@@ -98,7 +98,10 @@ const kinds: Record<string, MarkName> = {
   '.zip': 'archive',
   '.textbundle': 'archive',
   '.textpack': 'archive',
-  '.kdbx': 'lock'
+  '.kdbx': 'lock',
+  '.gpx': 'markup',
+  '.tcx': 'markup',
+  '.fit': 'document'
 };
 
 type Marked = { id: string; extensions: string[] };
