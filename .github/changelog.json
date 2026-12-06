@@ -1,6 +1,7 @@
 {
-  "commit": "c76799b9a48dacb84f4fdb8095d26cced7472b77",
+  "commit": "d3c5564b22b33aba1b8412fb3a02e4d816410c0c",
   "entries": [
+    {"date":"2026-12-06","commit":"d3c5564","pr":146,"id":"fitbit","category":"fitness","name":"Fitbit","kind":"added"},
     {"date":"2026-12-06","commit":"c76799b","pr":145,"id":"chrome","category":"browsers","name":"Google Chrome","kind":"added"},
     {"date":"2026-12-06","commit":"7d6cf61","pr":144,"id":"strava","category":"fitness","name":"Strava","kind":"added"},
     {"date":"2026-12-06","commit":"12f1798","pr":143,"id":"telegram","category":"messaging","name":"Telegram","kind":"added"},
