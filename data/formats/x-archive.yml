@@ -1,0 +1,6 @@
+name: X archive
+extensions: [.zip]
+standard: false
+owner: x
+based_on: zip
+description: The ZIP file X's Download an archive of your data gives you. It's a snapshot of your account you can browse in a web browser, with the information itself in HTML and JSON files, and the images, videos and GIFs you attached to posts and direct messages included.
