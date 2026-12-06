@@ -1,0 +1,69 @@
+name: Yahoo Mail
+website: https://mail.yahoo.com/
+description: Yahoo's email, kept on Yahoo's servers, with apps for Android and iOS and a website.
+deployment: cloud
+platforms: [web, android, ios]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/7d/0f/34/7d0f34db-5b5a-4ae5-88e8-a2060c56b4f6/MailAppIcon-0-0-1x_U007emarketing-0-8-0-0-85-220.png/128x128bb.png
+aliases: [ymail, rocketmail, yahoo email]
+
+export:
+  - id: get-my-data
+    name: Download a copy of your mailbox
+    method: account
+    formats: [yahoo-mail-download]
+    steps:
+      - Go to mail.yahoo.com/getmydata and sign in.
+      - Follow the steps there to download a copy of your emails and contacts.
+    data:
+      included: [emails, contacts]
+      unknown: [attachments, folders, read-status, starred, drafts, spam-trash, calendars, filters, signatures]
+    limitations:
+      - Yahoo doesn't say what format the emails come in or what else is kept with them.
+      - Yahoo also lets a mail app like Thunderbird, Outlook or Apple Mail download your email over IMAP from export.imap.mail.yahoo.com. Set it to download whole emails, not previews, and to keep mail on the server, or Yahoo deletes each email as it downloads.
+      - A big mailbox can take several days that way, and folders of 100,000 or more emails may not come down in full.
+    docs: https://help.yahoo.com/kb/SLN28671.html
+    sources:
+      - https://help.yahoo.com/kb/SLN28681.html
+
+  - id: contacts
+    name: Export your contacts
+    method: file
+    formats: [yahoo-contacts-csv]
+    steps:
+      - In Yahoo Mail on the web, select Contacts, then the More options icon.
+      - Select Export to CSV file.
+    data:
+      included: [contacts]
+    limitations:
+      - A contact with special characters in it stops the export, so edit those out first.
+    docs: https://help.yahoo.com/kb/SLN36726.html
+    sources:
+      - https://help.yahoo.com/kb/SLN28070.html
+
+import:
+  - id: contacts
+    name: Import contacts from another account
+    method: connect
+    steps:
+      - In Yahoo Mail on the web, select Contacts, then the More options icon --> Import from another account.
+      - Select Connect next to the company you want to import from, then sign in and let Yahoo in.
+    data:
+      included: [contacts]
+    limitations:
+      - Yahoo doesn't say which companies it can import from, and contacts with special characters in them stop the import.
+      - Yahoo says it holds up to 5,000 contacts.
+    docs: https://help.yahoo.com/kb/SLN36726.html
+
+delete:
+  steps:
+    - Cancel any Yahoo subscriptions on your account's Subscriptions page and pay anything you owe.
+    - Sign in to Yahoo's account termination page, read what closing means and follow the steps.
+  docs: https://help.yahoo.com/kb/SLN2044.html
+  notes:
+    - You lose everything on the account, including your emails, folders and calendar.
+    - If you had a subscription, you can only close the account 90 days after its paid time ran out.
+    - Signing back in brings it back within 30 days in most countries, 90 days in Australia and New Zealand, and 180 days in Brazil, Hong Kong, India and Taiwan.
+
+verification:
+  status: documented
+  checked_at: 2026-12-06

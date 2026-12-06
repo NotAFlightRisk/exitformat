@@ -73,8 +73,9 @@ import:
   - id: yahoo
     name: Import from Yahoo Mail with Easy Switch
     method: connect
+    from: [yahoo-mail]
     steps:
-      - In your Yahoo account's security settings, generate an app password for Proton.
+      - On Yahoo's Account Security page, select Create app password under External connections and name it Proton.
       - On mail.proton.me, open Settings --> All settings --> Import via Easy Switch, select Yahoo Mail, then Emails.
       - Enter your Yahoo address and the app password, check the summary, then select Start import.
     data:
@@ -86,6 +87,7 @@ import:
       - Spam and anything in the bin stay behind, and folders more than three deep get rearranged.
     docs: https://proton.me/support/switch-from-yahoo-to-proton
     sources:
+      - https://help.yahoo.com/kb/SLN15241.html
       - https://proton.me/support/easy-switch
       - https://proton.me/support/easy-switch-contacts
       - https://proton.me/support/easy-switch-calendars
@@ -114,7 +116,7 @@ import:
   - id: contacts
     name: Import contacts from a file
     method: file
-    formats: [vcard]
+    formats: [vcard, yahoo-contacts-csv]
     steps:
       - In Proton Mail on the web, select the Contacts icon in the right sidebar, then Import contacts.
       - Select Import from .csv or vCard and pick your file.
@@ -126,6 +128,7 @@ import:
     docs: https://proton.me/support/adding-contacts
     sources:
       - https://proton.me/support/easy-switch-contacts
+      - https://proton.me/support/exporting-contacts-from-other-mail-providers
 
   - id: calendar
     name: Import a calendar file
