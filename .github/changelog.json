@@ -1,6 +1,7 @@
 {
-  "commit": "f582298e1c0703cef2bffa348e989fbd656f322c",
+  "commit": "892fcfc68008f98bb51a35320144c90953747eed",
   "entries": [
+    {"date":"2026-12-06","commit":"892fcfc","pr":142,"id":"whatsapp","category":"messaging","name":"WhatsApp","kind":"added"},
     {"date":"2026-12-06","commit":"f582298","pr":141,"id":"outlook","category":"email","name":"Outlook.com","kind":"added"},
     {"date":"2026-12-06","commit":"f582298","pr":141,"id":"proton-mail","category":"email","name":"Proton Mail","kind":"updated","sections":["import"]},
     {"date":"2026-12-06","commit":"df646ff","pr":140,"id":"proton-mail","category":"email","name":"Proton Mail","kind":"updated","sections":["import"]},
