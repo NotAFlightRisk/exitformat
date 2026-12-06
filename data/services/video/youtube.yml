@@ -1,0 +1,105 @@
+name: YouTube
+website: https://www.youtube.com/
+description: Google's video site. Google Takeout can download your subscriptions, playlists, watch history and the videos you've uploaded.
+deployment: cloud
+platforms: [web, android, ios]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/3c/40/e9/3c40e960-3fc8-beba-ad9a-b71ac5c9e59d/logo_youtube_2024_q4_color-0-0-1x_U007emarketing-0-0-0-7-0-0-0-85-220.png/128x128bb.png
+aliases: [yt, youtube premium]
+
+export:
+  - id: subscriptions
+    name: Download your subscriptions with Takeout
+    method: account
+    formats: [youtube-subscriptions-csv]
+    steps:
+      - On YouTube, select your profile picture --> Your Data in YouTube, then More --> Download data under Your YouTube dashboard.
+      - Select All YouTube data included, deselect everything except subscriptions, then select OK --> Next step.
+      - Choose how to get it, then select Create export. The file is YouTube and YouTube Music/subscriptions/subscriptions.csv.
+    data:
+      included: [subscriptions]
+    limitations:
+      - Banned or removed channels can still be in it, and so can the same channel twice.
+      - It can take from a few minutes to a few days, and the download expires after about 7 days or 5 downloads.
+    docs: https://support.google.com/accounts/answer/3024190
+    sources:
+      - https://developers.google.com/data-portability/schema-reference/youtube
+      - https://docs.freetubeapp.io/usage/importing-subscriptions/
+
+  - id: history
+    name: Download your watch and search history with Takeout
+    method: account
+    formats: [youtube-history-json]
+    steps:
+      - On YouTube, select your profile picture --> Your Data in YouTube, then More --> Download data under Your YouTube dashboard.
+      - Select Multiple formats, change history to JSON, then select OK.
+      - Select All YouTube data included, deselect everything except history, then select OK --> Next step.
+      - Choose how to get it, then select Create export. Your watch history is YouTube and YouTube Music/history/watch-history.json.
+    data:
+      included: [history, searches]
+    limitations:
+      - It's only what's in your YouTube history, so nothing you'd deleted or watched while history was paused.
+      - Apps that import it, like FreeTube, want the JSON, so don't leave history on HTML.
+      - It can take from a few minutes to a few days, and the download expires after about 7 days or 5 downloads.
+    docs: https://support.google.com/accounts/answer/3024190
+    sources:
+      - https://developers.google.com/data-portability/schema-reference/my_activity
+      - https://docs.freetubeapp.io/usage/importing-history/
+      - https://support.google.com/youtube/answer/95725
+
+  - id: playlists
+    name: Download your playlists with Takeout
+    method: account
+    formats: [youtube-playlists-csv]
+    steps:
+      - On YouTube, select your profile picture --> Your Data in YouTube, then More --> Download data under Your YouTube dashboard.
+      - Select All YouTube data included, deselect everything except playlists, then select OK --> Next step.
+      - Choose how to get it, then select Create export.
+    data:
+      included: [playlists]
+      unknown: [likes, watch-later]
+    limitations:
+      - Playlists list each video by its YouTube ID and when you added it, not by its title.
+      - Google only says it includes playlists you made, so don't count on Liked videos or Watch later being there.
+    docs: https://support.google.com/accounts/answer/3024190
+    sources:
+      - https://developers.google.com/data-portability/schema-reference/youtube
+
+  - id: videos
+    name: Download your videos with Takeout
+    method: account
+    formats: [photos-and-videos]
+    steps:
+      - If your channel is on a Brand Account, switch to it first.
+      - On YouTube, select your profile picture --> Your Data in YouTube, then More --> Download data under Your YouTube dashboard.
+      - Select All YouTube data included, deselect everything except videos, then select OK --> Next step.
+      - Choose how to get it, then select Create export.
+    data:
+      included: [uploads]
+    limitations:
+      - It has your private and unlisted videos too. Each one's title, description and other details come in a separate CSV.
+      - Google splits a big archive into several downloads, so pick the 50 GB size to get fewer of them.
+      - For one video at a time, YouTube Studio's Content page has Download in each video's menu, as a 720p or 360p MP4, up to 5 times in 24 hours.
+      - Takeout can also give you your comments, live chats, posts and channel details, as CSVs.
+    docs: https://support.google.com/accounts/answer/3024190
+    sources:
+      - https://support.google.com/youtube/answer/56100
+      - https://developers.google.com/data-portability/schema-reference/youtube
+
+import: []
+
+delete:
+  steps:
+    - To clear your history, go to YouTube's History page and select Clear all watch history, or delete it in My Activity.
+    - To delete your channel, sign in to YouTube Studio, then Settings --> Channel --> Advanced Settings --> Remove YouTube Content.
+    - Select I want to permanently delete my content, tick the boxes, then select Delete my content.
+    - To go altogether, open Data & privacy in your Google Account, then More options --> Delete your Google Account.
+  docs: https://support.google.com/youtube/answer/18261435
+  notes:
+    - Deleting your channel deletes your videos, comments, messages, playlists and history, but keeps your Google Account. You can't do it from a phone.
+    - Settings --> Advanced Settings --> Hide your channel keeps everything but hides it, and public videos come back private when you restore it.
+    - Deleting watch history with DELETE in My Activity deletes your search history from the same time too.
+    - Deleting the Google Account that owns the channel deletes the channel too, along with everything else in it, and anything you bought on YouTube.
+
+verification:
+  status: documented
+  checked_at: 2026-12-06

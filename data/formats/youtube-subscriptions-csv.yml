@@ -1,0 +1,6 @@
+name: YouTube subscriptions CSV
+extensions: [.csv]
+standard: false
+owner: youtube
+based_on: csv
+description: The subscriptions.csv in a Google Takeout of YouTube, in its subscriptions folder. One row for each channel you subscribe to, with the channel's ID, link and name.

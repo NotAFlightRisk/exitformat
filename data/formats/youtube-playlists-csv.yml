@@ -1,0 +1,6 @@
+name: YouTube playlists CSV
+extensions: [.csv]
+standard: false
+owner: youtube
+based_on: csv
+description: The playlists part of a Google Takeout of YouTube, as CSVs. One has each playlist you made, with its title, description and who can see it, and the videos in each are listed by their YouTube ID with when you added them.
