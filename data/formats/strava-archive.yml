@@ -1,0 +1,6 @@
+name: Strava account archive
+extensions: [.zip]
+standard: false
+owner: strava
+based_on: zip
+description: The zip Strava emails you when you ask for a copy of your account. Each activity's own file sits in an activities folder (FIT, GPX or TCX, often gzipped), with photos in media, routes as GPX, and a few dozen CSV files covering your activities, gear, comments, followers and the rest.

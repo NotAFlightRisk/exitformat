@@ -1,0 +1,5 @@
+name: TCX
+extensions: [.tcx]
+standard: true
+description: Training Center XML, the workout format Garmin publishes as an XML schema, with laps, GPS points, heart rate and cadence, and power in an extension.
+spec: https://www8.garmin.com/xmlschemas/TrainingCenterDatabasev2.xsd

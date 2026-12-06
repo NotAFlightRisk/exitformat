@@ -1,0 +1,18 @@
+name: Fitness
+description: Fitness trackers and workout apps - your activities with their GPS tracks, heart rate and power, plus the steps, sleep, weight and food logs that go with them.
+data:
+  activities: Activities and workouts
+  gps: GPS tracks
+  sensor-data: Heart rate, power and cadence
+  descriptions: Titles, descriptions and notes
+  photos: Photos and videos
+  gear: Gear, like bikes and shoes
+  routes: Saved routes
+  segments: Segments
+  followers: Followers and following
+  comments: Comments and kudos
+  daily-activity: Steps and daily activity
+  health: All-day heart rate and health readings
+  sleep: Sleep
+  body: Weight and body measurements
+  food: Food and drink logs

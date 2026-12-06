@@ -30,7 +30,9 @@ const icons: Record<string, string> = {
   email: 'M1.75 3.75H14.25V12.25H1.75ZM1.75 3.75 8 8.75 14.25 3.75',
   // two speech bubbles, one of them definitely left on read
   messaging:
-    'M5.5 6.25H14.25V12.25H12.75V14.25L10.5 12.25H5.5ZM10.5 6.25V1.75H1.75V7.75H2.75V9.75L4.75 7.75H5.5'
+    'M5.5 6.25H14.25V12.25H12.75V14.25L10.5 12.25H5.5ZM10.5 6.25V1.75H1.75V7.75H2.75V9.75L4.75 7.75H5.5',
+  // a pulse, still a bit quick after the stairs
+  fitness: 'M1.5 8.5H4.5L6.25 5.25L8.75 12.25L10.75 3.75L12.25 8.5H14.5'
 };
 
 export const categoryIcon = (id: string): string | undefined => icons[id];
