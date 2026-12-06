@@ -1,0 +1,5 @@
+name: vCard
+extensions: [.vcf]
+standard: true
+description: Contacts as plain text cards, one after the next, with names, email addresses, phone numbers and whatever else you've filled in. It's the usual way to move contacts between email services and phones.
+spec: https://www.rfc-editor.org/rfc/rfc6350

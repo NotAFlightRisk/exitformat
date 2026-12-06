@@ -1,0 +1,89 @@
+name: Gmail
+website: https://workspace.google.com/products/gmail/
+description: Google's email, kept in your Google Account, with apps for Android and iOS and a website.
+deployment: cloud
+platforms: [web, android, ios]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/cb/47/1e/cb471efb-8524-326a-a998-25cba0085c4d/gmail_2026_ios-0-0-1x_U007epad-0-0-0-1-0-0-0-0-85-220.png/128x128bb.png
+aliases: [googlemail, google mail, gmail takeout]
+
+export:
+  - id: takeout
+    name: Download your mail with Google Takeout
+    method: account
+    formats: [mbox]
+    steps:
+      - Go to takeout.google.com and untick every product except Mail.
+      - Select Next step, leave Send download link via email chosen, then select Create export.
+      - When the email arrives, select Download archive. If it's been split into several archives, download each one.
+    data:
+      included: [emails, attachments, folders, read-status, starred, drafts, spam-trash, filters, signatures, settings]
+      excluded: [contacts, calendars]
+    limitations:
+      - Your mail comes as MBOX. Your labels, plus which emails are unread, starred, drafts, spam or in the bin, are written onto each email as Gmail labels, and Google says no mail app reads those yet.
+      - Your signatures, filters, vacation reply, blocked addresses and forwarding addresses come in the archive too.
+      - It can take anything from a few minutes to a few days, and a big mailbox comes as several archives of the size you pick.
+      - Encrypted emails stay encrypted, and anything you change after asking may not make it in.
+    docs: https://support.google.com/mail/answer/10016932
+    sources:
+      - https://support.google.com/accounts/answer/3024190
+      - https://gmail.googleblog.com/2013/12/download-copy-of-your-gmail-and-google.html
+
+  - id: contacts
+    name: Export your contacts from Google Contacts
+    method: file
+    formats: [vcard]
+    steps:
+      - Go to contacts.google.com, tick the box next to any contact, then select Selection Actions --> All.
+      - Select More actions --> Export, choose vCard, then select Export.
+    data:
+      included: [contacts]
+    docs: https://support.google.com/contacts/answer/7199294
+
+  - id: calendars
+    name: Export your calendars from Google Calendar
+    method: file
+    formats: [ics]
+    steps:
+      - On a computer, open Google Calendar and select Settings --> Settings, then Import & export.
+      - Under Export, select Export, then unzip the file it saves to get an ICS file for each calendar.
+    data:
+      included: [calendars]
+    limitations:
+      - It only works on a computer, not in the Google Calendar app.
+      - A calendar someone shared with you only exports if they let you make changes and manage sharing.
+    docs: https://support.google.com/calendar/answer/37111
+
+import:
+  - id: import
+    name: Import mail and contacts from another account
+    method: connect
+    steps:
+      - On a computer, open Gmail and select Settings --> See all settings --> Accounts and import.
+      - Select Import mail and contacts, then follow the steps to sign in to your other account.
+      - Select Start import.
+    data:
+      included: [emails, contacts]
+      excluded: [folders]
+      unknown: [attachments, read-status, starred, drafts, spam-trash]
+    limitations:
+      - It's a one-off copy, and the folders or labels from your other account don't come with it.
+      - Gmail carries on bringing in new mail sent to the other account for 30 days afterwards.
+      - It only works on Gmail on the web.
+    docs: https://support.google.com/mail/answer/21289
+    sources:
+      - https://support.google.com/mail/answer/16604719
+
+delete:
+  steps:
+    - In your Google Account, open Data & privacy, then under Tools select Remove data from services you no longer use.
+    - Next to Gmail, select Delete, enter an email address that isn't Gmail, select Next, then verify it from the email Google sends there.
+    - To go altogether, open Data & privacy, then More options --> Delete your Google Account.
+  docs: https://support.google.com/accounts/answer/61177
+  notes:
+    - Gmail deletes your emails and settings 30 days after you remove it.
+    - Nobody else can ever use your Gmail address. You can get it back if you change your mind, but after a while your emails may be gone.
+    - Deleting your Google Account deletes everything in it, like your files, calendars and photos.
+
+verification:
+  status: documented
+  checked_at: 2026-12-06

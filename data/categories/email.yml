@@ -1,0 +1,14 @@
+name: Email
+description: Email providers and the mail they keep for you - your emails and attachments, plus the folders, labels, contacts, calendars and filters that go with them.
+data:
+  emails: Emails
+  attachments: Attachments
+  folders: Folders and labels
+  read-status: Read and unread
+  starred: Stars and flags
+  drafts: Drafts
+  spam-trash: Spam and bin
+  contacts: Contacts
+  calendars: Calendars
+  filters: Filters and rules
+  signatures: Signatures

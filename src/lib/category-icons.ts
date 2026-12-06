@@ -25,7 +25,9 @@ const icons: Record<string, string> = {
     'M2.25 2.75H13.75V10.75H7.25L4.25 13.5V10.75H2.25ZM5.25 6.75h0M8 6.75h0M10.75 6.75h0',
   // a book with its ribbon in, so you don't lose your place
   books:
-    'M3.25 2.75A1.25 1.25 0 0 1 4.5 1.5H12.75V12.5H4.5A1.25 1.25 0 0 0 3.25 13.75ZM3.25 13.75A1.25 1.25 0 0 0 4.5 15H12.75V12.5M9.25 1.5V6.5L10.5 5.25L11.75 6.5V1.5'
+    'M3.25 2.75A1.25 1.25 0 0 1 4.5 1.5H12.75V12.5H4.5A1.25 1.25 0 0 0 3.25 13.75ZM3.25 13.75A1.25 1.25 0 0 0 4.5 15H12.75V12.5M9.25 1.5V6.5L10.5 5.25L11.75 6.5V1.5',
+  // an envelope, sealed, hopefully not a bill
+  email: 'M1.75 3.75H14.25V12.25H1.75ZM1.75 3.75 8 8.75 14.25 3.75'
 };
 
 export const categoryIcon = (id: string): string | undefined => icons[id];
