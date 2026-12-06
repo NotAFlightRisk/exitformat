@@ -1,6 +1,7 @@
 {
-  "commit": "eb8fc61d60679dee52200ba32a117eb78832c01f",
+  "commit": "7b0c4e698a49e62c5f9fa807dbf3964d403ddbc5",
   "entries": [
+    {"date":"2026-12-06","commit":"7b0c4e6","pr":135,"id":"gmail","category":"email","name":"Gmail","kind":"added"},
     {"date":"2026-12-06","commit":"67d4855","pr":134,"id":"goodreads","category":"books","name":"Goodreads","kind":"updated","sections":["import"]},
     {"date":"2026-12-06","commit":"67d4855","pr":134,"id":"kindle","category":"books","name":"Kindle","kind":"added"},
     {"date":"2026-12-06","commit":"d50f9de","pr":133,"id":"reddit","category":"social-media","name":"Reddit","kind":"added"},
