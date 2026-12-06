@@ -1,0 +1,96 @@
+name: Google Chrome
+website: https://www.google.com/chrome/
+description: Google's web browser. Sign in and it saves your bookmarks, passwords and settings to your Google Account too, so they're on all your devices.
+deployment: hybrid
+platforms: [windows, macos, linux, android, ios]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/5e/76/4e/5e764e10-747b-7e2f-009c-15d2e7d5c3f1/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-85-220.png/128x128bb.png
+
+export:
+  - id: bookmarks
+    name: Export bookmarks
+    method: file
+    formats: [bookmarks-html]
+    steps:
+      - On a computer, select More --> Bookmarks and lists --> Bookmark manager.
+      - Select More at the top of the page, then Export bookmarks, and save the .html file.
+    data:
+      included: [bookmarks]
+      excluded: [reading-list, history, passwords]
+    limitations:
+      - It's just your bookmarks. Your history, reading list and settings come out through Google Takeout instead, and saved passwords come out of Google Password Manager, which has its own entry.
+    docs: https://support.google.com/chrome/answer/96816?co=GENIE.Platform%3DDesktop
+    sources:
+      - https://chromium.googlesource.com/chromium/src/+/refs/tags/159.0.8154.59/chrome/browser/bookmarks/bookmark_html_writer.cc
+      - https://chromium.googlesource.com/chromium/src/+/refs/tags/159.0.8154.59/chrome/app/bookmarks_strings.grdp
+
+  - id: takeout
+    name: Download your data with Google Takeout
+    method: account
+    formats: [chrome-takeout]
+    steps:
+      - Go to Google Takeout, untick every product except Chrome, then select Next step.
+      - Pick Send download link via email and .zip, then select Create export.
+      - When the email arrives, select Download archive and unzip it.
+    data:
+      included: [bookmarks, reading-list, history, addresses, form-history, extensions, search-engines, dictionary, settings]
+      excluded: [passwords, payment-methods]
+      unknown: [tabs]
+    limitations:
+      - It only has what Chrome's saved to your Google Account, so sign in to Chrome first, and turn on History and tabs if you want your history in it.
+      - If you've set a sync passphrase, anything it encrypts comes out as "Your data is encrypted and cannot be exported", and your history only has the addresses you typed in.
+      - Extensions come as a list in a JSON file, so you'll have to install them again yourself.
+      - Saved passwords come out of Google Password Manager instead, which has its own entry.
+    docs: https://support.google.com/accounts/answer/3024190
+    sources:
+      - https://developers.google.com/data-portability/schema-reference/chrome
+      - https://support.google.com/chrome/answer/165139?co=GENIE.Platform%3DDesktop
+
+import:
+  - id: bookmarks
+    name: Import a bookmarks file
+    method: file
+    formats: [bookmarks-html]
+    steps:
+      - On a computer, select More --> Bookmarks and lists --> Import bookmarks and settings.
+      - Pick Bookmarks HTML File from the list, then select Choose File.
+      - Pick the .html file, select Open, then Done.
+    data:
+      included: [bookmarks]
+    limitations:
+      - If you've no bookmarks yet they go on the bookmarks bar, otherwise into the Other bookmarks folder at the end of it.
+    docs: https://support.google.com/chrome/answer/96816?co=GENIE.Platform%3DDesktop
+    sources:
+      - https://chromium.googlesource.com/chromium/src/+/refs/tags/159.0.8154.59/chrome/app/generated_resources.grd
+
+  - id: firefox
+    name: Import from Firefox
+    method: connect
+    steps:
+      - Close Firefox, then in Chrome on the same computer select More --> Bookmarks and lists --> Import bookmarks and settings.
+      - Pick Mozilla Firefox from the list, tick what you want under Select items to import, then select Import.
+      - Select Done once it says your bookmarks and settings are ready.
+    data:
+      included: [bookmarks, history, form-history, passwords]
+      excluded: [search-engines, addresses, payment-methods, extensions, settings]
+    limitations:
+      - Saved passwords only come across on Windows and Linux. On a Mac, export them from Firefox's password manager as a .csv and import that into Google Password Manager, as their own entries explain.
+      - Your Firefox search engines stay behind, though most bookmarks with a keyword turn into Chrome search engines with that keyword as their shortcut.
+      - The same list also offers Safari on a Mac and Internet Explorer on Windows.
+    docs: https://support.google.com/chrome/answer/96816?co=GENIE.Platform%3DDesktop
+    sources:
+      - https://chromium.googlesource.com/chromium/src/+/refs/tags/159.0.8154.59/chrome/browser/importer/importer_list.cc
+      - https://chromium.googlesource.com/chromium/src/+/refs/tags/159.0.8154.59/chrome/utility/importer/firefox_importer.cc
+      - https://chromium.googlesource.com/chromium/src/+/refs/tags/159.0.8154.59/chrome/app/generated_resources.grd
+
+delete:
+  steps:
+    - To clear a device, select More --> Delete browsing data, pick All time and what you want gone, then select Delete data.
+    - To delete what Chrome's saved in your Google Account, go to chrome.google.com/data on a computer and select Delete data.
+  docs: https://support.google.com/chrome/answer/2392709?co=GENIE.Platform%3DDesktop
+  notes:
+    - Deleting browsing data while you're signed in clears it from your other devices and your Google Account too, apart from cards and addresses saved in your Google Account.
+    - Saved passwords and passkeys are deleted in Google Password Manager instead.
+
+verification:
+  status: documented
+  checked_at: 2026-12-06

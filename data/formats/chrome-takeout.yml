@@ -1,0 +1,6 @@
+name: Chrome Takeout export
+extensions: [.zip]
+standard: false
+owner: chrome
+based_on: zip
+description: The ZIP file Google Takeout gives you for Chrome. Your bookmarks come as a bookmarks HTML file any browser can import, your reading list as another HTML file, words you added to the dictionary as a CSV, and your history, settings, extensions and autofill details as JSON.
