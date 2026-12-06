@@ -1,6 +1,8 @@
 {
-  "commit": "d50f9ded356ed16b500e047e4bfca48924ae933d",
+  "commit": "eb8fc61d60679dee52200ba32a117eb78832c01f",
   "entries": [
+    {"date":"2026-12-06","commit":"67d4855","pr":134,"id":"goodreads","category":"books","name":"Goodreads","kind":"updated","sections":["import"]},
+    {"date":"2026-12-06","commit":"67d4855","pr":134,"id":"kindle","category":"books","name":"Kindle","kind":"added"},
     {"date":"2026-12-06","commit":"d50f9de","pr":133,"id":"reddit","category":"social-media","name":"Reddit","kind":"added"},
     {"date":"2026-12-06","commit":"07a09f8","pr":132,"id":"goodreads","category":"books","name":"Goodreads","kind":"added"},
     {"date":"2026-12-06","commit":"682457d","pr":131,"id":"x","category":"social-media","name":"X","kind":"added"},
