@@ -1,6 +1,7 @@
 {
-  "commit": "fcd7b646022b91e969f7a5d3ba032c3bfb6d41a7",
+  "commit": "5251f131abec173532e079bf5b33ab68d9d6e96d",
   "entries": [
+    {"date":"2026-12-06","commit":"5251f13","pr":126,"id":"gemini","category":"ai-chatbots","name":"Gemini","kind":"added"},
     {"date":"2026-12-06","commit":"fcd7b64","pr":125,"id":"chatgpt","category":"ai-chatbots","name":"ChatGPT","kind":"added"},
     {"date":"2026-12-06","commit":"17837a9","pr":124,"id":"imgur","category":"photos","name":"Imgur","kind":"added"},
     {"date":"2026-12-06","commit":"76d6b99","pr":123,"id":"photobucket","category":"photos","name":"Groupsy by Photobucket","kind":"added"},
