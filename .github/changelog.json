@@ -1,6 +1,9 @@
 {
-  "commit": "d3c5564b22b33aba1b8412fb3a02e4d816410c0c",
+  "commit": "87d0661755c5b3ece2e99e9ac88155016b9bce9a",
   "entries": [
+    {"date":"2026-12-06","commit":"87d0661","pr":147,"id":"youtube","category":"video","name":"YouTube","kind":"added"},
+    {"date":"2026-12-06","commit":"06c48fa","pr":148,"id":"firefox","category":"browsers","name":"Firefox","kind":"added"},
+    {"date":"2026-12-06","commit":"06c48fa","pr":148,"id":"chrome","category":"browsers","name":"Google Chrome","kind":"updated","sections":["import"]},
     {"date":"2026-12-06","commit":"d3c5564","pr":146,"id":"fitbit","category":"fitness","name":"Fitbit","kind":"added"},
     {"date":"2026-12-06","commit":"c76799b","pr":145,"id":"chrome","category":"browsers","name":"Google Chrome","kind":"added"},
     {"date":"2026-12-06","commit":"7d6cf61","pr":144,"id":"strava","category":"fitness","name":"Strava","kind":"added"},
