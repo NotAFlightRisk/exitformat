@@ -1,0 +1,6 @@
+name: Outlook contacts CSV
+extensions: [.csv]
+standard: false
+owner: outlook
+based_on: csv
+description: The CSV file of contacts that Outlook.com's Export contacts saves.

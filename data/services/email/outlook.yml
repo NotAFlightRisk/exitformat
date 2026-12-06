@@ -1,0 +1,84 @@
+name: Outlook.com
+website: https://www.microsoft.com/en-us/microsoft-365/outlook/email-and-calendar-software-microsoft-outlook
+description: Microsoft's free email, once Hotmail, kept in your Microsoft account, with apps for Android, iOS, Windows and Mac and a website.
+deployment: cloud
+platforms: [web, android, ios, windows, macos]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/fe/43/09/fe430946-d278-144b-6ab1-d1e5c42acfc2/AppIcon-outlook.prod-0-0-1x_U007epad-0-1-0-0-0-85-220.png/128x128bb.png
+aliases: [hotmail, live mail, msn mail, microsoft outlook]
+
+export:
+  - id: pst
+    name: Export your mailbox with classic Outlook for Windows
+    method: file
+    formats: [pst]
+    requirements: [Classic Outlook for Windows]
+    steps:
+      - On a Windows PC, install classic Outlook (it exports without a Microsoft 365 plan) and add your Outlook.com account.
+      - Under Account settings --> Account Name and Sync Settings, move the slider to All so every email downloads.
+      - Select File --> Open & Export --> Import/Export --> Export to a file --> Outlook Data File (.pst).
+      - Select your account, leave Include subfolders ticked, pick where to save it, then select Finish.
+    data:
+      included: [emails, attachments, folders, contacts, calendars]
+      excluded: [filters]
+      unknown: [read-status, starred, drafts, spam-trash, signatures]
+    limitations:
+      - There's no export on the Outlook.com website. It takes Outlook on a Windows PC, or legacy Outlook for Mac, which saves an OLM file instead.
+      - Outlook only downloads the last year of mail unless you move the sync slider to All first, and it only exports what it's downloaded.
+      - New Outlook for Windows can export a PST too, but without your contacts or calendar.
+      - Your rules and blocked senders list stay behind.
+    docs: https://support.microsoft.com/en-us/outlook/export-your-outlook-com-mailbox
+    sources:
+      - https://support.microsoft.com/en-us/outlook/export-emails-contacts-and-calendar-items-to-outlook-using-a-pst-file
+
+  - id: contacts
+    name: Export your contacts
+    method: file
+    formats: [outlook-contacts-csv]
+    steps:
+      - In Outlook.com, select the People icon at the top of the side panel.
+      - Select Manage contacts --> Export contacts, choose All contacts, then select Export.
+    data:
+      included: [contacts]
+    docs: https://support.microsoft.com/en-us/outlook/export-contacts-from-outlook-com-or-outlook-on-the-web
+
+import:
+  - id: contacts
+    name: Import contacts from a CSV file
+    method: file
+    formats: [csv]
+    steps:
+      - In Outlook.com, select People, then Manage contacts --> Import contacts.
+      - Select Browse, choose your CSV file, select Open, then Import.
+    data:
+      included: [contacts]
+    limitations:
+      - Save the file as UTF-8 first, or names in other alphabets can come in garbled.
+    docs: https://support.microsoft.com/en-us/outlook/people/import-or-export-contacts-in-outlook-using-a-csv-file
+
+  - id: calendar
+    name: Import a calendar file
+    method: file
+    formats: [ics]
+    steps:
+      - In Outlook.com, open Calendar and select Add calendar --> Upload from file.
+      - Select Browse and pick the ICS file, choose the calendar to add it to, then select Import.
+    data:
+      included: [calendars]
+    limitations:
+      - It's a one-off copy, so changes to the original calendar don't follow it over.
+    docs: https://support.microsoft.com/en-us/outlook/import-or-subscribe-to-a-calendar-in-outlook-com-or-outlook-on-the-web
+
+delete:
+  steps:
+    - Open Microsoft's How to close your Microsoft account page, select Close account and sign in.
+    - Check it's the right account, select Next, then tick each box to say you've read it.
+    - Choose a 30 or 60 day reopen window and a reason, then select Mark account for closure.
+  docs: https://support.microsoft.com/en-us/accounts-billing/manage/how-to-close-your-microsoft-account
+  notes:
+    - It closes your whole Microsoft account, not just your email, and Microsoft deletes your data once the reopen window has passed.
+    - Until then, signing back in at account.microsoft.com reopens it.
+    - If you've removed any of your sign-in verification details, you have to wait 30 days before you can close it.
+
+verification:
+  status: documented
+  checked_at: 2026-12-06

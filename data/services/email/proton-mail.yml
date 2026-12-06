@@ -94,6 +94,27 @@ import:
       - https://proton.me/support/troubleshooting-easy-switch
       - https://github.com/ProtonMail/WebClients/blob/2c6b60879b9819e4cf20f9e2faab52d12ed1e5d0/packages/activation/src/components/Modals/ProductSelectionModal/ProductSelectionModal.tsx
 
+  - id: outlook
+    name: Import from Outlook with Easy Switch
+    method: connect
+    from: [outlook]
+    steps:
+      - On mail.proton.me, open Settings --> All settings --> Import via Easy Switch, then select Outlook.
+      - Tick what to import, sign in to your Microsoft account, then scroll down and select Yes.
+      - Check the summary on the Customize and confirm import page, then select Start import.
+    data:
+      included: [emails, attachments, folders, drafts, contacts, calendars]
+      excluded: [spam-trash]
+      unknown: [read-status, starred, filters, signatures]
+    limitations:
+      - Spam and anything in the bin stay behind, and folders more than three deep get rearranged.
+      - Proton holds up to 20 calendars, or three on the free plan.
+    docs: https://proton.me/support/switch-from-outlook-to-proton
+    sources:
+      - https://proton.me/support/easy-switch
+      - https://proton.me/support/troubleshooting-easy-switch
+      - https://github.com/ProtonMail/WebClients/blob/2c6b60879b9819e4cf20f9e2faab52d12ed1e5d0/packages/activation/src/components/Modals/ProductSelectionModal/ProductSelectionModal.tsx
+
   - id: imap
     name: Import from another provider over IMAP
     method: connect
@@ -116,7 +137,7 @@ import:
   - id: contacts
     name: Import contacts from a file
     method: file
-    formats: [vcard, yahoo-contacts-csv]
+    formats: [vcard, yahoo-contacts-csv, outlook-contacts-csv]
     steps:
       - In Proton Mail on the web, select the Contacts icon in the right sidebar, then Import contacts.
       - Select Import from .csv or vCard and pick your file.
