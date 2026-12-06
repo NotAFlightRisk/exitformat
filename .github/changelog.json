@@ -1,6 +1,9 @@
 {
-  "commit": "5d0601ea663a3ef57aff1589a64e3ba694f5623c",
+  "commit": "d0e455a89cc34baaca0ab776ba3c2867aa60d67f",
   "entries": [
+    {"date":"2026-12-06","commit":"d0e455a","pr":122,"id":"amazon-music","category":"music","name":"Amazon Music","kind":"added"},
+    {"date":"2026-12-06","commit":"d0e455a","pr":122,"id":"deezer","category":"music","name":"Deezer","kind":"updated","sections":["import"]},
+    {"date":"2026-12-06","commit":"d0e455a","pr":122,"id":"spotify","category":"music","name":"Spotify","kind":"updated","sections":["import"]},
     {"date":"2026-12-05","commit":"5d0601e","pr":121,"id":"spotify","category":"music","name":"Spotify","kind":"updated","sections":["import"]},
     {"date":"2026-12-05","commit":"027cfe2","pr":120,"id":"deezer","category":"music","name":"Deezer","kind":"updated","sections":["import"]},
     {"date":"2026-12-05","commit":"1feaf4b","pr":119,"id":"deezer","category":"music","name":"Deezer","kind":"updated","sections":["import"]},
