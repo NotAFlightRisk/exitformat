@@ -1,0 +1,46 @@
+name: X
+website: https://x.com/
+description: The social network that used to be Twitter, where your posts, follows and direct messages live on X's servers.
+deployment: cloud
+platforms: [web, android, ios]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/73/17/54/731754a1-ab0b-31ef-9392-488629137bd1/ProductionAppIcon-0-0-1x_U007emarketing-0-8-0-0-0-85-220.png/128x128bb.png
+aliases: [twitter]
+
+export:
+  - id: archive
+    name: Download an archive of your data
+    method: account
+    formats: [x-archive]
+    steps:
+      - On x.com, select More --> Settings and privacy --> Your account --> Download an archive of your data, enter your password and Confirm.
+      - In the apps, tap your profile icon --> Settings and privacy --> Account --> Your X data, under Data and permissions.
+      - Select Send code, enter the code X sends to your email or phone, then select Request data.
+      - When it's ready, use Download in X's email while logged in to X in the same browser, or Download archive in the same settings.
+    data:
+      included: [profile, posts, photos, messages, followers, following, lists]
+      unknown: [likes, groups, saved, blocks]
+    limitations:
+      - Your email address has to be confirmed first, and it can take a few days to be ready.
+      - Request it before you deactivate your account, since you can't once it's deactivated.
+    docs: https://help.x.com/en/managing-your-account/how-to-download-your-x-archive
+    sources:
+      - https://web.archive.org/web/20261121081501/https://help.x.com/en/managing-your-account/how-to-download-your-x-archive
+
+import: []
+
+delete:
+  steps:
+    - On x.com, select More --> Settings and privacy --> Your account --> Deactivate your account.
+    - Read what happens, select Deactivate, enter your password, then select Deactivate account.
+    - In the apps, tap Settings and privacy --> Your account (Account on Android) --> Deactivate your account --> Deactivate, then your password.
+  docs: https://help.x.com/en/managing-your-account/how-to-deactivate-x-account
+  notes:
+    - Download your archive first, since you can't ask for one once the account's deactivated, and the messages you sent are deleted with the account.
+    - It's deleted for good if you don't log in for 30 days, and then your username's free for another account to take.
+    - Logging in reactivates it, and so can any app you've let into your account, so revoke their access first.
+    - X may keep some information from deactivated accounts, and it doesn't control search engines, so ask them directly to drop their copies.
+    - Deactivating doesn't cancel a Premium subscription bought through an app store, so cancel it there too.
+
+verification:
+  status: documented
+  checked_at: 2026-12-06
