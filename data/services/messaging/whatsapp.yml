@@ -1,0 +1,38 @@
+name: WhatsApp
+website: https://www.whatsapp.com/
+description: Meta's messaging app. You can export your chats one at a time, as text, with or without the media.
+deployment: hybrid
+platforms: [android, ios, web, windows, macos]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/23/c1/a9/23c1a9a9-5980-dc41-9a9b-95db89558dc2/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-0-85-220.png/128x128bb.png
+aliases: [whats app, whatsapp messenger]
+
+export:
+  - id: export-chat
+    name: Export a chat
+    method: file
+    formats: [whatsapp-chat]
+    steps:
+      - Open the chat. On Android, tap More options --> More --> Export chat. On iPhone, tap the contact's or group's name --> Export chat.
+      - Pick Include media or Without media. On iPhone, it's With all media, With selected media… or Without media.
+      - Choose where it goes, like Mail, Messages or Save to Files.
+    data:
+      included: [chats, groups, media, dates]
+      unknown: [voice, stickers, channels, contacts, stories, profile]
+    limitations:
+      - Each export is one chat or group, so it's a long job if you've got a lot of them.
+      - On Android, Include media only adds the most recent media, as attachments next to the text.
+      - View once messages aren't exported, and on WhatsApp Web, disappearing messages aren't either.
+      - WhatsApp can't import it back, since it's a text file rather than a backup.
+      - WhatsApp Web and the Windows and Mac apps can export too, all messages or a date range, but as a zip with no media.
+    docs: https://faq.whatsapp.com/1180414079177245
+    sources:
+      - https://web.archive.org/web/20261015131355/https://faq.whatsapp.com/1180414079177245/?locale=en_US&cms_platform=iphone
+      - https://web.archive.org/web/20260617041714/https://faq.whatsapp.com/1180414079177245/?cms_platform=android&ref=neovise.me
+      - https://web.archive.org/web/20261121152710/https://faq.whatsapp.com/1180414079177245/?cms_platform=web
+      - https://telegram.org/blog/move-history
+
+import: []
+
+verification:
+  status: documented
+  checked_at: 2026-12-06

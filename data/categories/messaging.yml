@@ -1,0 +1,14 @@
+name: Messaging
+short: Messaging
+description: Chat apps on your phone - your chats and group chats, plus the photos, voice messages and contacts that go with them.
+data:
+  chats: One-to-one chats
+  groups: Group chats
+  channels: Channels
+  media: Photos, videos and files
+  voice: Voice and video messages
+  stickers: Stickers and GIFs
+  dates: Original dates and times
+  contacts: Contacts
+  stories: Stories and status updates
+  profile: Profile details

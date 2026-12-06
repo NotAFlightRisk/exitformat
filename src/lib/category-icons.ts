@@ -27,7 +27,10 @@ const icons: Record<string, string> = {
   books:
     'M3.25 2.75A1.25 1.25 0 0 1 4.5 1.5H12.75V12.5H4.5A1.25 1.25 0 0 0 3.25 13.75ZM3.25 13.75A1.25 1.25 0 0 0 4.5 15H12.75V12.5M9.25 1.5V6.5L10.5 5.25L11.75 6.5V1.5',
   // an envelope, sealed, hopefully not a bill
-  email: 'M1.75 3.75H14.25V12.25H1.75ZM1.75 3.75 8 8.75 14.25 3.75'
+  email: 'M1.75 3.75H14.25V12.25H1.75ZM1.75 3.75 8 8.75 14.25 3.75',
+  // two speech bubbles, one of them definitely left on read
+  messaging:
+    'M5.5 6.25H14.25V12.25H12.75V14.25L10.5 12.25H5.5ZM10.5 6.25V1.75H1.75V7.75H2.75V9.75L4.75 7.75H5.5'
 };
 
 export const categoryIcon = (id: string): string | undefined => icons[id];
