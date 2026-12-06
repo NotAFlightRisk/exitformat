@@ -1,0 +1,75 @@
+name: Slack
+website: https://slack.com/
+description: Salesforce's workplace chat app. Only a workspace's owners and admins, or members with the Export admin role, can export its history.
+deployment: cloud
+platforms: [web, windows, macos, linux, android, ios]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ad/0f/54/ad0f54f9-c1fe-8e2e-62f6-d38f9644a95d/slack_icon_prod-0-0-1x_U007epad-0-1-85-220.png/128x128bb.png
+aliases: [slack workspace]
+
+export:
+  - id: public-channels
+    name: Export public channels
+    method: account
+    formats: [slack-export]
+    steps:
+      - On a computer, select Admin in the sidebar, then Workspace settings --> Security --> Import & export data.
+      - On the Export tab, pick an option under Export date range, then select Start export.
+      - When the email arrives, select Visit your workspace's export page, then Ready for download.
+    data:
+      included: [public-channels, threads, files, members, reactions, pins, canvases]
+      excluded: [private-channels, direct-messages, custom-emoji, settings]
+      unknown: [edits]
+    limitations:
+      - Only owners, admins and the Export admin role can export, so as a member, ask one of them.
+      - Files and canvases come as links back to Slack, which stop working once the file or the workspace is deleted, so finish moving before you delete anything.
+      - On the free plan, it only has the last year of messages and file links from the last 90 days, since Slack deletes a free workspace's history after a year.
+      - Edits and deleted messages only come if your retention settings keep them.
+      - In Slack Connect channels shared with other organisations, you only get links to files your own members shared.
+    docs: https://slack.com/help/articles/201658943-Export-your-workspace-data
+    sources:
+      - https://slack.com/help/articles/220556107-How-to-read-Slack-data-exports
+      - https://slack.com/help/articles/204897248-Guide-to-Slack-import-and-export-tools
+      - https://slack.com/help/articles/29414264463635-Updates-to-message-and-file-history-on-free-workspaces
+      - https://github.com/zulip/zulip/blob/13.3/zerver/tests/fixtures/slack_fixtures/exported_messages_fixtures/normal_thread.json
+      - https://zulip.com/help/import-from-slack
+
+  - id: all-conversations
+    name: Export all channels and conversations
+    method: account
+    formats: [slack-export]
+    requirements: [Business+ or Enterprise plan, Slack's approval]
+    steps:
+      - On the Export tab of Import & export data, select the submit an application link. On Business+, pick the export type you want.
+      - Once Slack approves it, pick an option under Export date range on the same tab and select Start export.
+      - On Enterprise, org owners ask Slack's Support first, then export from Tools and settings --> Organisation settings --> Security --> Exports.
+    data:
+      included: [public-channels, private-channels, direct-messages, threads, files, members, reactions, pins, canvases]
+      excluded: [custom-emoji, settings]
+      unknown: [edits]
+    limitations:
+      - Slack only approves it with a legal reason (valid legal process, your members' consent or a legal requirement), and the primary owner has to agree.
+      - On Enterprise, org owners can also export everything one member has been part of.
+      - Files and canvases are still links back to Slack, so they stop working once the file or the workspace is deleted.
+      - Once approved, Business+ workspaces can schedule it to run every week or month.
+    docs: https://slack.com/help/articles/201658943-Export-your-workspace-data
+    sources:
+      - https://slack.com/help/articles/204897248-Guide-to-Slack-import-and-export-tools
+      - https://slack.com/help/articles/220556107-How-to-read-Slack-data-exports
+
+import: []
+
+delete:
+  steps:
+    - Only the primary owner can delete a workspace. Select Admin in the sidebar, then Workspace settings, and scroll down to Delete workspace.
+    - Select Delete workspace, tick the box, enter your password and select Yes, delete my workspace.
+    - To leave yourself, go to my.slack.com/account, select Deactivate your account, enter your password, then Yes, deactivate my account.
+  docs: https://slack.com/help/articles/204067366-Delete-a-workspace
+  notes:
+    - Messages and files can't be got back once the workspace is gone, and the links in your export stop working with it.
+    - Deactivating your account doesn't delete your messages or files. Ask the primary owner to delete your profile information afterwards.
+    - A primary owner has to hand the role to someone else before they can deactivate.
+    - If you're in more than one workspace, deactivate each one separately.
+
+verification:
+  status: documented
+  checked_at: 2026-12-06

@@ -1,0 +1,6 @@
+name: Slack export
+extensions: [.zip]
+standard: false
+owner: slack
+based_on: zip
+description: The zip Slack makes when a workspace owner or admin exports its data. It's JSON, with lists of the channels and members, then a folder per conversation holding a file of messages for each day, with each message's reactions and pins and the thread it's in. Files and canvases are links back to Slack, not the files themselves.
