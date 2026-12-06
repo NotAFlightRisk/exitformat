@@ -1,6 +1,7 @@
 {
-  "commit": "9eb1311ea6e89e8cc978bfe9f9b92873495004d3",
+  "commit": "7ffd693955a275033262a61cd0b6688b735fe775",
   "entries": [
+    {"date":"2026-12-06","commit":"88aff53","pr":129,"id":"instagram","category":"social-media","name":"Instagram","kind":"added"},
     {"date":"2026-12-06","commit":"9eb1311","pr":128,"id":"claude","category":"ai-chatbots","name":"Claude","kind":"added"},
     {"date":"2026-12-06","commit":"20fca58","pr":127,"id":"facebook","category":"social-media","name":"Facebook","kind":"added"},
     {"date":"2026-12-06","commit":"5251f13","pr":126,"id":"gemini","category":"ai-chatbots","name":"Gemini","kind":"added"},
