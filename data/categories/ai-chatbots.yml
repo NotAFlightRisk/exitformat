@@ -1,0 +1,15 @@
+name: AI chatbots
+short: AI
+description: AI assistants you chat with - your chats with them, plus the files, images, memory and custom assistants that go with them.
+data:
+  chats: Chats
+  uploads: Files you uploaded
+  generated: Images and media it made
+  projects: Projects
+  memory: Memory
+  instructions: Custom instructions
+  assistants: Custom GPTs and Gems
+  artifacts: Artifacts and canvases
+  shared-links: Shared links
+  voice: Voice and video recordings
+  tasks: Scheduled tasks

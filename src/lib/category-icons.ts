@@ -16,7 +16,10 @@ const icons: Record<string, string> = {
     'M1.75 2.75H14.25V13.25H1.75ZM1.75 12 5.75 8 9.75 12M8.5 10.75 10.75 8.5 14.25 12M9.5 5.5a1.25 1.25 0 1 0 2.5 0a1.25 1.25 0 1 0-2.5 0',
   // two notes holding hands
   music:
-    'M2.75 12.25a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0-3.5 0ZM10.25 10.75a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0-3.5 0ZM6.25 12.25V4L13.75 2.5V10.75'
+    'M2.75 12.25a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0-3.5 0ZM10.25 10.75a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0-3.5 0ZM6.25 12.25V4L13.75 2.5V10.75',
+  // a couple of sparkles, as the law now requires of anything AI
+  'ai-chatbots':
+    'M6.5 4.5Q7.25 8.75 11.5 9.5Q7.25 10.25 6.5 14.5Q5.75 10.25 1.5 9.5Q5.75 8.75 6.5 4.5ZM12 1.5Q12.4 3.6 14.5 4Q12.4 4.4 12 6.5Q11.6 4.4 9.5 4Q11.6 3.6 12 1.5Z'
 };
 
 export const categoryIcon = (id: string): string | undefined => icons[id];
