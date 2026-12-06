@@ -1,0 +1,58 @@
+name: NewPipe
+website: https://newpipe.net/
+description: An Android app for watching YouTube, PeerTube, SoundCloud and a few others without an account, with its own subscriptions, history and playlists.
+deployment: local
+platforms: [android]
+icon: https://raw.githubusercontent.com/TeamNewPipe/NewPipe/v0.29.3/fastlane/metadata/android/en-US/images/icon.png
+aliases: [new pipe]
+
+export:
+  - id: subscriptions
+    name: Export subscriptions to a file
+    method: file
+    formats: [newpipe-subscriptions]
+    steps:
+      - On the Subscriptions tab, tap the three-dot menu --> Export to --> File.
+      - Choose where to save the .json file.
+    data:
+      included: [subscriptions]
+    limitations:
+      - It's only your subscriptions. History, playlists and settings only come out in NewPipe's own backup, from Settings --> Backup and restore --> Export database.
+    sources:
+      - https://github.com/TeamNewPipe/NewPipe/blob/v0.29.3/app/src/main/java/org/schabi/newpipe/local/subscription/SubscriptionFragment.kt
+      - https://github.com/TeamNewPipe/NewPipe/blob/v0.29.3/app/src/main/res/values/strings.xml
+
+import:
+  - id: youtube
+    name: Import from YouTube
+    method: file
+    formats: [youtube-subscriptions-csv]
+    steps:
+      - On the Subscriptions tab, tap the three-dot menu --> Import from --> YouTube.
+      - Follow its steps to make a Google Takeout of just your subscriptions.
+      - Tap Import file and pick the downloaded .zip. If that fails, unzip it and pick subscriptions.csv instead.
+    data:
+      included: [subscriptions]
+    limitations:
+      - From a zip it takes the first CSV it finds with channels in it, so make the Takeout of subscriptions alone.
+      - It looks every channel up again as it goes, which can use a lot of data, and quietly leaves out any it can't load, like ones that have been taken down.
+    sources:
+      - https://github.com/TeamNewPipe/NewPipe/blob/v0.29.3/app/src/main/res/values/strings.xml
+      - https://github.com/TeamNewPipe/NewPipeExtractor/blob/v0.27.1/extractor/src/main/java/org/schabi/newpipe/extractor/services/youtube/extractors/YoutubeSubscriptionExtractor.java
+      - https://github.com/TeamNewPipe/NewPipe/blob/v0.29.3/app/src/main/java/org/schabi/newpipe/local/subscription/workers/SubscriptionImportWorker.kt
+
+  - id: previous-export
+    name: Import from a previous export
+    method: file
+    formats: [newpipe-subscriptions]
+    steps:
+      - On the Subscriptions tab, tap the three-dot menu --> Import from --> Previous export.
+      - Pick the .json file, from NewPipe or from FreeTube's Export NewPipe (.json).
+    data:
+      included: [subscriptions]
+    sources:
+      - https://github.com/TeamNewPipe/NewPipe/blob/v0.29.3/app/src/main/java/org/schabi/newpipe/local/subscription/SubscriptionFragment.kt
+
+verification:
+  status: documented
+  checked_at: 2026-12-06

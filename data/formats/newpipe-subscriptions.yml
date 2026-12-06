@@ -1,5 +1,6 @@
 name: NewPipe subscriptions
 extensions: [.json]
 standard: false
+owner: newpipe
 based_on: json
-description: The JSON file NewPipe writes when you export your subscriptions. It lists each channel's link and name, along with which of NewPipe's services it's on (YouTube, SoundCloud, PeerTube and so on), and FreeTube can write one too.
+description: The JSON file NewPipe writes when you export your subscriptions. It lists each channel's link and name, and which of NewPipe's services it's on (YouTube, SoundCloud, PeerTube and so on). FreeTube can write one too.
