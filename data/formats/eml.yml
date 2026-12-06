@@ -1,0 +1,5 @@
+name: EML
+extensions: [.eml]
+standard: true
+description: One email in one plain text file, with its headers, body and attachments together. Lots of mail apps open and import them, but which folder it was in, its labels and whether you'd read it aren't part of the file.
+spec: https://www.rfc-editor.org/rfc/rfc5322
