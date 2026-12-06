@@ -1,6 +1,7 @@
 {
-  "commit": "7ffd693955a275033262a61cd0b6688b735fe775",
+  "commit": "27b625d877fc864c80d341efa84f9ed041c773ab",
   "entries": [
+    {"date":"2026-12-06","commit":"27b625d","pr":130,"id":"photobucket","category":"photos","name":"Groupsy by Photobucket","kind":"updated","sections":["import"]},
     {"date":"2026-12-06","commit":"88aff53","pr":129,"id":"instagram","category":"social-media","name":"Instagram","kind":"added"},
     {"date":"2026-12-06","commit":"9eb1311","pr":128,"id":"claude","category":"ai-chatbots","name":"Claude","kind":"added"},
     {"date":"2026-12-06","commit":"20fca58","pr":127,"id":"facebook","category":"social-media","name":"Facebook","kind":"added"},
