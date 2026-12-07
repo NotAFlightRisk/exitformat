@@ -1,0 +1,93 @@
+name: Letterboxd
+website: https://letterboxd.com/
+description: A social network for logging, rating and reviewing films. Your whole account exports as a zip of CSVs, and it imports IMDb's ratings and lists.
+deployment: cloud
+platforms: [web, android, ios]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/70/eb/16/70eb16c5-7ad7-c062-be25-bd25a0c5415c/AppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/128x128bb.png
+
+export:
+  - id: export-data
+    name: Export your data
+    method: file
+    formats: [letterboxd-export]
+    steps:
+      - On a computer, open Settings on the Letterboxd website, select Export your data, then Export Data.
+      - Save the zip and unzip it. It's a set of CSVs, with one per list in the lists folder.
+    data:
+      included: [watched, diary, rewatches, ratings, reviews, tags, watchlist, lists, likes, comments, profile]
+      unknown: [follows]
+    limitations:
+      - It only works in a desktop browser, not the apps.
+      - It includes things you've deleted and reviews of deleted films, in a deleted folder, so check those before you import it anywhere.
+      - Ratings are out of five, in half stars, so apps that rate out of 10 have to convert them.
+      - Films only have their name, year and Letterboxd link, with no IMDb or TMDB ID, so another app may have to match them by name.
+    docs: https://support.letterboxd.com/hc/en-us/articles/15179196880911-Can-I-get-a-copy-of-my-account-data
+    sources:
+      - https://letterboxd.com/user/exportdata/
+      - https://github.com/extratone/bilge/tree/3696d149a8c9bb905d877b67d9347b1a2f90ba65/curation/letterboxd
+      - https://github.com/ttybitnik/diego/blob/cae45a0d50b3056330701b19e24e68017d5061cf/examples/silo/letterboxd_likes_films.csv
+
+import:
+  - id: imdb-ratings
+    name: Import IMDb ratings and check-ins
+    method: file
+    formats: [imdb-ratings-csv, imdb-list-csv]
+    steps:
+      - On a computer, open Settings on the Letterboxd website, select Import your data, then select Import and pick IMDb's .csv.
+      - Check the matches and fix or remove any that are wrong, then choose whether to include the ratings.
+      - Only tick Create diary entries from watched dates if you rated or checked in on the day you watched. There's no undo once you confirm.
+    data:
+      included: [watched, ratings, diary]
+    limitations:
+      - Every film this imports is marked as watched.
+      - IMDb's ratings out of 10 are converted to half stars out of five.
+      - TV shows in the file can match films with similar names, so remove those before you confirm.
+      - Files can't be over 1MB, so split a big one, keeping the header row in each part.
+    docs: https://letterboxd.com/about/migrating-from-imdb/
+    sources:
+      - https://letterboxd.com/about/importing-data/
+      - https://support.letterboxd.com/hc/en-us/articles/15268993752719-Can-I-import-films-ratings-or-lists-from-other-services
+
+  - id: imdb-list
+    name: Import an IMDb list
+    method: file
+    formats: [imdb-list-csv]
+    steps:
+      - On a computer, start a new list on the Letterboxd website (or edit one), add a title and description, then select Import and pick the .csv.
+      - Check the matches, choose whether to mark the films as watched and include any ratings, then finish the import.
+    data:
+      included: [lists, watched, ratings]
+    limitations:
+      - It's one list at a time.
+      - Films already in the list keep their places and new ones go on the end, unless you choose to replace the whole list.
+      - Files can't be over 1MB, so split a big one, keeping the header row in each part.
+    docs: https://letterboxd.com/about/migrating-from-imdb/
+    sources:
+      - https://letterboxd.com/about/importing-data/
+
+  - id: imdb-watchlist
+    name: Import an IMDb watchlist
+    method: file
+    formats: [imdb-list-csv]
+    steps:
+      - On a computer, open your watchlist on the Letterboxd website, select Import films to watchlist in the sidebar and pick IMDb's .csv.
+      - Check the matches, then select Add films to watchlist.
+    data:
+      included: [watchlist]
+    limitations:
+      - Films already in your watchlist are left as they are, and only new ones are added.
+    docs: https://letterboxd.com/about/migrating-from-imdb/
+
+delete:
+  steps:
+    - Go to Settings on the website, or the Settings screen in the app, and deactivate your account. It asks for your password.
+    - To delete it for good, choose permanent deletion while you're deactivating.
+  docs: https://support.letterboxd.com/hc/en-us/articles/15178709502479-How-do-I-close-my-account
+  notes:
+    - Deactivating hides your profile and everything on it, and frees up your username. A link Letterboxd emails you brings it back.
+    - Permanent deletion happens after 90 days, and you can reactivate until then. A link in a second email shortens it to 30 days, but never less.
+    - Once it's deleted for good, neither you nor Letterboxd's support can bring it back.
+
+verification:
+  status: documented
+  checked_at: 2026-12-07
