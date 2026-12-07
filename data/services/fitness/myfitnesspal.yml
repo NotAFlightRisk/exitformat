@@ -1,0 +1,47 @@
+name: MyFitnessPal
+website: https://www.myfitnesspal.com/
+description: Calorie counter and food diary, where your meals, weight and exercise are logged to your MyFitnessPal account.
+deployment: cloud
+platforms: [web, android, ios]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/05/88/ad/0588adcc-b6ed-5757-58e4-b4c1e9ca8b13/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/128x128bb.png
+aliases: [mfp]
+
+export:
+  - id: export
+    name: Export your data
+    method: account
+    formats: [myfitnesspal-export]
+    requirements: [MyFitnessPal Premium or Premium+]
+    steps:
+      - On myfitnesspal.com, select Reports, then Export on the right, select your date range and select Export.
+      - On an iPhone, tap More (or your Profile Icon) --> Nutrition, then Export, pick a Date Range and tap Export My Information.
+      - On Android, tap More --> Progress or Nutrition, then the Export icon in the top right, confirm your email and dates, and tap Export.
+      - Open the email on a computer, select Download Files and unzip it.
+    data:
+      included: [food, body, activities, daily-activity, descriptions]
+    limitations:
+      - Food comes added up by meal, with the calories and nutrients for each meal rather than each thing you ate.
+      - You always get all three files, but you can pick the dates.
+      - It goes to the email address you signed up with, unless you change it in Email Settings first.
+    docs: https://support.myfitnesspal.com/hc/en-us/articles/360032273352-Export-your-nutrition-progress-and-exercise-data
+
+  - id: report
+    name: Save a printable report
+    method: file
+    formats: [pdf]
+    steps:
+      - On myfitnesspal.com, select the Food tab, then View Full Report (Printable) at the bottom of the page.
+      - Choose your date range and select Change Report, then print it or save it as a PDF.
+    data:
+      included: [food]
+      unknown: [activities, descriptions]
+    limitations:
+      - It's the only file a free account can get, and it's a report to print or keep rather than data to move.
+      - It's only on the website, not in the apps.
+    docs: https://support.myfitnesspal.com/hc/en-us/articles/360032623371-Export-your-data-or-share-your-diary-with-a-Trainer-Doctor-or-Nutritionist
+
+import: []
+
+verification:
+  status: documented
+  checked_at: 2026-12-06
