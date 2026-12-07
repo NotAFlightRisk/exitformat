@@ -1,0 +1,68 @@
+name: Mattermost
+website: https://mattermost.com/
+description: Open-source team chat you run on your own server. Its admin tools can export the whole server and import a Slack workspace.
+deployment: self-hosted
+platforms: [web, windows, macos, linux, android, ios]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/bc/d5/3e/bcd53e03-a11f-375b-7bbc-7c74d8e238e9/AppIcon-0-1x_U007emarketing-0-8-0-85-220-0.png/128x128bb.png
+
+export:
+  - id: bulk-export
+    name: Bulk export
+    method: file
+    formats: [mattermost-export]
+    requirements: [System admin access]
+    steps:
+      - Log in with mmctl auth login, then run mmctl export create to make a full export, files included.
+      - Check on it with mmctl export job show, and once it's done, get its name with mmctl export list.
+      - Download it with mmctl export download.
+    data:
+      included: [public-channels, private-channels, direct-messages, threads, files, members, reactions, custom-emoji, pins, settings]
+      excluded: [edits]
+    limitations:
+      - Only a system admin can run it, so as a member, ask yours.
+      - It has members' preferences and roles, but not the server's own settings, profile pictures, edit history or anything that's been deleted.
+      - Before Mattermost 7.3, add --attachments or the files get left out.
+    docs: https://docs.mattermost.com/administration-guide/manage/bulk-export-tool
+    sources:
+      - https://zulip.com/help/import-from-mattermost
+
+import:
+  - id: slack
+    name: Import from Slack
+    method: file
+    formats: [slack-export]
+    requirements: [System admin access]
+    steps:
+      - Export your Slack workspace and leave the zip as it is, since unzipping and rezipping it can break the transform.
+      - Try mmetl transform slack on the zip with --dry-run, then run it for real with --allow-download to get a JSONL file and attachments.
+      - Zip those up, check it with mmctl import validate, then load it with mmctl import upload and mmctl import process.
+    data:
+      included: [public-channels, private-channels, direct-messages, threads, files, members, reactions]
+      excluded: [custom-emoji, canvases, pins, edits]
+    limitations:
+      - Custom emoji don't come, so add them again with the same names and the reactions that used them show up.
+      - Canvases don't come either, so download any you need from the links in canvases.json before you leave Slack.
+      - Profile pictures, user groups and custom profile fields stay behind, and so do apps and integrations, since Slack's export doesn't have them.
+      - Every user needs an email address, so if some are missing from the export, use --default-email-domain with your own domain. Bots need an owner, set with --bot-owner.
+      - Group DMs with more than 8 people become private channels, and Slack guests become Mattermost guests unless you choose otherwise.
+      - For an Enterprise Grid export, split it into one per workspace with mmetl grid-transform first, and channels shared between workspaces go to a single team.
+      - mmetl runs on Linux and macOS, not Windows.
+    docs: https://docs.mattermost.com/administration-guide/onboard/migrate-from-slack
+    sources:
+      - https://github.com/mattermost/mmetl/blob/v0.6.0/services/slack/models.go
+      - https://github.com/mattermost/mmetl/blob/v0.6.0/docs/cli/mmetl_transform_slack.md
+
+delete:
+  steps:
+    - In the web or desktop app, select the gear icon next to your profile picture, then Advanced.
+    - Select Deactivate Account, or Delete Account to remove it for good, and confirm.
+  docs: https://docs.mattermost.com/end-user-guide/preferences/manage-advanced-options
+  notes:
+    - Both only show if you sign in with an email and password and your admin allows it, so otherwise ask your admin. Neither is in the phone apps.
+    - Deleting is permanent, and your messages and files stay in their channels under "Deleted User".
+    - Once you've deactivated, only an admin can reactivate you.
+    - Delete Account needs Mattermost 10.11 or later.
+
+verification:
+  status: documented
+  checked_at: 2026-12-06

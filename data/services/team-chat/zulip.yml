@@ -67,6 +67,27 @@ import:
     sources:
       - https://github.com/zulip/zulip/blob/13.3/zerver/data_import/slack.py
 
+  - id: mattermost
+    name: Import from Mattermost
+    method: file
+    formats: [mattermost-export]
+    steps:
+      - Make a full export of your Mattermost server with mmctl export create, then download it with mmctl export download.
+      - For Zulip Cloud, email support@zulip.com with the export and the subdomain you want.
+      - On your own server, unzip it, rename import.jsonl to export.json, then run manage.py convert_mattermost_data and manage.py import.
+    data:
+      included: [public-channels, private-channels, direct-messages, files, members, reactions, custom-emoji]
+      excluded: [threads, pins, settings]
+    limitations:
+      - Each Mattermost team becomes its own Zulip organisation, unless you combine them on your own server with --combine-teams-into-one-org.
+      - Direct messages only come from a server with a single team, since Mattermost's export doesn't say which team they belong to.
+      - Replies in threads come across, but they're no longer marked as being in a thread.
+      - Profile pictures, edit history and workspace settings don't come, since Mattermost's export doesn't have them.
+      - Members don't get passwords, so they'll need a password reset or another way to log in.
+    docs: https://zulip.com/help/import-from-mattermost
+    sources:
+      - https://github.com/zulip/zulip/blob/13.3/zerver/data_import/mattermost.py
+
 delete:
   steps:
     - To close the whole organisation, an owner selects the gear icon, then Organization settings --> Organization profile.
