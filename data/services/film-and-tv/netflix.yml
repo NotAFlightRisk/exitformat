@@ -1,0 +1,54 @@
+name: Netflix
+website: https://www.netflix.com/
+description: The streaming service. It keeps what you've watched and rated for each profile, and you can download a profile's viewing history as a CSV.
+deployment: cloud
+platforms: [web, android, ios]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/05/1b/31/051b3174-4b39-6722-718b-c039767e5551/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-0-85-220.png/128x128bb.png
+
+export:
+  - id: viewing-activity
+    name: Download viewing activity
+    method: account
+    formats: [netflix-viewing-activity]
+    steps:
+      - From a web browser, go to your Account page, select Profiles, choose a profile and open Viewing activity.
+      - Select Download all at the bottom of the page.
+    data:
+      included: [watched]
+      unknown: [episodes, diary, ratings]
+    limitations:
+      - It's per profile, so download each profile you want to keep.
+      - It's in a web browser only. Once your account isn't active, you have to ask for a copy of your information to see your viewing history.
+    docs: https://help.netflix.com/en/node/101917
+
+  - id: personal-information
+    name: Request a copy of your information
+    method: account
+    formats: [netflix-personal-information]
+    steps:
+      - As the account owner, go to netflix.com/account/getmyinfo and follow the instructions.
+      - Wait for it, as it can take up to 30 days from when Netflix verifies your request.
+    data:
+      included: [watched, ratings, profile]
+      unknown: [episodes, diary, watchlist]
+    limitations:
+      - If you use a profile on someone else's account and added your email to it, email privacy@netflix.com instead. The account owner is told you asked.
+    docs: https://help.netflix.com/en/node/100624
+
+import: []
+
+delete:
+  steps:
+    - On the web, go to the Security section of your Account page and select Delete account.
+    - In the app, tap My Netflix, then your profile name at the top, then Account, and under Settings tap Delete account.
+    - Complete the Security Check, tick the box to confirm and tap Permanently Delete.
+  docs: https://help.netflix.com/en/node/126558
+  notes:
+    - An active membership is cancelled at the end of the billing period and then the account's deleted. Until then, you can undo it from the Account page.
+    - If you only cancel, Netflix keeps your viewing activity, ratings, recommendations, account details and game saves for 24 months in case you come back, then deletes the account.
+    - Signing out or deleting the app doesn't cancel anything. If you pay through a partner, cancel with them, and once that ends, email privacy@netflix.com from the account's address to ask for deletion.
+    - Deleting a profile deletes its viewing history and game saves, but the main profile can't be deleted.
+
+verification:
+  status: documented
+  checked_at: 2026-12-07

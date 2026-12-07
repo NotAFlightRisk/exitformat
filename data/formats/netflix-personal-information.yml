@@ -1,0 +1,4 @@
+name: Netflix personal information
+standard: false
+owner: netflix
+description: The copy of your personal information Netflix makes when the account owner asks for it at netflix.com/account/getmyinfo. Once your account isn't active, it's how you get your viewing history.
