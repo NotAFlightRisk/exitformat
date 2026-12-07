@@ -1,0 +1,52 @@
+name: Discord
+website: https://discord.com/
+description: A chat app for communities and friends, with servers, group chats and DMs. Your data package has the messages you sent, but nothing anyone else wrote.
+deployment: cloud
+platforms: [web, windows, macos, linux, android, ios]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/21/09/73/21097332-7d72-6873-0064-d9942b051fec/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/128x128bb.png
+
+export:
+  - id: data-package
+    name: Request your data
+    method: account
+    formats: [discord-data-package]
+    steps:
+      - On a computer, select the cogwheel for User Settings, then Data & Privacy, and under Request your data select Request Data.
+      - Pick what you want in the Submit Data Request window, then select Request My Data --> Okay.
+      - On a phone, tap your avatar, then the cogwheel --> Data & Privacy --> Request all of my data, and confirm.
+      - When the email arrives, download the zip from its link.
+    data:
+      included: [direct-messages, public-channels, private-channels, custom-emoji, settings]
+      excluded: [files, members]
+      unknown: [threads, reactions, pins]
+    limitations:
+      - It only has the messages you sent, so you get your half of every conversation. Messages you deleted aren't in it either.
+      - Files you attached come as links to Discord's servers, not the files themselves.
+      - Custom emoji and server settings only come for servers you own, and the emoji are the ones you uploaded. For the rest, it's each server's name and the last 90 days of your own actions in its audit log.
+      - It only covers the servers you're in when you ask and ones you've just left, so ask before you leave any.
+      - It can take up to 30 days, and you can only have one request going at a time. The link goes to the email your account had when you asked, and lasts 30 days.
+      - Disabling or deleting your account before the link arrives cancels the request.
+      - Your account needs a verified email address first.
+    docs: https://support.discord.com/hc/en-us/articles/360004027692-Requesting-a-Copy-of-your-Data
+    sources:
+      - https://support.discord.com/hc/en-us/articles/360004957991-Your-Discord-Data-Package
+
+import: []
+
+delete:
+  steps:
+    - Transfer or delete every server you own first. To transfer one, right-click the new owner in its Members tab and select Transfer Ownership.
+    - On a computer, select the cogwheel for User Settings, then My Account, and select Delete Account at the bottom.
+    - On a phone, tap your avatar, then your avatar again or the gear --> Account, and scroll down to Delete Account.
+    - Enter your password, and your MFA code if you've turned it on, then select Delete Account (Okay on a phone).
+  docs: https://support.discord.com/hc/en-us/articles/212500837-How-to-Delete-your-Discord-Account
+  notes:
+    - Download your data first, since deleting cancels a data request that hasn't arrived yet.
+    - Your account waits 15 days before it's deleted, and logging back in during that time cancels it. After that, it's gone for good.
+    - Your account is anonymised across all servers and messages, so what you've posted stays up under an anonymous name.
+    - You lose your servers, DMs, group DMs and purchases, and Nitro and Server Boosts are cancelled. Servers you owned carry on under the owner you picked.
+    - Deleting a server can't be undone, and nothing in it can be got back afterwards.
+
+verification:
+  status: documented
+  checked_at: 2026-12-07
