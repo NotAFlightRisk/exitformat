@@ -1,0 +1,6 @@
+name: Discord Data Package
+extensions: [.zip]
+standard: false
+owner: discord
+based_on: zip
+description: The zip Discord emails you a link to when you request your data. It's mostly JSON - your account details (friends and payments too), a folder for each DM, group DM and channel with the messages you sent there, the servers you're in, and what Discord logs about your activity and ads. Your avatars and the emoji in servers you own come as images.
