@@ -1,6 +1,9 @@
 {
-  "commit": "bae6322c529ca89ba268588d7a84df6352d5b51a",
+  "commit": "12fcd041fab9b35f165eff8d84bad407a1d53729",
   "entries": [
+    {"date":"2026-12-07","commit":"12fcd04","pr":157,"id":"mattermost","category":"team-chat","name":"Mattermost","kind":"added"},
+    {"date":"2026-12-07","commit":"12fcd04","pr":157,"id":"zulip","category":"team-chat","name":"Zulip","kind":"updated","sections":["import"]},
+    {"date":"2026-12-07","commit":"bbd3f53","pr":156,"id":"snapchat","category":"social-media","name":"Snapchat","kind":"added"},
     {"date":"2026-12-07","commit":"bae6322","pr":155,"id":"zulip","category":"team-chat","name":"Zulip","kind":"added"},
     {"date":"2026-12-07","commit":"ef6843f","pr":154,"id":"newpipe","category":"video","name":"NewPipe","kind":"added"},
     {"date":"2026-12-07","commit":"5a926b8","pr":153,"id":"slack","category":"team-chat","name":"Slack","kind":"added"},
