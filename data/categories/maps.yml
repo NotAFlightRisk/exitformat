@@ -1,0 +1,15 @@
+name: Maps
+short: Maps
+description: Map and navigation apps - the places you've saved and the lists you keep them in, plus your timeline, tracks, routes and the reviews and photos you've added.
+data:
+  saved-places: Saved places
+  lists: Lists and groups of places
+  labelled-places: Home, work and labelled places
+  notes: Notes on places
+  reviews: Reviews and ratings
+  photos: Photos and videos you added
+  contributions: Edits, answers and other contributions
+  timeline: Timeline of visits and trips
+  tracks: Recorded tracks
+  routes: Saved routes and commutes
+  custom-maps: Custom maps you made

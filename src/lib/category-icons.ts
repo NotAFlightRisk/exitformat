@@ -46,7 +46,9 @@ const icons: Record<string, string> = {
     'M5 2.5C3.75 2.5 3.75 3.25 3.75 4.25V6.5C3.75 7.4 3.25 8 2.25 8C3.25 8 3.75 8.6 3.75 9.5V11.75C3.75 12.75 3.75 13.5 5 13.5M11 2.5C12.25 2.5 12.25 3.25 12.25 4.25V6.5C12.25 7.4 12.75 8 13.75 8C12.75 8 12.25 8.6 12.25 9.5V11.75C12.25 12.75 12.25 13.5 11 13.5M6 8H10M8.5 6.5L10 8L8.5 9.5',
   // a clapperboard, since scribbling ratings on the back of cinema tickets never caught on
   'film-and-tv':
-    'M2.25 7.25H13.75V12.25A1.25 1.25 0 0 1 12.5 13.5H3.5A1.25 1.25 0 0 1 2.25 12.25ZM2 5L13 2.5L13.45 4.5L2.45 7ZM5.5 4.2L6.5 6.08M9.5 3.3L10.5 5.17'
+    'M2.25 7.25H13.75V12.25A1.25 1.25 0 0 1 12.5 13.5H3.5A1.25 1.25 0 0 1 2.25 12.25ZM2 5L13 2.5L13.45 4.5L2.45 7ZM5.5 4.2L6.5 6.08M9.5 3.3L10.5 5.17',
+  // a folded map, which nobody has ever managed to fold back up
+  maps: 'M1.75 3.75L5.5 2.25L10.5 3.75L14.25 2.25V12.25L10.5 13.75L5.5 12.25L1.75 13.75ZM5.5 2.25V12.25M10.5 3.75V13.75'
 };
 
 export const categoryIcon = (id: string): string | undefined => icons[id];

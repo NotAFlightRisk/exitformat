@@ -1,0 +1,6 @@
+name: Google Maps Timeline export
+extensions: [.json]
+standard: false
+owner: google-maps
+based_on: json
+description: The JSON file Google Maps writes when you export your Timeline from your phone, called location-history.json on iPhone. It has the visits and routes saved on the phone you export from.
