@@ -1,6 +1,8 @@
 {
-  "commit": "c5f094519be3b5ad2898680ba11997570b597a38",
+  "commit": "7fe6ad134ffb492d095f61deacb76d4f632a9b05",
   "entries": [
+    {"date":"2026-12-07","commit":"7fe6ad1","pr":161,"id":"insomnia","category":"api-clients","name":"Insomnia","kind":"added"},
+    {"date":"2026-12-07","commit":"7fe6ad1","pr":161,"id":"postman","category":"api-clients","name":"Postman","kind":"updated","sections":["import"]},
     {"date":"2026-12-07","commit":"c5f0945","pr":160,"id":"postman","category":"api-clients","name":"Postman","kind":"added"},
     {"date":"2026-12-07","commit":"87eeddb","pr":159,"id":"microsoft-teams","category":"team-chat","name":"Microsoft Teams","kind":"added"},
     {"date":"2026-12-07","commit":"87eeddb","pr":159,"id":"zulip","category":"team-chat","name":"Zulip","kind":"updated","sections":["import"]},
