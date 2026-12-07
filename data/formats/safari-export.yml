@@ -1,0 +1,6 @@
+name: Safari browsing data export
+extensions: [.zip]
+standard: false
+owner: safari
+based_on: zip
+description: The ZIP file Safari's Export Browsing Data to File saves, with whichever of your bookmarks, history, extensions, credit cards and passwords you picked. Nothing in it is encrypted.

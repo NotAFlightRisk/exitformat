@@ -76,12 +76,30 @@ import:
     limitations:
       - Saved passwords only come across on Windows and Linux. On a Mac, export them from Firefox's password manager as a .csv and import that into Google Password Manager, as their own entries explain.
       - Your Firefox search engines stay behind, though most bookmarks with a keyword turn into Chrome search engines with that keyword as their shortcut.
-      - The same list also offers Safari on a Mac and Internet Explorer on Windows.
+      - The same list also offers Internet Explorer on Windows.
     docs: https://support.google.com/chrome/answer/96816?co=GENIE.Platform%3DDesktop
     sources:
       - https://chromium.googlesource.com/chromium/src/+/refs/tags/159.0.8154.59/chrome/browser/importer/importer_list.cc
       - https://chromium.googlesource.com/chromium/src/+/refs/tags/159.0.8154.59/chrome/utility/importer/firefox_importer.cc
       - https://chromium.googlesource.com/chromium/src/+/refs/tags/159.0.8154.59/chrome/app/generated_resources.grd
+
+  - id: safari
+    name: Import from Safari
+    method: connect
+    from: [safari]
+    steps:
+      - On a Mac, select More --> Bookmarks and lists --> Import bookmarks and settings in Chrome.
+      - Pick Safari from the list, then select Import, then Done.
+    data:
+      included: [bookmarks]
+      excluded: [history, passwords]
+    limitations:
+      - Chrome only offers Safari if macOS lets it read Safari's bookmarks file.
+      - For passwords, export them from Apple Passwords, which has its own entry, and import the .csv into Google Password Manager.
+    docs: https://support.google.com/chrome/answer/96816?co=GENIE.Platform%3DDesktop
+    sources:
+      - https://chromium.googlesource.com/chromium/src/+/refs/tags/159.0.8154.59/chrome/common/importer/safari_importer_utils.mm
+      - https://chromium.googlesource.com/chromium/src/+/refs/tags/159.0.8154.59/chrome/browser/importer/importer_list.cc
 
 delete:
   steps:

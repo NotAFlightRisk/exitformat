@@ -1,0 +1,64 @@
+name: Safari
+website: https://www.apple.com/safari/
+description: Apple's web browser, built into every Mac, iPhone and iPad.
+deployment: hybrid
+platforms: [macos, ios]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/9b/4a/12/9b4a12c2-7ea9-9e38-4d4f-f1342b310519/safariCalistoga-0-0-1x_U007epad-0-1-0-85-220.png/128x128bb.png
+
+export:
+  - id: browsing-data
+    name: Export browsing data
+    method: file
+    formats: [safari-export]
+    steps:
+      - On a Mac, select File --> Export Browsing Data to File in Safari.
+      - Select the data you want, and pick a profile or All Profiles if you've made any.
+      - Select Download, then name the file and select Save.
+    data:
+      included: [bookmarks, history, extensions, payment-methods, passwords]
+      unknown: [reading-list]
+    limitations:
+      - It's saved as a .zip that isn't encrypted, so delete it once it's imported somewhere else.
+      - Each profile has its own history and extensions, but bookmarks, credit cards and passwords are shared by all of them.
+    docs: https://support.apple.com/guide/safari/export-browsing-data-ibrwebf10132/mac
+    sources:
+      - https://web.archive.org/web/20261016044331/https://support.apple.com/guide/safari/export-browsing-data-ibrwebf10132/mac
+
+import:
+  - id: browser
+    name: Import from Chrome or Firefox
+    method: connect
+    from: [chrome, firefox]
+    steps:
+      - On a Mac with Chrome or Firefox installed, select File --> Import From Browser, then Google Chrome or Firefox.
+      - Select the items you want to import, then select Import.
+    data:
+      included: [bookmarks, history, passwords]
+      unknown: [payment-methods, extensions]
+    limitations:
+      - Imported bookmarks go after the ones you've got, and passwords go into your iCloud Keychain.
+      - If Chrome or Firefox was your default browser, Safari imports from it by itself the first time you open it, then asks whether to keep it all.
+    docs: https://support.apple.com/guide/safari/import-bookmarks-and-passwords-ibrw1015/mac
+    sources:
+      - https://web.archive.org/web/20261013201823/https://support.apple.com/guide/safari/import-bookmarks-and-passwords-ibrw1015/mac
+
+  - id: file
+    name: Import browsing data from a file
+    method: file
+    formats: [bookmarks-html]
+    steps:
+      - On a Mac, select File --> Import Browsing Data from File or Folder in Safari.
+      - Select Choose File or Folder, pick what you exported from the other browser, then select Import.
+    data:
+      included: [bookmarks]
+    limitations:
+      - Apple says it takes history, extensions, credit cards and passwords from another browser's export too, but only says which format for bookmarks.
+      - Delete the file afterwards, as your data might be in it unencrypted.
+    docs: https://support.apple.com/guide/safari/import-browsing-data-ibrw9ffa6d10/mac
+    sources:
+      - https://web.archive.org/web/20261016061141/https://support.apple.com/guide/safari/import-browsing-data-ibrw9ffa6d10/mac
+      - https://web.archive.org/web/20261013201823/https://support.apple.com/guide/safari/import-bookmarks-and-passwords-ibrw1015/mac
+
+verification:
+  status: documented
+  checked_at: 2026-12-06
