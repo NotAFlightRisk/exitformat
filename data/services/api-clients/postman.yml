@@ -70,6 +70,22 @@ import:
       - It doesn't read the old version 1 collections, so convert those to version 2 with Postman's collection transformer first.
       - On the Free plan, you can only import five collections a minute if they're over 500 KB each.
     docs: https://learning.postman.com/docs/getting-started/importing-and-exporting/importing-data/
+  - id: migrate-insomnia
+    name: Migrate from Insomnia
+    method: file
+    formats: [insomnia-export]
+    steps:
+      - Export your data from Insomnia first, or on Postman's desktop app, let it find Insomnia's own folder instead.
+      - In your workspace, select Use resources or import --> Import tab --> Migrate to Postman --> Other.
+      - Choose Detect and import data from default directory, or Select data to migrate and pick the files, then select Start Migration.
+    data:
+      included: [collections, requests, environments]
+      unknown: [globals, scripts, auth, docs, specs, mocks, history]
+    limitations:
+      - Postman only says your requests, collections and environments come across, so check the rest afterwards.
+      - Detect and import data from default directory only works in Postman's desktop app.
+      - Postman's docs don't say which Insomnia export versions it reads. If it won't take your file, let the desktop app find Insomnia's folder instead.
+    docs: https://learning.postman.com/docs/getting-started/importing-and-exporting/migrate-from-other-clients/
 
 delete:
   steps:

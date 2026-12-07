@@ -1,0 +1,6 @@
+name: HAR
+extensions: [.har]
+standard: true
+based_on: json
+spec: https://webperfwg.org/specs/HAR/Overview.html
+description: The HTTP Archive format, a JSON log of HTTP requests and the responses that came back. Browsers' developer tools save it too. It has no folders, environments or scripts.
