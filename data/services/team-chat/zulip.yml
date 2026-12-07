@@ -67,6 +67,29 @@ import:
     sources:
       - https://github.com/zulip/zulip/blob/13.3/zerver/data_import/slack.py
 
+  - id: microsoft-teams
+    name: Import from Microsoft Teams
+    method: file
+    formats: [microsoft-teams-export]
+    steps:
+      - Export your Teams data, then follow Zulip's guide to make a Microsoft Entra ID app and get a Microsoft Graph token for it.
+      - On Zulip Cloud, email support@zulip.com the export and the subdomain you'd like, and Zulip runs the import.
+      - On your own server, run manage.py convert_microsoft_teams_data on the export with the token, then manage.py import.
+    data:
+      included: [public-channels, members]
+      excluded: [private-channels, direct-messages, threads, reactions, custom-emoji, edits]
+    limitations:
+      - It's in beta, and only makes a new organisation. Imported into one that already exists, it overwrites everything there.
+      - Each team becomes a channel and each of its channels one topic, so replies come across but not their threads. Mentions don't become Zulip mentions.
+      - It uses the token to fetch images posted in messages, but code snippets and custom emoji in a message come out blank.
+      - Files kept in SharePoint, avatars and meeting chats don't come across.
+      - Everyone keeps their work email address, so they need to change it in Zulip before your Microsoft 365 subscription ends.
+      - Members don't get passwords, so they'll need a password reset or another way to log in.
+      - Delete the Entra ID app afterwards, so nobody can use its token again.
+    docs: https://zulip.com/help/import-from-microsoft-teams
+    sources:
+      - https://github.com/zulip/zulip/blob/13.3/zerver/data_import/microsoft_teams.py
+
   - id: mattermost
     name: Import from Mattermost
     method: file
