@@ -1,6 +1,7 @@
 {
-  "commit": "9be12f86e83775255ccb95d9d9cb2e37c2ce783a",
+  "commit": "31b2529f9aa64c13d71c5cdd48600e0fb41b2cda",
   "entries": [
+    {"date":"2026-12-07","commit":"31b2529","pr":170,"id":"disney-plus","category":"film-and-tv","name":"Disney+","kind":"added"},
     {"date":"2026-12-07","commit":"9be12f8","pr":169,"id":"netflix","category":"film-and-tv","name":"Netflix","kind":"added"},
     {"date":"2026-12-07","commit":"953f2f6","pr":168,"id":"twitch","category":"video","name":"Twitch","kind":"added"},
     {"date":"2026-12-07","commit":"953f2f6","pr":168,"id":"youtube","category":"video","name":"YouTube","kind":"updated","sections":["import"]},
