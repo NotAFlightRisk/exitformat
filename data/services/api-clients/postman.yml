@@ -1,0 +1,84 @@
+name: Postman
+website: https://www.postman.com/
+description: An API client that keeps your collections in your Postman account, synced to Postman's cloud.
+deployment: cloud
+platforms: [web, windows, macos, linux]
+icon: https://github.com/postmanlabs.png?size=128
+aliases: [postman api]
+
+export:
+  - id: export-collection
+    name: Export a collection
+    method: file
+    formats: [postman-collection]
+    steps:
+      - Select Collections in the sidebar, then View more actions next to a collection --> More --> Export collection.
+      - If it asks why you're exporting, pick a reason and select Start Export. If it finds secrets, select Move to Vault or Export anyway.
+      - Select Export Collection, or Export JSON, to download the file.
+    data:
+      included: [collections, requests, examples, scripts, auth, docs]
+      excluded: [environments, globals, history, specs, mocks]
+    limitations:
+      - It's one collection at a time, and environments and global variables are separate exports.
+      - Export anyway leaves any secrets in the file as plain text.
+    docs: https://learning.postman.com/docs/getting-started/importing-and-exporting/exporting-data/
+    sources:
+      - https://schema.postman.com/json/collection/v2.1.0/collection.json
+  - id: export-environment
+    name: Export an environment or your global variables
+    method: file
+    formats: [postman-environment]
+    steps:
+      - Select Environments in the sidebar, then View more actions next to an environment --> Export.
+      - For global variables, select Variables in the upper right, then Globals in the sidebar --> Export.
+    data:
+      included: [environments, globals]
+    limitations:
+      - It's one environment at a time.
+    docs: https://learning.postman.com/docs/getting-started/importing-and-exporting/exporting-data/
+  - id: data-dump
+    name: Export all your data
+    method: account
+    formats: [postman-data-dump]
+    steps:
+      - In the Postman header, select Settings --> Account settings, then Account --> Export Data.
+      - Select Export Data, choose collections, environments or both, then select Request Data Export.
+      - When the email arrives, download the file within two days.
+    data:
+      included: [collections, requests, environments]
+      excluded: [history, specs, mocks]
+      unknown: [examples, scripts, auth, docs, globals]
+    limitations:
+      - On a team, only Admins and Super Admins can export it.
+      - It has the collections and environments from every workspace you've made, personal, private, team and public.
+      - The download link stops working after two days.
+    docs: https://learning.postman.com/docs/getting-started/importing-and-exporting/exporting-data/
+    sources:
+      - https://learning.postman.com/docs/getting-started/importing-and-exporting/importing-and-exporting-overview/
+
+import:
+  - id: postman-files
+    name: Import Postman files
+    method: file
+    formats: [postman-collection, postman-environment, postman-data-dump]
+    steps:
+      - In your workspace, select Use resources or import, then the Import tab.
+      - Pick the file or folder, or drag it into the import window. Unzip a data dump first and drag in the folder.
+    data:
+      included: [collections, requests, examples, environments, globals, scripts, auth, docs]
+    limitations:
+      - It doesn't read the old version 1 collections, so convert those to version 2 with Postman's collection transformer first.
+      - On the Free plan, you can only import five collections a minute if they're over 500 KB each.
+    docs: https://learning.postman.com/docs/getting-started/importing-and-exporting/importing-data/
+
+delete:
+  steps:
+    - Leave every Postman team you're in first. If your Enterprise team uses SCIM, an Admin has to remove you.
+    - Select your avatar in the Postman header, then Settings --> Account --> Delete Account, and sign in again to confirm.
+  docs: https://learning.postman.com/docs/getting-started/installation/account/manage/
+  notes:
+    - It can't be undone, and everything synced to your account is deleted with it.
+
+verification:
+  status: documented
+  checked_at: 2026-12-07

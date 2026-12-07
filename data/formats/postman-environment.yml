@@ -1,0 +1,6 @@
+name: Postman environment
+extensions: [.json]
+standard: false
+owner: postman
+based_on: json
+description: One Postman environment, or your global variables, as a JSON file of variable names and values. It isn't encrypted.
