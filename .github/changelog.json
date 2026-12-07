@@ -1,6 +1,7 @@
 {
-  "commit": "adb4f7f0e1a42f8e9df4d266e520a72cb35ac284",
+  "commit": "9796582931a67086447d4a05044036a1bea54f74",
   "entries": [
+    {"date":"2026-12-07","commit":"9796582","pr":163,"id":"bruno","category":"api-clients","name":"Bruno","kind":"added"},
     {"date":"2026-12-07","commit":"adb4f7f","pr":162,"id":"withings","category":"fitness","name":"Withings","kind":"added"},
     {"date":"2026-12-07","commit":"7fe6ad1","pr":161,"id":"insomnia","category":"api-clients","name":"Insomnia","kind":"added"},
     {"date":"2026-12-07","commit":"7fe6ad1","pr":161,"id":"postman","category":"api-clients","name":"Postman","kind":"updated","sections":["import"]},
