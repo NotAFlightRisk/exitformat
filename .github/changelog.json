@@ -1,6 +1,7 @@
 {
-  "commit": "9796582931a67086447d4a05044036a1bea54f74",
+  "commit": "10a65ad60411ca37d543b7a6ff4ff8850b868758",
   "entries": [
+    {"date":"2026-12-07","commit":"10a65ad","pr":164,"id":"peloton","category":"fitness","name":"Peloton","kind":"added"},
     {"date":"2026-12-07","commit":"9796582","pr":163,"id":"bruno","category":"api-clients","name":"Bruno","kind":"added"},
     {"date":"2026-12-07","commit":"adb4f7f","pr":162,"id":"withings","category":"fitness","name":"Withings","kind":"added"},
     {"date":"2026-12-07","commit":"7fe6ad1","pr":161,"id":"insomnia","category":"api-clients","name":"Insomnia","kind":"added"},
