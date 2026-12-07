@@ -1,0 +1,17 @@
+name: Film and TV
+short: Film & TV
+description: Apps for logging and rating the films and shows you watch - your ratings, watchlist and watch history, plus the reviews and lists that go with them.
+data:
+  ratings: Ratings
+  watchlist: Watchlist
+  watched: Films and shows you've watched
+  diary: Diary entries with watch dates
+  rewatches: Rewatches
+  episodes: Episodes watched
+  reviews: Reviews
+  tags: Tags
+  lists: Lists
+  likes: Likes and favourites
+  comments: Comments
+  follows: People you follow
+  profile: Profile
