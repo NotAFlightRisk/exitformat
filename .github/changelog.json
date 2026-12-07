@@ -1,6 +1,7 @@
 {
-  "commit": "10a65ad60411ca37d543b7a6ff4ff8850b868758",
+  "commit": "c7281537310ea3dcef4593fef38d5ef08521bd0b",
   "entries": [
+    {"date":"2026-12-07","commit":"c728153","pr":165,"id":"imdb","category":"film-and-tv","name":"IMDb","kind":"added"},
     {"date":"2026-12-07","commit":"10a65ad","pr":164,"id":"peloton","category":"fitness","name":"Peloton","kind":"added"},
     {"date":"2026-12-07","commit":"9796582","pr":163,"id":"bruno","category":"api-clients","name":"Bruno","kind":"added"},
     {"date":"2026-12-07","commit":"adb4f7f","pr":162,"id":"withings","category":"fitness","name":"Withings","kind":"added"},
