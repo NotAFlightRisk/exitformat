@@ -1,0 +1,5 @@
+name: Peloton workout history
+standard: false
+owner: peloton
+based_on: csv
+description: The spreadsheet Peloton's website downloads from your profile's Workouts tab, with all your workout details, like minutes in class, mileage, total output and calories burned.
