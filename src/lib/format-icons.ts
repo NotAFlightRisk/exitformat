@@ -101,7 +101,8 @@ const kinds: Record<string, MarkName> = {
   '.kdbx': 'lock',
   '.gpx': 'markup',
   '.tcx': 'markup',
-  '.fit': 'document'
+  '.fit': 'document',
+  '.har': 'json'
 };
 
 type Marked = { id: string; extensions: string[] };

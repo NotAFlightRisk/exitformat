@@ -1,0 +1,86 @@
+name: Insomnia
+website: https://insomnia.rest/
+description: Kong's open-source API client. Projects can stay on your computer, or sync to Insomnia's cloud or a Git repo.
+deployment: hybrid
+platforms: [windows, macos, linux]
+aliases: [insomnia rest, kong insomnia]
+
+export:
+  - id: export-data
+    name: Export your data
+    method: file
+    formats: [insomnia-export]
+    steps:
+      - Go to Preferences --> Data and select Export all data. For one API Collection or project, use the export in its menu instead.
+      - When it asks for a format, choose Insomnia v5, then where to save it.
+    data:
+      included: [collections, requests, environments, globals, specs, scripts, auth, docs, mocks]
+      unknown: [history]
+    limitations:
+      - Environment values come out as plain text, even ones you've marked as confidential.
+      - Exporting one API Collection only takes that collection (its spec, requests, environment settings and tests), not the rest of your workspace.
+      - It only writes the version 5 YAML now. Older version 4 JSON files still import, but nothing new is written that way.
+    docs: https://developer.konghq.com/insomnia/import-export/
+    sources:
+      - https://github.com/Kong/insomnia/blob/core@13.5.0/schemas/insomnia.schema.5.1.json
+  - id: export-har
+    name: Export requests as HAR
+    method: file
+    formats: [har]
+    steps:
+      - Go to Preferences --> Data and select Export all data, or use the export in an API Collection's menu.
+      - When it asks for a format, choose HAR, then where to save it.
+    data:
+      included: [requests]
+      excluded: [collections, environments, globals, scripts, specs, mocks]
+      unknown: [auth, docs, history]
+    limitations:
+      - HAR has no folders, environments or scripts, so it's only worth it for a tool that won't read Insomnia's own export.
+    docs: https://developer.konghq.com/insomnia/import-export/
+
+import:
+  - id: insomnia-files
+    name: Import Insomnia files
+    method: file
+    formats: [insomnia-export]
+    steps:
+      - In a project or API Collection, select Import.
+      - Choose File, URL or Clipboard and pick the export, then select Scan and Import.
+    data:
+      included: [collections, requests, environments, globals, specs, scripts, auth, docs, mocks]
+    docs: https://developer.konghq.com/insomnia/import-export/
+  - id: har
+    name: Import a HAR file
+    method: file
+    formats: [har]
+    steps:
+      - In a project or API Collection, select Import.
+      - Choose File, URL or Clipboard and pick the HAR file, then select Scan and Import.
+    data:
+      included: [requests]
+    docs: https://developer.konghq.com/insomnia/import-export/
+  - id: postman
+    name: Import from Postman
+    method: file
+    formats: [postman-collection, postman-environment, postman-data-dump]
+    steps:
+      - Export from Postman first, as collections, environments, or all your data as a zip.
+      - In a project or API Collection, select Import, then pick the zip or JSON files.
+      - Select Scan to see what's coming over, then Import.
+    data:
+      included: [collections, requests, environments, globals, scripts, auth, docs]
+    limitations:
+      - Saved example responses don't come across, and mock servers have to be set up again by hand.
+      - Insomnia converts most Postman scripts, but not all of them, so check yours afterwards.
+      - Auth that isn't basic, bearer, digest, OAuth 1 or 2, AWS Signature or API key comes in set to no auth, so set it up again.
+      - Variables you'd switched off in a Postman environment are left out.
+      - Collection variables become that collection's base environment. If you used global variables, pick their environment as the base for each collection.
+    docs: https://developer.konghq.com/how-to/migrate-collections-and-environments-from-postman-to-insomnia/
+    sources:
+      - https://developer.konghq.com/insomnia/import-export/
+      - https://github.com/Kong/insomnia/blob/core@13.5.0/packages/insomnia/src/main/importers/importers/postman.ts
+      - https://github.com/Kong/insomnia/blob/core@13.5.0/packages/insomnia/src/main/importers/importers/postman-env.ts
+
+verification:
+  status: documented
+  checked_at: 2026-12-07

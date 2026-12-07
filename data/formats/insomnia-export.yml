@@ -1,0 +1,5 @@
+name: Insomnia export
+extensions: [.yaml, .json]
+standard: false
+owner: insomnia
+description: Insomnia's own export. Version 5 is a YAML file for each API Collection (with its requests, spec, environments and tests), and separate ones for global environments, mock servers and MCP clients. Older versions wrote one JSON file (version 4), which Insomnia still imports. Environment values are in plain text, even ones marked confidential.
