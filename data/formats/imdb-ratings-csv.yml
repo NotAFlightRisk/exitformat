@@ -1,0 +1,6 @@
+name: IMDb ratings CSV
+extensions: [.csv]
+standard: false
+owner: imdb
+based_on: csv
+description: What IMDb's Your Ratings export makes. It's a CSV with a line per title you've rated, giving its IMDb ID (the Const column), your rating out of 10 and the date you rated it, plus the title's own details like its year, genres and IMDb rating.

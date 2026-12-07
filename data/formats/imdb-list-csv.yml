@@ -1,0 +1,6 @@
+name: IMDb list CSV
+extensions: [.csv]
+standard: false
+owner: imdb
+based_on: csv
+description: What IMDb makes when you export a list, your watchlist or your check-ins. It's a CSV with a line per title, giving its position, IMDb ID (the Const column), Created and Modified dates, a Description and your rating if you've rated it, plus the title's own details.

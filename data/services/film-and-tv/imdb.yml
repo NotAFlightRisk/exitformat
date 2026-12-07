@@ -1,0 +1,92 @@
+name: IMDb
+website: https://www.imdb.com/
+description: Amazon's film and TV database. Your ratings, watchlist, check-ins and lists export one at a time as CSVs, but your reviews don't export.
+deployment: cloud
+platforms: [web, android, ios]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d5/8f/00/d58f005b-9668-282b-618a-90632714420f/IMDbAppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/128x128bb.png
+aliases: [internet movie database]
+
+export:
+  - id: ratings
+    name: Export your ratings
+    method: file
+    formats: [imdb-ratings-csv]
+    steps:
+      - On the IMDb website, select your name at the top right of any page, then Your Ratings.
+      - Select Export at the top right, and save the .csv it makes.
+    data:
+      included: [ratings]
+      excluded: [reviews]
+    limitations:
+      - IMDb has no export for your reviews, so copy any you want to keep by hand.
+      - Ratings are out of 10, so apps that rate out of five have to convert them.
+      - IMDb's Request my data gives you 90 days to download your account's personal data, but its help doesn't say what format it's in or what's covered.
+    docs: https://help.imdb.com/article/imdb/track-movies-tv/ratings-faq/G67Y87TFYYP6TWAV
+    sources:
+      - https://letterboxd.com/about/migrating-from-imdb/
+      - https://help.imdb.com/article/imdb/general-information/how-can-i-request-my-imdb-account-data/GPM94GL779DCMTY5
+      - https://github.com/ttybitnik/diego/blob/cae45a0d50b3056330701b19e24e68017d5061cf/examples/silo/imdb_ratings.csv
+
+  - id: watchlist
+    name: Export your watchlist
+    method: file
+    formats: [imdb-list-csv]
+    steps:
+      - On the IMDb website, select your name at the top right of any page, then Your Lists --> Your Watchlist.
+      - Scroll to the bottom, select Export this list, and save the .csv it makes.
+    data:
+      included: [watchlist]
+      excluded: [reviews]
+    docs: https://letterboxd.com/about/migrating-from-imdb/
+    sources:
+      - https://help.imdb.com/article/imdb/track-movies-tv/watchlist-faq/G9PA556494DM8YBA
+      - https://github.com/ttybitnik/diego/blob/cae45a0d50b3056330701b19e24e68017d5061cf/examples/silo/imdb_watchlist.csv
+
+  - id: check-ins
+    name: Export your check-ins
+    method: file
+    formats: [imdb-list-csv]
+    steps:
+      - On the IMDb website, select your name at the top right of any page, then Your Lists --> Your Check-ins.
+      - Scroll to the bottom, select Export this list, and save the .csv it makes.
+    data:
+      included: [watched]
+      excluded: [reviews]
+    limitations:
+      - It's only what you checked in. IMDb's help doesn't mention an export for the rest of Your watch history.
+      - Its dates are when you checked in, which isn't always when you watched.
+    docs: https://help.imdb.com/article/imdb/track-movies-tv/check-ins-faq/GG59ELYW45FMC7J3
+    sources:
+      - https://help.imdb.com/article/imdb/new-features-updates/mark-as-watched-faq/GR2SD7Y4LZVNHUVH
+      - https://letterboxd.com/about/migrating-from-imdb/
+
+  - id: lists
+    name: Export a list
+    method: file
+    formats: [imdb-list-csv]
+    steps:
+      - On the IMDb website, select your name at the top right of any page, then Your Lists, and open the list.
+      - Select Export at the top right, and save the .csv it makes. Do the same for each list.
+    data:
+      included: [lists]
+      excluded: [reviews]
+    docs: https://help.imdb.com/article/imdb/track-movies-tv/lists-faq/GNQMN47VZSE7KW38
+    sources:
+      - https://letterboxd.com/about/migrating-from-imdb/
+      - https://github.com/ttybitnik/diego/blob/cae45a0d50b3056330701b19e24e68017d5061cf/examples/silo/imdb_list.csv
+
+import: []
+
+delete:
+  steps:
+    - Go to IMDb's Delete your account page and select Request account deletion, signing in again if it asks.
+    - Follow the instructions in the email IMDb sends within 5 days to confirm it.
+  docs: https://help.imdb.com/article/imdb/general-information/how-can-i-delete-my-imdb-account/GTW9WRASRV82U9KT
+  notes:
+    - It can't be undone, so export first. Your ratings, lists and reviews go, but any filmography credits or other facts you added stay.
+    - If you sign in with Amazon, deleting your Amazon account deletes your IMDb account too.
+    - Your check-in list's link stays live afterwards, without your name on it.
+
+verification:
+  status: documented
+  checked_at: 2026-12-07
