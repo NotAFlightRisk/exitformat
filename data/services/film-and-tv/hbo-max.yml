@@ -1,0 +1,29 @@
+name: HBO Max
+website: https://www.hbomax.com/
+description: Warner Bros. Discovery's streaming service. There's no documented download of your watch history or My List, and its access request doesn't say what you get.
+deployment: cloud
+platforms: [web, android, ios]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/29/34/d1/2934d18a-6c09-e0ca-e38b-2e243c90fa8c/AppIcon-0-0-1x_U007epad-0-1-85-220.png/128x128bb.png
+aliases: [Max]
+
+export: []
+
+import: []
+
+delete:
+  steps:
+    - Cancel your subscription first. You can keep watching until it runs out, and only then can you submit a delete request.
+    - In the app, choose your profile, then Privacy & Legal --> Delete My Account (it opens a browser), or go to HBOMax.com/account-delete.
+    - Enter the information associated with your account and submit the form.
+    - Open the email with the subject "Your request to delete your account" and choose Delete My Account.
+  docs: https://help.hbomax.com/us/Answer/Detail/000002542
+  notes:
+    - HBO Max deletes the account if it qualifies, which its help doesn't explain. It usually takes 4 to 5 weeks, and you get an email once it's done.
+    - A new account with the same email won't have your old settings, downloads or watch history.
+    - Deleting the account doesn't remove the app from your devices.
+    - HBO Max's UK help also links an Individual Rights Request form, where you pick Access or Delete as the request type.
+    - If you're only leaving a shared account, Transfer Profile under Manage Profiles copies an Adult profile, watch history and My List included, to another HBO Max account.
+
+verification:
+  status: documented
+  checked_at: 2026-12-07
