@@ -1,0 +1,39 @@
+name: Peloton
+website: https://www.onepeloton.com/
+description: Peloton's bikes, treadmills and rowers, and the Peloton app, which keep your workout history in your Peloton account.
+deployment: cloud
+platforms: [android, ios, web]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/f7/cc/5f/f7cc5f37-c385-37ab-cbd6-925e3667ea5f/peloton-white-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/128x128bb.png
+aliases: [peloton app, onepeloton]
+
+export:
+  - id: download-workouts
+    name: Download your workouts
+    method: account
+    formats: [peloton-workouts]
+    steps:
+      - On the Peloton website, go to your Member profile, log in and open the Workouts tab.
+      - Click Download Workouts in the top right corner, and a spreadsheet of your workouts downloads to your computer.
+    data:
+      included: [activities]
+      unknown: [gps, sensor-data, descriptions, followers]
+    limitations:
+      - It's only your workout history. For a copy of the rest of your data, send Peloton a privacy rights request through its web form or to privacy@onepeloton.com.
+    docs: https://support.onepeloton.com/s/article/Peloton-Membership-How-to-Download-Your-Workout-History-and-Data?language=en_US
+    sources:
+      - https://www.onepeloton.com/privacy-center
+
+import: []
+
+delete:
+  steps:
+    - Fill in Peloton's Privacy Request Form, select Deletion/Erasure under Select Request Type, and submit it.
+    - Cancel your membership as well, or it can charge you while that goes through. Cancel an App Membership from Apple or Android with them.
+  docs: https://support.onepeloton.com/s/article/10180967980436-How-To-Delete-Your-Peloton-Account?language=en_US
+  notes:
+    - It deletes your account and everything with it, workouts and achievements included, and can't be undone, so download your workouts first.
+    - It can take up to 30 days, and Peloton can't cancel a subscription you pay for through someone else.
+
+verification:
+  status: documented
+  checked_at: 2026-12-07
