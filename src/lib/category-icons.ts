@@ -40,7 +40,10 @@ const icons: Record<string, string> = {
   video:
     'M3.25 3H12.75A1.5 1.5 0 0 1 14.25 4.5V11.5A1.5 1.5 0 0 1 12.75 13H3.25A1.5 1.5 0 0 1 1.75 11.5V4.5A1.5 1.5 0 0 1 3.25 3ZM6.75 5.75V10.25L10.5 8Z',
   // a hash sign, which is where every channel starts
-  'team-chat': 'M6.75 2.25L5.25 13.75M11.25 2.25L9.75 13.75M2.75 5.75H13.5M2.25 10.25H13'
+  'team-chat': 'M6.75 2.25L5.25 13.75M11.25 2.25L9.75 13.75M2.75 5.75H13.5M2.25 10.25H13',
+  // curly brackets round an arrow, which is all an API is if you squint
+  'api-clients':
+    'M5 2.5C3.75 2.5 3.75 3.25 3.75 4.25V6.5C3.75 7.4 3.25 8 2.25 8C3.25 8 3.75 8.6 3.75 9.5V11.75C3.75 12.75 3.75 13.5 5 13.5M11 2.5C12.25 2.5 12.25 3.25 12.25 4.25V6.5C12.25 7.4 12.75 8 13.75 8C12.75 8 12.25 8.6 12.25 9.5V11.75C12.25 12.75 12.25 13.5 11 13.5M6 8H10M8.5 6.5L10 8L8.5 9.5'
 };
 
 export const categoryIcon = (id: string): string | undefined => icons[id];

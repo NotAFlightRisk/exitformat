@@ -1,0 +1,7 @@
+name: Postman Collection
+extensions: [.json]
+standard: false
+owner: postman
+based_on: json
+spec: https://schema.postman.com/json/collection/v2.1.0/collection.json
+description: Postman's collection format, a JSON file with your requests in their folders, plus the collection's variables, auth, scripts, descriptions and saved example responses. Postman exports version 2.1. It isn't encrypted, so any secrets you didn't move to Postman's vault are in it as plain text.

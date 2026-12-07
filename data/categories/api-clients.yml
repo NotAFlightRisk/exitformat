@@ -1,0 +1,14 @@
+name: API clients
+description: Apps for building and sending API requests - your collections of requests, plus the environments, scripts and settings that go with them.
+data:
+  collections: Collections and folders
+  requests: Requests
+  examples: Saved example responses
+  environments: Environments
+  globals: Global variables
+  scripts: Scripts and tests
+  auth: Auth settings
+  docs: Descriptions and docs
+  history: Request history
+  specs: API specs
+  mocks: Mock servers

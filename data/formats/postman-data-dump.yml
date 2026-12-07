@@ -1,0 +1,6 @@
+name: Postman data dump
+extensions: [.zip]
+standard: false
+owner: postman
+based_on: zip
+description: Postman's bulk export, a zip of JSON files with the collections and environments from every workspace you've made. Postman emails you a link to it.
