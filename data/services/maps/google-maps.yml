@@ -1,0 +1,67 @@
+name: Google Maps
+website: https://www.google.com/maps/about/
+description: Google's maps app. Your saved places, lists and reviews are in your Google account, while your Timeline is kept on each of your phones.
+deployment: cloud
+platforms: [android, ios, web]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/21/8f/d1/218fd144-77c9-b26d-fe24-5bc172909c65/maps_2025-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-0-0-85-220.png/128x128bb.png
+aliases: [google maps timeline, location history, google my maps]
+
+export:
+  - id: takeout
+    name: Download your places with Google Takeout
+    method: account
+    formats: [google-maps-takeout]
+    steps:
+      - Go to Google Takeout and untick every product except Maps, Maps (your places), My Maps and Saved.
+      - Select Next step. For Delivery method, choose Send download link via email, then select Create export.
+      - In the email that arrives, select Download archive, then unzip it.
+    data:
+      included: [saved-places, lists, notes, labelled-places, reviews, photos, contributions, routes, custom-maps]
+      unknown: [timeline]
+    limitations:
+      - Your lists come as one CSV each, with a title, note, comment and Google Maps link for each place. Google's list of fields for them has no coordinates.
+      - Starred places and reviews are GeoJSON, with coordinates, names and addresses.
+      - Your Timeline is kept on your phones, so export it from each one with the option below.
+    docs: https://support.google.com/accounts/answer/3024190
+    sources:
+      - https://developers.google.com/data-portability/schema-reference/local_actions
+      - https://developers.google.com/data-portability/schema-reference/save
+      - https://developers.google.com/data-portability/schema-reference/maps
+      - https://developers.google.com/data-portability/schema-reference/mymaps
+
+  - id: timeline
+    name: Export your Timeline
+    method: file
+    formats: [google-maps-timeline-json]
+    steps:
+      - On Android, open Settings, tap Location --> Location services --> Timeline, then under Timeline tap Export Timeline data --> Continue.
+      - On iPhone, in Google Maps, tap your profile picture --> Settings --> Location & Privacy --> Export Timeline data --> Save to Files.
+      - Pick where to save it and tap Save. On iPhone, the file's called location-history.json.
+    data:
+      included: [timeline]
+    limitations:
+      - Each phone keeps its own Timeline, so export from every phone you've used. Edits on one don't reach the others.
+      - It's only in the Google Maps app (11.106 or later on Android, 6.93 on iPhone), not on a computer or Android Go.
+      - If auto-delete is on, anything older than its 3, 18 or 36 months has already gone.
+      - Factory resetting the phone deletes its Timeline, and so does clearing Google Play services data on Android or deleting Google Maps on iPhone, so export first.
+      - The encrypted Timeline backup can only be restored into Google Maps on another phone, not opened by other apps.
+    docs: https://support.google.com/maps/answer/6258979?co=GENIE.Platform%3DAndroid
+    sources:
+      - https://support.google.com/maps/answer/6258979?co=GENIE.Platform%3DiOS
+      - https://support.google.com/accounts/answer/4388034
+
+import: []
+
+delete:
+  steps:
+    - In Google Maps, tap your profile picture --> Your Timeline, then More --> Location & privacy settings --> Delete all Timeline data.
+    - To delete your Timeline backups, go to My Google Activity, select Menu next to the backups, then Turn off and Delete Backups.
+  docs: https://support.google.com/maps/answer/6258979
+  notes:
+    - Deleted Timeline data can't be got back. Your other phones keep their own Timelines and backups stay until you delete them, so do each phone and the backups.
+    - Turning Timeline off stops new visits being saved but doesn't delete what's there.
+    - Search Services History and Web & App Activity can still hold location data, so check those in My Google Activity too.
+
+verification:
+  status: documented
+  checked_at: 2026-12-07
