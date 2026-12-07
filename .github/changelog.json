@@ -1,6 +1,7 @@
 {
-  "commit": "53620ea66795d1840354fe67ee00577f97b96ce4",
+  "commit": "99643cfe0ecb08a14b98111010e463dc1d944c24",
   "entries": [
+    {"date":"2026-12-07","commit":"99643cf","pr":167,"id":"google-maps","category":"maps","name":"Google Maps","kind":"added"},
     {"date":"2026-12-07","commit":"53620ea","pr":166,"id":"letterboxd","category":"film-and-tv","name":"Letterboxd","kind":"added"},
     {"date":"2026-12-07","commit":"c728153","pr":165,"id":"imdb","category":"film-and-tv","name":"IMDb","kind":"added"},
     {"date":"2026-12-07","commit":"10a65ad","pr":164,"id":"peloton","category":"fitness","name":"Peloton","kind":"added"},
