@@ -1,6 +1,7 @@
 {
-  "commit": "87eeddb0874d9ab861d4ab4d9a8d507865664d54",
+  "commit": "c5f094519be3b5ad2898680ba11997570b597a38",
   "entries": [
+    {"date":"2026-12-07","commit":"c5f0945","pr":160,"id":"postman","category":"api-clients","name":"Postman","kind":"added"},
     {"date":"2026-12-07","commit":"87eeddb","pr":159,"id":"microsoft-teams","category":"team-chat","name":"Microsoft Teams","kind":"added"},
     {"date":"2026-12-07","commit":"87eeddb","pr":159,"id":"zulip","category":"team-chat","name":"Zulip","kind":"updated","sections":["import"]},
     {"date":"2026-12-07","commit":"a842fcd","pr":158,"id":"discord","category":"team-chat","name":"Discord","kind":"added"},
