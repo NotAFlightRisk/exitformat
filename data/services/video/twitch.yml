@@ -1,0 +1,60 @@
+name: Twitch
+website: https://www.twitch.tv/
+description: Amazon's live streaming site. Your past broadcasts, highlights and uploads live in the Video Producer, and past broadcasts go after 7 to 60 days.
+deployment: cloud
+platforms: [web, android, ios]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/41/5a/bd/415abdf0-1bda-c87e-78ac-06201348a99b/TwitchAppIcon-0-0-1x_U007epad-0-1-0-0-sRGB-0-0-0-85-220.png/128x128bb.png
+aliases: [twitch.tv]
+
+export:
+  - id: download-videos
+    name: Download your videos
+    method: file
+    formats: [photos-and-videos]
+    steps:
+      - On the web, go to your Creator Dashboard and select Video Producer under the Content dropdown menu.
+      - Click the 3 Vertical Dots menu next to a video, then click Download.
+    data:
+      included: [uploads]
+    limitations:
+      - It's one video at a time, since Twitch has no bulk download, and a long video can take a while to start.
+      - Past broadcasts are deleted after 60 days for Partners, Prime and Turbo users, 14 for Affiliates and 7 for everyone else, so download them first.
+      - 2K and vertical versions only last 7 days. After that, Partners, Prime and Turbo users and Affiliates keep the 1080p or horizontal one.
+      - Highlights and uploads share a 100-hour storage limit, unpublished ones included.
+      - Audio that Twitch muted stays muted in the download.
+    docs: https://help.twitch.tv/s/article/video-on-demand?language=en_US
+
+  - id: data-report
+    name: Download your data
+    method: account
+    formats: [twitch-data]
+    steps:
+      - On a computer, go to Settings --> Security and Privacy, and under Download Your Data click Request a Copy of Your Data.
+      - Pick the categories of data and a date range, then submit your request.
+      - When Twitch tells you it's ready, go back to the same page and click Download a Copy of your Data.
+    data:
+      included: [subscriptions, history, searches]
+      excluded: [uploads]
+      unknown: [playlists]
+    limitations:
+      - Reports take up to 14 days, and you can't ask for another until the first one's done.
+      - Follows come as a log of follow and unfollow actions, and watch history as minutes watched per day for each channel.
+      - Whispers aren't in it, and each of your accounts needs its own report.
+    docs: https://help.twitch.tv/s/article/requesting-your-data-from-twitch?language=en_US
+
+import: []
+
+delete:
+  steps:
+    - Partners and Affiliates have to be offboarded by Twitch's Customer Support before they can delete or disable.
+    - On the web, open Twitch's Delete Account page, check it's the right account, add a reason if you like, then click Delete Account.
+  docs: https://help.twitch.tv/s/article/delete-twitch-account?language=en_US
+  notes:
+    - Twitch erases your content, clips and highlights included, and closes your account within 90 days of the request. Logging back in during that time stops it.
+    - It can't be undone, and it cancels your subscriptions for good. Disable Account in your Profile Settings is the one you can reverse, by logging back in.
+    - Your username is recycled, so you can't reuse it straight away, and it takes at least 6 months before anyone else can have it.
+    - Twitch may keep some data for legal, security and other reasons the law allows.
+
+verification:
+  status: documented
+  checked_at: 2026-12-07
