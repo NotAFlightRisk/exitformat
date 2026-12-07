@@ -85,7 +85,20 @@ export:
       - https://support.google.com/youtube/answer/56100
       - https://developers.google.com/data-portability/schema-reference/youtube
 
-import: []
+import:
+  - id: twitch
+    name: Export from Twitch
+    method: connect
+    from: [twitch]
+    steps:
+      - On Twitch, go to your Connections page and connect your YouTube account.
+      - In the Video Producer, use a video's Export option to upload it straight to YouTube.
+    data:
+      included: [uploads]
+    limitations:
+      - It's one video at a time, the same as downloading.
+      - Verify your YouTube account first, or YouTube won't take anything over 15 minutes.
+    docs: https://help.twitch.tv/s/article/video-on-demand?language=en_US
 
 delete:
   steps:

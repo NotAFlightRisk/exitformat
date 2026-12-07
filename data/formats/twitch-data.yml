@@ -1,0 +1,5 @@
+name: Twitch data report
+standard: false
+owner: twitch
+based_on: csv
+description: The report Twitch makes when you download your data. It's folders by category (accounts, commerce, community, site_history and so on) of CSV files named after what they track, like chat_messages.csv, minute_watched.csv and search_query.csv.
