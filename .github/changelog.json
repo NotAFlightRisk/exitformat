@@ -1,6 +1,11 @@
 {
-  "commit": "8e0aa8656a0e030daa22ab779d028687a57015ca",
+  "commit": "885e776124436971874eba87a6b83a2a57218a52",
   "entries": [
+    {"date":"2026-12-07","commit":"885e776","pr":152,"id":"myfitnesspal","category":"fitness","name":"MyFitnessPal","kind":"added"},
+    {"date":"2026-12-07","commit":"726b07e","pr":151,"id":"firefox","category":"browsers","name":"Firefox","kind":"updated","sections":["import"]},
+    {"date":"2026-12-07","commit":"726b07e","pr":151,"id":"chrome","category":"browsers","name":"Google Chrome","kind":"updated","sections":["import"]},
+    {"date":"2026-12-07","commit":"726b07e","pr":151,"id":"safari","category":"browsers","name":"Safari","kind":"added"},
+    {"date":"2026-12-07","commit":"b3fe7d2","pr":150,"id":"freetube","category":"video","name":"FreeTube","kind":"added"},
     {"date":"2026-12-06","commit":"a2f2834","pr":149,"id":"garmin-connect","category":"fitness","name":"Garmin Connect","kind":"added"},
     {"date":"2026-12-06","commit":"87d0661","pr":147,"id":"youtube","category":"video","name":"YouTube","kind":"added"},
     {"date":"2026-12-06","commit":"06c48fa","pr":148,"id":"firefox","category":"browsers","name":"Firefox","kind":"added"},
