@@ -1,6 +1,8 @@
 {
-  "commit": "99643cfe0ecb08a14b98111010e463dc1d944c24",
+  "commit": "953f2f604a1d0b0e68e2b5b597e59b9e4d578298",
   "entries": [
+    {"date":"2026-12-07","commit":"953f2f6","pr":168,"id":"twitch","category":"video","name":"Twitch","kind":"added"},
+    {"date":"2026-12-07","commit":"953f2f6","pr":168,"id":"youtube","category":"video","name":"YouTube","kind":"updated","sections":["import"]},
     {"date":"2026-12-07","commit":"99643cf","pr":167,"id":"google-maps","category":"maps","name":"Google Maps","kind":"added"},
     {"date":"2026-12-07","commit":"53620ea","pr":166,"id":"letterboxd","category":"film-and-tv","name":"Letterboxd","kind":"added"},
     {"date":"2026-12-07","commit":"c728153","pr":165,"id":"imdb","category":"film-and-tv","name":"IMDb","kind":"added"},
