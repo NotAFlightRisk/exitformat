@@ -1,0 +1,6 @@
+name: Bruno collection
+extensions: [.yml, .bru]
+standard: false
+owner: bruno
+spec: https://spec.opencollection.com/
+description: Bruno's collection, a folder of plain-text files - one for each request, folder and environment, plus one for the collection itself. Since Bruno 3 they can be OpenCollection YAML, an open spec Bruno made, and older collections use Bruno's own .bru markup. Bruno's export packs a collection into one YAML file instead.

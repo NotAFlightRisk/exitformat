@@ -1,0 +1,111 @@
+name: Bruno
+website: https://www.usebruno.com/
+description: An open-source API client that keeps your collections as plain-text files in a folder on your computer, with no account needed.
+deployment: local
+platforms: [windows, macos, linux]
+aliases: [usebruno]
+
+export:
+  - id: collection-folder
+    name: Copy a collection's folder
+    method: folder
+    formats: [bruno-collection]
+    steps:
+      - Each collection is already a folder of files on your computer, wherever you chose to keep it when you made it.
+      - Copy that folder somewhere safe, or commit it to Git.
+    data:
+      included: [collections, requests, examples, environments, scripts, auth, docs]
+      unknown: [globals, history]
+    limitations:
+      - The values of environment variables you've marked as secret stay in Bruno's encrypted store on your computer, so they aren't in the files.
+    docs: https://docs.usebruno.com/opencollection-yaml/overview
+    sources:
+      - https://docs.usebruno.com/secrets-management/secret-variables
+  - id: export-collection
+    name: Export a collection as one file
+    method: file
+    formats: [bruno-collection]
+    steps:
+      - Hover over the collection and select its ... menu --> Share.
+      - Choose Bruno Collection, then where to save it.
+    data:
+      included: [collections, requests, examples, environments, scripts, auth, docs]
+      unknown: [globals, history]
+    limitations:
+      - Secret values aren't in the file, the same as in the folder.
+    docs: https://docs.usebruno.com/get-started/import-export-data/export-collections
+    sources:
+      - https://github.com/usebruno/bruno/blob/v4.4.0/packages/bruno-app/src/utils/exporters/opencollection.js
+  - id: export-postman
+    name: Export a collection for Postman
+    method: file
+    formats: [postman-collection]
+    steps:
+      - Hover over the collection and select its ... menu --> Share.
+      - Choose Postman Collection, then where to save it.
+    data:
+      included: [collections, requests, examples, scripts, auth, docs]
+      excluded: [environments]
+      unknown: [globals, history]
+    limitations:
+      - Bruno rewrites your scripts for Postman as it goes, unless you turn on Preserve scripts, so check them afterwards.
+      - gRPC requests and folder docs are left out.
+    docs: https://docs.usebruno.com/get-started/import-export-data/export-collections
+    sources:
+      - https://github.com/usebruno/bruno/blob/v4.4.0/packages/bruno-converters/src/postman/bruno-to-postman.js
+
+import:
+  - id: postman
+    name: Import from Postman
+    method: file
+    formats: [postman-collection, postman-environment]
+    steps:
+      - Select + in the top left --> Import Collection, drop in the collection's .json file, then select Import.
+      - For an environment, select the Environments icon in the top right --> Configure environments --> Import environment.
+    data:
+      included: [collections, requests, examples, environments, scripts, auth, docs]
+      unknown: [globals]
+    limitations:
+      - Bruno rewrites Postman's pm scripts for itself as they come in. To keep them as they were, turn on Preserve scripts under Options --> Show Advanced Options.
+      - Scripts that use Postman's own packages, like newman or postman-collection, won't run in Bruno and need rewriting.
+      - Auth that isn't basic, bearer, digest, API key, AWS Signature, Akamai EdgeGrid, NTLM or OAuth 1 or 2 has to be set up again.
+      - Bruno keeps every variable's value as text, so numbers, true/false values and objects come in as strings.
+    docs: https://docs.usebruno.com/get-started/import-export-data/postman-migration
+    sources:
+      - https://docs.usebruno.com/get-started/import-export-data/import-collections
+      - https://github.com/usebruno/bruno/blob/v4.4.0/packages/bruno-converters/src/postman/postman-to-bruno.js
+      - https://github.com/usebruno/bruno/blob/v4.4.0/packages/bruno-converters/src/postman/postman-env-to-bruno-env.js
+  - id: postman-data-dump
+    name: Import a Postman data dump
+    method: file
+    formats: [postman-data-dump]
+    requirements: [A paid Bruno Ultimate Edition licence]
+    steps:
+      - Select + in the top left --> Import Collection, then pick the zip of your Postman data dump.
+      - Untick any collections you don't want, choose where to keep them, then select Import.
+    data:
+      included: [collections, requests, examples, environments, globals, scripts, auth, docs]
+    limitations:
+      - Scripts and auth are converted the same way as a single collection's, so the same gaps apply.
+    docs: https://docs.usebruno.com/get-started/import-export-data/postman-migration
+  - id: insomnia
+    name: Import from Insomnia
+    method: file
+    formats: [insomnia-export]
+    steps:
+      - In Insomnia, export the API Collection from its own menu first, choosing Insomnia v5.
+      - Select + in the top left --> Import Collection, drop in the .yaml file (or an older .json one), then select Import.
+    data:
+      included: [collections, requests, environments, auth]
+    limitations:
+      - It reads API Collections without a spec, and old version 4 exports. Global environments, mock servers and collections with a spec are separate files it won't read.
+      - Only basic and bearer auth come across, so set anything else up again.
+      - Scripts and request descriptions are left behind.
+    docs: https://docs.usebruno.com/get-started/import-export-data/import-collections
+    sources:
+      - https://github.com/usebruno/bruno/blob/v4.4.0/packages/bruno-converters/src/insomnia/insomnia-to-bruno.js
+      - https://github.com/usebruno/bruno/blob/v4.4.0/packages/bruno-app/src/utils/importers/insomnia-collection.js
+
+verification:
+  status: documented
+  checked_at: 2026-12-07
