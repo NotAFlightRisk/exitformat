@@ -1,6 +1,7 @@
 {
-  "commit": "885e776124436971874eba87a6b83a2a57218a52",
+  "commit": "5a926b8ff6daf562e39211cd84f0846fc7119611",
   "entries": [
+    {"date":"2026-12-07","commit":"5a926b8","pr":153,"id":"slack","category":"team-chat","name":"Slack","kind":"added"},
     {"date":"2026-12-07","commit":"885e776","pr":152,"id":"myfitnesspal","category":"fitness","name":"MyFitnessPal","kind":"added"},
     {"date":"2026-12-07","commit":"726b07e","pr":151,"id":"firefox","category":"browsers","name":"Firefox","kind":"updated","sections":["import"]},
     {"date":"2026-12-07","commit":"726b07e","pr":151,"id":"chrome","category":"browsers","name":"Google Chrome","kind":"updated","sections":["import"]},
