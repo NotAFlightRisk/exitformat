@@ -1,0 +1,5 @@
+name: Withings data export
+standard: false
+owner: withings
+based_on: csv
+description: Your Withings data as CSV, from the app's Export All Health Data or the web dashboard's Download my data. Distance and weight are in the units your account uses, temperatures are always in Celsius, and raw heart rate comes as lists of readings with how many seconds each one lasted.

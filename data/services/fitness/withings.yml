@@ -1,0 +1,45 @@
+name: Withings
+website: https://www.withings.com/
+description: Withings' smart scales, watches and blood pressure monitors, and the Withings app that keeps their readings in your Withings account.
+deployment: cloud
+platforms: [android, ios, web]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/41/88/95/41889526-7d6d-4191-c0d9-32510be45d0c/AppIcon-Release-0-0-1x_U007epad-0-1-85-220.png/128x128bb.png
+aliases: [health mate, withings health mate, nokia health]
+
+export:
+  - id: export-all
+    name: Export all health data
+    method: account
+    formats: [withings-export]
+    steps:
+      - In the Withings app, go to Profile and tap the Settings icon at the top right, then Export All Health Data.
+      - Select your user profile and tap Start my archive. Your data arrives by email as CSV.
+      - On the web, open the Health Dashboard, click your avatar --> Settings, select the user, then Download my data and download your archive.
+    data:
+      included: [daily-activity, health, sleep, body, descriptions]
+      unknown: [activities, gps, sensor-data]
+    limitations:
+      - Each user on the account exports separately, so pick each one in turn.
+      - Distance and weight come in the units your account uses, and temperatures always in Celsius.
+      - What's in it depends on your Withings devices, so readings like CO2, noise and humidity only come from the ones that take them, like Home.
+      - Export isn't in the Share tab any more, so older guides that point there are out of date.
+    docs: https://support.withings.com/hc/en-us/articles/51863441507345-Withings-App-Exporting-your-data
+    sources:
+      - https://support.withings.com/hc/en-us/articles/201491377-Withings-App-Online-Dashboard-Exporting-my-data
+
+import: []
+
+delete:
+  steps:
+    - In the Withings app, go to Profile and tap your name at the top, then scroll down to Delete my Account and tap Yes.
+    - On the web, open the online dashboard, click your avatar --> Settings, select a user and click Delete user.
+    - Delete or make independent any other users first, then click Delete account, then Delete my account.
+  docs: https://support.withings.com/hc/en-us/articles/115010170567-Privacy-How-can-I-delete-my-account
+  notes:
+    - You can reactivate it for 7 days, after which your data's gone for good. The web delete screen has a Download button for each user, so use it.
+    - You can't sign up again with the same email address for 7 days, and Withings' support can't delete it for you.
+    - Cancel Withings+ the way you bought it, in the app under Profile --> Settings --> Manage Subscription, or on the web dashboard's Withings+ page as the primary account holder. It runs to the end of the billing period, with no refunds.
+
+verification:
+  status: documented
+  checked_at: 2026-12-07
