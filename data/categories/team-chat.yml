@@ -1,0 +1,15 @@
+name: Team chat
+short: Team chat
+description: Chat apps for workplaces and their workspaces - the channels and direct messages, plus the threads, files, reactions and custom emoji that go with them.
+data:
+  public-channels: Public channel messages
+  private-channels: Private channel messages
+  direct-messages: Direct messages
+  threads: Threads
+  files: Files
+  members: Members and their profiles
+  reactions: Emoji reactions
+  custom-emoji: Custom emoji
+  pins: Pinned messages
+  edits: Edit history
+  canvases: Canvases
