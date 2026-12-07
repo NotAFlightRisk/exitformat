@@ -1,0 +1,6 @@
+name: Teams data export
+extensions: [.zip]
+standard: false
+owner: microsoft-teams
+based_on: zip
+description: The zip the Teams data export tool makes. It's JSON files of your organisation's users, chat and channel messages, edit history, teams, channels and members, with links to meeting recordings and transcripts but none of the files people shared.

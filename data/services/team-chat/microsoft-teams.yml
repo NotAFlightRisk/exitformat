@@ -1,0 +1,49 @@
+name: Microsoft Teams
+website: https://www.microsoft.com/en-us/microsoft-teams/group-chat-software
+description: Microsoft's workplace chat app, part of Microsoft 365. Getting its history out is an admin job, with a tool Microsoft hands out on request.
+deployment: cloud
+platforms: [web, windows, macos, android, ios]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/eb/d0/ed/ebd0ed22-43d7-a281-005f-5b762c1cdb82/AppIcon-0-0-1x_U007epad-0-1-0-0-85-220.png/128x128bb.png
+aliases: [teams, ms teams]
+
+export:
+  - id: data-export-tool
+    name: Teams data export tool
+    method: account
+    formats: [microsoft-teams-export]
+    requirements: [Global Administrator, 500 users or fewer, Microsoft's approval]
+    steps:
+      - In Microsoft's form, pick API technical documentation or information, then Data Export Tool (500 users or less) as the API functional area.
+      - In the description, give your tenant's rough size and say you need the tool to switch from Teams.
+      - Once you have it, turn off New Dashboard in the Teams admin center. On the Teams data export card, pick a date range and select Export.
+      - Accept the permissions prompt. When it's ready, go to Analytics & reports --> Usage reports and select Download on the Downloads tab.
+    data:
+      included: [public-channels, direct-messages, members, edits]
+      excluded: [files]
+      unknown: [private-channels, threads, reactions, custom-emoji, pins]
+    limitations:
+      - Microsoft can take a while to approve it, and Zulip says to allow about a month, so ask well before your subscription ends.
+      - Once you have it, you can export as often as you like for 90 days, and each download link lasts 24 hours.
+      - Anything posted after an export starts isn't in it, so run one more just before you switch.
+      - Files people shared aren't in the zip. Meeting recordings and transcripts only come as links, and transcript links only once an admin turns on Graph access to transcripts.
+      - Over 500 users, it's the Teams Export APIs instead. Microsoft doesn't charge for either when you're leaving Teams.
+    docs: https://learn.microsoft.com/en-us/microsoftteams/migration-from-teams
+    sources:
+      - https://zulip.com/help/import-from-microsoft-teams
+
+import: []
+
+delete:
+  steps:
+    - In the Teams admin center, select Teams, then the team's name. Select Delete, then Delete again to confirm.
+    - To close it all, go to Billing --> Your products in the Microsoft 365 admin center, pick the subscription and select Cancel subscription.
+  docs: https://learn.microsoft.com/en-us/microsoftteams/archive-or-delete-a-team
+  notes:
+    - A deleted team can be restored for 30 days, and sites under a retention policy stay until it runs out.
+    - Past the cancellation window, you can only turn off recurring billing, so it carries on to the end of its term.
+    - For most plans, when a subscription ends, everyone keeps access for 30 days, then only admins for 90 more, and then it's all deleted.
+    - Cancelled outright, it goes straight to disabled. What you leave behind can go after 30 days and is gone by 180, so save it first.
+
+verification:
+  status: documented
+  checked_at: 2026-12-07
