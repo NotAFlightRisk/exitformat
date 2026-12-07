@@ -1,0 +1,6 @@
+name: Letterboxd data export
+extensions: [.zip]
+standard: false
+owner: letterboxd
+based_on: zip
+description: The zip Letterboxd's account export makes. It's a set of CSVs (your diary, watched films, ratings, reviews, watchlist, comments, profile and liked films), one per list in a lists folder, and anything you've deleted in a deleted folder. Films are identified by name, year and Letterboxd URI, with no IMDb or TMDB ID.
