@@ -1,0 +1,45 @@
+name: Snapchat
+website: https://www.snapchat.com/
+description: Snap's photo and messaging app. Download My Data gets you your account details, saved chats and friends, plus a page for downloading your Memories.
+deployment: cloud
+platforms: [android, ios, web]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c4/c5/25/c4c525a2-2ca6-9bba-2911-4edd35c540d8/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/128x128bb.png
+aliases: [snap]
+
+export:
+  - id: my-data
+    name: Download My Data
+    method: account
+    formats: [snapchat-data]
+    steps:
+      - Log in at accounts.snapchat.com and select My Data. In the app, it's Settings --> My Data.
+      - Pick what to include, with Export your Memories on, and a date range or all of it. For Memories alone, select Request Only Memories.
+      - Confirm your email and select Submit. When it's ready, select See exports --> Download, unzip it and open index.html in a browser.
+    data:
+      included: [profile, messages, friends, photos]
+      unknown: [posts, stories, followers, following, blocks]
+    limitations:
+      - Snapchat aims to have it ready within 7 days, though a big one can take longer.
+      - Your Memories download from the export's Memories page, so do it before you delete the account. Snapchat suggests using a computer for it.
+      - Its chat history is your saved chats, and saved chats with someone you're no longer friends with may be gone.
+      - Snapchat only keeps some data for a while, so it may not go back to when you joined.
+      - From January 2027, Memories over a year old and outside your oldest 5GB are archived unless you pay for storage. You can still download them, but not open them in the app.
+    docs: https://help.snapchat.com/hc/en-us/articles/7012305371156-How-do-I-download-my-data-from-Snapchat
+    sources:
+      - https://help.snapchat.com/hc/en-us/articles/41291271694228-How-do-I-manage-my-Memories-storage
+
+import: []
+
+delete:
+  steps:
+    - Log in at accounts.snapchat.com and select Delete my account. In the app, it's Settings --> Account Actions --> Delete Account.
+    - Enter your password and select Continue.
+  docs: https://help.snapchat.com/hc/en-us/articles/7012328360596-How-do-I-deactivate-or-delete-my-Snapchat-account
+  notes:
+    - Your account's deactivated for 30 days first, and you can reactivate it in that time. It's deleted for good 30 days after that (180 in India).
+    - You can still download your data in those first 30 days. If you don't, it's deleted after 60 days (210 in India).
+    - Snapchat keeps some data for legal, security and business reasons, like what you bought.
+
+verification:
+  status: documented
+  checked_at: 2026-12-07

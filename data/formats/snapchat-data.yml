@@ -1,0 +1,6 @@
+name: Snapchat data download
+extensions: [.zip]
+standard: false
+owner: snapchat
+based_on: zip
+description: The zip Snapchat makes when you download your data from My Data. Open its index.html in a browser to look through your account details, saved chats, friends and the rest, and its Memories page to download your Memories, one at a time or all at once.
