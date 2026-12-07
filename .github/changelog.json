@@ -1,6 +1,8 @@
 {
-  "commit": "a842fcd0f43d697da6773cd5f98f25c3168a3bd8",
+  "commit": "87eeddb0874d9ab861d4ab4d9a8d507865664d54",
   "entries": [
+    {"date":"2026-12-07","commit":"87eeddb","pr":159,"id":"microsoft-teams","category":"team-chat","name":"Microsoft Teams","kind":"added"},
+    {"date":"2026-12-07","commit":"87eeddb","pr":159,"id":"zulip","category":"team-chat","name":"Zulip","kind":"updated","sections":["import"]},
     {"date":"2026-12-07","commit":"a842fcd","pr":158,"id":"discord","category":"team-chat","name":"Discord","kind":"added"},
     {"date":"2026-12-07","commit":"12fcd04","pr":157,"id":"mattermost","category":"team-chat","name":"Mattermost","kind":"added"},
     {"date":"2026-12-07","commit":"12fcd04","pr":157,"id":"zulip","category":"team-chat","name":"Zulip","kind":"updated","sections":["import"]},
