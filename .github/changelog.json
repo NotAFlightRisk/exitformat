@@ -1,6 +1,7 @@
 {
-  "commit": "c7281537310ea3dcef4593fef38d5ef08521bd0b",
+  "commit": "53620ea66795d1840354fe67ee00577f97b96ce4",
   "entries": [
+    {"date":"2026-12-07","commit":"53620ea","pr":166,"id":"letterboxd","category":"film-and-tv","name":"Letterboxd","kind":"added"},
     {"date":"2026-12-07","commit":"c728153","pr":165,"id":"imdb","category":"film-and-tv","name":"IMDb","kind":"added"},
     {"date":"2026-12-07","commit":"10a65ad","pr":164,"id":"peloton","category":"fitness","name":"Peloton","kind":"added"},
     {"date":"2026-12-07","commit":"9796582","pr":163,"id":"bruno","category":"api-clients","name":"Bruno","kind":"added"},
