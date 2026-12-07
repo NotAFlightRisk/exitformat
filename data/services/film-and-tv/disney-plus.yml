@@ -1,0 +1,27 @@
+name: Disney+
+website: https://www.disneyplus.com/
+description: Disney's streaming service. There's no documented download of your watchlist or watch history, just a privacy request that doesn't say what you'd get.
+deployment: cloud
+platforms: [web, android, ios]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/13/dc/aa/13dcaa23-7e06-6e7c-072e-710a2a31b88b/AppIcon-0-0-1x_U007emarketing-0-8-0-0-0-85-220.png/128x128bb.png
+aliases: [Disney Plus]
+
+export: []
+
+import: []
+
+delete:
+  steps:
+    - Cancel your subscription on your Account page first, or with the partner that bills you, or you may keep being charged.
+    - In a browser, log in to DisneyPlus.com, select your Profile, then Account, and under Other Settings select Delete Account.
+    - Review the details and select Continue, enter the 6-digit code Disney+ emails you and select Continue, then select Delete.
+  docs: https://help.disneyplus.com/article/disneyplus-en-us-delete-account
+  notes:
+    - It removes everything specific to Disney+, like profiles, watchlists and privacy settings, along with your access, but your MyDisney login stays.
+    - Deleting MyDisney as well means contacting Disney, and it ends your access to every Disney service, not only Disney+.
+    - If Disney+ bills you, you can watch until the billing period ends, and the account's deleted after that. If a partner bills you, you lose access straight away and can't manage the subscription through Disney+.
+    - If Delete Account isn't there and Disney+ bills you, you've still got a subscription to cancel. If you delete by mistake, contact Disney as soon as you can.
+
+verification:
+  status: documented
+  checked_at: 2026-12-07
