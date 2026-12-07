@@ -1,0 +1,4 @@
+name: Zulip export
+standard: false
+owner: zulip
+description: Zulip's organisation export, made for importing into another Zulip server rather than for reading, so it's how you move between Zulip Cloud and your own server. Which messages it has depends on the export type an admin picks.
