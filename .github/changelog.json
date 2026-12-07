@@ -1,6 +1,8 @@
 {
-  "commit": "5a926b8ff6daf562e39211cd84f0846fc7119611",
+  "commit": "bae6322c529ca89ba268588d7a84df6352d5b51a",
   "entries": [
+    {"date":"2026-12-07","commit":"bae6322","pr":155,"id":"zulip","category":"team-chat","name":"Zulip","kind":"added"},
+    {"date":"2026-12-07","commit":"ef6843f","pr":154,"id":"newpipe","category":"video","name":"NewPipe","kind":"added"},
     {"date":"2026-12-07","commit":"5a926b8","pr":153,"id":"slack","category":"team-chat","name":"Slack","kind":"added"},
     {"date":"2026-12-07","commit":"885e776","pr":152,"id":"myfitnesspal","category":"fitness","name":"MyFitnessPal","kind":"added"},
     {"date":"2026-12-07","commit":"726b07e","pr":151,"id":"firefox","category":"browsers","name":"Firefox","kind":"updated","sections":["import"]},
