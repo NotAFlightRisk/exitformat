@@ -1,0 +1,6 @@
+name: Netflix viewing activity
+extensions: [.csv]
+standard: false
+owner: netflix
+based_on: csv
+description: The CSV you get from Download all on a profile's Viewing activity page, listing the shows and films watched on that profile.
