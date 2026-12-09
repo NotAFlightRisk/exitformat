@@ -1,0 +1,94 @@
+name: Bandcamp
+website: https://bandcamp.com/
+description: An online record store where you buy music straight from artists and labels. Music you buy or redeem with a code lives in your Bandcamp collection.
+deployment: cloud
+platforms: [web, android, ios]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/84/d4/d6/84d4d655-65e6-c295-ef04-c885507baa1b/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/128x128bb.png
+
+export:
+  - id: purchases
+    name: Download the music you bought
+    method: file
+    formats: [music-files]
+    steps:
+      - Sign in on bandcamp.com, select your profile picture and choose view collection, or purchases for everything you've bought.
+      - Select download under an album or track, or download album on the purchases page.
+      - Pick a format under Choose format, then select the Download link next to it. An album comes as a ZIP, so unzip it.
+      - On an iPhone, tap Download your purchase in your receipt email instead, and unzip it in the Files app.
+    data:
+      included: [uploads]
+      excluded: [playlists, descriptions, artists]
+    limitations:
+      - Each album or track in your collection has its own download link, and Bandcamp's help doesn't offer a way to download the whole collection in one go.
+      - You can pick MP3 V0, MP3 320, FLAC, AAC, Ogg Vorbis, ALAC, WAV or AIFF, and download again in another format whenever you like. Apple Music doesn't play FLAC.
+      - The files are DRM-free and carry each song's title, artist, album, track number, release date, cover art and any lyrics, except WAVs, which have none of it.
+      - Bandcamp's help has no download for your wishlist, your playlists or the artists and fans you follow. Its privacy policy says you can ask support@bandcamp.com for a copy of your data, but not what's in it.
+      - Anything you got for $0 by giving your email isn't in your collection, so it only downloads from the link Bandcamp emailed you.
+      - Purchases made with another email address, including your main PayPal one, only show up once you add it under Settings --> Fan --> Payment email address.
+      - Downloads in the Bandcamp app are only for listening offline in the app. On an iPhone, the files can't go into Apple's Music app either, so sync them from a computer for that.
+    docs: https://get.bandcamp.help/en/articles/15263100-where-do-i-download-my-purchase
+    sources:
+      - https://get.bandcamp.help/en/articles/15263234-in-which-formats-can-i-download-my-purchases
+      - https://get.bandcamp.help/en/articles/15263192-can-i-re-download-my-purchases
+      - https://get.bandcamp.help/en/articles/15263306-does-bandcamp-add-metadata-to-the-downloadable-tracks
+      - https://get.bandcamp.help/en/articles/15263356-can-i-download-files-directly-to-my-device-and-listen-to-my-collection-with-another-app
+      - https://get.bandcamp.help/en/articles/15263195-how-do-i-add-music-to-my-collection
+      - https://get.bandcamp.help/en/articles/15263078-some-of-my-purchases-are-missing-from-my-collection-what-do-i-do
+      - https://get.bandcamp.help/en/articles/15263342-can-i-download-my-purchases-directly-in-the-app
+      - https://get.bandcamp.help/en/articles/15263168-finding-and-managing-your-bandcamp-playlists
+      - https://web.archive.org/web/20261207181431/https://bandcamp.com/privacy
+
+  - id: own-releases
+    name: Download your own releases
+    method: file
+    formats: [music-files]
+    requirements: [An artist account]
+    steps:
+      - In the release's editor, make it private, set its price to 0 and select Update Album.
+      - Download it from its track or album page like a fan would.
+      - Then set the price back, make it public again and select Update Album.
+      - Or make a set of track/album codes on your Tools page and redeem one on your fan account, so it stays in your collection.
+    data:
+      included: [uploads]
+    limitations:
+      - Bandcamp has no shortcut for downloading your own music or the original files you uploaded, so keep your own copies.
+      - Pick FLAC to keep the details and artwork in each file. WAVs come without them.
+    docs: https://get.bandcamp.help/en/articles/15263149-i-lost-my-original-audio-files-can-i-download-them-from-my-bandcamp-account
+
+import:
+  - id: upload
+    name: Upload your own music
+    method: file
+    formats: [music-files]
+    requirements: [An artist account, Music you hold the rights to]
+    steps:
+      - Select + add in the top toolbar to start a new track or album.
+      - In the editor, select add tracks or add audio and pick your files, then save your draft.
+      - When it's ready, choose public and publish it.
+    data:
+      included: [uploads]
+    limitations:
+      - It only takes lossless WAV, AIFF or FLAC files, at least 16-bit and 44.1 kHz, in stereo. Bandcamp doesn't take MP3s, and asks you not to convert them to lossless either.
+      - Each track can be up to 291 MB to start, 600 MB once you've sold $20 worth, or 2 GB with Bandcamp Pro.
+      - You have to own or control all the rights, so a cover needs written permission and licences for both streaming and downloads.
+    docs: https://get.bandcamp.help/en/articles/15263088-how-do-i-upload-music
+    sources:
+      - https://get.bandcamp.help/en/articles/15263231-how-and-why-should-i-upload-lossless-files
+      - https://get.bandcamp.help/en/articles/15263336-what-s-the-maximum-upload-size
+      - https://get.bandcamp.help/en/articles/15263391-can-i-upload-covers-remixes-or-mashups
+
+delete:
+  steps:
+    - Download what you've bought first.
+    - Select your profile picture, then settings, and on the Fan tab select Permanently delete my fan account under Termination.
+    - For an artist or label account, select permanently delete this account on your Profile page. On a phone, switch to desktop view first.
+  docs: https://get.bandcamp.help/en/articles/15263404-how-do-i-delete-my-fan-account
+  notes:
+    - You can't delete purchases from your collection, only hide them from your public profile.
+    - An artist account linked to a label only gets the delete link once the label unlinks it.
+    - Deleting an artist or label account deletes its sales records, so download your sales reports from your Tools page first.
+    - Bandcamp's privacy policy says it only keeps your data for as long as it needs it, unless the law says otherwise. Depending on where you live, you can ask support@bandcamp.com to delete it.
+
+verification:
+  status: documented
+  checked_at: 2026-12-09
