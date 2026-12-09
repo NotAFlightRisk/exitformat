@@ -1,6 +1,7 @@
 {
-  "commit": "a4d43b0ea9b37b4abfbce999ac21bed22dc3a789",
+  "commit": "49fab7abc6acc0e88d3ac22b4d034324879566be",
   "entries": [
+    {"date":"2026-12-09","commit":"49fab7a","pr":173,"id":"bandcamp","category":"music","name":"Bandcamp","kind":"added"},
     {"date":"2026-12-07","commit":"a4d43b0","pr":171,"id":"hbo-max","category":"film-and-tv","name":"HBO Max","kind":"added"},
     {"date":"2026-12-07","commit":"31b2529","pr":170,"id":"disney-plus","category":"film-and-tv","name":"Disney+","kind":"added"},
     {"date":"2026-12-07","commit":"9be12f8","pr":169,"id":"netflix","category":"film-and-tv","name":"Netflix","kind":"added"},
