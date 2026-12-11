@@ -38,7 +38,7 @@ import:
   - id: playlist-import
     name: Import your playlists
     method: connect
-    from: [spotify, apple-music, tidal, deezer]
+    from: [spotify, apple-music, tidal, deezer, soundcloud]
     steps:
       - On a computer, go to amazon.com/music/i/playlist-import and scan the QR code with your phone to open the importer in the Amazon Music app.
       - Follow the steps on screen to find your playlists on the service you're leaving and import them.
