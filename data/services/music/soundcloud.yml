@@ -19,7 +19,7 @@ export:
       included: [history]
       unknown: [playlists, followed-playlists, descriptions, liked-songs, albums, artists, uploads]
     limitations:
-      - SoundCloud doesn't say what's in it or what type of file it is, apart from your listening history.
+      - SoundCloud only says it comes in a machine-readable format, and doesn't say what's in it apart from your listening history.
       - The listening history only has your last 1,000 plays, and leaves out tracks that have since been deleted, made private or blocked where you live.
     docs: https://help.soundcloud.com/hc/en-us/articles/360004066174-General-Data-Protection-Regulation-GDPR
     sources:
@@ -67,7 +67,7 @@ export:
       - It's the developer route, so you'll need some code or a tool built on it.
       - Only Artist Pro accounts can register an app.
       - Listening history only comes back as your last 25 tracks.
-      - Your own tracks come back as their details, not the audio.
+      - Your own tracks come back as their details, not the audio, since apps on the API aren't allowed to download SoundCloud's content.
     docs: https://developers.soundcloud.com/docs/api/guide
     sources:
       - https://developers.soundcloud.com/docs/api/register-app
@@ -92,7 +92,7 @@ import:
       - Some songs may not be playable, depending on your SoundCloud plan.
       - SoundCloud playlists hold up to 500 tracks.
       - To take back imported likes, go to Settings --> Import my music --> Manage imported likes.
-      - Tune My Music's own site can bring music in too, but SoundCloud says you need Go+ for that.
+      - Tune My Music's own site can bring your Spotify music in too, but SoundCloud says you need Go+ for that.
     docs: https://help.soundcloud.com/hc/en-us/articles/35649172918811-Move-Your-Music-to-SoundCloud
     sources:
       - https://help.soundcloud.com/hc/en-us/articles/360051731973-Tune-My-Music-Integration
