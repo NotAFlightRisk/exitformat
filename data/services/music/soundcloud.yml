@@ -1,0 +1,136 @@
+name: SoundCloud
+website: https://soundcloud.com/
+description: A music streaming service where anyone can upload their own tracks, free with ads or on Go and Go+. Your likes, playlists and uploads live in your account.
+deployment: cloud
+platforms: [web, android, ios]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/e5/4f/8d/e54f8dcb-452d-6085-d8de-ae7e13fa5b02/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/128x128bb.png
+aliases: [soundcloud go, soundcloud go+, soundcloud for artists]
+
+export:
+  - id: data-request
+    name: Request a copy of your data
+    method: account
+    formats: [soundcloud-data]
+    steps:
+      - Open SoundCloud's Help Center and start a chat with its AI agent from the chat bubble.
+      - Ask for a copy of your personal data, and it files a ticket for you. Or email dataprotection@soundcloud.com.
+      - SoundCloud may ask you to prove it's your account before it sends anything.
+    data:
+      included: [history]
+      unknown: [playlists, followed-playlists, descriptions, liked-songs, albums, artists, uploads]
+    limitations:
+      - SoundCloud only says it comes in a machine-readable format, and doesn't say what's in it apart from your listening history.
+      - The listening history only has your last 1,000 plays, and leaves out tracks that have since been deleted, made private or blocked where you live.
+    docs: https://help.soundcloud.com/hc/en-us/articles/360004066174-General-Data-Protection-Regulation-GDPR
+    sources:
+      - https://help.soundcloud.com/hc/en-us/articles/54853915859611-Understanding-Your-Listening-History-Request-in-Your-Subject-Access-Request
+      - https://help.soundcloud.com/hc/en-us/articles/360041659773-California-Consumer-Privacy-Act-CCPA
+      - https://soundcloud.com/pages/privacy
+
+  - id: purchases
+    name: Download the tracks you bought
+    method: file
+    formats: [music-files]
+    steps:
+      - Open your Collection and find the track you bought.
+      - Select the download option and pick a format, MP3 (128 kbps), AAC (320 kbps) or Original.
+      - Save the file. You can come back and download it again, in another format too.
+    data:
+      included: [uploads]
+      excluded: [playlists, followed-playlists, descriptions, liked-songs, albums, artists, history]
+    limitations:
+      - It's only tracks you've bought as paid downloads, one at a time. Only some tracks are for sale, and it depends where you are.
+      - The files are DRM-free. Original is whatever the artist uploaded, often a lossless WAV, and some tracks don't offer it.
+      - If an artist takes a track off SoundCloud, it can disappear from your Collection along with its download, so keep your own copies.
+      - Other tracks only download if whoever uploaded them turned it on, one at a time from the download file button under the waveform on the web.
+      - Likes and playlists you save offline with Go or Go+ only play inside the app.
+    docs: https://help.soundcloud.com/hc/en-us/articles/54678905804571-How-do-I-download-or-re-download-a-purchased-track
+    sources:
+      - https://help.soundcloud.com/hc/en-us/articles/54678506149531-Which-audio-format-should-I-download
+      - https://help.soundcloud.com/hc/en-us/articles/54679069174171-How-do-I-buy-a-track-on-SoundCloud
+      - https://help.soundcloud.com/hc/en-us/articles/115003448787-Downloading-tracks
+      - https://help.soundcloud.com/hc/en-us/articles/31354612612763-Offline-Listening-with-SoundCloud-Go
+
+  - id: api
+    name: Read your library through the API
+    method: api
+    formats: [json]
+    requirements: [SoundCloud Artist Pro, A SoundCloud API app]
+    steps:
+      - Create an app under Your Apps on SoundCloud's developer site, or with its API command-line tool, to get a client ID and secret.
+      - Sign in through it, then fetch /me/playlists, /me/likes/tracks, /me/likes/playlists and /me/followings, or hand it to a tool that does.
+    data:
+      included: [playlists, followed-playlists, descriptions, liked-songs, artists]
+      excluded: [history, uploads]
+      unknown: [albums]
+    limitations:
+      - It's the developer route, so you'll need some code or a tool built on it.
+      - Only Artist Pro accounts can register an app.
+      - Listening history only comes back as your last 25 tracks.
+      - Your own tracks come back as their details, not the audio, since apps on the API aren't allowed to download SoundCloud's content.
+    docs: https://developers.soundcloud.com/docs/api/guide
+    sources:
+      - https://developers.soundcloud.com/docs/api/register-app
+      - https://github.com/soundcloud/api/blob/2026-12-02/openapi/api.yaml
+      - https://help.soundcloud.com/hc/en-us/articles/115003446727-SoundCloud-Public-APIs
+
+import:
+  - id: import-my-music
+    name: Import my music
+    method: connect
+    from: [spotify, apple-music, deezer, tidal, amazon-music]
+    steps:
+      - Update the SoundCloud app on your phone, then tap your profile picture in Library and go to Settings.
+      - Tap Import my music and pick the service you're leaving.
+      - Sign in to it, choose the playlists and likes to bring, and they show up in your Library.
+    data:
+      included: [playlists, followed-playlists, liked-songs]
+      excluded: [albums, artists]
+      unknown: [descriptions, folders]
+    limitations:
+      - It's only in the Android and iOS apps.
+      - Some songs may not be playable, depending on your SoundCloud plan.
+      - SoundCloud playlists hold up to 500 tracks.
+      - To take back imported likes, go to Settings --> Import my music --> Manage imported likes.
+      - Tune My Music's own site can bring your Spotify music in too, but SoundCloud says you need Go+ for that.
+    docs: https://help.soundcloud.com/hc/en-us/articles/35649172918811-Move-Your-Music-to-SoundCloud
+    sources:
+      - https://help.soundcloud.com/hc/en-us/articles/360051731973-Tune-My-Music-Integration
+      - https://help.soundcloud.com/hc/en-us/articles/360005673974-Playlist-Limits
+
+  - id: upload
+    name: Upload your own music
+    method: file
+    formats: [music-files]
+    requirements: [Music you hold the rights to]
+    steps:
+      - On a computer, select Upload in the top bar.
+      - Select Choose files, or drag your tracks onto the page. Several at once become an album, which you can change to an EP or playlist.
+      - Fill in the details and choose whether it's public, private or scheduled.
+    data:
+      included: [uploads]
+    limitations:
+      - A Basic account gets 2 hours of uploads in all, and Artist 3 hours. Artist Pro is unlimited.
+      - Each file can be up to 4 GB and 24 hours long. It takes WAV, FLAC, AIFF, ALAC, MP3, AAC, Ogg Vorbis and more, and lossless sounds best.
+    docs: https://help.soundcloud.com/hc/en-us/articles/46021990888219-Upload-a-Track-EP-or-Album-on-SoundCloud
+    sources:
+      - https://help.soundcloud.com/hc/en-us/articles/360039171614-Upload-Requirements
+      - https://help.soundcloud.com/hc/en-us/articles/46022193845787-Uploading-FAQs
+      - https://help.soundcloud.com/hc/en-us/articles/46020168734235-Your-Playlists-FAQs
+
+delete:
+  steps:
+    - To stop paying but keep your account, cancel on your Subscriptions page in a browser, or with Apple or Google Play if you paid there.
+    - To go altogether, on soundcloud.com go to your Account settings and select delete account at the bottom.
+    - In the app, tap your profile picture in Library, then Settings --> Account --> Delete account, and confirm.
+  docs: https://help.soundcloud.com/hc/en-us/articles/115003563188-How-can-I-delete-my-account
+  notes:
+    - Plans can't be cancelled in the app.
+    - It deletes everything in your account, including your uploads and their stats, and they may not be recoverable. Keep your own copies first.
+    - If you sign back in and it says your account's frozen, the deletion timed out, so ask SoundCloud's AI agent to open a ticket.
+    - Anything you released through SoundCloud for Artists comes down from Spotify, Apple Music and the rest 30 days after your Artist plan ends.
+    - SoundCloud's privacy policy says some data is kept for 3 years after the end of the year you leave, where the law needs it.
+
+verification:
+  status: documented
+  checked_at: 2026-12-11

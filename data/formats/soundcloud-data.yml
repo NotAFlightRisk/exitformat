@@ -1,0 +1,4 @@
+name: SoundCloud data request
+standard: false
+owner: soundcloud
+description: The copy of your personal data SoundCloud sends when you ask for it. SoundCloud only says it's machine-readable and that its listening history holds your last 1,000 plays. It doesn't publish what else is in it or what type of file it is.
