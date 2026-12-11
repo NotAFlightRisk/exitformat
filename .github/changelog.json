@@ -1,6 +1,9 @@
 {
-  "commit": "49fab7abc6acc0e88d3ac22b4d034324879566be",
+  "commit": "8d1a31c6c800e9a97eb71b1897a338128f184c73",
   "entries": [
+    {"date":"2026-12-11","commit":"8d1a31c","pr":176,"id":"amazon-music","category":"music","name":"Amazon Music","kind":"updated","sections":["import"]},
+    {"date":"2026-12-11","commit":"8d1a31c","pr":176,"id":"deezer","category":"music","name":"Deezer","kind":"updated","sections":["import"]},
+    {"date":"2026-12-11","commit":"8d1a31c","pr":176,"id":"soundcloud","category":"music","name":"SoundCloud","kind":"added"},
     {"date":"2026-12-09","commit":"49fab7a","pr":173,"id":"bandcamp","category":"music","name":"Bandcamp","kind":"added"},
     {"date":"2026-12-07","commit":"a4d43b0","pr":171,"id":"hbo-max","category":"film-and-tv","name":"HBO Max","kind":"added"},
     {"date":"2026-12-07","commit":"31b2529","pr":170,"id":"disney-plus","category":"film-and-tv","name":"Disney+","kind":"added"},
