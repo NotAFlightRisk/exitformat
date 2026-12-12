@@ -1,6 +1,7 @@
 {
-  "commit": "c2106daec23f3738c64aa254810b7b9a32b5e8ff",
+  "commit": "e8906064df6f985ccae743a0d6830d92e497846c",
   "entries": [
+    {"date":"2026-12-12","commit":"e890606","pr":178,"id":"bitwarden-authenticator","category":"2fa","name":"Bitwarden Authenticator","kind":"updated","sections":["export","import","verification"]},
     {"date":"2026-12-12","commit":"c2106da","pr":177,"id":"pandora","category":"music","name":"Pandora","kind":"added"},
     {"date":"2026-12-11","commit":"8d1a31c","pr":176,"id":"amazon-music","category":"music","name":"Amazon Music","kind":"updated","sections":["import"]},
     {"date":"2026-12-11","commit":"8d1a31c","pr":176,"id":"deezer","category":"music","name":"Deezer","kind":"updated","sections":["import"]},
