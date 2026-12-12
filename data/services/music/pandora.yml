@@ -1,0 +1,30 @@
+name: Pandora
+website: https://www.pandora.com/
+description: Streaming radio and on-demand music, US only. Nothing gets your stations, Thumbs or playlists out, bar a privacy request that doesn't say what you'd get.
+deployment: cloud
+platforms: [web, android, ios, windows, macos]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/07/85/24/078524eb-e0aa-86b8-f926-bdefe678a668/AppIcon-0-0-1x_U007epad-0-1-0-0-85-220.png/128x128bb.png
+aliases: [Pandora Radio, Pandora Plus, Pandora Premium, Pandora Music]
+
+export: []
+
+import: []
+
+delete:
+  steps:
+    - If you pay for Plus or Premium, cancel with whoever bills you (Pandora, Apple, Google Play, Amazon, Roku or a carrier) and let it run out.
+    - In the app, go to your Profile, tap the Settings gear, then Account --> Delete Account.
+    - On a computer, select the icon with your initial or picture in the top right, then Settings --> Account --> Delete Pandora Account.
+  docs: https://help.pandora.com/s/article/Cancel-Deactivate-or-Delete-your-Account-1519949295569
+  notes:
+    - It's final. Pandora can't bring back your account, your Thumbs or anything you'd collected.
+    - There's no way to pause or deactivate an account. Leaving a free account open is the only way to keep your stations and Thumbs.
+    - Cancel at least 24 hours before your renewal date. Uninstalling the app doesn't cancel anything.
+    - Downloads for offline listening only play inside the app and go when your subscription ends.
+    - Pandora says deleting doesn't promise to remove everything you posted or shared on Pandora, and anything you shared to sites like Facebook stays there.
+    - If you live in one of the 19 states its privacy policy lists, like California, Texas or Virginia, you can also ask for your data to be deleted through its privacy request form or privacy@pandora.com.
+    - Its privacy policy gives no time limit, only as long as it reasonably needs, and details you've changed stay in your account history and backups.
+
+verification:
+  status: documented
+  checked_at: 2026-12-12
