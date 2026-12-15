@@ -1,0 +1,6 @@
+name: Misskey JSON
+extensions: [.json]
+standard: false
+owner: misskey
+based_on: json
+description: The JSON files Misskey saves to your Drive from Settings --> Account data. All notes is every note you've posted, replies, renotes and Direct notes included, with its text, content warning, visibility, poll and attached files as links. Favorite notes and Clip hold the notes you've saved, with their text and a link to each, and Antennas holds your antennas' settings. Nothing's encrypted.
