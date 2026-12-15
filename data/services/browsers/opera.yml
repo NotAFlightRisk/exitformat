@@ -38,7 +38,7 @@ import:
       included: [bookmarks, history]
       unknown: [passwords, form-history, search-engines, tabs, payment-methods, addresses, extensions]
     limitations:
-      - Opera doesn't say which of the boxes it fills in from Chrome. If your passwords don't come across, export them from Google Password Manager as a .csv and import that into Opera Password Manager, as their own entries explain.
+      - If your passwords don't come across, export them from Google Password Manager as a .csv and import that into Opera Password Manager, as their own entries explain.
       - The same list offers Yandex too.
     docs: https://help.opera.com/en/latest/customization/
     sources:
@@ -73,7 +73,8 @@ import:
       - Go to Settings, select Import bookmarks and settings under Synchronization, pick Safari, then select Import.
     data:
       included: [bookmarks]
-      excluded: [history, passwords, reading-list]
+      excluded: [history, passwords]
+      unknown: [reading-list]
     limitations:
       - If Opera can't read Safari's files, it asks you to export your bookmarks from Safari's File menu and pick that file with Choose File instead.
       - For passwords, export them from Apple Passwords, which has its own entry, and import the .csv into Opera Password Manager.
