@@ -1,6 +1,9 @@
 {
-  "commit": "9c5d13fa8380f5aa2a0322fe4c9ba44f2432f92c",
+  "commit": "d5ef4667894d4568353c58b1bd617c78f8c6b448",
   "entries": [
+    {"date":"2026-12-15","commit":"d5ef466","pr":198,"id":"brave","category":"browsers","name":"Brave","kind":"updated","sections":["import"]},
+    {"date":"2026-12-15","commit":"d5ef466","pr":198,"id":"firefox","category":"browsers","name":"Firefox","kind":"updated","sections":["import"]},
+    {"date":"2026-12-15","commit":"d5ef466","pr":198,"id":"vivaldi","category":"browsers","name":"Vivaldi","kind":"added"},
     {"date":"2026-12-15","commit":"9c5d13f","pr":197,"id":"gotosocial","category":"social-media","name":"GoToSocial","kind":"updated","sections":["import"]},
     {"date":"2026-12-15","commit":"9c5d13f","pr":197,"id":"misskey","category":"social-media","name":"Misskey","kind":"added"},
     {"date":"2026-12-15","commit":"90c6a0a","pr":196,"id":"freetube","category":"video","name":"FreeTube","kind":"updated","sections":["export","import"]},
