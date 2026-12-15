@@ -204,7 +204,7 @@ import:
       - Links between notes are matched by title, so a few may still point at Evernote.
       - Evernote's recognised text in images isn't kept, though Joplin's own OCR can redo it.
       - A note with a reminder comes in as a to-do, due at the reminder's time.
-      - Evernote tasks become plain checkboxes, without their due dates or reminders.
+      - Evernote tasks become plain checkboxes, without their due dates or reminders. Imported as HTML, they're left out altogether.
     docs: https://joplinapp.org/help/apps/import_export
     sources:
       - https://github.com/laurent22/joplin/blob/v3.7.24/packages/lib/import-enex.ts
