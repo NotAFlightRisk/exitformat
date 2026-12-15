@@ -46,13 +46,35 @@ import:
       - History only goes back 180 days, and stops at the 2,000 pages you visited most recently.
       - Extensions only come across when Firefox has a matching add-on.
       - Chrome's bookmarks bar lands on Firefox's Bookmarks Toolbar, and the rest go into Other Bookmarks.
-      - The same wizard reads Edge, Brave, Opera, Vivaldi and Safari too.
+      - The same wizard reads Edge, Opera, Vivaldi and Safari too.
     docs: https://support.mozilla.org/kb/import-data-another-browser
     sources:
       - https://web.archive.org/web/20260708162016/https://support.mozilla.org/en-US/kb/import-data-another-browser
       - https://github.com/mozilla-firefox/firefox/blob/FIREFOX_161_0_1_RELEASE/browser/components/migration/ChromeProfileMigrator.sys.mjs
       - https://github.com/mozilla-firefox/firefox/blob/FIREFOX_161_0_1_RELEASE/browser/components/migration/ChromeMigrationUtils.sys.mjs
       - https://github.com/mozilla-firefox/firefox/blob/FIREFOX_161_0_1_RELEASE/browser/app/profile/firefox.js
+      - https://github.com/mozilla-firefox/firefox/blob/FIREFOX_161_0_1_RELEASE/browser/locales/en-US/browser/migrationWizard.ftl
+
+  - id: brave
+    name: Import from Brave
+    method: connect
+    from: [brave]
+    steps:
+      - In Firefox on the same computer as Brave, open Settings and select Import data under Import browser data.
+      - Pick Brave and its profile, tick what you want, then select Import, and enter your system password if it asks.
+    data:
+      included: [bookmarks, history, form-history, passwords, payment-methods]
+      excluded: [extensions, search-engines, addresses, reading-list, tabs, settings]
+    limitations:
+      - Passwords and payment methods only come across on Windows and Mac. On Linux, export your passwords from Brave Password Manager as a .csv and import that instead.
+      - History only goes back 180 days, and stops at the 2,000 pages you visited most recently.
+      - Extensions stay behind, as Firefox only looks for matching add-ons when you import from Chrome.
+      - Brave's bookmarks bar lands on Firefox's Bookmarks Toolbar, and the rest go into Other Bookmarks.
+    docs: https://support.mozilla.org/kb/import-data-another-browser
+    sources:
+      - https://web.archive.org/web/20260708162016/https://support.mozilla.org/en-US/kb/import-data-another-browser
+      - https://github.com/mozilla-firefox/firefox/blob/FIREFOX_161_0_1_RELEASE/browser/components/migration/ChromeProfileMigrator.sys.mjs
+      - https://github.com/mozilla-firefox/firefox/blob/FIREFOX_161_0_1_RELEASE/browser/components/migration/ChromeMigrationUtils.sys.mjs
       - https://github.com/mozilla-firefox/firefox/blob/FIREFOX_161_0_1_RELEASE/browser/locales/en-US/browser/migrationWizard.ftl
 
   - id: safari
