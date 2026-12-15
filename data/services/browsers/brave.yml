@@ -1,0 +1,164 @@
+name: Brave
+website: https://brave.com/
+description: A Chromium-based web browser that blocks ads and trackers. Your bookmarks, history and passwords stay on your device unless you turn on Brave Sync.
+deployment: local
+platforms: [windows, macos, linux, android, ios]
+source: https://github.com/brave/brave-core
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/76/65/8e/76658e02-770b-e49a-bf53-a2e4ad37fc0b/AppIcon-0-0-1x_U007epad-0-1-85-220.png/128x128bb.png
+aliases: [Brave Browser, Brave Software]
+
+export:
+  - id: bookmarks
+    name: Export bookmarks
+    method: file
+    formats: [bookmarks-html]
+    steps:
+      - On a computer, go to brave://bookmarks, open the three-dot menu at the top right and select Export bookmarks.
+      - On Android, tap Main menu --> Bookmarks, then the three dots at the top right and Export bookmarks.
+      - On iPhone or iPad, open Bookmarks, tap the share icon at the bottom left, then Export Bookmarks and save the .html file.
+    data:
+      included: [bookmarks]
+      excluded: [history, passwords, reading-list]
+    limitations:
+      - It's just your bookmarks. Brave has no way to export your history, and saved passwords come out of Brave Password Manager, which has its own entry.
+      - On iPhone and iPad the button only shows at the top level of Bookmarks, not inside a folder.
+      - Brave Sync only copies your data between your own devices running Brave, so it's no way out.
+    docs: https://support.brave.app/hc/en-us/articles/360019782291-How-do-I-import-or-export-browsing-data
+    sources:
+      - https://support.brave.app/hc/en-us/articles/35780681703053-How-do-I-import-or-export-data-in-Brave-Android
+      - https://support.brave.app/hc/en-us/articles/360057082371-How-do-I-Import-or-Export-Bookmarks-on-iOS
+      - https://chromium.googlesource.com/chromium/src/+/refs/tags/159.0.8154.59/chrome/browser/bookmarks/bookmark_html_writer.cc
+      - https://github.com/brave/brave-core/blob/v1.101.65/browser/ui/android/strings/android_brave_strings.grd
+      - https://github.com/brave/brave-core/blob/v1.101.65/ios/brave-ios/Sources/Brave/Frontend/Browser/Toolbars/BottomToolbar/Menu/Bookmarks/BookmarksViewController.swift
+
+import:
+  - id: chrome
+    name: Import from Chrome
+    method: connect
+    from: [chrome]
+    steps:
+      - Close Chrome, then in Brave on the same computer go to brave://settings/importData.
+      - Pick Google Chrome and your profile from the list, tick what you want, then select Import.
+      - For passwords, export them from Google Password Manager as a .csv and import that into Brave Password Manager, as their own entries explain.
+    data:
+      included: [bookmarks, history, extensions]
+      excluded: [passwords, payment-methods, form-history, addresses, search-engines, reading-list, settings]
+    limitations:
+      - Saved passwords and payment methods never come straight across, as Brave can't read how Chrome encrypts them.
+      - Only the bookmarks bar and Other bookmarks come across, so anything in Chrome's Mobile bookmarks folder stays behind.
+      - Extensions only come across if they're switched on and came from the Chrome Web Store.
+      - The same list offers Chrome Beta, Dev, Canary and Chromium too.
+    docs: https://support.brave.app/hc/en-us/articles/360019782291-How-do-I-import-or-export-browsing-data
+    sources:
+      - https://github.com/brave/brave-core/blob/v1.101.65/chromium_src/chrome/browser/importer/importer_list.cc
+      - https://github.com/brave/brave-core/blob/v1.101.65/common/importer/chrome_importer_utils.cc
+      - https://github.com/brave/brave-core/blob/v1.101.65/utility/importer/chrome_importer.cc
+      - https://github.com/brave/brave-core/blob/v1.101.65/app/brave_settings_strings.grdp
+
+  - id: firefox
+    name: Import from Firefox
+    method: connect
+    from: [firefox]
+    steps:
+      - Close Firefox, then in Brave on the same computer go to brave://settings/importData.
+      - Pick Mozilla Firefox and your profile from the list, tick what you want, then select Import.
+    data:
+      included: [bookmarks, history, form-history, passwords]
+      excluded: [search-engines, addresses, payment-methods, extensions, settings]
+    limitations:
+      - Saved passwords only come across on Windows and Linux. On a Mac, export them from Firefox's password manager as a .csv and import that into Brave Password Manager, as their own entries explain.
+      - Your Firefox search engines stay behind, though most bookmarks with a keyword turn into Brave search engines with that keyword as their shortcut.
+      - Firefox add-ons don't work in Brave, so find the same extensions in the Chrome Web Store.
+    docs: https://support.brave.app/hc/en-us/articles/360055359111-Switch-to-Brave-from-Firefox
+    sources:
+      - https://chromium.googlesource.com/chromium/src/+/refs/tags/159.0.8154.59/chrome/browser/importer/importer_list.cc
+      - https://chromium.googlesource.com/chromium/src/+/refs/tags/159.0.8154.59/chrome/utility/importer/firefox_importer.cc
+      - https://chromium.googlesource.com/chromium/src/+/refs/tags/159.0.8154.59/chrome/app/settings_strings.grdp
+
+  - id: safari
+    name: Import from Safari
+    method: connect
+    from: [safari]
+    steps:
+      - On a Mac, give Brave Full Disk Access first, in System Settings --> Privacy & Security --> Full Disk Access.
+      - In Brave, go to brave://settings/importData, pick Safari, then select Import.
+    data:
+      included: [bookmarks, reading-list]
+      excluded: [history, passwords, payment-methods, extensions]
+    limitations:
+      - Safari's Reading List comes across as a bookmarks folder called Reading List.
+      - For passwords, export them from Apple Passwords, which has its own entry, and import the .csv into Brave Password Manager.
+    docs: https://support.brave.app/hc/en-us/articles/360019782291-How-do-I-import-or-export-browsing-data
+    sources:
+      - https://chromium.googlesource.com/chromium/src/+/refs/tags/159.0.8154.59/chrome/utility/importer/safari_importer.mm
+      - https://github.com/brave/brave-core/blob/v1.101.65/chromium_src/chrome/utility/importer/safari_importer.mm
+      - https://github.com/brave/brave-core/blob/v1.101.65/app/brave_generated_resources.grd
+
+  - id: safari-ios
+    name: Import Safari's export on iPhone
+    method: file
+    formats: [safari-export]
+    requirements: [iOS only]
+    steps:
+      - "Export from Safari first: on iPhone, open Settings --> Apps --> Safari, tap Export and save the .zip in Files."
+      - In Brave, tap Settings --> Import Browsing Data, then Choose a file... and pick the .zip.
+      - If any passwords clash, pick Keep passwords from Brave or Use passwords from Safari.
+    data:
+      included: [bookmarks, history, passwords, payment-methods]
+      excluded: [extensions]
+    limitations:
+      - The .zip isn't encrypted, so delete it once it's in.
+    sources:
+      - https://github.com/brave/brave-core/blob/v1.101.65/ios/brave-ios/Sources/Brave/Frontend/Settings/SettingsViewController.swift
+      - https://github.com/brave/brave-core/blob/v1.101.65/ios/brave-ios/Sources/DataImporter/Models/SafariDataImportModel.swift
+      - https://github.com/brave/brave-core/blob/v1.101.65/ios/brave-ios/Sources/DataImporter/DataImporterStrings.swift
+      - https://github.com/brave/brave-core/blob/v1.101.65/ios/brave-ios/Sources/BraveStrings/BraveStrings.swift
+
+  - id: chromium
+    name: Import from Edge, Opera or Vivaldi
+    method: connect
+    steps:
+      - Close the other browser, then in Brave on the same computer go to brave://settings/importData.
+      - Pick Microsoft Edge, Opera or Vivaldi and your profile from the list, tick what you want, then select Import.
+    data:
+      included: [bookmarks, history, extensions]
+      excluded: [payment-methods, form-history, addresses, search-engines, settings]
+      unknown: [passwords]
+    limitations:
+      - Brave offers Saved passwords for these, but only reads passwords from other Brave profiles itself, so if they don't turn up, export a .csv from that browser and import it into Brave Password Manager.
+      - The same list offers Yandex and NAVER Whale too.
+    docs: https://support.brave.app/hc/en-us/articles/360019782291-How-do-I-import-or-export-browsing-data
+    sources:
+      - https://github.com/brave/brave-core/blob/v1.101.65/chromium_src/chrome/browser/importer/importer_list.cc
+      - https://github.com/brave/brave-core/blob/v1.101.65/common/importer/importer_constants.h
+      - https://github.com/brave/brave-core/blob/v1.101.65/browser/importer/brave_external_process_importer_host.cc
+      - https://github.com/brave/brave-core/blob/v1.101.65/utility/importer/brave_profile_import_impl.cc
+
+  - id: bookmarks
+    name: Import a bookmarks file
+    method: file
+    formats: [bookmarks-html]
+    steps:
+      - On a computer, go to brave://settings/importData, pick Bookmarks HTML File, then select Choose File and pick the .html file.
+      - On Android, tap Main menu --> Bookmarks, then the three dots at the top right and Import bookmarks.
+      - On iPhone or iPad, put the file in Files, open Bookmarks, tap the share icon at the bottom left, then Import Bookmarks.
+    data:
+      included: [bookmarks]
+    docs: https://support.brave.app/hc/en-us/articles/360019782291-How-do-I-import-or-export-browsing-data
+    sources:
+      - https://support.brave.app/hc/en-us/articles/35780681703053-How-do-I-import-or-export-data-in-Brave-Android
+      - https://support.brave.app/hc/en-us/articles/360057082371-How-do-I-Import-or-Export-Bookmarks-on-iOS
+      - https://chromium.googlesource.com/chromium/src/+/refs/tags/159.0.8154.59/chrome/app/generated_resources.grd
+
+delete:
+  steps:
+    - To clear a device, go to brave://settings/clearBrowserData, pick what you want gone, then select Delete data.
+    - If you use Brave Sync, open Brave's Sync settings and select Delete Sync account, then Permanently delete account.
+  docs: https://support.brave.app/hc/en-us/articles/4413256282765-How-do-I-delete-my-data-in-Brave
+  notes:
+    - Deleting the Sync account wipes the encrypted copy on Brave's servers for good, though each device keeps its own data.
+    - Uninstalling Brave on a phone deletes everything it held, Rewards and wallet data included.
+
+verification:
+  status: documented
+  checked_at: 2026-12-15
