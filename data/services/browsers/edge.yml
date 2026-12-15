@@ -1,0 +1,135 @@
+name: Microsoft Edge
+website: https://www.microsoft.com/en-us/edge
+description: Microsoft's Chromium-based web browser. Sign in with a Microsoft account and it syncs your favourites, passwords, history and more between your devices.
+deployment: hybrid
+platforms: [windows, macos, linux, android, ios]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/3d/8a/d4/3d8ad4ba-9881-197f-9030-5dbb79a3ac65/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-0-85-220.png/128x128bb.png
+aliases: [Edge, MS Edge, Edge browser]
+
+export:
+  - id: favorites
+    name: Export favourites
+    method: file
+    formats: [bookmarks-html]
+    steps:
+      - On a computer, go to edge://favorites or press Ctrl + Shift + O, then select More options (...).
+      - Select Export favorites, then Save. It's named favorites_month_day_year.html.
+    data:
+      included: [bookmarks]
+      excluded: [history, passwords]
+    limitations:
+      - It's just your favourites. Your history has an export of its own, and saved passwords come out of Microsoft Password Manager, which has its own entry.
+      - Collections went in Edge 149, so any you saved on a personal account are at bing.com/saves now.
+    docs: https://learn.microsoft.com/en-us/deployedge/edge-learnmore-reset-data-in-cloud
+
+  - id: history
+    name: Export browsing history
+    method: file
+    formats: [csv]
+    steps:
+      - On a computer, open History from Settings and more (...), or press Ctrl + H, then select More options (...).
+      - Select Export browsing data and wait for the BrowserHistory .csv file to download before you close Edge.
+    data:
+      included: [history]
+      excluded: [bookmarks, passwords]
+    limitations:
+      - It's a spreadsheet of the pages you've visited. No browser imports it, so it's a record to keep rather than a way to move.
+    sources:
+      - https://packages.microsoft.com/repos/edge/pool/main/m/microsoft-edge-stable/microsoft-edge-stable_159.0.4402.55-1_amd64.deb
+
+import:
+  - id: chrome
+    name: Import from Chrome
+    method: connect
+    from: [chrome]
+    steps:
+      - In Edge on the same computer as Chrome, select Settings and more (...) --> Settings, then Import browser data under Profiles.
+      - Select Import next to Import data from Google Chrome, and pick your Chrome profile.
+      - Tick what you want under Choose what to import, then select Import, and Done once it's finished.
+    data:
+      included: [bookmarks, passwords, addresses, payment-methods, history, extensions, tabs, settings]
+      excluded: [search-engines]
+      unknown: [form-history]
+    limitations:
+      - Microsoft only documents it on Windows and Mac. On a Mac, it asks for your Mac password before it can read Chrome's passwords and cards.
+      - Turn on Import browser data from Google Chrome on each launch on the same page and Edge keeps pulling Chrome's data in every time it starts.
+      - The same page offers Internet Explorer 11 on Windows.
+    docs: https://support.microsoft.com/en-us/edge/import-your-favorites-and-passwords-in-microsoft-edge
+    sources:
+      - https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/AutoImportAtFirstRun
+      - https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/ImportSearchEngine
+      - https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/ImportOnEachLaunch
+
+  - id: firefox
+    name: Import from Firefox
+    method: connect
+    from: [firefox]
+    steps:
+      - Close Firefox, then in Edge on the same computer select Settings and more (...) --> Settings, then Import browser data under Profiles.
+      - Under Other import locations, select Import next to Import browser data now, then pick Mozilla Firefox in Import from.
+      - Tick what you want under Choose what to import, then select Import.
+    data:
+      included: [bookmarks, passwords, addresses, history]
+      excluded: [payment-methods, extensions, search-engines, tabs, settings]
+      unknown: [form-history]
+    limitations:
+      - Microsoft only documents it on Windows and Mac.
+      - Firefox add-ons don't work in Edge, so find the same extensions in Edge Add-ons.
+    docs: https://support.microsoft.com/en-us/edge/import-your-favorites-and-passwords-in-microsoft-edge
+    sources:
+      - https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/AutoImportAtFirstRun
+      - https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/ImportSavedPasswords
+      - https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/ImportPaymentInfo
+
+  - id: safari
+    name: Import from Safari
+    method: connect
+    from: [safari]
+    steps:
+      - On a Mac, in Edge select Settings and more (...) --> Settings, then Import browser data under Profiles.
+      - Under Other import locations, select Import next to Import browser data now, then pick Safari in Import from.
+      - Tick what you want under Choose what to import, then select Import.
+    data:
+      included: [bookmarks, history]
+      excluded: [passwords, payment-methods, extensions]
+      unknown: [reading-list]
+    limitations:
+      - macOS has to let Edge read Safari's files, so you might need to give Edge Full Disk Access in System Settings --> Privacy & Security first.
+      - For passwords, export them from Apple Passwords, which has its own entry, and import the .csv into Microsoft Password Manager.
+    docs: https://support.microsoft.com/en-us/edge/import-your-favorites-and-passwords-in-microsoft-edge
+    sources:
+      - https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/ImportFavorites
+      - https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/ImportHistory
+      - https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/ImportSavedPasswords
+      - https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/AutoImportAtFirstRun
+
+  - id: bookmarks
+    name: Import a favourites file
+    method: file
+    formats: [bookmarks-html]
+    steps:
+      - In Edge on a computer, select Settings and more (...) --> Settings, then Import browser data under Profiles.
+      - Under Other import locations, select Import next to Import browser data now, then pick Favorites or bookmarks HTML file.
+      - Select Choose file, pick the .html file and select Open, then Done.
+    data:
+      included: [bookmarks]
+    limitations:
+      - They land in a folder on the Favorites bar, which might be called Imported.
+    docs: https://support.microsoft.com/en-us/edge/import-your-favorites-and-passwords-in-microsoft-edge
+
+delete:
+  steps:
+    - To clear a device, go to Settings --> Privacy, search, and services --> Clear browsing data and select Choose what to clear.
+    - Set Time range to All time, tick what you want gone, then select Clear now.
+    - To wipe Microsoft's copy, turn sync off on your other devices, then turn off each item under Settings --> Profiles --> Sync on this one.
+    - Under Reset sync data from Microsoft servers on the same page, select Reset sync, and keep Edge open until it's done.
+  docs: https://learn.microsoft.com/en-us/deployedge/edge-learnmore-reset-data-in-cloud
+  notes:
+    - While sync's on, clearing browsing data clears it from all your synced devices too.
+    - Anything you leave switched on under Sync goes straight back up to Microsoft after the reset.
+    - Browsing history Microsoft has collected is on the privacy dashboard at account.microsoft.com/privacy, which deletes it there but not on your devices.
+    - On a phone, it's Settings --> Privacy and security --> Clear browsing data.
+
+verification:
+  status: documented
+  checked_at: 2026-12-15

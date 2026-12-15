@@ -117,6 +117,7 @@ import:
   - id: chromium
     name: Import from Edge, Opera or Vivaldi
     method: connect
+    from: [edge]
     steps:
       - Close the other browser, then in Brave on the same computer go to brave://settings/importData.
       - Pick Microsoft Edge, Opera or Vivaldi and your profile from the list, tick what you want, then select Import.
@@ -126,6 +127,7 @@ import:
       unknown: [passwords]
     limitations:
       - Brave offers Saved passwords for these, but only reads passwords from other Brave profiles itself, so if they don't turn up, export a .csv from that browser and import it into Brave Password Manager.
+      - Extensions are installed again from the Chrome Web Store, so any you got from Edge Add-ons or Opera's own store stay behind.
       - The same list offers Yandex and NAVER Whale too.
     docs: https://support.brave.app/hc/en-us/articles/360019782291-How-do-I-import-or-export-browsing-data
     sources:
@@ -133,6 +135,7 @@ import:
       - https://github.com/brave/brave-core/blob/v1.101.65/common/importer/importer_constants.h
       - https://github.com/brave/brave-core/blob/v1.101.65/browser/importer/brave_external_process_importer_host.cc
       - https://github.com/brave/brave-core/blob/v1.101.65/utility/importer/brave_profile_import_impl.cc
+      - https://github.com/brave/brave-core/blob/v1.101.65/browser/importer/extensions_import_helpers.cc
 
   - id: bookmarks
     name: Import a bookmarks file
