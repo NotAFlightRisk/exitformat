@@ -129,10 +129,21 @@ import:
       - In Evernote, export each notebook as an ENEX file.
       - In Obsidian, install the Importer plugin, open it and pick Evernote (.enex).
       - Choose your .enex files and select Import.
+    data:
+      included: [text, formatting, attachments, structure, links, tags, properties, dates, todos]
     limitations:
       - Evernote's export drops the tag hierarchy, so rename child tags to Parent/Child first if you want to keep it.
       - Links between notes are matched by title, so a note renamed since the link was made won't resolve.
+      - Each .enex file becomes a folder named after it. Name one Stack@@@Notebook to put that folder inside a Stack folder.
+      - Tags, the source URL and reminder times go in properties. The author, location and other note attributes are dropped.
+      - Evernote tasks become checkboxes in the Tasks plugin's style, each with a priority emoji and any due or reminder date.
+      - Encrypted text stays encrypted, in a code block with Evernote's hint above it.
     docs: https://help.obsidian.md/import/evernote
+    sources:
+      - https://github.com/obsidianmd/obsidian-importer/blob/3.2.0/src/formats/evernote-enex.ts
+      - https://github.com/obsidianmd/obsidian-importer/blob/3.2.0/src/formats/evernote/process-node.ts
+      - https://github.com/obsidianmd/obsidian-importer/blob/3.2.0/src/formats/evernote/utils/render-note.ts
+      - https://github.com/obsidianmd/obsidian-importer/blob/3.2.0/src/formats/evernote/process-tasks.ts
 
   - id: apple-notes
     name: Import from Apple Notes
@@ -143,6 +154,9 @@ import:
       - On a Mac, install the Importer plugin, open it and pick Apple Notes.
       - Under Apple Notes data folder, choose Select folder and pick group.com.apple.notes.
       - Tick the folders you want, then select Import.
+    data:
+      included: [text, formatting, attachments, drawings, structure, links, tags, dates, todos]
+      excluded: [sharing]
     limitations:
       - It only works on a Mac, not on an iPhone or iPad.
       - Password-protected notes get skipped.
@@ -150,6 +164,7 @@ import:
       - Drawings come in as pictures. Switch on Include handwriting text to get Notes' reading of any handwriting above each one.
     docs: https://help.obsidian.md/import/apple-notes
     sources:
+      - https://github.com/obsidianmd/obsidian-importer/blob/3.2.0/src/formats/apple-notes.ts
       - https://github.com/obsidianmd/obsidian-importer/blob/3.2.0/src/formats/apple-notes/convert-note.ts
 
   - id: apple-journal
@@ -338,9 +353,19 @@ import:
       - Export your notes as Textbundle or Textpack from the app they're in.
       - In Obsidian, install the Importer plugin, open it and pick Textbundle (.textbundle, .textpack).
       - Choose the files, or a zip of them, and select Import.
+    data:
+      included: [text, formatting, attachments]
+      excluded: [structure, dates]
+      unknown: [links, tags, todos]
     limitations:
       - Loose .textbundle files only import on a Mac. Anywhere else, zip them up first.
+      - The Markdown comes in exactly as written, so another app's own syntax isn't converted.
+      - Every note lands in one folder, dated the day you import it.
+      - Pictures are matched by file name, so one named the same as a picture already imported gets skipped and the note shows the other one.
     docs: https://help.obsidian.md/import/textbundle
+    sources:
+      - https://github.com/obsidianmd/obsidian-importer/blob/3.2.0/src/formats/textbundle.ts
+      - https://github.com/obsidianmd/obsidian-importer/blob/3.2.0/src/formats/textbundle/convert.ts
 
   - id: tomboy
     name: Import from Tomboy or Gnote
@@ -369,9 +394,20 @@ import:
     steps:
       - Install and enable the Importer plugin, then open it and pick HTML (.html, .zip).
       - Choose HTML files, folders or zips and select Import.
+    data:
+      included: [text, formatting, attachments, structure, links]
+      excluded: [tags, properties, dates]
+      unknown: [todos]
     limitations:
       - If the app your pages came from has its own importer, use that instead. It keeps more.
+      - Tags and dates stored in the page aren't read, and notes are dated the day you import them.
+      - Nothing from the page's details goes in properties unless you add it to the import template.
+      - Extract main content and a 65 px Minimum image size are on by default, so for exported notes rather than web pages, switch both off.
     docs: https://help.obsidian.md/import/html
+    sources:
+      - https://github.com/obsidianmd/obsidian-importer/blob/3.2.0/src/formats/html.ts
+      - https://github.com/obsidianmd/obsidian-importer/blob/3.2.0/src/formats/html/convert.ts
+      - https://help.obsidian.md/import/templates
 
   - id: csv
     name: Import a CSV as notes
