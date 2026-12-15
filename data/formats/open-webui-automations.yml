@@ -1,0 +1,6 @@
+name: Open WebUI automations export
+extensions: [.json]
+standard: false
+owner: open-webui
+based_on: json
+description: The JSON that Automations' Export JSON writes, with each automation's name, schedule, settings, folder and whether it's on, but none of its past runs. It isn't encrypted.

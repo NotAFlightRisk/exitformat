@@ -1,0 +1,160 @@
+name: Open WebUI
+website: https://openwebui.com/
+description: Self-hosted chat app for local and cloud AI models. Your chats and files live on the server that runs it, whether that's yours or someone else's.
+deployment: self-hosted
+platforms: [web]
+source: https://github.com/open-webui/open-webui
+aliases: [openwebui, ollama webui]
+
+export:
+  - id: export-chats
+    name: Export all your chats
+    method: file
+    formats: [open-webui-chats]
+    steps:
+      - Open the menu under your name, then Settings --> Data Controls.
+      - Next to Export Chats, select Export. Every chat, archived ones too, saves as one JSON file.
+    data:
+      included: [chats]
+      excluded: [uploads, generated, projects, memory, instructions, tasks, settings]
+    limitations:
+      - Files and images in your chats are only an ID and a name, so they won't open on another server. Download them from Manage Files.
+      - Folders and their settings, like a folder's system prompt, stay behind. Each chat only remembers which folder it was in.
+      - Memories, your own system prompt and your settings aren't in it, so copy what you need from Settings by hand.
+      - To export one folder's chats, use Export in its three-dot menu instead.
+      - If there's no Export Chats row, your admin has turned off Allow Chat Export.
+    docs: https://docs.openwebui.com/features/chat/files-import-export
+    sources:
+      - https://docs.openwebui.com/features/chat/chat-export-format
+      - https://github.com/open-webui/open-webui/blob/v0.14.0/src/lib/components/chat/Settings/DataControls.svelte
+      - https://github.com/open-webui/open-webui/blob/v0.14.0/backend/open_webui/routers/chats.py
+
+  - id: download-chat
+    name: Download one chat
+    method: file
+    formats: [open-webui-chats, txt, pdf]
+    steps:
+      - Open the chat's three-dot menu, at the top of the chat or next to it in the sidebar, and select Download.
+      - Pick Export chat (.json), Plain text (.txt) or PDF document (.pdf).
+    data:
+      included: [chats]
+      unknown: [uploads, generated]
+    limitations:
+      - The JSON has the same shape as Export Chats, with only an ID and a name for each file or image.
+      - Plain text, and the PDF with Stylized PDF Export off, only have the branch you're looking at.
+      - By default the PDF is pictures of the chat as it looks on screen, so you can't select its text. Turn off Stylized PDF Export in Settings --> Preferences for a text one.
+      - If there's no Download, your admin has turned off Allow Chat Export.
+    docs: https://docs.openwebui.com/features/chat/files-import-export
+    sources:
+      - https://github.com/open-webui/open-webui/blob/v0.14.0/src/lib/components/layout/Sidebar/ChatMenu.svelte
+
+  - id: files
+    name: Download your files
+    method: file
+    formats: [files]
+    steps:
+      - Open Settings --> Data Controls and select Manage next to Manage Files.
+      - Use Select all matching files, or tick the ones you want.
+      - Open Actions and select Download. More than one file comes as files.zip.
+    data:
+      included: [uploads, generated]
+    limitations:
+      - It's only your own files, the ones you uploaded to chats or knowledge bases and the images made in your chats, even for admins.
+      - The files come out on their own, with nothing saying which chat they were in.
+    docs: https://docs.openwebui.com/features/chat/files-import-export
+    sources:
+      - https://github.com/open-webui/open-webui/blob/v0.14.0/src/lib/components/layout/FilesModal.svelte
+
+  - id: models
+    name: Export custom models
+    method: file
+    formats: [open-webui-models]
+    requirements: [Admin or model export permission]
+    steps:
+      - Go to Workspace --> Models.
+      - Open the arrow beside + and select Export JSON.
+    data:
+      included: [assistants]
+    limitations:
+      - It has every custom model you can edit, with its settings and picture, whatever the search box shows. The base models they run on don't come with it.
+    docs: https://docs.openwebui.com/features/models/
+    sources:
+      - https://github.com/open-webui/open-webui/blob/v0.14.0/src/lib/components/workspace/Models.svelte
+      - https://github.com/open-webui/open-webui/blob/v0.14.0/backend/open_webui/routers/models.py
+
+  - id: automations
+    name: Export automations
+    method: file
+    formats: [open-webui-automations]
+    steps:
+      - Select Automations in the sidebar.
+      - To leave out ones other people shared with you, set the Owner filter to Mine.
+      - Open the More menu in the list's header and select Export JSON.
+    data:
+      included: [tasks]
+    limitations:
+      - It has each automation's name, schedule, settings, folder and whether it's on, but not its past runs.
+      - If Automations isn't in the sidebar, your admin has turned it off or not given you access.
+    docs: https://docs.openwebui.com/features/automations/
+    sources:
+      - https://github.com/open-webui/open-webui/blob/v0.14.0/src/lib/components/automations/Automations.svelte
+
+import:
+  - id: chatgpt
+    name: Import chats from ChatGPT
+    method: file
+    formats: [chatgpt-export]
+    steps:
+      - Export your data from ChatGPT, unzip it and find conversations.json.
+      - In Open WebUI, open Settings --> Data Controls and select Import next to Import Chats.
+      - Pick conversations.json. The chats are added next to the ones you've got.
+    data:
+      included: [chats]
+      excluded: [uploads, generated, projects, memory, instructions, assistants, artifacts, shared-links, voice, tasks]
+    limitations:
+      - It only keeps the words. Files, images, voice and what tools like browsing or image generation sent back are left out.
+      - Edited prompts and regenerated replies come in one after another in a single thread, not as branches.
+      - Each reply keeps its time and the model that wrote it, or says gpt-3.5-turbo when the export doesn't name one.
+      - Chats land outside any folder, and projects, custom GPTs, memory and custom instructions don't come at all.
+      - It takes one file at a time, so if your export has several numbered conversations files, import each one. Importing the same file twice gives you two copies.
+      - Use the Import button, since dragging conversations.json onto the sidebar skips ChatGPT's chats.
+    docs: https://docs.openwebui.com/features/chat/files-import-export
+    sources:
+      - https://docs.openwebui.com/features/chat/chat-export-format
+      - https://github.com/open-webui/open-webui/blob/v0.14.0/src/lib/utils/index.ts
+      - https://github.com/open-webui/open-webui/blob/v0.14.0/src/lib/components/chat/Settings/DataControls.svelte
+      - https://github.com/open-webui/open-webui/blob/v0.14.0/src/lib/components/layout/Sidebar.svelte
+
+  - id: open-webui
+    name: Import chats from another Open WebUI
+    method: file
+    formats: [open-webui-chats]
+    steps:
+      - On the old server, export your chats from Settings --> Data Controls --> Export Chats.
+      - On the new one, open Settings --> Data Controls, select Import next to Import Chats and pick the file. Or drag it onto the sidebar.
+    data:
+      included: [chats]
+      excluded: [uploads, generated, projects]
+    limitations:
+      - Images and files in the chats won't open, since the new server doesn't have them. Upload any you need again.
+      - Chats land outside any folder, unless the same folder already exists here and you can write to it.
+      - Tags come back in lowercase with underscores, and importing the same file twice gives you duplicates.
+    docs: https://docs.openwebui.com/features/chat/files-import-export
+    sources:
+      - https://docs.openwebui.com/features/chat/chat-export-format
+
+delete:
+  steps:
+    - In Settings --> Data Controls, select Delete All next to Delete All Chats and confirm.
+    - Then open Manage Files, select all your files and delete them from Actions, since deleting chats leaves them behind.
+    - In Settings --> Personalization, open Actions above Saved Memories and select Clear Memory.
+    - Only an admin can delete your account, from Admin Panel --> Users, so ask whoever runs the server.
+  docs: https://docs.openwebui.com/features/chat/files-import-export
+  notes:
+    - Deleting a chat deletes its share links too.
+    - On your own server, everything lives in its data folder (/app/backend/data in Docker), so deleting that and its volume removes the lot.
+    - Whoever runs the server can still have backups of it, so ask them how long they keep those.
+
+verification:
+  status: documented
+  checked_at: 2026-12-15

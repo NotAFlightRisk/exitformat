@@ -1,0 +1,6 @@
+name: Open WebUI models export
+extensions: [.json]
+standard: false
+owner: open-webui
+based_on: json
+description: The JSON that Workspace's Export JSON writes, with your custom models' settings and pictures, for importing into another Open WebUI. It isn't encrypted.
