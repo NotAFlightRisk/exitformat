@@ -1,0 +1,115 @@
+name: Opera
+website: https://www.opera.com/
+description: A Chromium-based web browser with a free VPN and ad blocker built in. Your data stays on your device unless you sign in to an Opera account to sync it.
+deployment: local
+platforms: [windows, macos, linux, android, ios]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d3/b1/81/d3b18189-79ef-d40f-2f92-ab449c2c3451/AppIcon-0-0-1x_U007emarketing-0-11-0-0-85-220.png/128x128bb.png
+aliases: [Opera browser, Opera One, Opera GX]
+
+export:
+  - id: bookmarks
+    name: Export bookmarks
+    method: file
+    formats: [bookmarks-html]
+    steps:
+      - On a computer, open the Opera menu and select Bookmarks --> Bookmarks. On a Mac, it's Bookmarks --> Bookmarks in the menu bar.
+      - Select Import/Export… at the bottom of the left side panel, then Export bookmarks.
+      - Pick where to save the .html file, named bookmarks_ and the date.
+    data:
+      included: [bookmarks]
+      excluded: [history, passwords]
+    limitations:
+      - It's just your bookmarks. Opera has no way to export your history, and saved passwords come out of Opera Password Manager, which has its own entry.
+      - Opera's help only covers it on a computer. Opera for Android syncs bookmarks through an Opera account, so sign in there and on a computer and export them from the computer.
+      - Opera GX has the same menus.
+    docs: https://help.opera.com/en/latest/features/
+    sources:
+      - https://deb.opera.com/opera-stable/pool/non-free/o/opera-stable/opera-stable_142.0.6098.32_amd64.deb
+
+import:
+  - id: chrome
+    name: Import from Chrome
+    method: connect
+    from: [chrome]
+    steps:
+      - Close Chrome, then in Opera on the same computer go to Settings and select Import bookmarks and settings under Synchronization.
+      - Pick Google Chrome next to From:, tick what you want under Select items to import:, then select Import.
+    data:
+      included: [bookmarks, history]
+      unknown: [passwords, form-history, search-engines, tabs, payment-methods, addresses, extensions]
+    limitations:
+      - If your passwords don't come across, export them from Google Password Manager as a .csv and import that into Opera Password Manager, as their own entries explain.
+      - The same list offers Yandex too.
+    docs: https://help.opera.com/en/latest/customization/
+    sources:
+      - https://deb.opera.com/opera-stable/pool/non-free/o/opera-stable/opera-stable_142.0.6098.32_amd64.deb
+
+  - id: firefox
+    name: Import from Firefox
+    method: connect
+    from: [firefox]
+    steps:
+      - Close Firefox, then in Opera on the same computer go to Settings and select Import bookmarks and settings under Synchronization.
+      - Pick Mozilla Firefox next to From:, tick what you want under Select items to import:, then select Import.
+    data:
+      included: [bookmarks, history, form-history, passwords]
+      excluded: [search-engines, addresses, payment-methods, extensions, settings]
+    limitations:
+      - Saved passwords only come across on Windows and Linux. On a Mac, export them from Firefox's password manager as a .csv and import that into Opera Password Manager, as their own entries explain.
+      - Your Firefox search engines stay behind, though most bookmarks with a keyword turn into Opera search engines with that keyword as their shortcut.
+      - Firefox add-ons don't work in Opera, so find the same extensions in Opera's add-ons store or the Chrome Web Store.
+    docs: https://help.opera.com/en/latest/customization/
+    sources:
+      - https://chromium.googlesource.com/chromium/src/+/refs/tags/159.0.8154.59/chrome/browser/importer/importer_list.cc
+      - https://chromium.googlesource.com/chromium/src/+/refs/tags/159.0.8154.59/chrome/utility/importer/firefox_importer.cc
+      - https://deb.opera.com/opera-stable/pool/non-free/o/opera-stable/opera-stable_142.0.6098.32_amd64.deb
+
+  - id: safari
+    name: Import from Safari
+    method: connect
+    from: [safari]
+    steps:
+      - On a Mac, give Opera Full Disk Access first, in System Settings --> Privacy & Security --> Full Disk Access, then restart Opera.
+      - Go to Settings, select Import bookmarks and settings under Synchronization, pick Safari, then select Import.
+    data:
+      included: [bookmarks]
+      excluded: [history, passwords]
+      unknown: [reading-list]
+    limitations:
+      - If Opera can't read Safari's files, it asks you to export your bookmarks from Safari's File menu and pick that file with Choose File instead.
+      - For passwords, export them from Apple Passwords, which has its own entry, and import the .csv into Opera Password Manager.
+    docs: https://help.opera.com/en/latest/customization/
+    sources:
+      - https://chromium.googlesource.com/chromium/src/+/refs/tags/159.0.8154.59/chrome/utility/importer/safari_importer.mm
+      - https://deb.opera.com/opera-stable/pool/non-free/o/opera-stable/opera-stable_142.0.6098.32_amd64.deb
+
+  - id: bookmarks
+    name: Import a bookmarks file
+    method: file
+    formats: [bookmarks-html]
+    steps:
+      - On a computer, go to Settings and select Import bookmarks and settings under Synchronization.
+      - Pick Bookmarks HTML file next to From:, then select Choose File and pick the .html file.
+    data:
+      included: [bookmarks]
+    limitations:
+      - Import/Export… at the bottom of the Bookmarks side panel takes you to the same place.
+    docs: https://help.opera.com/en/latest/customization/
+    sources:
+      - https://deb.opera.com/opera-stable/pool/non-free/o/opera-stable/opera-stable_142.0.6098.32_amd64.deb
+
+delete:
+  steps:
+    - On a computer, go to Settings --> Privacy & security --> Delete browsing data, pick a Time range and what to delete, then Delete data.
+    - On iPhone, tap the three-dot menu --> Settings --> Clear browsing data, pick what you want gone, then tap Clear data.
+    - To wipe what Opera's synced, go to sync.opera.com/web/ and select Reset Passphrase.
+    - To delete your Opera account, go to auth.opera.com/account/delete-profile and select Delete my account.
+  docs: https://help.opera.com/en/account/
+  notes:
+    - Resetting the passphrase signs you out everywhere and removes your synced data from Opera's servers, but each device keeps what it already had.
+    - Deleting your account erases your synced data too. Opera gives you seven days to change your mind, then it's gone.
+    - Saved passwords and passkeys can also be deleted in one go from Opera Password Manager, which has its own entry.
+
+verification:
+  status: documented
+  checked_at: 2026-12-15
