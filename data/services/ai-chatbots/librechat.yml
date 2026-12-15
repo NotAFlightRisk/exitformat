@@ -1,0 +1,122 @@
+name: LibreChat
+website: https://www.librechat.ai/
+description: Self-hosted, open source chat app for lots of AI models in one place. Your chats and files live on the server that runs it, yours or someone else's.
+deployment: self-hosted
+platforms: [web]
+source: https://github.com/LibreChat-AI/LibreChat
+aliases: [libre chat, librechat ai]
+
+export:
+  - id: export-chat
+    name: Export a chat
+    method: file
+    formats: [librechat-json, markdown, txt]
+    steps:
+      - Open the chat, select the ... button in its header (Chat options) and pick Export.
+      - Choose a Type. json (.json) is the one LibreChat imports again, markdown (.md) and text (.txt) are for reading.
+      - For json, tick Export all message branches if you want every edit and retry, then select Export.
+    data:
+      included: [chats, instructions]
+      excluded: [uploads, generated, projects, memory, assistants, shared-links, tasks, settings]
+      unknown: [artifacts]
+    limitations:
+      - It's one chat at a time, and there's no way to export all your chats at once.
+      - It doesn't include the files and images themselves, so they won't come with it anywhere else.
+      - markdown and text only have the branch you're looking at. Only json keeps every branch, and only with Export all message branches ticked.
+      - Include endpoint options, on by default, adds the model, its settings and the chat's Custom Instructions.
+      - There's also csv, but it leaves the text out of replies from agents and the usual models, and screenshot (.png), which is only a picture.
+      - Projects, memories, agents and prompts don't come with it, so copy what you need by hand.
+    docs: https://www.librechat.ai/docs/features/import_convos
+    sources:
+      - https://github.com/LibreChat-AI/LibreChat/blob/v0.8.9/client/src/components/Nav/ExportConversation/ExportModal.tsx
+      - https://github.com/LibreChat-AI/LibreChat/blob/v0.8.9/client/src/hooks/Conversations/useExportConversation.ts
+      - https://github.com/LibreChat-AI/LibreChat/blob/v0.8.9/client/src/hooks/Conversations/format.ts
+      - https://github.com/LibreChat-AI/LibreChat/blob/v0.8.9/api/app/clients/BaseClient.js
+
+import:
+  - id: chatgpt
+    name: Import chats from ChatGPT
+    method: file
+    formats: [chatgpt-export]
+    steps:
+      - Export your data from ChatGPT, unzip it and find conversations.json.
+      - In LibreChat, open Settings --> Data & Privacy and select Import next to Import conversations from a JSON file.
+      - Pick conversations.json. The chats are added next to the ones you've got.
+    data:
+      included: [chats]
+      excluded: [uploads, generated, projects, memory, assistants, shared-links, voice, tasks]
+      unknown: [instructions, artifacts]
+    limitations:
+      - Edited prompts and regenerated replies stay as branches, and each reply keeps its time, the model that wrote it, its reasoning and its web citations as links.
+      - Images, files and voice don't come across. Where a message had one, you get a block of JSON naming it instead.
+      - What tools like browsing or code sent back comes in as extra replies, some of them raw JSON.
+      - Projects, custom GPTs and memory don't come at all.
+      - It takes one .json file at a time, up to 250 MiB unless your admin changed it, so import each numbered conversations file in a big export. Importing a file twice gives you two copies.
+      - If your server deletes chats after a set time, imported ones get the same deadline, and if every chat there is temporary, they're hidden from your history too.
+    docs: https://www.librechat.ai/docs/features/import_convos
+    sources:
+      - https://github.com/LibreChat-AI/LibreChat/blob/v0.8.9/api/server/utils/import/importers.js
+      - https://github.com/LibreChat-AI/LibreChat/blob/v0.8.9/packages/api/src/conversations/chatgpt.ts
+      - https://github.com/LibreChat-AI/LibreChat/blob/v0.8.9/client/src/components/Nav/SettingsTabs/Data/ImportConversations.tsx
+      - https://www.librechat.ai/docs/configuration/data_retention
+
+  - id: claude
+    name: Import chats from Claude
+    method: file
+    formats: [claude-export]
+    steps:
+      - Export your data from Claude, unzip it and find conversations.json.
+      - In LibreChat, open Settings --> Data & Privacy and select Import next to Import conversations from a JSON file.
+      - Pick conversations.json. The chats are added next to the ones you've got.
+    data:
+      included: [chats]
+      excluded: [uploads, projects, memory, instructions, shared-links, voice]
+      unknown: [artifacts]
+    limitations:
+      - It keeps the words, Claude's thinking and each message's time, but not which model replied, so the chats are set to your server's default Claude model.
+      - It ignores branches, so every message in the file lands in one thread, in order.
+      - Files, tool use and voice recordings are left out, and projects and memory don't come at all.
+      - A big Claude export can come as several zips, so import the conversations.json from each one. Importing a file twice gives you two copies.
+      - If your server deletes chats after a set time, imported ones get the same deadline, and if every chat there is temporary, they're hidden from your history too.
+    docs: https://www.librechat.ai/docs/features/import_convos
+    sources:
+      - https://github.com/LibreChat-AI/LibreChat/blob/v0.8.9/api/server/utils/import/importers.js
+
+  - id: librechat
+    name: Import a chat from another LibreChat
+    method: file
+    formats: [librechat-json]
+    steps:
+      - On the old server, export the chat as json, with Export all message branches ticked if you want them.
+      - On the new one, open Settings --> Data & Privacy, select Import next to Import conversations from a JSON file and pick the file.
+    data:
+      included: [chats, instructions]
+      excluded: [uploads, generated, projects]
+      unknown: [artifacts]
+    limitations:
+      - Images and files in the chat won't open, since the new server doesn't have them. Upload any you need again.
+      - It's one chat per file, so moving everything means exporting and importing each chat on its own.
+      - If the chat's endpoint isn't set up on the new server, it switches to the first one that is.
+      - Importing the same file twice gives you two copies.
+      - If your server deletes chats after a set time, imported ones get the same deadline, and if every chat there is temporary, they're hidden from your history too.
+    docs: https://www.librechat.ai/docs/features/import_convos
+    sources:
+      - https://github.com/LibreChat-AI/LibreChat/blob/v0.8.9/api/server/utils/import/importers.js
+      - https://github.com/LibreChat-AI/LibreChat/blob/v0.8.9/api/server/utils/import/importBatchBuilder.js
+
+delete:
+  steps:
+    - Go to Settings --> Account and select Delete next to Delete account.
+    - Type your account email, and your 2FA code if you use one, then select Permanently delete my account.
+    - If Delete account isn't there, your admin has turned it off, so ask whoever runs the server to delete you.
+    - To keep the account but clear your chats, select Delete next to Delete all chats in Settings --> Data & Privacy.
+  docs: https://www.librechat.ai/docs/configuration/authentication
+  notes:
+    - Deleting your account takes your chats, files, memories, agents, prompts, presets and shared links with it.
+    - Delete all chats takes your shared links too, but leaves your memories, agents and prompts.
+    - An admin deletes a user and all their data with npm run delete-user <email> (docker compose exec api npm run delete-user <email> with Docker), since the Admin Panel's delete doesn't work yet.
+    - Whoever runs the server can still have backups of its database, so ask them how long they keep those.
+
+verification:
+  status: documented
+  checked_at: 2026-12-15

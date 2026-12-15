@@ -1,0 +1,6 @@
+name: LibreChat conversation export
+extensions: [.json]
+standard: false
+owner: librechat
+based_on: json
+description: The JSON that LibreChat's Export writes for one chat, with its title, model and settings, and every message with its sender and time, nested as a tree or in a flat list. It only has every branch if you ticked Export all message branches. The files and images themselves aren't in it. It isn't encrypted.
