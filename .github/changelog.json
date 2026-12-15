@@ -1,6 +1,10 @@
 {
-  "commit": "69aa376bf776fabef421558dbbae1005dffcc033",
+  "commit": "d59bed9fe5433084f1c4cd92305843ca7c688bf0",
   "entries": [
+    {"date":"2026-12-15","commit":"d59bed9","pr":185,"id":"affine","category":"notes","name":"AFFiNE","kind":"updated","sections":["import"]},
+    {"date":"2026-12-15","commit":"d59bed9","pr":185,"id":"logseq","category":"notes","name":"Logseq","kind":"updated","sections":["import"]},
+    {"date":"2026-12-15","commit":"d59bed9","pr":185,"id":"passbolt","category":"password-managers","name":"Passbolt","kind":"updated","sections":["import"]},
+    {"date":"2026-12-15","commit":"d59bed9","pr":185,"id":"standard-notes","category":"notes","name":"Standard Notes","kind":"updated","sections":["import"]},
     {"date":"2026-12-15","commit":"69aa376","pr":184,"id":"hoppscotch","category":"api-clients","name":"Hoppscotch","kind":"added"},
     {"date":"2026-12-15","commit":"eb8e6c5","pr":182,"id":"pixelfed","category":"social-media","name":"Pixelfed","kind":"added"},
     {"date":"2026-12-15","commit":"9aa06b5","pr":183,"id":"brave","category":"browsers","name":"Brave","kind":"added"},
