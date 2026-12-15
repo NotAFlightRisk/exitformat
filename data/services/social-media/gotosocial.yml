@@ -1,0 +1,80 @@
+name: GoToSocial
+website: https://gotosocial.org/
+description: Lightweight, open source, federated social network server, where your posts live on a small GoToSocial server, often one you run yourself.
+deployment: self-hosted
+platforms: [web]
+source: https://codeberg.org/superseriousbusiness/gotosocial
+aliases: [GtS]
+
+export:
+  - id: csv
+    name: Download your follows, followers, lists, blocks and mutes
+    method: file
+    formats: [mastodon-csv]
+    steps:
+      - In a browser, open your server's settings panel (its address followed by /settings) and select Export & Import.
+      - Under Export Data, select Download following.csv, followers.csv, lists.csv, blocks.csv and mutes.csv, one at a time.
+    data:
+      included: [following, followers, lists, blocks]
+      excluded: [profile, posts, photos, likes, messages, saved, settings]
+    limitations:
+      - They're Mastodon-compatible CSVs, so Mastodon can import your follows, lists, blocks and mutes. Neither Mastodon nor GoToSocial can import followers.csv.
+      - following.csv keeps whether you see each account's boosts and get told about their posts, but its Languages column is always empty.
+      - Mutes keep whether they hide notifications, but not when they run out, so a temporary mute comes back as a permanent one.
+      - There's no archive of your posts, media, likes or bookmarks. slurp, a command-line tool by one of GoToSocial's developers, can save your posts and media as a Mastodon-style archive, though only slurp's sure to read it.
+      - To take your followers, alias the new account back to this one on its own server, then go to Migration --> Move Account here, fill in Move target URI and your password, and select Confirm account move.
+      - A move only takes your followers, and only those whose servers act on it. It can't be undone, and neither account can move again for 7 days.
+      - Afterwards the old account can't post or follow anyone, but its posts and media stay up until you delete them.
+    docs: https://docs.gotosocial.org/en/stable/user_guide/settings/#export
+    sources:
+      - https://codeberg.org/superseriousbusiness/gotosocial/src/tag/v0.22.6/web/source/settings/views/user/export-import/export.tsx
+      - https://codeberg.org/superseriousbusiness/gotosocial/src/tag/v0.22.6/internal/processing/account/export.go
+      - https://codeberg.org/superseriousbusiness/gotosocial/src/tag/v0.22.6/internal/typeutils/csv.go
+      - https://codeberg.org/superseriousbusiness/gotosocial/src/tag/v0.22.6/web/source/settings/views/user/migration/index.tsx
+      - https://docs.gotosocial.org/en/stable/user_guide/migration/
+      - https://codeberg.org/vyr/slurp#exporting-a-mastodon-style-archive
+
+import:
+  - id: csv
+    name: Import follows, blocks and mutes
+    method: file
+    formats: [mastodon-csv]
+    steps:
+      - On Mastodon, go to Settings (Preferences before 5.0) --> Import and export --> Export and select CSV for Follows, You mute and You block.
+      - In GoToSocial's settings panel, go to Export & Import and choose one of the files under CSV data file.
+      - Pick its Import type (Following list, Blocked accounts list or Muted accounts list) and an Import mode, then select Import.
+    data:
+      included: [following, blocks]
+      excluded: [followers, lists, saved]
+    limitations:
+      - It only takes follows, blocked accounts and muted accounts. Lists, bookmarks and domain blocks can't come in, since GoToSocial has no domain blocks of your own.
+      - Pick the type carefully. A blocks or mutes file imported as Following list follows everyone in it.
+      - Merge adds the file's accounts to the ones you've got. Overwrite also unfollows, unblocks or unmutes anyone who isn't in the file.
+      - Follows keep whether you see boosts and get told about new posts, but not their languages. Mutes keep whether they hide notifications, and all come in as permanent.
+      - It runs in the background. Accounts on servers that are down or that block yours are skipped, and the settings panel doesn't show which, so you can safely run the same file again.
+      - To bring your followers, add your old account's address under Migration --> Alias Account and select Save account aliases, then start the move from the old account.
+      - Untick Manually approve follow requests under Profile before the move, or you'll have to approve every follower it brings.
+      - Posts can't be imported here. GoToSocial's docs point to slurp, a command-line tool that copies your own posts and their media from a Mastodon or Pixelfed archive, but not replies to others, boosts or polls.
+    docs: https://docs.gotosocial.org/en/stable/user_guide/settings/#import
+    sources:
+      - https://codeberg.org/superseriousbusiness/gotosocial/src/tag/v0.22.6/web/source/settings/views/user/export-import/import.tsx
+      - https://codeberg.org/superseriousbusiness/gotosocial/src/tag/v0.22.6/internal/api/client/import/import.go
+      - https://codeberg.org/superseriousbusiness/gotosocial/src/tag/v0.22.6/internal/processing/account/import.go
+      - https://codeberg.org/superseriousbusiness/gotosocial/src/tag/v0.22.6/internal/typeutils/csv.go
+      - https://docs.gotosocial.org/en/stable/user_guide/migration/
+      - https://docs.gotosocial.org/en/stable/user_guide/importing_posts/
+
+delete:
+  steps:
+    - The settings panel has no delete button, so ask whoever runs your server to suspend your account, which deletes it.
+    - If that's you, go to Moderation --> Accounts --> Search in the settings panel and open your account.
+    - Under Account Moderation Actions, tick Really suspend, then select Suspend.
+  docs: https://docs.gotosocial.org/en/stable/user_guide/migration/
+  notes:
+    - It deletes your posts, media, follows, likes and the rest, and can't be undone. Your username stays taken, and your email address can't sign up there again.
+    - Your server asks other servers to delete their copies of your account and posts.
+    - GoToSocial's API can also delete your own account with your password, for apps that offer it.
+
+verification:
+  status: documented
+  checked_at: 2026-12-15
