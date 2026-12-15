@@ -12,7 +12,7 @@ export:
     method: file
     formats: [hoppscotch-collection]
     steps:
-      - In Collections, open Import / Export and choose Export collections, or pick Export from one collection's menu.
+      - In Collections, open Import / Export and choose Export collections, or pick Export collection from one collection's menu.
       - Choose Export as Hoppscotch JSON and save the file.
     data:
       included: [collections, requests, examples, scripts, auth, docs]
@@ -30,13 +30,13 @@ export:
     method: file
     formats: [hoppscotch-environment]
     steps:
-      - In Environments, open Import / Export and choose Export as JSON.
-      - Save the file.
+      - In Environments, open Import / Export and choose Export as JSON to save them all.
+      - For global variables, open More next to Global and choose Export as JSON.
     data:
-      included: [environments]
-      unknown: [globals]
+      included: [environments, globals]
     limitations:
       - Secret variables come out without their values, so you'll need to fill them in again.
+      - Global variables are only in their own file, not the one with your environments.
     docs: https://docs.hoppscotch.io/documentation/features/environments
     sources:
       - https://github.com/hoppscotch/hoppscotch/blob/2026.11.1/packages/hoppscotch-common/src/components/environments/ImportExport.vue
@@ -66,9 +66,9 @@ import:
       - In Collections, open Import / Export --> Import from Postman, choose a collection file and tick Import scripts if you want them.
       - For environments, do the same in Environments with Postman Environment.
     data:
-      included: [collections, requests, examples, auth, docs, scripts, environments]
-      unknown: [globals]
+      included: [collections, requests, examples, auth, docs, scripts, environments, globals]
     limitations:
+      - Postman's global variables file comes in as one more environment, so copy them into Global if you want them everywhere.
       - Scripts only come across with Import scripts ticked, and that needs Experimental scripting sandbox switched on in settings.
       - Only basic, API key, bearer and OAuth 2 auth come across. Anything else is set to inherit from its folder instead.
       - It won't take Postman's all-data zip, so import each collection's JSON on its own.
