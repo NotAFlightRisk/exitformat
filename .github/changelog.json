@@ -1,6 +1,8 @@
 {
-  "commit": "00defe51557f9e8c0bae3ff086b24c8d1f85bd5e",
+  "commit": "fd057f3cbdb8f706cd9a4a3eb3ce6ab301574663",
   "entries": [
+    {"date":"2026-12-15","commit":"fd057f3","pr":195,"id":"fastmail","category":"email","name":"Fastmail","kind":"added"},
+    {"date":"2026-12-15","commit":"fd057f3","pr":195,"id":"gmail","category":"email","name":"Gmail","kind":"updated","sections":["export"]},
     {"date":"2026-12-15","commit":"00defe5","pr":194,"id":"brave","category":"browsers","name":"Brave","kind":"updated","sections":["import"]},
     {"date":"2026-12-15","commit":"00defe5","pr":194,"id":"firefox","category":"browsers","name":"Firefox","kind":"updated","sections":["import"]},
     {"date":"2026-12-15","commit":"00defe5","pr":194,"id":"opera","category":"browsers","name":"Opera","kind":"added"},
