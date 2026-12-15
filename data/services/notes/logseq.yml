@@ -104,6 +104,7 @@ import:
     sources:
       - https://github.com/logseq/logseq/blob/0.10.15/src/main/frontend/components/onboarding/setups.cljs
       - https://github.com/logseq/logseq/blob/0.10.15/src/main/frontend/external/roam.cljs
+      - https://github.com/logseq/logseq/blob/0.10.15/src/main/frontend/handler/external.cljs
 
   - id: opml
     name: Import OPML files

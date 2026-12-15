@@ -115,6 +115,7 @@ import:
     docs: https://standardnotes.com/help/35/how-can-i-import-my-notes-from-google-keep
     sources:
       - https://github.com/standardnotes/app/blob/%40standardnotes/desktop%403.203.3/packages/ui-services/src/Import/GoogleKeepConverter/GoogleKeepConverter.ts
+      - https://github.com/standardnotes/app/blob/%40standardnotes/desktop%403.203.3/packages/web/src/javascripts/Components/SuperEditor/Plugins/RemoteImagePlugin/RemoteImageNode.tsx
 
   - id: simplenote
     name: Import from Simplenote

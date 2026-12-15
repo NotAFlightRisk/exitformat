@@ -162,6 +162,7 @@ import:
       - https://github.com/passbolt/passbolt_browser_extension/blob/v5.18.1/src/all/background_page/model/import/resources/csvRowParser/csv1PasswordRowParser.js
       - https://github.com/passbolt/passbolt_browser_extension/blob/v5.18.1/src/all/background_page/model/import/resources/csvRowParser/csvDashlaneRowParser.js
       - https://github.com/passbolt/passbolt_browser_extension/blob/v5.18.1/src/all/background_page/model/import/resources/csvRowParser/csvNordpassRowParser.js
+      - https://github.com/passbolt/passbolt_browser_extension/blob/v5.18.1/src/all/background_page/model/entity/resource/external/externalResourceEntity.js
 
 delete:
   steps:
