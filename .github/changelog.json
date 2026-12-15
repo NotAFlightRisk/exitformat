@@ -1,6 +1,9 @@
 {
-  "commit": "fd057f3cbdb8f706cd9a4a3eb3ce6ab301574663",
+  "commit": "90c6a0a33031834f89085f8d24076cee17d19798",
   "entries": [
+    {"date":"2026-12-15","commit":"90c6a0a","pr":196,"id":"freetube","category":"video","name":"FreeTube","kind":"updated","sections":["export","import"]},
+    {"date":"2026-12-15","commit":"90c6a0a","pr":196,"id":"invidious","category":"video","name":"Invidious","kind":"added"},
+    {"date":"2026-12-15","commit":"90c6a0a","pr":196,"id":"newpipe","category":"video","name":"NewPipe","kind":"updated","sections":["export"]},
     {"date":"2026-12-15","commit":"fd057f3","pr":195,"id":"fastmail","category":"email","name":"Fastmail","kind":"added"},
     {"date":"2026-12-15","commit":"fd057f3","pr":195,"id":"gmail","category":"email","name":"Gmail","kind":"updated","sections":["export"]},
     {"date":"2026-12-15","commit":"00defe5","pr":194,"id":"brave","category":"browsers","name":"Brave","kind":"updated","sections":["import"]},
