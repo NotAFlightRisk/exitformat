@@ -1,0 +1,6 @@
+name: Fastmail mail export
+extensions: [.zip]
+standard: false
+owner: fastmail
+based_on: zip
+description: One Fastmail mail folder as a zip, saved from Settings --> Migration --> Export. Fastmail doesn't say what format the emails inside it are in.

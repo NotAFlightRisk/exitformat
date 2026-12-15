@@ -1,0 +1,231 @@
+name: Fastmail
+website: https://www.fastmail.com/
+description: Paid, ad-free email with calendars and contacts, kept on Fastmail's servers, with apps for every platform and a website.
+deployment: cloud
+platforms: [web, android, ios, windows, macos, linux]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/e4/53/c9/e453c96f-ebe8-9eef-762a-f0ecc45e889e/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-85-220.png/128x128bb.png
+aliases: [fastmail.fm, fast mail]
+
+export:
+  - id: mail
+    name: Export your mail a folder at a time
+    method: file
+    formats: [fastmail-mail-export]
+    steps:
+      - Open Settings --> Migration and select the Export tab.
+      - Select New mail export, then pick the folder and date range.
+      - When the export's finished, select Download, then do the same for each other folder.
+    data:
+      included: [emails]
+      excluded: [contacts, calendars, filters]
+      unknown: [attachments, folders, read-status, starred, drafts, spam-trash, signatures]
+    limitations:
+      - Each export is one folder as a zip, up to 4 GB, and Fastmail doesn't say what format the emails inside are in.
+      - A folder that only holds other folders won't export, so do each of its subfolders on its own.
+      - On any plan but Basic, a mail app like Thunderbird can download every folder over IMAP instead. Set it to keep a full offline copy of all your folders.
+      - Your rules download separately as a JSON file, from Settings --> Filters & Rules --> Export, which another Fastmail account can import.
+    docs: https://www.fastmail.help/hc/en-us/articles/360060590573-Download-all-your-data
+    sources:
+      - https://www.fastmail.help/hc/en-us/articles/1500000278122-Filters-Rules
+      - https://www.fastmail.help/hc/en-us/articles/1500000278342-Server-names-and-ports
+
+  - id: contacts
+    name: Export your contacts
+    method: file
+    formats: [vcard]
+    steps:
+      - Open Settings --> Migration and select the Export tab.
+      - Under Export contacts, select Download all contacts to save them as one vCard file.
+    data:
+      included: [contacts]
+    docs: https://www.fastmail.help/hc/en-us/articles/1500000280061-Import-and-export-your-contacts
+
+  - id: calendars
+    name: Export your calendars
+    method: file
+    formats: [ics]
+    steps:
+      - Open Settings --> Migration and select the Export tab.
+      - Under Export calendars, pick a calendar from the dropdown and select Download, then do the same for each other calendar.
+    data:
+      included: [calendars]
+    limitations:
+      - Your event reminders and alarms don't come with it.
+    docs: https://www.fastmail.help/hc/en-us/articles/360060590773-Import-and-export-your-calendars
+
+import:
+  - id: gmail
+    name: Import from Gmail
+    method: connect
+    from: [gmail]
+    steps:
+      - Open Settings --> Migration --> Import, then under Import mail, calendars, and contacts select Gmail / Google Workspace.
+      - Select Sign in with Google, sign in, then select Allow.
+      - Pick what to import and whether to keep fetching new mail from Gmail, then select Do it.
+    data:
+      included: [emails, attachments, folders, contacts, calendars]
+      excluded: [filters]
+      unknown: [read-status, starred, drafts, spam-trash, signatures]
+    limitations:
+      - Each Gmail label becomes a folder, so an email with several labels comes in once for each of them.
+      - Your Gmail filters move separately, as the XML file Gmail's filter export saves.
+      - It can take up to a day. Don't start another import from the same account while it runs, or you'll get two copies of everything.
+    docs: https://www.fastmail.help/hc/en-us/articles/360058752414-Migrate-to-Fastmail-from-Gmail
+    sources:
+      - https://www.fastmail.help/hc/en-us/articles/360058753594-Import-your-mail
+
+  - id: outlook
+    name: Import from Outlook.com
+    method: connect
+    from: [outlook]
+    steps:
+      - Open Settings --> Migration --> Import, then under Import mail, calendars, and contacts select Outlook.com / Office 365.
+      - Select Sign in with Outlook, sign in, then select Allow.
+      - Pick what to import and whether to keep fetching new mail from Outlook, then select Do it.
+    data:
+      included: [emails, folders]
+      excluded: [contacts, calendars]
+      unknown: [attachments, read-status, starred, drafts, spam-trash, filters, signatures]
+    limitations:
+      - It only brings your mail. Fastmail's Outlook guide moves your contacts as a CSV file from Outlook.com and your calendar as an ICS file.
+      - Rename any folder with a / in its name first, or Microsoft won't hand it over.
+      - Don't start another import from the same account while one's running, or you'll get two copies of everything.
+    docs: https://www.fastmail.help/hc/en-us/articles/1500000279641-Migrate-to-Fastmail-from-Outlook-com
+    sources:
+      - https://www.fastmail.com/features/migrate/
+      - https://www.fastmail.help/hc/en-us/articles/360058753594-Import-your-mail
+
+  - id: yahoo
+    name: Import from Yahoo Mail
+    method: connect
+    from: [yahoo-mail]
+    steps:
+      - Open Settings --> Migration --> Import, then under Import mail, calendars, and contacts select Yahoo Mail.
+      - Select Sign in with Yahoo and follow the steps to connect your account.
+      - Pick mail, contacts or both, and whether to keep fetching new mail from Yahoo, then select Do it.
+    data:
+      included: [emails, folders, contacts]
+      excluded: [calendars]
+      unknown: [attachments, read-status, starred, drafts, spam-trash, filters, signatures]
+    limitations:
+      - It doesn't bring your calendar. Fastmail's Yahoo guide moves that as an ICS file you export from Yahoo Calendar.
+      - You can put the mail into your existing folders or keep it in a folder of its own.
+      - Don't start another import from the same account while one's running, or you'll get two copies of everything.
+    docs: https://www.fastmail.help/hc/en-us/articles/1500000277482-Migrate-to-Fastmail-from-Yahoo
+    sources:
+      - https://www.fastmail.help/hc/en-us/articles/360058753594-Import-your-mail
+
+  - id: icloud
+    name: Import from iCloud
+    method: connect
+    steps:
+      - Open Settings --> Migration --> Import, then under Import mail, calendars, and contacts select iCloud.
+      - Sign in to your Apple Account, pick what to import, then select Do it.
+    data:
+      included: [emails, folders]
+      unknown: [attachments, read-status, starred, drafts, spam-trash, contacts, calendars, filters, signatures]
+    docs: https://www.fastmail.help/hc/en-us/articles/360058753594-Import-your-mail
+
+  - id: imap
+    name: Import from another provider
+    method: connect
+    steps:
+      - Turn on IMAP in your old account, and make an app password if it asks for one.
+      - Open Settings --> Migration --> Import, then under Import mail, calendars, and contacts select Other (IMAP / CardDAV / CalDAV).
+      - Enter your old address and password, and its IMAP server if Fastmail asks, pick what to import, then select Do it.
+    data:
+      included: [emails, folders, contacts, calendars]
+      unknown: [attachments, read-status, starred, drafts, spam-trash, filters, signatures]
+    limitations:
+      - Contacts and calendars only come across if your old provider offers CardDAV and CalDAV.
+      - Some providers have hidden rate limits that slow an import down or stop it. If one fails, try a folder at a time.
+      - Only paid accounts can pick which Fastmail folders the mail goes into.
+    docs: https://www.fastmail.help/hc/en-us/articles/360058753594-Import-your-mail
+    sources:
+      - https://www.fastmail.help/hc/en-us/articles/360060590593-Migrate-to-Fastmail-from-another-provider
+
+  - id: mail-files
+    name: Upload MBOX or EML files
+    method: file
+    formats: [mbox, eml]
+    steps:
+      - Open Settings --> Migration --> Import, then select Upload mail, contacts, or calendars.
+      - Select Upload files, pick your MBOX or EML files, and choose the Destination folder.
+      - Select Start import, and keep the tab open until it's done.
+    data:
+      included: [emails]
+      excluded: [folders]
+      unknown: [attachments]
+    limitations:
+      - Your emails land in the Destination folder you pick (the Inbox unless you change it), not the folders they came from.
+      - If it stops, upload the same file again and it skips anything already in.
+    docs: https://www.fastmail.help/hc/en-us/articles/360058753594-Import-your-mail
+    sources:
+      - https://www.fastmail.help/hc/en-us/articles/5415389872143-Migrate-to-Fastmail-from-Proton
+
+  - id: contacts
+    name: Import contacts from a file
+    method: file
+    formats: [vcard, yahoo-contacts-csv, outlook-contacts-csv]
+    steps:
+      - Open Settings --> Migration --> Import, then select Upload mail, contacts, or calendars.
+      - Drag your vCard, CSV or LDIF file into the Contacts field, or select Select file and pick it.
+    data:
+      included: [contacts]
+    limitations:
+      - Every contact comes in as a new one, so importing the same file twice gives you duplicates.
+      - A CSV file needs its header row in English.
+      - Fastmail can't tell which of a contact's email addresses was the main one.
+    docs: https://www.fastmail.help/hc/en-us/articles/1500000280061-Import-and-export-your-contacts
+    sources:
+      - https://www.fastmail.help/hc/en-us/articles/1500000277482-Migrate-to-Fastmail-from-Yahoo
+      - https://www.fastmail.help/hc/en-us/articles/1500000279641-Migrate-to-Fastmail-from-Outlook-com
+
+  - id: calendar
+    name: Import a calendar file
+    method: file
+    formats: [ics]
+    steps:
+      - Open Settings --> Migration --> Import, then select Upload mail, contacts, or calendars.
+      - Drag your ICS file into the Calendars field, or select Select file and pick it.
+    data:
+      included: [calendars]
+    limitations:
+      - Event reminders and alarms don't come in, so set them up again.
+      - Events with guests can't be changed once they're in, and replies to them still go to your old address.
+      - An event that's already in the calendar is replaced by the one in the file.
+    docs: https://www.fastmail.help/hc/en-us/articles/360060590773-Import-and-export-your-calendars
+    sources:
+      - https://www.fastmail.help/hc/en-us/articles/360058752734-Migrate-your-calendar-to-Fastmail
+
+  - id: gmail-filters
+    name: Import your Gmail filters
+    method: file
+    formats: [gmail-filters-xml]
+    steps:
+      - Open Settings --> Filters & Rules, then select Import...
+      - Select Choose a file and pick the XML file Gmail saved.
+      - Select Import all, or Choose rules to import, tick the ones you want and select Import.
+    data:
+      included: [filters]
+    docs: https://www.fastmail.help/hc/en-us/articles/1500000278122-Filters-Rules
+    sources:
+      - https://www.fastmail.help/hc/en-us/articles/360058752414-Migrate-to-Fastmail-from-Gmail
+      - https://www.fastmail.help/hc/en-us/articles/1500000277502-Importing-data-into-another-Fastmail-account
+
+delete:
+  steps:
+    - If others share your account, delete every user but you first.
+    - Open Settings --> Billing & Plan, then under Cancel plan select Learn more and cancel this plan, then Confirm cancellation.
+    - To delete everything now, go back to Settings --> Billing & Plan and select Learn more and delete all data.
+  docs: https://www.fastmail.help/hc/en-us/articles/1500000277342-Canceling-and-deleting-accounts
+  notes:
+    - Deleting closes the account straight away. Mail to your addresses bounces, and everything's gone for good after 7 days. Until then, Fastmail's support can bring it back.
+    - If you only cancel, you can undo it until your paid time runs out. Then the account closes, and Fastmail deletes it some time later without saying when.
+    - Once it's deleted, anyone can take your old username and addresses.
+    - Notes have no export, so copy them out by hand first. Files download as a zip from the Files screen.
+    - There's no refund for paid time you don't use.
+
+verification:
+  status: documented
+  checked_at: 2026-12-15

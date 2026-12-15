@@ -1,0 +1,5 @@
+name: Gmail filters
+extensions: [.xml]
+standard: false
+owner: gmail
+description: The Gmail filters you tick, saved as one XML file. It's plain text, so you can edit it in a text editor first.
