@@ -3,4 +3,4 @@ extensions: [.zip]
 standard: false
 owner: mastodon
 based_on: zip
-description: The zip you get from Request your archive. Your posts and boosts are in outbox.json as ActivityPub (Activity Streams 2.0) JSON, with the photos and videos you attached in folders next to it. Your profile's in actor.json with your avatar and header, and the posts you've liked and bookmarked are in likes.json and bookmarks.json, as links. Nothing's encrypted, and Mastodon can't import it.
+description: The zip you get from Request your archive. Every post you've written (replies and private mentions too) and your boosts are in outbox.json as ActivityPub (Activity Streams 2.0) JSON, with the photos and videos you attached in folders next to it. Your profile's in actor.json with your avatar and header, and the posts you've liked and bookmarked are in likes.json and bookmarks.json, as links. Nothing's encrypted, and Mastodon can't import it.

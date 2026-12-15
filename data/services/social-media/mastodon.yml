@@ -21,10 +21,10 @@ export:
       included: [profile, posts, photos, likes, messages, saved]
       excluded: [followers, following, lists, blocks, settings]
     limitations:
-      - You can ask for one every 7 days, and a new one replaces the last. Your server deletes it after 7 days too, unless whoever runs it has changed that.
+      - You can ask for one every 7 days, and the old one's deleted once a new one's ready. Your server deletes it after 7 days anyway, unless whoever runs it has changed that.
       - Boosts, likes and bookmarks are just links to each post, so they only work while that post's still online.
       - Your private posts and the private mentions you've sent are in it, in plain text. Private mentions other people sent you aren't.
-      - Mastodon can't import it, so your posts and media stay behind when you move servers. Anything that reads Activity Streams 2.0 can open it.
+      - Mastodon can't import it, so your posts and media stay behind when you move servers. Apps that read Activity Streams 2.0 can open it.
       - Your follows, lists and blocks aren't in it, so download those as CSV as well.
     docs: https://docs.joinmastodon.org/user/moving/#export
     sources:
@@ -69,7 +69,7 @@ import:
     data:
       included: [following, lists, blocks, saved]
     limitations:
-      - Merge keeps what you've already got and adds the file's, while Overwrite replaces it, so overwriting your follows unfollows anyone who isn't in the file.
+      - Merge keeps what you've already got and adds the file's. Overwrite unfollows, unblocks, unmutes or un-bookmarks anything that isn't in the file, and deletes lists that aren't in it.
       - It takes one file at a time, up to 20 MB and 20,000 rows. Out of the box you can follow 7,500 accounts, or 10% more than your follower count if that's higher.
       - Accounts that approve their followers get a follow request, and accounts on servers that are down are skipped. Recent imports lets you download what failed.
       - Bookmarks only come in for posts your new server can fetch and you're allowed to see. Adding someone to a list follows them too.
