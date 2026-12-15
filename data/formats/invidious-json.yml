@@ -1,0 +1,6 @@
+name: Invidious data
+extensions: [.json]
+standard: false
+owner: invidious
+based_on: json
+description: The JSON file from Invidious's Export Invidious data as JSON. It has your subscriptions as YouTube channel IDs, your watch history as a list of video IDs with no dates, your preferences, and the playlists you made, each with its title, description, privacy and video IDs. Nothing's encrypted.

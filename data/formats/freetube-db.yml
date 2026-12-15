@@ -1,0 +1,6 @@
+name: FreeTube database
+extensions: [.db]
+standard: false
+owner: freetube
+based_on: json
+description: The .db files FreeTube's Export FreeTube (.db) options write, one for each kind of data. Despite the name they're plain text, one JSON object per line, and the subscriptions one has each of your profiles with the channels in it. Nothing's encrypted.
