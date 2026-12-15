@@ -1,0 +1,93 @@
+name: Bluesky
+website: https://bsky.social/about
+description: Open social network built on the AT Protocol, where your posts live on Bluesky's own servers unless you've moved to another hosting provider.
+deployment: cloud
+platforms: [web, android, ios]
+source: https://github.com/bluesky-social/social-app
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/74/57/fd/7457fd32-13c3-3613-c29a-c6475781d712/ios_icon_default-0-0-1x_U007epad-0-1-85-220.png/128x128bb.png
+aliases: [bsky, bsky.app]
+
+export:
+  - id: repository
+    name: Download profile data
+    method: file
+    formats: [bluesky-car]
+    steps:
+      - Go to Settings --> Account --> Export my data.
+      - Select Download profile data. On iOS, save repo.car from the share sheet, and on Android, pick a folder for it.
+    data:
+      included: [profile, posts, likes, following, lists, blocks]
+      excluded: [photos, messages, followers, saved, settings]
+    limitations:
+      - It's a CAR file, made for other AT Protocol servers rather than people, so you need a tool like Bluesky's goat (goat repo unpack) to turn it into JSON you can read.
+      - Your photos and videos, avatar and banner aren't in it, just references to them, so download those separately.
+      - Your followers aren't in it, since each follow is kept in the follower's own repository.
+      - Your mutes, muted words, bookmarks, saved feeds, mute list subscriptions and other settings are private, so they aren't in it. Blocks and the lists you've made are.
+      - Everything in it is already public, and anyone can download the same file for your account.
+      - The Bluesky app can't import it. Moving to another hosting provider keeps your posts and followers, but the app can't do that either, so use goat account migrate.
+    docs: https://atproto.com/blog/repo-export
+    sources:
+      - https://github.com/bluesky-social/social-app/blob/1.139.1/src/screens/Settings/components/ExportCarDialog.tsx
+      - https://github.com/bluesky-social/social-app/blob/1.139.1/src/screens/Settings/AccountSettings.tsx
+      - https://github.com/bluesky-social/social-app/blob/1.139.1/src/lib/media/manip.ts
+      - https://blueskyweb.zendesk.com/hc/en-us/articles/15835264007693-Data-Privacy
+      - https://atproto.com/guides/account-migration
+      - https://bsky.social/about/faq
+      - https://github.com/bluesky-social/goat/blob/v0.2.11/repo.go
+  - id: chat
+    name: Download chat data
+    method: file
+    formats: [bluesky-chat]
+    steps:
+      - Go to Settings --> Account --> Export my data.
+      - Select Download chat data. On iOS, save chat.jsonl from the share sheet, and on Android, pick a folder for it.
+    data:
+      included: [messages]
+      excluded: [profile, posts, photos, likes, followers, following, lists, saved, blocks, settings]
+    limitations:
+      - It only has the messages you've sent, not the ones you've received, so you get one side of each conversation.
+    sources:
+      - https://github.com/bluesky-social/social-app/blob/1.139.1/src/screens/Settings/components/ExportCarDialog.tsx
+      - https://github.com/bluesky-social/atproto/blob/72da22f9e77baa28bd1aa64f7b343940ca72d44c/packages/api/lexicons/chat/bsky/actor/exportAccountData.json
+  - id: media
+    name: Download your photos and videos with goat
+    method: api
+    formats: [photos-and-videos]
+    requirements: [goat command-line tool]
+    steps:
+      - Install goat from its releases page, or with brew install goat.
+      - Run goat blob export followed by your handle, like goat blob export alice.bsky.social.
+      - Your files land in a folder named after your handle, ending in _blobs.
+    data:
+      included: [photos]
+      excluded: [profile, posts, likes, messages, followers, following, lists, saved, blocks, settings]
+    limitations:
+      - Each file's named by its hash, with no file extension and nothing saying which post it came from.
+      - Your avatar, banner, link preview pictures and video captions come mixed in with them.
+      - Pictures in posts are the copies the app uploaded, shrunk to fit 4,000 pixels and 2 MB, so keep your originals.
+      - Run it before you deactivate or delete your account, since it only works while the account's active. Your hosting provider can also rate-limit it.
+    docs: https://github.com/bluesky-social/goat/blob/v0.2.11/README.md
+    sources:
+      - https://atproto.com/blog/repo-export
+      - https://github.com/bluesky-social/goat/blob/v0.2.11/blob.go
+      - https://github.com/bluesky-social/social-app/blob/1.139.1/src/lib/api/index.ts
+      - https://github.com/bluesky-social/social-app/blob/1.139.1/src/lib/constants.ts
+
+import: []
+
+delete:
+  steps:
+    - Go to Settings --> Account --> Delete account, check the handle is the one you mean, then select Send email.
+    - Enter the Confirmation code from the email and your password, then select Delete my account.
+    - Select Yes, delete my account.
+  docs: https://blueskyweb.zendesk.com/hc/en-us/articles/44879257093645-How-to-delete-deactivate-my-account
+  notes:
+    - It can't be undone, and the app deletes your chat account as well, so export your data and download your photos first.
+    - It affects any other AT Protocol app you sign in to with the same account.
+    - Your hosting provider tells the rest of the network, and other services are expected to remove your content, but each one decides for itself, so there's no promise every copy goes.
+    - Bluesky can keep some information for backups, fraud prevention and legal reasons.
+    - Deactivate account instead hides your profile, posts, feeds and lists until you log in again, with no time limit.
+
+verification:
+  status: documented
+  checked_at: 2026-12-15

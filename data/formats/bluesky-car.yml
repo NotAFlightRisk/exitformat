@@ -1,0 +1,6 @@
+name: Bluesky repository (CAR)
+extensions: [.car]
+standard: false
+owner: bluesky
+description: The repo.car file from Export my data, holding your whole public AT Protocol repository - profile, posts, reposts, likes, follows, blocks and lists - in a CAR (Content Addressable aRchive), a binary file signed by your account. Photos and videos are only references, nothing private is in it, and nothing's encrypted. It's made for AT Protocol servers and tools, so you need one like goat to read it.
+spec: https://atproto.com/specs/repository
