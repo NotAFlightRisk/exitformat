@@ -117,7 +117,7 @@ import:
   - id: chromium
     name: Import from Edge, Opera or Vivaldi
     method: connect
-    from: [edge, opera]
+    from: [edge, opera, vivaldi]
     steps:
       - Close the other browser, then in Brave on the same computer go to brave://settings/importData.
       - Pick Microsoft Edge, Opera or Vivaldi and your profile from the list, tick what you want, then select Import.

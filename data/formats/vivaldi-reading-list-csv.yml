@@ -1,0 +1,7 @@
+name: Vivaldi reading list CSV
+extensions: [.csv]
+standard: false
+owner: vivaldi
+based_on: csv
+description: Vivaldi's reading list as a spreadsheet with URL, Title, Selection, Folder and Timestamp columns, one row per page. Folder is Unread or Archive, and Vivaldi leaves Selection empty. It says the layout matches Instapaper's CSV export. Nothing in it is encrypted.
+spec: https://help.vivaldi.com/developers/browser-features/vivaldi-reading-list-file-format/
