@@ -1,0 +1,6 @@
+name: Mastodon CSV
+extensions: [.csv]
+standard: false
+owner: mastodon
+based_on: csv
+description: The CSV files on Mastodon's export page, one each for the accounts you follow, your lists, the accounts you mute and block, the domains you block and your bookmarks. Accounts are handles like name@server.example and bookmarks are links to each post. The follows file also keeps whether you see each account's boosts, get told about their new posts and which languages you see from them. Nothing's encrypted.

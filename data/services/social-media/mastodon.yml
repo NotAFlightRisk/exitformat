@@ -1,0 +1,99 @@
+name: Mastodon
+website: https://joinmastodon.org/
+description: Open source, federated social network, where your posts live on the Mastodon server you join, like mastodon.social, or one you run yourself.
+deployment: cloud
+platforms: [web, android, ios]
+source: https://github.com/mastodon/mastodon
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/43/6a/25/436a254c-896f-f598-d237-f7164869f719/AppIcon-0-0-1x_U007epad-0-1-sRGB-85-220.png/128x128bb.png
+aliases: [mastodon.social]
+
+export:
+  - id: archive
+    name: Request your archive
+    method: account
+    formats: [mastodon-archive]
+    requirements: [Web app]
+    steps:
+      - On your server's website, go to Settings --> Import and export --> Export. Before Mastodon 5.0, Settings is called Preferences.
+      - Select Request your archive at the bottom of the page.
+      - When Mastodon emails you to say it's ready, select Download your archive in the email or on the same page.
+    data:
+      included: [profile, posts, photos, likes, messages, saved]
+      excluded: [followers, following, lists, blocks, settings]
+    limitations:
+      - You can ask for one every 7 days, and the old one's deleted once a new one's ready. Your server deletes it after 7 days anyway, unless whoever runs it has changed that.
+      - Boosts, likes and bookmarks are just links to each post, so they only work while that post's still online.
+      - Your private posts and the private mentions you've sent are in it, in plain text. Private mentions other people sent you aren't.
+      - Mastodon can't import it, so your posts and media stay behind when you move servers. Apps that read Activity Streams 2.0 can open it.
+      - Your follows, lists and blocks aren't in it, so download those as CSV as well.
+    docs: https://docs.joinmastodon.org/user/moving/#export
+    sources:
+      - https://github.com/mastodon/mastodon/blob/v5.0.2/app/services/backup_service.rb
+      - https://github.com/mastodon/mastodon/blob/v5.0.2/app/policies/backup_policy.rb
+      - https://github.com/mastodon/mastodon/blob/v5.0.2/app/workers/backup_worker.rb
+      - https://github.com/mastodon/mastodon/blob/v5.0.2/app/views/settings/exports/show.html.haml
+      - https://github.com/mastodon/mastodon/blob/v5.0.2/config/settings.yml
+  - id: csv
+    name: Download your follows, lists, blocks and bookmarks
+    method: file
+    formats: [mastodon-csv]
+    requirements: [Web app]
+    steps:
+      - On your server's website, go to Settings --> Import and export --> Export. Before Mastodon 5.0, Settings is called Preferences.
+      - Select CSV next to Follows, Lists, You mute, You block, Domain blocks and Bookmarks, one at a time.
+    data:
+      included: [following, lists, blocks, saved]
+      excluded: [profile, posts, photos, likes, messages, followers, settings]
+    limitations:
+      - Your followers aren't in any download. Moving your account is the only way to take them with you.
+      - To move, create an alias on the new account under Settings --> Account --> Moving from a different account, then use Move to a different account on the old one.
+      - A move only takes your followers, and you can't move again for 30 days. The old account stops posting, but you can still download its data.
+      - Your filters download separately, as JSON, from the same page.
+    docs: https://docs.joinmastodon.org/user/moving/#export
+    sources:
+      - https://github.com/mastodon/mastodon/blob/v5.0.2/app/models/export.rb
+      - https://github.com/mastodon/mastodon/blob/v5.0.2/app/views/settings/exports/show.html.haml
+      - https://github.com/mastodon/mastodon/blob/v5.0.2/app/views/auth/registrations/edit.html.haml
+      - https://github.com/mastodon/mastodon/blob/v5.0.2/app/models/account_migration.rb
+
+import:
+  - id: csv
+    name: Import follows, lists, blocks and bookmarks
+    method: file
+    formats: [mastodon-csv]
+    requirements: [Web app]
+    steps:
+      - On your new server's website, go to Settings --> Import and export --> Import.
+      - Pick the Import type that matches the file, choose the file, then pick Merge or Overwrite.
+      - Select Upload, check what it says it'll do, then select Confirm.
+    data:
+      included: [following, lists, blocks, saved]
+    limitations:
+      - Merge keeps what you've already got and adds the file's. Overwrite unfollows, unblocks, unmutes or un-bookmarks anything that isn't in the file, and deletes lists that aren't in it.
+      - It takes one file at a time, up to 20 MB and 20,000 rows. Out of the box you can follow 7,500 accounts, or 10% more than your follower count if that's higher.
+      - Accounts that approve their followers get a follow request, and accounts on servers that are down are skipped. Recent imports lets you download what failed.
+      - Bookmarks only come in for posts your new server can fetch and you're allowed to see. Adding someone to a list follows them too.
+      - Filters import the same way, from their JSON file. Posts, media and followers can't be imported.
+    docs: https://docs.joinmastodon.org/user/moving/#export
+    sources:
+      - https://github.com/mastodon/mastodon/blob/v5.0.2/app/models/form/import.rb
+      - https://github.com/mastodon/mastodon/blob/v5.0.2/app/views/settings/imports/index.html.haml
+      - https://github.com/mastodon/mastodon/blob/v5.0.2/app/services/bulk_import_service.rb
+      - https://github.com/mastodon/mastodon/blob/v5.0.2/app/services/bulk_import_row_service.rb
+      - https://github.com/mastodon/mastodon/blob/v5.0.2/app/controllers/settings/imports_controller.rb
+      - https://github.com/mastodon/mastodon/blob/v5.0.2/app/validators/follow_limit_validator.rb
+
+delete:
+  steps:
+    - On your server's website, go to Settings --> Account and select proceed here, under Delete account.
+    - Type your username and your current password, then select Delete account.
+  docs: https://docs.joinmastodon.org/user/moving/#delete
+  notes:
+    - It starts straight away and can't be undone, so download your archive and CSVs first. Your username stays taken on that server for good.
+    - Your posts, media, follows, likes, bookmarks and lists go with it. Posts that are part of a report the moderators haven't closed yet are hidden rather than deleted.
+    - Your server tells your followers' servers, and every other server it knows about, to delete your account and posts, though the delete page warns that some may keep cached copies.
+    - Each server has its own privacy policy, linked from the delete page. Mastodon's default one keeps the IP addresses linked to an account for up to 12 months.
+
+verification:
+  status: documented
+  checked_at: 2026-12-15
