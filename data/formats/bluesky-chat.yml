@@ -1,0 +1,5 @@
+name: Bluesky chat data
+extensions: [.jsonl]
+standard: false
+owner: bluesky
+description: The chat.jsonl file from Export my data, holding the chat messages you've sent as JSON Lines. Messages you've received aren't in it.
