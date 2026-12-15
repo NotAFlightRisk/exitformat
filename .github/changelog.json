@@ -1,6 +1,7 @@
 {
-  "commit": "eb8e6c51803567b26f12171a0df5cfac49c101c1",
+  "commit": "69aa376bf776fabef421558dbbae1005dffcc033",
   "entries": [
+    {"date":"2026-12-15","commit":"69aa376","pr":184,"id":"hoppscotch","category":"api-clients","name":"Hoppscotch","kind":"added"},
     {"date":"2026-12-15","commit":"eb8e6c5","pr":182,"id":"pixelfed","category":"social-media","name":"Pixelfed","kind":"added"},
     {"date":"2026-12-15","commit":"9aa06b5","pr":183,"id":"brave","category":"browsers","name":"Brave","kind":"added"},
     {"date":"2026-12-15","commit":"9aa06b5","pr":183,"id":"firefox","category":"browsers","name":"Firefox","kind":"updated","sections":["import"]},
