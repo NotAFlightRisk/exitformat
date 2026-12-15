@@ -85,6 +85,9 @@ import:
     steps:
       - Select your name or profile picture, then Settings --> Import.
       - Drag your files in, or browse for them. Each one becomes an editable note.
+    data:
+      included: [text]
+      unknown: [formatting, attachments, structure, links, dates]
     limitations:
       - Dragging a file straight into your note list just attaches it to a new note, so use Settings --> Import.
     docs: https://help.evernote.com/hc/en-us/articles/208314308-Import-content-from-other-apps-into-Evernote

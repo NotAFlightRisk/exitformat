@@ -78,6 +78,9 @@ import:
       - In the sidebar, select a folder in your iCloud or On My Mac account.
       - Choose File --> Import to Notes, or File --> Import Markdown on macOS 26, and pick some files or a folder.
       - Tick Preserve folder structure on import to keep subfolders, then select Import.
+    data:
+      included: [text, structure]
+      unknown: [formatting, attachments, links, tags, dates, todos]
     limitations:
       - Markdown needs macOS 26 or later.
       - It only works with upgraded iCloud notes or notes stored on the Mac.
