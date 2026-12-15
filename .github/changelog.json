@@ -1,6 +1,10 @@
 {
-  "commit": "59ba80663651a1b535e76a33df3548aa3948512e",
+  "commit": "eb8e6c51803567b26f12171a0df5cfac49c101c1",
   "entries": [
+    {"date":"2026-12-15","commit":"eb8e6c5","pr":182,"id":"pixelfed","category":"social-media","name":"Pixelfed","kind":"added"},
+    {"date":"2026-12-15","commit":"9aa06b5","pr":183,"id":"brave","category":"browsers","name":"Brave","kind":"added"},
+    {"date":"2026-12-15","commit":"9aa06b5","pr":183,"id":"firefox","category":"browsers","name":"Firefox","kind":"updated","sections":["import"]},
+    {"date":"2026-12-15","commit":"7e58508","pr":181,"id":"open-webui","category":"ai-chatbots","name":"Open WebUI","kind":"added"},
     {"date":"2026-12-15","commit":"59ba806","pr":180,"id":"apple-notes","category":"notes","name":"Apple Notes","kind":"updated","sections":["import"]},
     {"date":"2026-12-15","commit":"59ba806","pr":180,"id":"evernote","category":"notes","name":"Evernote","kind":"updated","sections":["import"]},
     {"date":"2026-12-15","commit":"59ba806","pr":180,"id":"joplin","category":"notes","name":"Joplin","kind":"updated","sections":["import"]},
