@@ -1,0 +1,77 @@
+name: Pixelfed
+website: https://pixelfed.org/
+description: Open source, federated photo sharing, where your posts live on the Pixelfed server you join, like pixelfed.social, or one you run yourself.
+deployment: cloud
+platforms: [web, android, ios]
+source: https://github.com/pixelfed/pixelfed
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/1b/0d/ab/1b0dab17-4cbb-2052-5ca1-ba87b033416a/app-0-0-1x_U007epad-0-1-85-220.png/128x128bb.png
+aliases: [pixelfed.social]
+
+export:
+  - id: data-export
+    name: Download your data
+    method: file
+    formats: [pixelfed-json]
+    requirements: [Web app]
+    steps:
+      - On your server's website, go to Settings --> Export, and enter your password if it asks.
+      - Select Download next to Following, Followers, Statuses, Mute/Block List and Account, one at a time.
+    data:
+      included: [profile, posts, comments, followers, following, blocks]
+      excluded: [photos, stories, likes, messages, saved, settings]
+    limitations:
+      - Your photos and videos aren't in it, just links to them on your server with their alt text, so save the ones you want before you delete the account.
+      - Statuses has your posts and the comments you've written, but not other people's comments on your posts, or the posts you've liked or saved.
+      - Followers, following and blocks are just a link to each profile.
+      - Mute/Block List only downloads once you've muted or blocked someone, and can be up to an hour behind.
+      - Moving your followers to a new account on another server is separate, under Settings --> Account --> Migrate to another account, if your server allows it.
+    sources:
+      - https://github.com/pixelfed/pixelfed/blob/v0.15.2/app/Http/Controllers/Settings/ExportSettings.php
+      - https://github.com/pixelfed/pixelfed/blob/v0.15.2/resources/views/settings/dataexport.blade.php
+      - https://github.com/pixelfed/pixelfed/blob/v0.15.2/app/Transformer/Api/StatusTransformer.php
+      - https://github.com/pixelfed/pixelfed/blob/v0.15.2/app/Transformer/ActivityPub/ProfileTransformer.php
+      - https://github.com/pixelfed/pixelfed/blob/v0.15.2/resources/views/settings/home.blade.php
+
+import:
+  - id: instagram
+    name: Import from Instagram
+    method: file
+    formats: [instagram-json]
+    requirements: [Web app]
+    steps:
+      - In Instagram, export your information and pick JSON, not HTML.
+      - On your server's website, go to Settings --> Import, select Import under Import from Instagram and choose the .zip.
+      - Tap the posts you want, or Select first 300 posts, then select Import and keep the page open while it uploads.
+    data:
+      included: [posts, photos]
+      excluded: [profile, stories, comments, likes, messages, followers, following, saved, blocks]
+    limitations:
+      - Each server's admin can switch it off or limit who gets it. Out of the box it takes 1,000 posts in all (pixelfed.social takes 5,000) from accounts at least a day old, and your server's Import help page shows its limits.
+      - Each post keeps its caption, its original date and all of its photos and videos, and they all come in as public posts.
+      - Videos only come across if your server allows them, which it does out of the box. WebP images need it to take WebP uploads, which it doesn't out of the box.
+      - Files over your server's upload limit (15 MB out of the box) are refused, and a post missing any of its files is skipped.
+      - You pick up to 300 posts at a time. Posts you've already imported are left out next time, so upload the same .zip again for the next lot.
+      - Locations, tagged people and alt text don't come across, so add photo descriptions yourself afterwards.
+      - Your posts only appear once the server runs its import job, twice a day, so it can take hours.
+    docs: https://pixelfed.social/site/kb/import
+    sources:
+      - https://github.com/pixelfed/pixelfed/blob/v0.15.2/resources/assets/components/AccountImport.vue
+      - https://github.com/pixelfed/pixelfed/blob/v0.15.2/app/Http/Controllers/ImportPostController.php
+      - https://github.com/pixelfed/pixelfed/blob/v0.15.2/app/Console/Commands/Internal/TransformImports.php
+      - https://github.com/pixelfed/pixelfed/blob/v0.15.2/config/import.php
+      - https://github.com/pixelfed/pixelfed/blob/v0.15.2/bootstrap/scheduledtasks.php
+      - https://github.com/pixelfed/pixelfed/blob/v0.15.2/resources/views/site/help/import.blade.php
+
+delete:
+  steps:
+    - On your server's website, go to Settings --> Security and select Delete under Danger Zone, next to Delete this Account.
+    - Enter your password if it asks, tick the box to confirm, then select Permanently delete my account.
+  notes:
+    - It starts straight away and takes your posts, photos, comments, likes, follows and messages with it. You can't sign up with the same username on that server again.
+    - Your server asks other servers to delete their copies of your account, though the delete page warns some may keep your public posts and profile picture.
+    - Admin accounts can't delete themselves this way, and a server can switch deletion off, so ask whoever runs it.
+    - To take a break instead, Temporarily Disable Account hides your posts until you next log in. You can only do that once a week.
+
+verification:
+  status: documented
+  checked_at: 2026-12-15

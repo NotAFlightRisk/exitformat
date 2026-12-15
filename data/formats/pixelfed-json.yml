@@ -1,0 +1,6 @@
+name: Pixelfed data export
+extensions: [.json]
+standard: false
+owner: pixelfed
+based_on: json
+description: The JSON files Pixelfed's Data Export page gives you, one download each - your posts and the comments you've written, the accounts you follow and that follow you, the ones you've muted or blocked, and your profile. Posts link to their photos and videos on your server, with their alt text, rather than holding them, and accounts are just links to each profile. Nothing's encrypted.
