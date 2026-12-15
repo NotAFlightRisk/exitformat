@@ -136,7 +136,7 @@ import:
       - Links between notes are matched by title, so a note renamed since the link was made won't resolve.
       - Each .enex file becomes a folder named after it. Name one Stack@@@Notebook to put that folder inside a Stack folder.
       - Tags, the source URL and reminder times go in properties. The author, location and other note attributes are dropped.
-      - Evernote tasks become checkboxes, each with a priority emoji and any due date in the Tasks plugin's style.
+      - Evernote tasks become checkboxes in the Tasks plugin's style, each with a priority emoji and any due or reminder date.
       - Encrypted text stays encrypted, in a code block with Evernote's hint above it.
     docs: https://help.obsidian.md/import/evernote
     sources:
@@ -402,6 +402,7 @@ import:
       - If the app your pages came from has its own importer, use that instead. It keeps more.
       - Tags and dates stored in the page aren't read, and notes are dated the day you import them.
       - Nothing from the page's details goes in properties unless you add it to the import template.
+      - Extract main content and a 65 px Minimum image size are on by default, so for exported notes rather than web pages, switch both off.
     docs: https://help.obsidian.md/import/html
     sources:
       - https://github.com/obsidianmd/obsidian-importer/blob/3.2.0/src/formats/html.ts
