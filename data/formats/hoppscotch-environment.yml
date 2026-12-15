@@ -1,0 +1,6 @@
+name: Hoppscotch environments
+extensions: [.json]
+standard: false
+owner: hoppscotch
+based_on: json
+description: Hoppscotch's environment export, a JSON file of environments and their variables. Secret variables are written without their values, and the rest are in plain text.

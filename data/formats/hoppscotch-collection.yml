@@ -1,0 +1,6 @@
+name: Hoppscotch collection
+extensions: [.json]
+standard: false
+owner: hoppscotch
+based_on: json
+description: Hoppscotch's own collection export, a JSON file with your collections and their folders, requests, auth, scripts, variables, descriptions and saved example responses. It isn't encrypted.

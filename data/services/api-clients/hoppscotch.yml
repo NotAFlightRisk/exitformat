@@ -1,0 +1,125 @@
+name: Hoppscotch
+website: https://hoppscotch.io/
+description: An open-source API client for the browser and desktop. Your collections stay in the app, and sync to Hoppscotch's cloud or your own server once you sign in.
+deployment: hybrid
+platforms: [web, windows, macos, linux]
+source: https://github.com/hoppscotch/hoppscotch
+aliases: [postwoman]
+
+export:
+  - id: collections
+    name: Export your collections
+    method: file
+    formats: [hoppscotch-collection]
+    steps:
+      - In Collections, open Import / Export and choose Export collections, or pick Export from one collection's menu.
+      - Choose Export as Hoppscotch JSON and save the file.
+    data:
+      included: [collections, requests, examples, scripts, auth, docs]
+      excluded: [environments, globals, history]
+    limitations:
+      - Environments are a separate export.
+      - There's also Export as OpenAPI 3.1 (JSON or YAML), but that drops scripts, auth credentials and anything you've switched off.
+    docs: https://docs.hoppscotch.io/documentation/features/collections
+    sources:
+      - https://github.com/hoppscotch/hoppscotch/blob/2026.11.1/packages/hoppscotch-common/src/components/collections/ExportFormatList.vue
+      - https://github.com/hoppscotch/hoppscotch/blob/2026.11.1/packages/hoppscotch-common/src/helpers/import-export/export/myCollections.ts
+
+  - id: environments
+    name: Export your environments
+    method: file
+    formats: [hoppscotch-environment]
+    steps:
+      - In Environments, open Import / Export and choose Export as JSON.
+      - Save the file.
+    data:
+      included: [environments]
+      unknown: [globals]
+    limitations:
+      - Secret variables come out without their values, so you'll need to fill them in again.
+    docs: https://docs.hoppscotch.io/documentation/features/environments
+    sources:
+      - https://github.com/hoppscotch/hoppscotch/blob/2026.11.1/packages/hoppscotch-common/src/components/environments/ImportExport.vue
+      - https://github.com/hoppscotch/hoppscotch/blob/2026.11.1/packages/hoppscotch-common/src/helpers/import-export/export/environment.ts
+
+import:
+  - id: hoppscotch-files
+    name: Import from Hoppscotch
+    method: file
+    formats: [hoppscotch-collection, hoppscotch-environment]
+    steps:
+      - In Collections or Environments, open Import / Export and choose Import from Hoppscotch.
+      - Choose the JSON file and select Import.
+    data:
+      included: [collections, requests, examples, scripts, auth, docs, environments]
+    limitations:
+      - Secret variables come in empty, since they're never exported.
+      - Hoppscotch Cloud takes files up to 10 MB, and self-hosted ones up to 50 MB.
+    docs: https://docs.hoppscotch.io/documentation/features/importer
+
+  - id: postman
+    name: Import from Postman
+    method: file
+    formats: [postman-collection, postman-environment]
+    steps:
+      - Export your collections and environments from Postman as JSON files.
+      - In Collections, open Import / Export --> Import from Postman, choose a collection file and tick Import scripts if you want them.
+      - For environments, do the same in Environments with Postman Environment.
+    data:
+      included: [collections, requests, examples, auth, docs, scripts, environments]
+      unknown: [globals]
+    limitations:
+      - Scripts only come across with Import scripts ticked, and that needs Experimental scripting sandbox switched on in settings.
+      - Only basic, API key, bearer and OAuth 2 auth come across. Anything else is set to inherit from its folder instead.
+      - It won't take Postman's all-data zip, so import each collection's JSON on its own.
+    docs: https://docs.hoppscotch.io/documentation/features/importer
+    sources:
+      - https://github.com/hoppscotch/hoppscotch/blob/2026.11.1/packages/hoppscotch-common/src/helpers/import-export/import/postman.ts
+      - https://github.com/hoppscotch/hoppscotch/blob/2026.11.1/packages/hoppscotch-common/src/helpers/import-export/import/postmanEnv.ts
+
+  - id: insomnia
+    name: Import from Insomnia
+    method: file
+    formats: [insomnia-export]
+    steps:
+      - Export your data from Insomnia.
+      - In Hoppscotch's Collections, open Import / Export --> Import from Insomnia and choose the file.
+      - For environments, do the same in Environments.
+    data:
+      included: [collections, requests, environments, globals, auth, docs]
+      excluded: [scripts, specs, mocks]
+    limitations:
+      - Scripts and tests are left out.
+      - Only basic, bearer and OAuth 2 auth come across. Anything else is set to no auth.
+      - Insomnia's Base Environment becomes Hoppscotch's global variables.
+    docs: https://docs.hoppscotch.io/documentation/features/importer
+    sources:
+      - https://github.com/hoppscotch/hoppscotch/blob/2026.11.1/packages/hoppscotch-common/src/helpers/import-export/import/insomnia/insomniaColl.ts
+      - https://github.com/hoppscotch/hoppscotch/blob/2026.11.1/packages/hoppscotch-common/src/helpers/import-export/import/insomnia/insomniaEnv.ts
+
+  - id: har
+    name: Import from HAR
+    method: file
+    formats: [har]
+    steps:
+      - In Collections, open Import / Export --> Import from HAR.
+      - Choose the .har file and select Import.
+    data:
+      included: [requests]
+    limitations:
+      - Every request lands in one new collection.
+    docs: https://docs.hoppscotch.io/documentation/features/importer
+    sources:
+      - https://github.com/hoppscotch/hoppscotch/blob/2026.11.1/packages/hoppscotch-common/src/helpers/import-export/import/har.ts
+
+delete:
+  steps:
+    - Sign in, open your Profile and stay on the Account tab.
+    - Leave, hand over or delete any workspace you're the only owner of.
+    - Under Danger zone, select Delete account, type delete my account and confirm.
+  notes:
+    - It can't be undone, and everything synced to your account is deleted with it.
+
+verification:
+  status: documented
+  checked_at: 2026-12-15
