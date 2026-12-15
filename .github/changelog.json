@@ -1,6 +1,7 @@
 {
-  "commit": "3d64f509439c4c321c3f66d9fd2a47a179d35c07",
+  "commit": "ff1193b8acf94927a9d3fd8db290683ee9a9afe9",
   "entries": [
+    {"date":"2026-12-15","commit":"b3e0298","pr":189,"id":"librechat","category":"ai-chatbots","name":"LibreChat","kind":"added"},
     {"date":"2026-12-15","commit":"3d64f50","pr":188,"id":"brave","category":"browsers","name":"Brave","kind":"updated","sections":["import"]},
     {"date":"2026-12-15","commit":"3d64f50","pr":188,"id":"firefox","category":"browsers","name":"Firefox","kind":"updated","sections":["import"]},
     {"date":"2026-12-15","commit":"3d64f50","pr":188,"id":"edge","category":"browsers","name":"Microsoft Edge","kind":"added"},
