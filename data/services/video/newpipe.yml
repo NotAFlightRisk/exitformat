@@ -17,9 +17,25 @@ export:
     data:
       included: [subscriptions]
     limitations:
-      - It's only your subscriptions. History, playlists and settings only come out in NewPipe's own backup, from Settings --> Backup and restore --> Export database.
+      - It's only your subscriptions. History, playlists and settings come out in Export database.
     sources:
       - https://github.com/TeamNewPipe/NewPipe/blob/v0.29.3/app/src/main/java/org/schabi/newpipe/local/subscription/SubscriptionFragment.kt
+      - https://github.com/TeamNewPipe/NewPipe/blob/v0.29.3/app/src/main/res/values/strings.xml
+
+  - id: database
+    name: Export database
+    method: file
+    formats: [newpipe-backup]
+    steps:
+      - Open Settings --> Backup and restore --> Export database.
+      - Choose where to save the .zip file.
+    data:
+      included: [subscriptions, history, playlists, searches, settings]
+    limitations:
+      - Nothing in it is encrypted, so anyone with the file can see everything you've watched.
+    sources:
+      - https://github.com/TeamNewPipe/NewPipe/blob/v0.29.3/app/src/main/java/org/schabi/newpipe/settings/BackupRestoreSettingsFragment.java
+      - https://github.com/TeamNewPipe/NewPipe/blob/v0.29.3/app/src/main/java/org/schabi/newpipe/settings/export/ImportExportManager.kt
       - https://github.com/TeamNewPipe/NewPipe/blob/v0.29.3/app/src/main/res/values/strings.xml
 
 import:

@@ -10,14 +10,14 @@ export:
   - id: subscriptions
     name: Export subscriptions
     method: file
-    formats: [youtube-subscriptions-csv, opml, newpipe-subscriptions]
+    formats: [youtube-subscriptions-csv, opml, newpipe-subscriptions, freetube-db]
     steps:
       - Open Settings --> Data and select Export Subscriptions.
-      - Pick Export YouTube (.csv), Export YouTube (.opml) or Export NewPipe (.json), then choose where to save it.
+      - Pick Export YouTube (.csv), Export YouTube (.opml), Export NewPipe (.json) or Export FreeTube (.db), then choose where to save it.
     data:
       included: [subscriptions]
     limitations:
-      - These have every channel in your main profile. Your other profiles only come in Export FreeTube (.db), which nothing else reads.
+      - The YouTube and NewPipe files only have your main profile. Export FreeTube (.db) has every profile, and only FreeTube and Invidious read it.
       - Playlists and settings only import and export as FreeTube's own .db files, so they can only go back into FreeTube.
     docs: https://docs.freetubeapp.io/usage/importing-subscriptions/
     sources:
@@ -63,6 +63,23 @@ import:
       - Everything goes into your main profile, and it skips channels you already follow or that are in the file twice.
       - From a NewPipe file it only takes YouTube channels, so anything from SoundCloud, PeerTube and the rest is left out.
       - From an OPML file it only understands YouTube channels, from their YouTube or Invidious feed links.
+    docs: https://docs.freetubeapp.io/usage/importing-subscriptions/
+    sources:
+      - https://github.com/FreeTubeApp/FreeTube/blob/v0.26.0-beta/src/renderer/components/DataSettings/DataSettings.vue
+
+  - id: invidious
+    name: Import from Invidious
+    method: file
+    formats: [opml]
+    from: [invidious]
+    steps:
+      - On Invidious, open Preferences --> Import/export data and select Export subscriptions as OPML (for FreeTube).
+      - In FreeTube, open Settings --> Data, select Import Subscriptions and pick the file.
+    data:
+      included: [subscriptions]
+    limitations:
+      - Everything goes into your main profile, and it skips channels you already follow.
+      - It's only your subscriptions, since FreeTube can't read Invidious's own JSON with your history and playlists.
     docs: https://docs.freetubeapp.io/usage/importing-subscriptions/
     sources:
       - https://github.com/FreeTubeApp/FreeTube/blob/v0.26.0-beta/src/renderer/components/DataSettings/DataSettings.vue

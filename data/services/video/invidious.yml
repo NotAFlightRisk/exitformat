@@ -1,0 +1,184 @@
+name: Invidious
+website: https://invidious.io/
+description: Open source front end for YouTube. Your subscriptions, history and playlists live on the Invidious instance you sign up to, or one you run yourself.
+deployment: cloud
+platforms: [web]
+source: https://github.com/iv-org/invidious
+icon: https://raw.githubusercontent.com/iv-org/invidious/v2.20261114.0/assets/android-chrome-512x512.png
+aliases: [invidio.us]
+
+export:
+  - id: data
+    name: Export your Invidious data
+    method: file
+    formats: [invidious-json]
+    steps:
+      - Sign in, select the cog at the top for Preferences, then Import/export data at the bottom.
+      - Under Export, select Export Invidious data as JSON and save the file.
+    data:
+      included: [subscriptions, history, playlists, settings]
+    limitations:
+      - Your watch history is just a list of video IDs with no dates, and channels and playlist videos are IDs too.
+      - It only has playlists you made on Invidious, not YouTube playlists you've saved.
+      - An instance's admin can switch logins off, and then nobody can sign in to export, so keep a copy.
+    docs: https://docs.invidious.io/faq/
+    sources:
+      - https://github.com/iv-org/invidious/blob/v2.20261114.0/src/invidious/user/exports.cr
+      - https://github.com/iv-org/invidious/blob/v2.20261114.0/src/invidious/views/user/data_control.ecr
+      - https://github.com/iv-org/invidious/blob/v2.20261114.0/config/config.example.yml
+
+  - id: subscriptions
+    name: Export subscriptions
+    method: file
+    formats: [opml, newpipe-subscriptions]
+    steps:
+      - Sign in, select the cog at the top for Preferences, then Import/export data at the bottom.
+      - Select Export subscriptions as OPML (for FreeTube) or Export subscriptions as JSON (for NewPipe), and save the file.
+    data:
+      included: [subscriptions]
+    sources:
+      - https://github.com/iv-org/invidious/blob/v2.20261114.0/src/invidious/user/exports.cr
+      - https://github.com/iv-org/invidious/blob/v2.20261114.0/src/invidious/views/user/data_control.ecr
+      - https://github.com/iv-org/invidious/blob/v2.20261114.0/locales/en-US.json
+
+import:
+  - id: invidious
+    name: Import Invidious data
+    method: file
+    formats: [invidious-json]
+    steps:
+      - Export your data from your old instance, then sign up on the new one.
+      - Sign in, select the cog at the top for Preferences, then Import/export data at the bottom.
+      - Pick the file under Import Invidious JSON data, then select Import.
+    data:
+      included: [subscriptions, history, playlists, settings]
+    limitations:
+      - It adds to your subscriptions and history, but your preferences replace the ones you had, and playlists come in as new copies with new links.
+      - It quietly skips channels and videos it can't load, like ones that have been taken down.
+      - A playlist longer than the instance allows (500 videos unless its admin changed it) stops the import partway.
+      - Some instances have registration switched off, so check you can sign up before you move.
+    docs: https://docs.invidious.io/faq/
+    sources:
+      - https://github.com/iv-org/invidious/blob/v2.20261114.0/src/invidious/user/imports.cr
+      - https://github.com/iv-org/invidious/blob/v2.20261114.0/config/config.example.yml
+
+  - id: youtube-subscriptions
+    name: Import YouTube subscriptions
+    method: file
+    formats: [youtube-subscriptions-csv, opml]
+    steps:
+      - Get subscriptions.csv from a YouTube Takeout, or an OPML file of YouTube channels from FreeTube.
+      - Sign in, select the cog at the top for Preferences, then Import/export data at the bottom.
+      - Pick the file under Import YouTube CSV or OPML subscriptions, then select Import.
+    data:
+      included: [subscriptions]
+    limitations:
+      - It reads the first 1,200 channels in a CSV and leaves the rest.
+      - An OPML file can only have YouTube channel feeds in it, or the whole import fails.
+      - It quietly skips channels it can't load, like ones that have been taken down.
+    docs: https://docs.invidious.io/export-youtube-subscriptions/
+    sources:
+      - https://github.com/iv-org/invidious/blob/v2.20261114.0/src/invidious/user/imports.cr
+      - https://github.com/iv-org/invidious/blob/v2.20261114.0/src/invidious/channels/channels.cr
+      - https://github.com/iv-org/invidious/blob/v2.20261114.0/locales/en-US.json
+
+  - id: youtube-playlist
+    name: Import a YouTube playlist
+    method: file
+    formats: [youtube-playlists-csv]
+    steps:
+      - Download your playlists with Takeout, and find the CSV listing the videos of the one you want.
+      - Sign in, select the cog at the top for Preferences, then Import/export data at the bottom.
+      - Pick it under Import YouTube playlist (.csv), then select Import.
+    data:
+      included: [playlists]
+    limitations:
+      - It's one playlist at a time, named after the file, so rename the CSV to the title you want first.
+      - Playlists come in private with a stock description, and it skips any video it can't load.
+    sources:
+      - https://github.com/iv-org/invidious/blob/v2.20261114.0/src/invidious/user/imports.cr
+      - https://github.com/iv-org/invidious/blob/v2.20261114.0/src/invidious/views/user/data_control.ecr
+
+  - id: youtube-history
+    name: Import YouTube watch history
+    method: file
+    formats: [youtube-history-json]
+    steps:
+      - Download your YouTube history with Takeout as JSON, and find watch-history.json in its history folder.
+      - Sign in, select the cog at the top for Preferences, then Import/export data at the bottom.
+      - Pick watch-history.json under Import YouTube watch history (.json), then select Import.
+    data:
+      included: [history]
+    limitations:
+      - Only the videos come across, each one once, without when you watched them.
+      - It only reads YouTube's JSON, so a Takeout left on HTML won't import.
+    sources:
+      - https://github.com/iv-org/invidious/blob/v2.20261114.0/src/invidious/user/imports.cr
+      - https://github.com/iv-org/invidious/blob/v2.20261114.0/src/invidious/views/user/data_control.ecr
+
+  - id: freetube
+    name: Import FreeTube subscriptions
+    method: file
+    formats: [freetube-db]
+    steps:
+      - In FreeTube, open Settings --> Data, select Export Subscriptions and pick Export FreeTube (.db).
+      - On Invidious, sign in, select the cog at the top for Preferences, then Import/export data at the bottom.
+      - Pick the file under Import FreeTube subscriptions (.db), then select Import.
+    data:
+      included: [subscriptions]
+    limitations:
+      - Channels from all your FreeTube profiles end up in one list.
+      - It quietly skips channels it can't load, like ones that have been taken down.
+    sources:
+      - https://github.com/iv-org/invidious/blob/v2.20261114.0/src/invidious/user/imports.cr
+      - https://github.com/iv-org/invidious/blob/v2.20261114.0/src/invidious/channels/channels.cr
+
+  - id: newpipe-subscriptions
+    name: Import NewPipe subscriptions
+    method: file
+    formats: [newpipe-subscriptions]
+    steps:
+      - In NewPipe, on the Subscriptions tab, tap the three-dot menu --> Export to --> File.
+      - On Invidious, sign in, select the cog at the top for Preferences, then Import/export data at the bottom.
+      - Pick the file under Import NewPipe subscriptions (.json), then select Import.
+    data:
+      included: [subscriptions]
+    limitations:
+      - It only takes YouTube channels, so anything from SoundCloud, PeerTube and the rest is left out.
+      - It quietly skips channels it can't load, like ones that have been taken down.
+    sources:
+      - https://github.com/iv-org/invidious/blob/v2.20261114.0/src/invidious/user/imports.cr
+      - https://github.com/iv-org/invidious/blob/v2.20261114.0/src/invidious/channels/channels.cr
+
+  - id: newpipe-data
+    name: Import NewPipe data
+    method: file
+    formats: [newpipe-backup]
+    steps:
+      - In NewPipe, open Settings --> Backup and restore --> Export database and save the .zip.
+      - On Invidious, sign in, select the cog at the top for Preferences, then Import/export data at the bottom.
+      - Pick the zip under Import NewPipe data (.zip), then select Import.
+    data:
+      included: [subscriptions, history]
+      excluded: [playlists, searches, settings]
+    limitations:
+      - It marks every video NewPipe has stored as watched, so videos from your playlists and feed land in your history too.
+      - It only reads the first 4 MB of NewPipe's database, so a bigger one may fail or only partly come in.
+      - Channels and videos from anywhere but YouTube don't come across properly.
+    sources:
+      - https://github.com/iv-org/invidious/blob/v2.20261114.0/src/invidious/user/imports.cr
+      - https://github.com/iv-org/invidious/blob/v2.20261114.0/src/invidious/routes/preferences.cr
+
+delete:
+  steps:
+    - To clear your history, open Preferences, select Clear watch history, then Yes.
+    - Delete each playlist you made from its own page first, since deleting your account leaves them behind.
+    - To go altogether, open Preferences, select Delete account, then Yes.
+  docs: https://docs.invidious.io/faq/
+  notes:
+    - Deleting your account removes your subscriptions, history and preferences from the instance straight away, but your playlists stay in its database.
+    - Your data's on whichever instance you signed up to, so anything beyond that, like its backups, is down to whoever runs it.
+
+verification:
+  status: documented
+  checked_at: 2026-12-15

@@ -1,0 +1,6 @@
+name: NewPipe database backup
+extensions: [.zip]
+standard: false
+owner: newpipe
+based_on: zip
+description: The zip NewPipe's Export database writes, named NewPipeData- and the date. Inside is newpipe.db, the app's SQLite database with your subscriptions, history, playlists and search history, plus your settings twice, as preferences.json and an older newpipe.settings. Nothing's encrypted.
