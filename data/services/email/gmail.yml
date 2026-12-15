@@ -53,6 +53,17 @@ export:
       - A calendar someone shared with you only exports if they let you make changes and manage sharing.
     docs: https://support.google.com/calendar/answer/37111
 
+  - id: filters
+    name: Export your filters
+    method: file
+    formats: [gmail-filters-xml]
+    steps:
+      - On a computer, open Gmail and select Settings --> See all settings --> Filters and Blocked Addresses.
+      - Tick the box next to each filter you want, then select Export at the bottom of the page.
+    data:
+      included: [filters]
+    docs: https://support.google.com/mail/answer/6579
+
 import:
   - id: import
     name: Import mail and contacts from another account
