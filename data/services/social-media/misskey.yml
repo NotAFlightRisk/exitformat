@@ -1,0 +1,105 @@
+name: Misskey
+website: https://misskey-hub.net/en/
+description: Open source, federated social network, where your notes live on the Misskey server you join, like misskey.io, or one you run yourself.
+deployment: cloud
+platforms: [web]
+source: https://github.com/misskey-dev/misskey
+aliases: [misskey.io]
+
+export:
+  - id: json
+    name: Export your notes, favorites and clips
+    method: file
+    formats: [misskey-json]
+    steps:
+      - On your server's website, go to Settings --> Account data.
+      - Open All notes, Favorite notes and Clip, and select Export under each one.
+      - When Misskey tells you each export has been completed, download the JSON file from your Drive.
+    data:
+      included: [posts, saved]
+      excluded: [profile, photos, likes, messages, followers, following, lists, blocks, groups, settings]
+    limitations:
+      - You can export each one once a day.
+      - Your photos and videos aren't in it, just links to them in your Drive with their alt text and file details, so download the ones you want from Drive before you delete the account.
+      - Replies and renotes only carry the ID of the other note, not its text. Favorites and clips hold each saved note's text, its author and a link to it.
+      - Followers-only and Direct notes are in it, in plain text.
+      - Your profile, reactions, chat messages, followers and the channels you follow aren't in any export.
+      - Misskey can't import notes, so your posts stay behind when you move servers. Antennas export and import the same way, as JSON only Misskey reads.
+    sources:
+      - https://github.com/misskey-dev/misskey/blob/2026.12.0/packages/frontend/src/pages/settings/account-data.vue
+      - https://github.com/misskey-dev/misskey/blob/2026.12.0/packages/backend/src/queue/processors/ExportNotesProcessorService.ts
+      - https://github.com/misskey-dev/misskey/blob/2026.12.0/packages/backend/src/queue/processors/ExportFavoritesProcessorService.ts
+      - https://github.com/misskey-dev/misskey/blob/2026.12.0/packages/backend/src/queue/processors/ExportClipsProcessorService.ts
+      - https://github.com/misskey-dev/misskey/blob/2026.12.0/packages/backend/src/queue/processors/ExportAntennasProcessorService.ts
+      - https://github.com/misskey-dev/misskey/blob/2026.12.0/packages/backend/src/core/entities/DriveFileEntityService.ts
+      - https://github.com/misskey-dev/misskey/blob/2026.12.0/packages/backend/src/server/api/endpoints/i/export-notes.ts
+  - id: csv
+    name: Export your follows, lists, mutes and blocks
+    method: file
+    formats: [mastodon-csv]
+    steps:
+      - On your server's website, go to Settings --> Account data.
+      - Open Followed users, User lists, Muted users and Blocked users, and select Export under each one.
+      - When Misskey tells you each export has been completed, download the CSV file from your Drive.
+    data:
+      included: [following, lists, blocks]
+      excluded: [profile, posts, photos, likes, messages, followers, saved, settings]
+    limitations:
+      - They're Mastodon-style CSVs with no header row, so Mastodon can import all four. GoToSocial takes the mutes and blocks but not lists, and skips every followed user, since it can't read the withReplies column Misskey adds.
+      - Muted users leaves out mutes that run out. Exclude muted users and Exclude inactive users (nothing for 90 days) can trim Followed users.
+      - Instance mutes and word mutes aren't in any export.
+      - Your followers aren't in any export. Account migration is the only way to take them with you.
+      - To move, create an alias for this account on the new one, then go to Settings --> Other --> Account Migration here, enter the new account under Migrate this account to a different one and select Migrate.
+      - A move only takes your followers and can't be undone. The old account can't post any more, and unfollows everyone 24 hours after the move finishes, so export your follows first.
+    sources:
+      - https://github.com/misskey-dev/misskey/blob/2026.12.0/packages/frontend/src/pages/settings/account-data.vue
+      - https://github.com/misskey-dev/misskey/blob/2026.12.0/packages/backend/src/queue/processors/ExportFollowingProcessorService.ts
+      - https://github.com/misskey-dev/misskey/blob/2026.12.0/packages/backend/src/queue/processors/ExportUserListsProcessorService.ts
+      - https://github.com/misskey-dev/misskey/blob/2026.12.0/packages/backend/src/queue/processors/ExportMutingProcessorService.ts
+      - https://github.com/misskey-dev/misskey/blob/2026.12.0/packages/backend/src/queue/processors/ExportBlockingProcessorService.ts
+      - https://github.com/misskey-dev/misskey/blob/2026.12.0/packages/frontend/src/pages/settings/migration.vue
+      - https://github.com/misskey-dev/misskey/blob/2026.12.0/locales/en-US.yml
+
+import:
+  - id: csv
+    name: Import follows, lists, mutes and blocks
+    method: file
+    formats: [mastodon-csv]
+    steps:
+      - On Mastodon, go to Settings (Preferences before 5.0) --> Import and export --> Export and select CSV next to each one you want.
+      - In Misskey, go to Settings --> Account data and open Followed users, User lists, Muted users or Blocked users.
+      - Under Import, select Import and pick the file with Upload or From Drive.
+    data:
+      included: [following, lists, blocks]
+      excluded: [followers, saved]
+    limitations:
+      - Import only shows if your server's admins allow it. It's been off unless they switch it on since Misskey 2025.10.0, so ask them if it's missing.
+      - Each file can be 64 KB at most, roughly 1,500 accounts, and each of the four imports runs once an hour at most. For 2 hours after an account moves here, files can be up to 32 MB, so move first, then import.
+      - Only the account addresses and list names come across. Mastodon's boost, notification and language settings for each follow and whether each mute hides notifications are dropped, and Include replies from imported users in the timeline applies to every follow.
+      - It only adds, so nothing you already follow, mute, block or list is removed. Accounts on servers that are down are skipped without telling you.
+      - Bookmarks, domain blocks and followers can't be imported, and neither can posts.
+      - To bring your followers, add your old account under Settings --> Other --> Account Migration --> Migrate another account to this one and select Save, then start the move from the old account.
+    sources:
+      - https://github.com/misskey-dev/misskey/blob/2026.12.0/packages/frontend/src/pages/settings/account-data.vue
+      - https://github.com/misskey-dev/misskey/blob/2026.12.0/packages/backend/src/queue/processors/ImportFollowingProcessorService.ts
+      - https://github.com/misskey-dev/misskey/blob/2026.12.0/packages/backend/src/queue/processors/ImportUserListsProcessorService.ts
+      - https://github.com/misskey-dev/misskey/blob/2026.12.0/packages/backend/src/queue/processors/ImportMutingProcessorService.ts
+      - https://github.com/misskey-dev/misskey/blob/2026.12.0/packages/backend/src/queue/processors/ImportBlockingProcessorService.ts
+      - https://github.com/misskey-dev/misskey/blob/2026.12.0/packages/backend/src/server/api/endpoints/i/import-following.ts
+      - https://github.com/misskey-dev/misskey/blob/2026.12.0/packages/backend/src/core/RoleService.ts
+      - https://github.com/misskey-dev/misskey/blob/2026.12.0/CHANGELOG.md
+
+delete:
+  steps:
+    - On your server's website, go to Settings --> Other and open Close account.
+    - Select Request account deletion, confirm, then enter your password (and your two-factor code, if you use one).
+  docs: https://misskey-hub.net/en/docs/for-users/stepped-guides/how-to-delete-account/
+  notes:
+    - It can't be undone, and your username can never be used again on that server, so export your notes and lists and save your Drive files first.
+    - Your notes, Drive files and Pages are deleted in the background, which can take a while. You get an email when it's done if your address was verified.
+    - Your server asks the servers it's connected to through follows to delete your account, though it can't make them.
+    - Misskey's developers don't run any servers, so if it doesn't work, ask whoever runs yours.
+
+verification:
+  status: documented
+  checked_at: 2026-12-15
