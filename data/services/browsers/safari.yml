@@ -12,8 +12,9 @@ export:
     formats: [safari-export]
     steps:
       - On a Mac, select File --> Export Browsing Data to File in Safari.
+      - On iPhone or iPad, open Settings --> Apps --> Safari and tap Export, below History and Website Data.
       - Select the data you want, and pick a profile or All Profiles if you've made any.
-      - Select Download, then name the file and select Save.
+      - Select Download, then name the file and select Save. On iPhone or iPad, tap Save to Downloads, then Done.
     data:
       included: [bookmarks, history, extensions, payment-methods, passwords]
       unknown: [reading-list]
@@ -23,6 +24,8 @@ export:
     docs: https://support.apple.com/guide/safari/export-browsing-data-ibrwebf10132/mac
     sources:
       - https://web.archive.org/web/20261016044331/https://support.apple.com/guide/safari/export-browsing-data-ibrwebf10132/mac
+      - https://support.apple.com/guide/iphone/export-safari-data-to-another-browser-iph1852764a6/ios
+      - https://support.apple.com/guide/ipad/ipad9960211e/ipados
 
 import:
   - id: browser
