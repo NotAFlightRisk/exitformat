@@ -1,0 +1,7 @@
+name: Open WebUI chat export
+extensions: [.json]
+standard: false
+owner: open-webui
+based_on: json
+description: The JSON that Open WebUI's Export Chats and Export chat (.json) write, a list of chats with every message, branch, model name, time, tag and folder ID. Files and images are only an ID and a name pointing back at the server they came from. It isn't encrypted.
+spec: https://docs.openwebui.com/features/chat/chat-export-format
