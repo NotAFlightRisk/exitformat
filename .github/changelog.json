@@ -1,6 +1,7 @@
 {
-  "commit": "9181db2cdaf8da7a72da57c2e972e030a508646f",
+  "commit": "825521b7ed1a7ff74649028eb700cb11b122dfc1",
   "entries": [
+    {"date":"2026-12-15","commit":"825521b","pr":193,"id":"gotosocial","category":"social-media","name":"GoToSocial","kind":"added"},
     {"date":"2026-12-15","commit":"9181db2","pr":192,"id":"bluesky","category":"social-media","name":"Bluesky","kind":"added"},
     {"date":"2026-12-15","commit":"849abeb","pr":191,"id":"microsoft-password-manager","category":"password-managers","name":"Microsoft Password Manager","kind":"updated","sections":["delete"]},
     {"date":"2026-12-15","commit":"36ed0c2","pr":190,"id":"brave-password-manager","category":"password-managers","name":"Brave Password Manager","kind":"updated","sections":["import","delete"]},
