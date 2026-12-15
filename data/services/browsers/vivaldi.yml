@@ -1,0 +1,186 @@
+name: Vivaldi
+website: https://vivaldi.com/
+description: A Chromium-based web browser with notes, mail, a calendar and a feed reader built in. Your data stays on your device unless you turn on Vivaldi Sync.
+deployment: local
+platforms: [windows, macos, linux, android, ios]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/65/3d/4d/653d4d33-ee62-d005-bbc5-27bc13f32010/AppIcon-Final-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-85-220.png/128x128bb.png
+aliases: [Vivaldi browser, Vivaldi Technologies]
+
+export:
+  - id: bookmarks
+    name: Export bookmarks
+    method: file
+    formats: [bookmarks-html]
+    steps:
+      - On a computer, open the Vivaldi menu --> File --> Export Bookmarks and pick where to save the .html file.
+      - On Android, open the Bookmarks Panel, tap the three-dot menu at the top right and select Export Bookmarks. It lands in Downloads.
+    data:
+      included: [bookmarks]
+      excluded: [history, passwords, reading-list]
+    limitations:
+      - It's just your bookmarks, Speed Dials included. Vivaldi has no way to export your history, and saved passwords come out of Vivaldi Password Manager, which has its own entry.
+      - Vivaldi on iPhone and iPad can't export bookmarks, so sync them to Vivaldi on a computer and export from there.
+      - Notes have an export of their own, File --> Export --> Export Notes, which saves each one as a Markdown file with its title, link and dates at the top. Attachments stay behind.
+    docs: https://help.vivaldi.com/desktop/tools/import-and-export-browser-data/
+    sources:
+      - https://help.vivaldi.com/android/android-bookmarks/android-bookmarks/
+      - https://help.vivaldi.com/ios/ios-bookmarks/bookmarks-in-vivaldi-on-ios/
+      - https://help.vivaldi.com/developers/browser-features/vivaldi-notes-file-format/
+
+  - id: reading-list
+    name: Export your reading list
+    method: file
+    formats: [vivaldi-reading-list-csv]
+    steps:
+      - On a computer, open the Vivaldi menu --> File --> Export --> Export Reading List.
+      - Pick where to save the .csv file.
+    data:
+      included: [reading-list]
+    limitations:
+      - Each page keeps its address, title, whether you've read it and when it last changed.
+      - No other browser here imports it, but Vivaldi says it's laid out like Instapaper's CSV export.
+    docs: https://help.vivaldi.com/desktop/tools/import-and-export-browser-data/
+    sources:
+      - https://help.vivaldi.com/developers/browser-features/vivaldi-reading-list-file-format/
+
+import:
+  - id: chrome
+    name: Import from Chrome
+    method: connect
+    from: [chrome]
+    steps:
+      - Close Chrome, then in Vivaldi on the same computer open the Vivaldi menu --> File --> Import from Applications or Files.
+      - Pick Chrome and your User Profile, tick what you want, then select Start Import.
+      - Once it's done, switch on the extensions you want on the Extensions page that opens.
+    data:
+      included: [bookmarks, history, passwords, extensions, tabs]
+      excluded: [payment-methods, addresses, form-history, search-engines, reading-list, settings]
+    limitations:
+      - On Windows, Chrome locks its saved passwords to itself, so they might not come across there. If they don't, export them from Google Password Manager as a .csv and import that into Vivaldi Password Manager, as their own entries explain.
+      - Only the bookmarks bar and Other bookmarks come across, so anything in Chrome's Mobile bookmarks folder stays behind.
+      - Extensions are installed again from the Chrome Web Store, so only ones you got from there come across.
+      - The same list offers Chromium, Yandex and Arc too.
+    docs: https://help.vivaldi.com/desktop/tools/import-and-export-browser-data/
+    sources:
+      - https://source.vivaldi.com/vivaldi-source_8.3.4191.tar.xz
+      - https://repo.vivaldi.com/stable/deb/pool/main/vivaldi-stable_8.3.4191.57-1_amd64.deb
+
+  - id: chromium
+    name: Import from Edge, Brave or Opera
+    method: connect
+    from: [edge, brave, opera]
+    steps:
+      - Close the other browser, then in Vivaldi on the same computer open the Vivaldi menu --> File --> Import from Applications or Files.
+      - Pick Microsoft Edge, Brave, Opera or Opera GX and your User Profile, tick what you want, then select Start Import.
+      - Once it's done, switch on the extensions you want on the Extensions page that opens.
+    data:
+      included: [bookmarks, history, passwords, extensions, tabs]
+      excluded: [payment-methods, addresses, form-history, search-engines, reading-list, settings]
+    limitations:
+      - If any passwords don't come across, export them as a .csv from that browser's password manager and import it into Vivaldi Password Manager.
+      - Extensions are installed again from the Chrome Web Store, so any you got from Edge Add-ons or Opera's own store stay behind.
+      - From Opera, its Speed Dial, Unsorted and Trash folders come across as bookmark folders too, so you might want to clear out the old Trash.
+    docs: https://help.vivaldi.com/desktop/tools/import-and-export-browser-data/
+    sources:
+      - https://source.vivaldi.com/vivaldi-source_8.3.4191.tar.xz
+      - https://repo.vivaldi.com/stable/deb/pool/main/vivaldi-stable_8.3.4191.57-1_amd64.deb
+
+  - id: firefox
+    name: Import from Firefox
+    method: connect
+    from: [firefox]
+    steps:
+      - Close Firefox, then in Vivaldi on the same computer open the Vivaldi menu --> File --> Import from Applications or Files.
+      - Pick Mozilla Firefox and your profile, tick what you want, then select Start Import.
+    data:
+      included: [bookmarks, history, passwords, tabs]
+      excluded: [form-history, search-engines, addresses, payment-methods, extensions, settings]
+    limitations:
+      - Saved passwords only come across on Windows and Linux. On a Mac, export them from Firefox's password manager as a .csv and import that into Vivaldi Password Manager, as their own entries explain.
+      - Firefox add-ons don't work in Vivaldi, so find the same extensions in the Chrome Web Store.
+    docs: https://help.vivaldi.com/desktop/tools/import-and-export-browser-data/
+    sources:
+      - https://source.vivaldi.com/vivaldi-source_8.3.4191.tar.xz
+      - https://repo.vivaldi.com/stable/deb/pool/main/vivaldi-stable_8.3.4191.57-1_amd64.deb
+
+  - id: safari
+    name: Import from Safari
+    method: connect
+    from: [safari]
+    steps:
+      - On a Mac, open the Vivaldi menu --> File --> Import from Applications or Files and pick Safari.
+      - If Vivaldi asks for permission to read the Safari folder, select it and give it access, then select Start Import.
+    data:
+      included: [bookmarks]
+      excluded: [history, passwords, payment-methods, extensions]
+      unknown: [reading-list]
+    limitations:
+      - For passwords, export them from Apple Passwords, which has its own entry, and import the .csv into Vivaldi Password Manager.
+    docs: https://help.vivaldi.com/desktop/tools/import-and-export-browser-data/
+    sources:
+      - https://source.vivaldi.com/vivaldi-source_8.3.4191.tar.xz
+
+  - id: safari-ios
+    name: Import Safari's export on iPhone
+    method: file
+    formats: [safari-export]
+    requirements: [iOS only]
+    steps:
+      - In Vivaldi, tap Settings --> Safari import --> Go to Settings, then in Safari's settings tap Export and save the file to Downloads.
+      - Back in Vivaldi, tap Settings --> Safari import --> I've exported my data, then Select your file and pick it.
+      - Tap Import, then Done, and Yes, delete to remove the exported file.
+    data:
+      excluded: [extensions]
+      unknown: [bookmarks, history, passwords, payment-methods, reading-list]
+    limitations:
+      - The file isn't encrypted, so let Vivaldi delete it once it's in.
+    docs: https://help.vivaldi.com/ios/ios-tools/import-data-to-vivaldi-on-ios/
+
+  - id: bookmarks
+    name: Import a bookmarks file
+    method: file
+    formats: [bookmarks-html]
+    steps:
+      - On a computer, open the Vivaldi menu --> File --> Import from Applications or Files and pick Bookmarks HTML File.
+      - Select Choose a File... and pick the .html file.
+      - On Android, open the Bookmarks Panel, tap the three-dot menu at the top right, select Import Bookmarks and pick the file.
+    data:
+      included: [bookmarks]
+    limitations:
+      - On Android they land in a folder called Imported.
+      - Vivaldi on iPhone and iPad can't import a bookmarks file, so import it on a computer and sync it across.
+    docs: https://help.vivaldi.com/desktop/tools/import-and-export-browser-data/
+    sources:
+      - https://help.vivaldi.com/android/android-bookmarks/android-bookmarks/
+
+  - id: reading-list
+    name: Import a reading list
+    method: file
+    formats: [vivaldi-reading-list-csv]
+    steps:
+      - On a computer, open the Vivaldi menu --> File --> Import from Applications or Files and pick Reading List (CSV).
+      - Select Choose a File... and pick the .csv.
+    data:
+      included: [reading-list]
+    limitations:
+      - The first line has to be exactly URL,Title,Selection,Folder,Timestamp, and anything not in the Unread folder comes in as read.
+    docs: https://help.vivaldi.com/desktop/tools/import-and-export-browser-data/
+    sources:
+      - https://help.vivaldi.com/developers/browser-features/vivaldi-reading-list-file-format/
+
+delete:
+  steps:
+    - On a computer, open the Vivaldi menu --> Tools --> Delete Browsing Data, pick All Time and what you want gone, then select Delete.
+    - If you use Sync, open Settings --> Sync while you're logged in and select Reset Remote Data.
+    - To delete your Vivaldi account, log in at vivaldi.net, open your profile and select Delete account, then Yes, delete my account.
+    - Open the link Vivaldi emails to your recovery address and enter your password to confirm.
+  docs: https://help.vivaldi.com/services/account/delete-account-on-vivaldi-net/
+  notes:
+    - Reset Remote Data deletes the encrypted copy on Vivaldi's servers, but each device keeps its own data, and turning Sync back on uploads it again.
+    - Deleting your account takes your Vivaldi webmail, forum, blog and Vivaldi Social with it, can't be undone, and nobody can sign up with that username again.
+    - Vivaldi can delete an account that's gone unused for six months, after three warning emails to the recovery address.
+    - Saved passwords can be deleted on their own in Vivaldi Password Manager, which has its own entry.
+
+verification:
+  status: documented
+  checked_at: 2026-12-15
