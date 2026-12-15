@@ -1,6 +1,8 @@
 {
-  "commit": "d5ef4667894d4568353c58b1bd617c78f8c6b448",
+  "commit": "0a6a7b5b7c6b31a1a2da444d528dd1e736212834",
   "entries": [
+    {"date":"2026-12-15","commit":"0a6a7b5","pr":199,"id":"fastmail","category":"email","name":"Fastmail","kind":"updated","sections":["import"]},
+    {"date":"2026-12-15","commit":"0a6a7b5","pr":199,"id":"icloud-mail","category":"email","name":"iCloud Mail","kind":"added"},
     {"date":"2026-12-15","commit":"d5ef466","pr":198,"id":"brave","category":"browsers","name":"Brave","kind":"updated","sections":["import"]},
     {"date":"2026-12-15","commit":"d5ef466","pr":198,"id":"firefox","category":"browsers","name":"Firefox","kind":"updated","sections":["import"]},
     {"date":"2026-12-15","commit":"d5ef466","pr":198,"id":"vivaldi","category":"browsers","name":"Vivaldi","kind":"added"},
