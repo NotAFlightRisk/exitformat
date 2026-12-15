@@ -92,12 +92,15 @@ import:
       - In Logseq, open the ⋯ menu at the top right and choose Import.
       - Select RoamResearch and pick the .json file.
     data:
-      included: [text, structure, links, properties, todos]
-      excluded: [attachments]
-      unknown: [formatting, tags, dates, comments, embeds, canvases]
+      included: [text, structure, links, tags, properties, todos, embeds]
+      excluded: [attachments, dates, canvases]
+      unknown: [formatting, comments]
     limitations:
       - Pages with the same name are merged into one, and Roam's checkboxes become TODO and DONE.
       - Images and files stay as links to Roam's storage, which stop working once you delete your Roam account.
+      - Daily notes stay daily notes, but every page's and block's created and edited times are dropped.
+      - Roam's headings come in as ordinary blocks, and whiteboards don't come across.
+      - Block embeds and YouTube videos become Logseq's own embeds.
     sources:
       - https://github.com/logseq/logseq/blob/0.10.15/src/main/frontend/components/onboarding/setups.cljs
       - https://github.com/logseq/logseq/blob/0.10.15/src/main/frontend/external/roam.cljs
