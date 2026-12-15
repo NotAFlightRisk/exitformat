@@ -12,7 +12,7 @@ export:
     method: file
     formats: [open-webui-chats]
     steps:
-      - Open the menu under your name, then Settings --> Data Controls.
+      - Open Settings from your profile menu, then select Data Controls.
       - Next to Export Chats, select Export. Every chat, archived ones too, saves as one JSON file.
     data:
       included: [chats]
@@ -22,7 +22,7 @@ export:
       - Folders and their settings, like a folder's system prompt, stay behind. Each chat only remembers which folder it was in.
       - Memories, your own system prompt and your settings aren't in it, so copy what you need from Settings by hand.
       - To export one folder's chats, use Export in its three-dot menu instead.
-      - If there's no Export Chats row, your admin has turned off Allow Chat Export.
+      - If there's no Export Chats row, you don't have the Allow Chat Export permission, so ask your admin.
     docs: https://docs.openwebui.com/features/chat/files-import-export
     sources:
       - https://docs.openwebui.com/features/chat/chat-export-format
@@ -43,7 +43,7 @@ export:
       - The JSON has the same shape as Export Chats, with only an ID and a name for each file or image.
       - Plain text, and the PDF with Stylized PDF Export off, only have the branch you're looking at.
       - By default the PDF is pictures of the chat as it looks on screen, so you can't select its text. Turn off Stylized PDF Export in Settings --> Preferences for a text one.
-      - If there's no Download, your admin has turned off Allow Chat Export.
+      - If there's no Download, you don't have the Allow Chat Export permission, so ask your admin.
     docs: https://docs.openwebui.com/features/chat/files-import-export
     sources:
       - https://github.com/open-webui/open-webui/blob/v0.14.0/src/lib/components/layout/Sidebar/ChatMenu.svelte
@@ -110,14 +110,15 @@ import:
       - Pick conversations.json. The chats are added next to the ones you've got.
     data:
       included: [chats]
-      excluded: [uploads, generated, projects, memory, instructions, assistants, artifacts, shared-links, voice, tasks]
+      excluded: [uploads, generated, projects, memory, instructions, assistants, shared-links, voice, tasks]
+      unknown: [artifacts]
     limitations:
       - It only keeps the words. Files, images, voice and what tools like browsing or image generation sent back are left out.
       - Edited prompts and regenerated replies come in one after another in a single thread, not as branches.
       - Each reply keeps its time and the model that wrote it, or says gpt-3.5-turbo when the export doesn't name one.
       - Chats land outside any folder, and projects, custom GPTs, memory and custom instructions don't come at all.
       - It takes one file at a time, so if your export has several numbered conversations files, import each one. Importing the same file twice gives you two copies.
-      - Use the Import button, since dragging conversations.json onto the sidebar skips ChatGPT's chats.
+      - Use the Import button, since dragging conversations.json onto the sidebar skips ChatGPT's chats. If Import Chats isn't there, ask your admin for the Allow Chat Import permission.
     docs: https://docs.openwebui.com/features/chat/files-import-export
     sources:
       - https://docs.openwebui.com/features/chat/chat-export-format
@@ -146,13 +147,13 @@ import:
 delete:
   steps:
     - In Settings --> Data Controls, select Delete All next to Delete All Chats and confirm.
-    - Then open Manage Files, select all your files and delete them from Actions, since deleting chats leaves them behind.
+    - Then select Manage next to Manage Files, use Select all matching files and pick Delete from Actions, since chats leave their files behind.
     - In Settings --> Personalization, open Actions above Saved Memories and select Clear Memory.
     - Only an admin can delete your account, from Admin Panel --> Users, so ask whoever runs the server.
   docs: https://docs.openwebui.com/features/chat/files-import-export
   notes:
-    - Deleting a chat deletes its share links too.
-    - On your own server, everything lives in its data folder (/app/backend/data in Docker), so deleting that and its volume removes the lot.
+    - Deleting a chat deletes its share links too. If Delete All Chats isn't there, you don't have permission to delete chats, so ask your admin.
+    - On your own server, it's all in the data folder (/app/backend/data in Docker, or DATA_DIR for a pip install), plus the PostgreSQL database if you use one.
     - Whoever runs the server can still have backups of it, so ask them how long they keep those.
 
 verification:
