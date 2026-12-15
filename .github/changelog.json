@@ -1,6 +1,7 @@
 {
-  "commit": "6d1330452a4e4ec72f235bbfd7884e2c77be7bf0",
+  "commit": "04588215b0a97933c2371be6e400a73e65305b32",
   "entries": [
+    {"date":"2026-12-15","commit":"0458821","pr":187,"id":"safari","category":"browsers","name":"Safari","kind":"updated","sections":["export"]},
     {"date":"2026-12-15","commit":"a6b9c88","pr":186,"id":"mastodon","category":"social-media","name":"Mastodon","kind":"added"},
     {"date":"2026-12-15","commit":"d59bed9","pr":185,"id":"affine","category":"notes","name":"AFFiNE","kind":"updated","sections":["import"]},
     {"date":"2026-12-15","commit":"d59bed9","pr":185,"id":"logseq","category":"notes","name":"Logseq","kind":"updated","sections":["import"]},
