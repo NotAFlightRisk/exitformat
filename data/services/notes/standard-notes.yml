@@ -106,15 +106,16 @@ import:
       - Export Keep from Google Takeout and unzip it.
       - In Standard Notes, open the account menu and choose Import, then Google Keep, and pick all the .html files in the Keep folder.
     data:
-      included: [text, formatting, properties, dates, todos]
+      included: [text, formatting, attachments, drawings, properties, dates, todos]
       excluded: [tags, sharing]
-      unknown: [attachments, drawings]
     limitations:
       - The .html files keep formatting, on a paid plan with Super. The .json files lose it but keep pinned, archived and trashed notes as they were.
-      - Labels are dropped, and attachments don't come in as files. Pictures embedded in the .html files, drawings included, may come across with Super.
+      - Labels are dropped. Pictures and drawings are inside Keep's .html files, so with Super they come in as part of the note rather than as separate files. Without Super, or from the .json files, they're left out.
+      - Voice recordings don't come across, since it only takes the .html and .json files.
     docs: https://standardnotes.com/help/35/how-can-i-import-my-notes-from-google-keep
     sources:
       - https://github.com/standardnotes/app/blob/%40standardnotes/desktop%403.203.3/packages/ui-services/src/Import/GoogleKeepConverter/GoogleKeepConverter.ts
+      - https://github.com/standardnotes/app/blob/%40standardnotes/desktop%403.203.3/packages/web/src/javascripts/Components/SuperEditor/Plugins/RemoteImagePlugin/RemoteImageNode.tsx
 
   - id: simplenote
     name: Import from Simplenote

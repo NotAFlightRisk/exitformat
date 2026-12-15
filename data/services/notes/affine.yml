@@ -206,13 +206,13 @@ import:
       - In Notion, export as Markdown & CSV with Include subpages switched on.
       - In AFFiNE, select Import in the sidebar, then Notion (Experimental), and pick the zip.
     data:
-      included: [text, formatting, structure, links, todos]
-      excluded: [databases]
-      unknown: [attachments, properties]
+      included: [text, formatting, attachments, structure, links, todos]
+      excluded: [databases, properties]
     limitations:
       - AFFiNE only mentions HTML, but it spots the Markdown in the zip and reads that instead.
       - Databases don't become AFFiNE databases. The desktop app turns each CSV into a plain table in the page, and the web app keeps it as a file.
       - Folders become folders in the sidebar, and links between pages become links between docs.
+      - Notion's properties don't become AFFiNE properties, so they stay as text at the top of the page.
       - The web app turns away an import over 32 MB, with any file over 8 MB, over 1,000 files or 250 docs, or with a zip inside the zip.
       - The desktop app skips any file over 10 MB.
     sources:

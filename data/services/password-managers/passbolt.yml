@@ -145,13 +145,13 @@ import:
       - In the browser extension, select Import next to Create.
       - Select Choose a file and pick the .csv, then select Import. It works out which app wrote it from the column names.
     data:
-      included: [logins, groups]
-      excluded: [secrets, custom-fields, favourites, tags, dates]
-      unknown: [secure-notes, cards, identities]
+      included: [logins, groups, secure-notes]
+      excluded: [secrets, custom-fields, favourites, tags, dates, cards, identities]
     limitations:
       - One-time codes are left out, though Apple's, 1Password's and Dashlane's files have a column for them.
       - Chrome's notes column is dropped too. Only NordPass's files have folders to bring.
       - Dashlane's export is several files, and only the logins one goes in.
+      - NordPass's secure notes come in with the note in their description, but card and identity details are dropped.
       - Your folders land inside a new one named after the import.
       - It isn't encrypted, so delete the file once it's in.
     docs: https://www.passbolt.com/docs/user/basic-features/browser/import/
@@ -162,6 +162,7 @@ import:
       - https://github.com/passbolt/passbolt_browser_extension/blob/v5.18.1/src/all/background_page/model/import/resources/csvRowParser/csv1PasswordRowParser.js
       - https://github.com/passbolt/passbolt_browser_extension/blob/v5.18.1/src/all/background_page/model/import/resources/csvRowParser/csvDashlaneRowParser.js
       - https://github.com/passbolt/passbolt_browser_extension/blob/v5.18.1/src/all/background_page/model/import/resources/csvRowParser/csvNordpassRowParser.js
+      - https://github.com/passbolt/passbolt_browser_extension/blob/v5.18.1/src/all/background_page/model/entity/resource/external/externalResourceEntity.js
 
 delete:
   steps:
