@@ -49,6 +49,7 @@ import:
     limitations:
       - It only takes follows, blocked accounts and muted accounts. Lists, bookmarks and domain blocks can't come in, since GoToSocial has no domain blocks of your own.
       - Pick the type carefully. A blocks or mutes file imported as Following list follows everyone in it.
+      - A Followed users file from Misskey adds nobody, since GoToSocial skips every line with Misskey's withReplies column. Its mutes and blocks files work.
       - Merge adds the file's accounts to the ones you've got. Overwrite also unfollows, unblocks or unmutes anyone who isn't in the file.
       - Follows keep whether you see boosts and get told about new posts, but not their languages. Mutes keep whether they hide notifications, and all come in as permanent.
       - It runs in the background. Accounts on servers that are down or that block yours are skipped, and the settings panel doesn't show which, so you can safely run the same file again.
