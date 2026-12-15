@@ -1,6 +1,9 @@
 {
-  "commit": "825521b7ed1a7ff74649028eb700cb11b122dfc1",
+  "commit": "00defe51557f9e8c0bae3ff086b24c8d1f85bd5e",
   "entries": [
+    {"date":"2026-12-15","commit":"00defe5","pr":194,"id":"brave","category":"browsers","name":"Brave","kind":"updated","sections":["import"]},
+    {"date":"2026-12-15","commit":"00defe5","pr":194,"id":"firefox","category":"browsers","name":"Firefox","kind":"updated","sections":["import"]},
+    {"date":"2026-12-15","commit":"00defe5","pr":194,"id":"opera","category":"browsers","name":"Opera","kind":"added"},
     {"date":"2026-12-15","commit":"825521b","pr":193,"id":"gotosocial","category":"social-media","name":"GoToSocial","kind":"added"},
     {"date":"2026-12-15","commit":"9181db2","pr":192,"id":"bluesky","category":"social-media","name":"Bluesky","kind":"added"},
     {"date":"2026-12-15","commit":"849abeb","pr":191,"id":"microsoft-password-manager","category":"password-managers","name":"Microsoft Password Manager","kind":"updated","sections":["delete"]},
