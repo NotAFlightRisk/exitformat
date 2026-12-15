@@ -151,7 +151,7 @@ import:
       - One-time codes are left out, though Apple's, 1Password's and Dashlane's files have a column for them.
       - Chrome's notes column is dropped too. Only NordPass's files have folders to bring.
       - Dashlane's export is several files, and only the logins one goes in.
-      - NordPass's secure notes come in with the note in their description, but card and identity details are dropped, leaving just the name.
+      - NordPass's secure notes come in with the note in their description, but card and identity details are dropped.
       - Your folders land inside a new one named after the import.
       - It isn't encrypted, so delete the file once it's in.
     docs: https://www.passbolt.com/docs/user/basic-features/browser/import/
