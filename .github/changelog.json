@@ -1,6 +1,9 @@
 {
-  "commit": "5f958bbacf7f154a397d07e84469cbb9c17efb37",
+  "commit": "59ba80663651a1b535e76a33df3548aa3948512e",
   "entries": [
+    {"date":"2026-12-15","commit":"59ba806","pr":180,"id":"apple-notes","category":"notes","name":"Apple Notes","kind":"updated","sections":["import"]},
+    {"date":"2026-12-15","commit":"59ba806","pr":180,"id":"evernote","category":"notes","name":"Evernote","kind":"updated","sections":["import"]},
+    {"date":"2026-12-15","commit":"59ba806","pr":180,"id":"joplin","category":"notes","name":"Joplin","kind":"updated","sections":["import"]},
     {"date":"2026-12-15","commit":"5f958bb","pr":179,"id":"obsidian","category":"notes","name":"Obsidian","kind":"updated","sections":["import"]},
     {"date":"2026-12-12","commit":"e890606","pr":178,"id":"bitwarden-authenticator","category":"2fa","name":"Bitwarden Authenticator","kind":"updated","sections":["export","import","verification"]},
     {"date":"2026-12-12","commit":"c2106da","pr":177,"id":"pandora","category":"music","name":"Pandora","kind":"added"},
