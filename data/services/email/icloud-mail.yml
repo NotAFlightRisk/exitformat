@@ -1,0 +1,172 @@
+name: iCloud Mail
+website: https://www.icloud.com/mail
+description: Apple's email, with an @icloud.com address, kept in iCloud and read in Mail on iPhone, iPad and Mac or on iCloud.com.
+deployment: cloud
+platforms: [web, ios, macos]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/6e/20/b2/6e20b217-8f80-9b20-136f-50ee09e2937c/mailCalistoga-0-0-1x_U007epad-0-1-0-85-220.png/128x128bb.png
+aliases: [icloud email, me.com, mac.com, apple email]
+
+export:
+  - id: mailboxes
+    name: Export your mailboxes with Mail on a Mac
+    method: file
+    formats: [mbox]
+    requirements: [A Mac]
+    steps:
+      - On a Mac, open Mail, choose Mail --> Settings --> Accounts and check your iCloud account is turned on.
+      - Select one or more mailboxes in the sidebar, then choose Mailbox --> Export Mailbox.
+      - Choose a folder or create a new one, then select Choose.
+    data:
+      included: [emails]
+      excluded: [contacts, calendars, filters, signatures]
+      unknown: [attachments, folders, read-status, starred, drafts, spam-trash]
+    limitations:
+      - It takes a Mac. Apple's only mailbox export is in Mail on a Mac, not on iCloud.com or iPhone and iPad.
+      - Each mailbox comes out as its own .mbox package, so pick every mailbox you want to keep.
+      - Any mail app that does IMAP, like Thunderbird, can download your iCloud Mail too. The server's imap.mail.me.com on port 993 with SSL, and the password is an app-specific password from your Apple Account.
+    docs: https://support.apple.com/guide/mail/import-or-export-mailboxes-mlhlp1030/mac
+    sources:
+      - https://support.apple.com/en-us/102525
+      - https://support.apple.com/en-us/102562
+
+  - id: data-request
+    name: Request a copy of your data from Apple
+    method: account
+    formats: [eml]
+    steps:
+      - Sign in at privacy.apple.com and select Request a copy of your data.
+      - Pick the data you want, then select Continue.
+      - When Apple tells you it's ready, download it from the same page.
+    data:
+      included: [emails]
+      unknown: [attachments, folders, read-status, starred, drafts, spam-trash, filters, signatures]
+    limitations:
+      - Apple says your mail comes in formats such as .eml, but not what else comes with it, like your folders or what you've read.
+      - The same request can hold your contacts as .vcf and your calendars as .ics.
+      - You have 14 days to download it once it's ready, and it isn't offered in every country.
+    docs: https://support.apple.com/en-us/102208
+
+  - id: contacts
+    name: Export your contacts from iCloud.com
+    method: file
+    formats: [vcard]
+    steps:
+      - Go to icloud.com/contacts and sign in to your Apple Account.
+      - Select the Select Menu button, then choose Select All Contacts.
+      - Select the Actions button, then choose Export vCard.
+    data:
+      included: [contacts]
+    docs: https://support.apple.com/guide/icloud/import-export-and-print-contacts-mmfba748b2/icloud
+
+  - id: calendar-mac
+    name: Export a calendar with Calendar on a Mac
+    method: file
+    formats: [ics]
+    requirements: [A Mac]
+    steps:
+      - On a Mac, open Calendar and click the calendar's name in the calendar list.
+      - Choose File --> Export --> Export, pick where to save it, then click Export.
+    data:
+      included: [calendars]
+    limitations:
+      - It's one calendar at a time. File --> Export --> Calendar Archive saves them all at once, but as a Calendar archive (.icbu), not an ICS file.
+    docs: https://support.apple.com/guide/calendar/import-or-export-calendars-icl1023/mac
+
+  - id: calendar-link
+    name: Download a calendar through its public link
+    method: file
+    formats: [ics]
+    steps:
+      - On a computer, go to icloud.com/calendar, hold the pointer over a calendar and select the Calendar Information button.
+      - Turn on Public Calendar, then select Copy.
+      - Paste the link into your browser's address bar, change webcal:// at the start to http://, and save the ICS file it downloads.
+      - Turn Public Calendar off again.
+    data:
+      included: [calendars]
+    limitations:
+      - Anyone with the link can see the calendar while it's public, so turn it off as soon as you've got the file.
+      - It's one calendar at a time.
+    docs: https://support.apple.com/guide/icloud/share-a-calendar-mm6b1a9479/icloud
+    sources:
+      - https://proton.me/support/switch-from-icloud-to-proton-mail
+
+import:
+  - id: mbox
+    name: Import MBOX files with Mail on a Mac
+    method: file
+    formats: [mbox]
+    requirements: [A Mac]
+    steps:
+      - On a Mac, open Mail and choose File --> Import Mailboxes.
+      - Select Files in mbox format, then Continue, and pick the folder with your files.
+      - Drag the folders and emails from the new Import mailbox into your iCloud mailboxes, then delete the Import mailbox.
+    data:
+      included: [emails]
+      unknown: [attachments, folders, read-status, starred, drafts, spam-trash]
+    limitations:
+      - Everything lands in a new mailbox called Import, so it's not in iCloud until you drag it into your iCloud mailboxes.
+      - To bring in mailboxes exported from Mail on another Mac, select Apple Mail instead of Files in mbox format.
+    docs: https://support.apple.com/guide/mail/import-or-export-mailboxes-mlhlp1030/mac
+    sources:
+      - https://support.apple.com/guide/icloud/import-existing-emails-mmf9877972f7/icloud
+
+  - id: custom-domain
+    name: Import mail to a custom domain address on iCloud.com
+    method: connect
+    requirements: [iCloud+, Your own email domain]
+    steps:
+      - Go to icloud.com/icloudplus and select Custom Email Domain.
+      - Select your domain, scroll down and select Import mail.
+      - Follow the steps to sign in to your old email account.
+    data:
+      included: [emails, folders]
+      unknown: [attachments, read-status, starred, drafts, spam-trash]
+    limitations:
+      - It only works for a domain you've added to iCloud Mail, and not with every provider. Apple doesn't say which.
+      - Your emails land in a new folder named after your old address, with your old folders inside it.
+      - Check you've enough iCloud storage for all of it first.
+    docs: https://support.apple.com/guide/icloud/import-existing-emails-mmf9877972f7/icloud
+
+  - id: contacts
+    name: Import contacts on iCloud.com
+    method: file
+    formats: [vcard]
+    steps:
+      - Go to icloud.com/contacts and sign in to your Apple Account.
+      - Select the Add button, choose Import vCard, then pick your vCard file.
+    data:
+      included: [contacts]
+    limitations:
+      - They all land in All Contacts, so drag them into your lists afterwards.
+    docs: https://support.apple.com/guide/icloud/import-export-and-print-contacts-mmfba748b2/icloud
+
+  - id: calendar
+    name: Import a calendar file with Calendar on a Mac
+    method: file
+    formats: [ics]
+    requirements: [A Mac]
+    steps:
+      - On a Mac, open Calendar and choose File --> Import, then pick the ICS file and click Import.
+      - Select the iCloud calendar to add the events to, then click OK.
+    data:
+      included: [calendars]
+    limitations:
+      - Imported events lose their custom colours.
+    docs: https://support.apple.com/guide/calendar/import-or-export-calendars-icl1023/mac
+
+delete:
+  steps:
+    - To delete emails, move them to the Trash on icloud.com/mail, then select the Settings button above your mailboxes and Empty Trash twice.
+    - To close everything, sign in at privacy.apple.com and select Request to delete your account.
+    - Keep the access code Apple gives you. Until the deletion's done, Apple Support can cancel it with that code.
+  docs: https://support.apple.com/en-us/102559
+  notes:
+    - Emails you delete stay in the Trash for 30 days, then they're erased for good, or sooner if another mail app's settings say so.
+    - You can't rename your @icloud.com address. Deleting your Apple Account deletes all your iCloud email, and new mail to the address isn't delivered.
+    - Hide My Email addresses forward to you through your Apple Account, so move any sites that use them to your new address first.
+    - It deletes everything else in your Apple Account too, like your photos and files, and there's no getting it back.
+    - You can't delete it with an active AppleCare plan, and sign out of all your devices first, or you may not be able to use them afterwards.
+
+verification:
+  status: documented
+  checked_at: 2026-12-15

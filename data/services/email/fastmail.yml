@@ -118,6 +118,7 @@ import:
   - id: icloud
     name: Import from iCloud
     method: connect
+    from: [icloud-mail]
     steps:
       - Open Settings --> Migration --> Import, then under Import mail, calendars, and contacts select iCloud.
       - Sign in to your Apple Account, pick what to import, then select Do it.
