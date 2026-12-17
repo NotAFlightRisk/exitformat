@@ -1,6 +1,6 @@
 name: Pandora
 website: https://www.pandora.com/
-description: Streaming radio and on-demand music, US only. Nothing gets your stations, Thumbs or playlists out, bar a privacy request that doesn't say what you'd get.
+description: Streaming radio and on-demand music, US only. Pandora has no export of its own, so the way out is another app's importer, like Qobuz's.
 deployment: cloud
 platforms: [web, android, ios, windows, macos]
 icon: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/07/85/24/078524eb-e0aa-86b8-f926-bdefe678a668/AppIcon-0-0-1x_U007epad-0-1-0-0-85-220.png/128x128bb.png
