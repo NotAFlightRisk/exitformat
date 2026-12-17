@@ -1,6 +1,7 @@
 {
-  "commit": "0a6a7b5b7c6b31a1a2da444d528dd1e736212834",
+  "commit": "8c84e675d10ef4ce1b49253b79c71cfdb5cb577a",
   "entries": [
+    {"date":"2026-12-17","commit":"8c84e67","pr":201,"id":"authy","category":"2fa","name":"Twilio Authy","kind":"updated","sections":["details","export"]},
     {"date":"2026-12-15","commit":"0a6a7b5","pr":199,"id":"fastmail","category":"email","name":"Fastmail","kind":"updated","sections":["import"]},
     {"date":"2026-12-15","commit":"0a6a7b5","pr":199,"id":"icloud-mail","category":"email","name":"iCloud Mail","kind":"added"},
     {"date":"2026-12-15","commit":"d5ef466","pr":198,"id":"brave","category":"browsers","name":"Brave","kind":"updated","sections":["import"]},
