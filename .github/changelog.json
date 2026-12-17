@@ -1,6 +1,8 @@
 {
-  "commit": "5cc193af23850ab913da16521f017e90c95e9521",
+  "commit": "6aeb25a737274e91e83aa8a26d9470bbad4b01fb",
   "entries": [
+    {"date":"2026-12-17","commit":"6aeb25a","pr":204,"id":"gnome-authenticator","category":"2fa","name":"GNOME Authenticator","kind":"updated","sections":["details"]},
+    {"date":"2026-12-17","commit":"6aeb25a","pr":204,"id":"authy","category":"2fa","name":"Twilio Authy","kind":"updated","sections":["export"]},
     {"date":"2026-12-17","commit":"5cc193a","pr":203,"id":"2fas","category":"2fa","name":"2FAS Auth","kind":"updated","sections":["export","import","verification"]},
     {"date":"2026-12-17","commit":"a696ae4","pr":202,"id":"deezer","category":"music","name":"Deezer","kind":"updated","sections":["import"]},
     {"date":"2026-12-17","commit":"a696ae4","pr":202,"id":"pandora","category":"music","name":"Pandora","kind":"updated","sections":["details"]},
