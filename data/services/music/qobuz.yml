@@ -1,0 +1,119 @@
+name: Qobuz
+website: https://www.qobuz.com/
+description: A hi-res music streaming service on paid plans, with a store for buying downloads. Your playlists, favourites and purchases live in your Qobuz account.
+deployment: cloud
+platforms: [web, android, ios, windows, macos]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ca/5c/bb/ca5cbbab-69db-5820-850f-834ef13f38a7/AppIcon-Release-0-0-1x_U007epad-0-1-0-85-220.png/128x128bb.png
+aliases: [qobuz studio, qobuz sublime, qobuz downloader]
+
+export:
+  - id: purchases
+    name: Download the music you bought
+    method: file
+    formats: [music-files]
+    steps:
+      - Sign in on qobuz.com, open My Purchases in your account and select Download next to an album or track.
+      - Select Download from browser and pick a quality, then Download Album for a ZIP, or Download next to a single track.
+      - For anything but FLAC, select Download with Qobuz Downloader instead, pick a format in the app, then add it to the queue and download.
+      - Download the cover and any booklet from the same page, since the ZIP leaves them out.
+    data:
+      included: [uploads]
+      excluded: [playlists, followed-playlists, liked-songs, albums, artists, history]
+    limitations:
+      - It's only music you've bought from the Qobuz store. Anything you save for offline listening on a subscription only plays inside the Qobuz app.
+      - The files are DRM-free. A browser gives you FLAC, and Qobuz Downloader (Windows and Mac) does WAV, AIFF, ALAC, MP3 and AAC too, for anything that won't play FLAC.
+      - Let pop-ups through in your browser the first time, or the download won't start. A big album can take a while to get going, with nothing on screen to say so.
+      - In a browser there's no button for downloading everything at once, and albums with more than 100 tracks don't come as a ZIP.
+      - Albums can stop being available to download after you've bought them, so keep your own copies.
+      - Qobuz's help has no download for your playlists or favourites. Its privacy notice says you can ask support@qobuz.com for your data, but not what you'd get.
+    docs: https://help.qobuz.com/en/articles/369151-tutorial-how-to-download-without-qobuz-downloader
+    sources:
+      - https://help.qobuz.com/en/articles/369150-download-full-albums-without-qobuz-downloader
+      - https://help.qobuz.com/en/articles/10168-how-to-download-albums-tracks-collections-or-complete-works
+      - https://help.qobuz.com/en/articles/10167-what-are-the-different-audio-formats-available-for-download
+      - https://help.qobuz.com/en/articles/10166-can-i-re-download-my-purchases
+      - https://www.qobuz.com/gb-en/discover/legals/privacy
+      - https://www.qobuz.com/gb-en/legal/terms
+
+import:
+  - id: soundiiz
+    name: Transfer your library
+    method: connect
+    from: [spotify, apple-music, deezer, tidal, youtube-music, amazon-music, soundcloud]
+    steps:
+      - In the Qobuz app on your phone, go to Settings and tap Transfer your library. On a computer, go to soundiiz.com/partner/qobuz.
+      - Sign in with your Qobuz account, then pick the service you're leaving and sign in to that too.
+      - Tick Playlists, Albums, Artists and Tracks, or open one to pick what to bring. Only Playlists is ticked to start with.
+      - Check the summary and confirm. You'll get an email when it's done.
+    data:
+      included: [playlists, liked-songs, albums, artists]
+      excluded: [folders, podcasts, history, uploads]
+      unknown: [followed-playlists, descriptions]
+    limitations:
+      - Soundiiz runs it, not Qobuz. It's free and unlimited for a month from when you start, but only for moving music to Qobuz.
+      - After that, Soundiiz's free plan moves one playlist at a time, up to 200 tracks each, and you have to pay to bring favourite songs, albums and artists.
+      - Songs get matched to Qobuz's catalogue, so anything it doesn't have in your country is left out, and some may come across as another version.
+      - Playlists that Spotify made, like Discover Weekly and your Daily Mixes, can't come across. Copy their songs into a playlist of your own first.
+      - Qobuz playlists hold 1,999 tracks here, so longer ones get split into numbered parts.
+      - Favourites show the day you moved them, not the day you first saved them.
+      - If you don't have a Soundiiz account, it makes you one with your Qobuz email address, and you can't delete that until the free month is up.
+    docs: https://help.qobuz.com/en/articles/58315-how-to-transfer-your-music-library-for-free-with-soundiiz
+    sources:
+      - https://support.soundiiz.com/hc/en-us/articles/40798310369426-What-Soundiiz-Can-and-Cannot-Transfer
+      - https://support.soundiiz.com/hc/en-us/articles/16832982319122-Qobuz-Pass-free-Soundiiz-Premium-and-why-it-may-not-activate
+      - https://support.soundiiz.com/hc/en-us/articles/24481596645266-Can-Soundiiz-Transfer-Playlist-Folders-and-Folder-Structure
+      - https://support.soundiiz.com/hc/en-us/articles/24441522391442-Maximum-Playlist-Size-and-Track-Limits-by-Music-Service
+      - https://support.soundiiz.com/hc/en-us/articles/38095625987730-Why-can-t-I-transfer-playlists-made-by-Spotify
+      - https://support.soundiiz.com/hc/en-us/articles/360017513680-Soundiiz-Free-Plan-Limits-What-You-Can-Do-Without-Premium
+      - https://soundiiz.com/tutorial/spotify-to-qobuz
+      - https://soundiiz.com/tutorial/apple-music-to-qobuz
+      - https://soundiiz.com/tutorial/deezer-to-qobuz
+      - https://soundiiz.com/tutorial/tidal-to-qobuz
+      - https://soundiiz.com/tutorial/youtube-music-to-qobuz
+      - https://soundiiz.com/tutorial/amazon-music-to-qobuz
+      - https://soundiiz.com/tutorial/soundcloud-to-qobuz
+
+  - id: soundiiz-pandora
+    name: Transfer your library from Pandora
+    method: connect
+    from: [pandora]
+    steps:
+      - In the Qobuz app on your phone, go to Settings and tap Transfer your library. On a computer, go to soundiiz.com/partner/qobuz.
+      - Sign in with your Qobuz account, then pick Pandora and sign in to that too.
+      - Tick Playlists, Albums and Tracks, or open one to pick what to bring. Only Playlists is ticked to start with.
+      - Check the summary and confirm. You'll get an email when it's done.
+    data:
+      included: [playlists, liked-songs, albums]
+      excluded: [podcasts, history]
+      unknown: [followed-playlists, descriptions]
+    limitations:
+      - Soundiiz runs it, not Qobuz. It's free and unlimited for a month from when you start, then it's up to 200 tracks from each playlist and no songs or albums unless you pay.
+      - Songs get matched to Qobuz's catalogue, so anything it doesn't have in your country is left out.
+      - Stations become ordinary playlists, made of the songs you started them from and the ones you gave a Thumbs Up. Qobuz can't carry on playing them as stations.
+      - Soundiiz can't read artists from Pandora, only your playlists, albums and songs.
+      - If your Pandora profile's private, some of your Thumbs Up may be missing.
+      - You need Pandora Premium or Premium Access to have playlists of your own to bring.
+    docs: https://help.qobuz.com/en/articles/58315-how-to-transfer-your-music-library-for-free-with-soundiiz
+    sources:
+      - https://soundiiz.com/tutorial/pandora-to-qobuz
+      - https://support.soundiiz.com/hc/en-us/articles/360012229179-Can-t-see-my-Pandora-playlists-or-stations-on-Soundiiz
+      - https://support.soundiiz.com/hc/en-us/articles/40798310369426-What-Soundiiz-Can-and-Cannot-Transfer
+      - https://support.soundiiz.com/hc/en-us/articles/16832982319122-Qobuz-Pass-free-Soundiiz-Premium-and-why-it-may-not-activate
+
+delete:
+  steps:
+    - Download everything you've bought first, since you can't get it back once your account's gone.
+    - To stop paying but keep your library, select Unsubscribe under My Streaming Plan on qobuz.com, or cancel with Apple if you pay through them.
+    - To go altogether, select your name on qobuz.com, then My account --> My Personal Information.
+    - Select Delete my Qobuz account permanently at the bottom of the page. Qobuz emails you to confirm it's closed.
+  docs: https://help.qobuz.com/en/articles/10174-how-do-i-delete-my-account
+  notes:
+    - Your favourites, playlists and purchases all go with it, and there's no undoing it.
+    - Qobuz's terms say you can ask through its contact form instead, and it'll delete your account within 48 hours.
+    - Whatever's in your Qobuz Wallet can't be refunded, so spend your Qobuz Coins first.
+    - Qobuz's privacy notice says it keeps subscribers' data for as long as the contract lasts, plus whatever the law requires.
+    - If you used Soundiiz to bring your music in, that's a separate account to delete.
+
+verification:
+  status: documented
+  checked_at: 2026-12-17
