@@ -102,7 +102,7 @@
   <div class="sections">
     <Section id="export" title="{service.name} export options">
       {#snippet aside()}
-        <span class="open-key">Green marks an open format, so any app can read it</span>
+        <span class="open-key">Green marks an open format, free for any app to use</span>
       {/snippet}
       {#each service.export as option (option)}
         <OptionPanel {option} kind="export" />
