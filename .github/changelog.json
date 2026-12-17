@@ -1,6 +1,9 @@
 {
-  "commit": "8c84e675d10ef4ce1b49253b79c71cfdb5cb577a",
+  "commit": "a696ae47fa6e56eceac47624a9a699b412a8690f",
   "entries": [
+    {"date":"2026-12-17","commit":"a696ae4","pr":202,"id":"deezer","category":"music","name":"Deezer","kind":"updated","sections":["import"]},
+    {"date":"2026-12-17","commit":"a696ae4","pr":202,"id":"pandora","category":"music","name":"Pandora","kind":"updated","sections":["details"]},
+    {"date":"2026-12-17","commit":"a696ae4","pr":202,"id":"qobuz","category":"music","name":"Qobuz","kind":"added"},
     {"date":"2026-12-17","commit":"8c84e67","pr":201,"id":"authy","category":"2fa","name":"Twilio Authy","kind":"updated","sections":["details","export"]},
     {"date":"2026-12-15","commit":"0a6a7b5","pr":199,"id":"fastmail","category":"email","name":"Fastmail","kind":"updated","sections":["import"]},
     {"date":"2026-12-15","commit":"0a6a7b5","pr":199,"id":"icloud-mail","category":"email","name":"iCloud Mail","kind":"added"},
