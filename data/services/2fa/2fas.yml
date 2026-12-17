@@ -22,11 +22,13 @@ export:
       - The password only covers the tokens, so group names stay readable.
       - Aegis reads it with or without a password, but Bitwarden Authenticator needs one without.
       - Icons are saved as picks from 2FAS's own icon set, so they mean nothing to other apps.
+      - On iOS, 2FAS 6.0.4 and later locks its tokens to the phone they're on, so restoring an iPhone backup to a new one won't bring them. Use this file or turn on iCloud sync first.
     docs: https://2fas.com/support/2fas-auth-mobile-app/i-want-to-move-copy-transfer-tokens-codes-between-ios-and-android/
     sources:
       - https://github.com/twofas/2fas-android/blob/6.1.0/data/services/src/main/java/com/twofasapp/data/services/BackupRepositoryImpl.kt
       - https://github.com/twofas/2fas-android/blob/6.1.0/data/services/src/main/java/com/twofasapp/data/services/domain/BackupService.kt
-      - https://github.com/twofas/2fas-ios/blob/vv6.0.3/TwoFAS/Data/MainRepository/MainRepositoryImpl+Export.swift
+      - https://github.com/twofas/2fas-ios/blob/vv6.0.5/TwoFAS/Data/MainRepository/MainRepositoryImpl+Export.swift
+      - https://github.com/twofas/2fas-ios/blob/vv6.0.5/TwoFAS/Protection/LocalStorageKeyStore.swift
 
   - id: otpauth-file
     name: Export tokens to a text file
@@ -43,9 +45,9 @@ export:
     limitations:
       - The file isn't encrypted, so every secret is in plain text.
     sources:
-      - https://github.com/twofas/2fas-ios/blob/vv6.0.3/TwoFAS/TwoFAS/Root/Modules/Settings/Transfer/TransferModuleInteractor.swift
-      - https://github.com/twofas/2fas-ios/blob/vv6.0.3/TwoFAS/TwoFAS/Root/Modules/Settings/Transfer/TransferPresenter.swift
-      - https://github.com/twofas/2fas-ios/blob/vv6.0.3/TwoFAS/Data/Interactors/ServiceDefinitionInteractor.swift
+      - https://github.com/twofas/2fas-ios/blob/vv6.0.5/TwoFAS/TwoFAS/Root/Modules/Settings/Transfer/TransferModuleInteractor.swift
+      - https://github.com/twofas/2fas-ios/blob/vv6.0.5/TwoFAS/TwoFAS/Root/Modules/Settings/Transfer/TransferPresenter.swift
+      - https://github.com/twofas/2fas-ios/blob/vv6.0.5/TwoFAS/Data/Interactors/ServiceDefinitionInteractor.swift
 
   - id: qr-codes
     name: Export tokens as QR codes
@@ -64,8 +66,8 @@ export:
       - The images are named with a hash, so you have to scan one to see which account it is.
       - Aegis, 2FAS and Bitwarden Authenticator can't import the zip in one go, so it's one scan per code.
     sources:
-      - https://github.com/twofas/2fas-ios/blob/vv6.0.3/TwoFAS/TwoFAS/Root/Modules/Settings/Transfer/TransferModuleInteractor.swift
-      - https://github.com/twofas/2fas-ios/blob/vv6.0.3/TwoFAS/TwoFAS/Root/Modules/Settings/Transfer/TransferPresenter.swift
+      - https://github.com/twofas/2fas-ios/blob/vv6.0.5/TwoFAS/TwoFAS/Root/Modules/Settings/Transfer/TransferModuleInteractor.swift
+      - https://github.com/twofas/2fas-ios/blob/vv6.0.5/TwoFAS/TwoFAS/Root/Modules/Settings/Transfer/TransferPresenter.swift
 
 import:
   - id: backup
@@ -108,6 +110,7 @@ import:
       - Password-protected exports don't work, so export without a password first.
       - 2FAS only takes 10, 30, 60 or 90-second periods and 5 to 8 digits, and skips anything else.
       - Raivo's JSON has to come out of its zip first.
+      - On iOS, you need 2FAS 6.0.4 or later to read a LastPass file exported from an iPhone.
       - On iOS, a .csv from Bitwarden's password manager imports nothing, since 2FAS misreads its line endings, so use its .json.
     docs: https://2fas.com/support/2fas-auth-mobile-app/which-imports-are-supported-in-the-2fas-app/
     sources:
@@ -115,8 +118,9 @@ import:
       - https://github.com/twofas/2fas-android/blob/6.1.0/feature/externalimport/src/main/java/com/twofasapp/feature/externalimport/domain/AegisImporter.kt
       - https://github.com/twofas/2fas-android/blob/6.1.0/feature/externalimport/src/main/java/com/twofasapp/feature/externalimport/domain/BitwardenImporter.kt
       - https://github.com/twofas/2fas-android/blob/6.1.0/data/services/src/main/java/com/twofasapp/data/services/ServicesRepositoryImpl.kt
-      - https://github.com/twofas/2fas-ios/blob/vv6.0.3/TwoFAS/Data/Interactors/ImportFromFileInteractor.swift
-      - https://github.com/twofas/2fas-ios/blob/vv6.0.3/TwoFAS/Data/Interactors/ImportFromFileInteractor+Parsers.swift
+      - https://github.com/twofas/2fas-ios/blob/vv6.0.5/TwoFAS/Data/Interactors/ImportFromFileInteractor.swift
+      - https://github.com/twofas/2fas-ios/blob/vv6.0.5/TwoFAS/Data/Interactors/ImportFromFileInteractor+Parsers.swift
+      - https://github.com/twofas/2fas-ios/blob/vv6.0.5/TwoFAS/Data/MainRepository/DataTypes/LastPassData.swift
 
   - id: google-authenticator
     name: Scan Google Authenticator's export QR codes
@@ -147,4 +151,4 @@ delete:
 
 verification:
   status: documented
-  checked_at: 2026-11-20
+  checked_at: 2026-12-17
