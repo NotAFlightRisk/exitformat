@@ -42,21 +42,23 @@ export:
       - In Authy's Settings, switch on Backups (Accounts tab) and Allow Multi-device (Devices tab), and have your backups password handy.
       - On a computer, run mitmweb and set it as the iPhone's Wi-Fi proxy, then install its certificate from mitm.it and give it full trust.
       - Delete and reinstall Authy, sign in through the proxy, then download the response holding your authenticator_tokens from mitmweb.
-      - Put that file in the Authy-iOS-MiTM folder, run make and enter your backups password. It writes URIs.txt, and a .json for Proton.
+      - Put it in the Authy-iOS-MiTM folder, run make, enter your backups password and pick your new app. You get URIs.txt, and a .json for Proton.
     data:
       included: [secrets, issuers]
       excluded: [icons, settings]
       unknown: [token-settings]
     limitations:
       - It's a community tool, not anything from Twilio, and it stops working if Twilio pins its certificates in the app.
+      - Google and Microsoft Authenticator can't import URIs.txt, so let it make QR codes when it offers to run generate_qr_codes.py, then scan them one at a time.
       - A wrong backups password doesn't stop it, it just writes the error where each secret should be, so check decrypted_tokens.json first.
-      - Your secrets end up in plain text files on the computer, so delete them and remove the mitmproxy certificate once you're done.
+      - Your secrets end up in plain text files on the computer, and in any QR codes you make, so delete them all and remove the mitmproxy certificate once you're done.
       - It only keeps the digits from Authy, and writes every code as SHA1 every 30 seconds.
       - Codes Authy saved without an issuer come out without one, and names get recased (GitHub becomes Github) unless you set CAPITALIZE_NAME to False in generate_uris.py.
     sources:
       - https://github.com/BrenoFariasdaSilva/Authy-iOS-MiTM/blob/8a19777e280c9a2db727633cfbf52175204dd3c5/README.md
       - https://github.com/BrenoFariasdaSilva/Authy-iOS-MiTM/blob/8a19777e280c9a2db727633cfbf52175204dd3c5/generate_uris.py
       - https://github.com/BrenoFariasdaSilva/Authy-iOS-MiTM/blob/8a19777e280c9a2db727633cfbf52175204dd3c5/decrypt.py
+      - https://github.com/BrenoFariasdaSilva/Authy-iOS-MiTM/blob/8a19777e280c9a2db727633cfbf52175204dd3c5/generate_qr_codes.py
       - https://github.com/AlexTech01/Authy-iOS-MiTM/blob/1cdbc3d8969907cf2d09e646c3905d6d498beb23/README.md
       - https://github.com/protonpass/proton-pass-common/blob/2.4.0/proton-authenticator/src/entry/exporter.rs
       - https://help.twilio.com/articles/19753646900379-Enable-or-Disable-Authy-Multi-Device

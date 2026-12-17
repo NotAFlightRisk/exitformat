@@ -83,7 +83,7 @@
 {/snippet}
 
 {#snippet key()}
-  {#if open}<span class="open-key">Green marks an open format, so any app can read it</span>{/if}
+  {#if open}<span class="open-key">Green marks an open format, free for any app to use</span>{/if}
 {/snippet}
 
 <PageHead title={data.heading} lede={format.description}>

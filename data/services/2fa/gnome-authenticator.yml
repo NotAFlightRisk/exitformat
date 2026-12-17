@@ -1,11 +1,11 @@
-name: Authenticator
+name: GNOME Authenticator
 website: https://apps.gnome.org/Authenticator/
 description: GNOME's free, open source 2FA app for Linux. It backs up to Aegis, andOTP or plain text files, and reads a handful of other apps' exports.
 deployment: local
 platforms: [linux]
 source: https://gitlab.gnome.org/World/Authenticator
 icon: https://dl.flathub.org/media/com/belmoussaoui/Authenticator/cbb66aa59a1a410b7b890236a347dcf2/icons/128x128/com.belmoussaoui.Authenticator.png
-aliases: [gnome authenticator, gnome-authenticator, com.belmoussaoui.Authenticator]
+aliases: [gnome-authenticator, com.belmoussaoui.Authenticator]
 
 export:
   - id: plain-text
