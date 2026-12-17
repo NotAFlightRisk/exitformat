@@ -1,6 +1,7 @@
 {
-  "commit": "a696ae47fa6e56eceac47624a9a699b412a8690f",
+  "commit": "5cc193af23850ab913da16521f017e90c95e9521",
   "entries": [
+    {"date":"2026-12-17","commit":"5cc193a","pr":203,"id":"2fas","category":"2fa","name":"2FAS Auth","kind":"updated","sections":["export","import","verification"]},
     {"date":"2026-12-17","commit":"a696ae4","pr":202,"id":"deezer","category":"music","name":"Deezer","kind":"updated","sections":["import"]},
     {"date":"2026-12-17","commit":"a696ae4","pr":202,"id":"pandora","category":"music","name":"Pandora","kind":"updated","sections":["details"]},
     {"date":"2026-12-17","commit":"a696ae4","pr":202,"id":"qobuz","category":"music","name":"Qobuz","kind":"added"},
