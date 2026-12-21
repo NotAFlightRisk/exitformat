@@ -12,7 +12,7 @@ export:
     steps:
       - Right-click a note and choose Reveal in Finder on a Mac, or Show in system explorer elsewhere.
       - Go up to the top folder of your vault and copy the whole thing somewhere safe.
-      - Skip the hidden .obsidian folder inside it unless you want your settings and plugins too.
+      - Skip the hidden .obsidian folder inside it unless you want your settings, themes and plugins too.
     data:
       included: [text, formatting, attachments, structure, links, tags, properties, databases, embeds, canvases, plugins, settings]
       excluded: [history]
@@ -26,7 +26,7 @@ export:
     sources:
       - https://help.obsidian.md/obsidian-flavored-markdown
       - https://help.obsidian.md/backup
-      - https://github.com/obsidianmd/obsidian-help/blob/ced32050c0d9d1e1f8d3faa19a8ba8474d75a32d/en/Files%20and%20folders/How%20Obsidian%20stores%20data.md
+      - https://github.com/obsidianmd/obsidian-help/blob/50c20c5bae8441eb229711dd85c52f9c15f4e4b1/en/Files%20and%20folders/How%20Obsidian%20stores%20data.md
 
   - id: pdf
     name: Export a note to PDF
@@ -74,9 +74,11 @@ import:
       excluded: [databases]
     limitations:
       - A plain copy does the same job, unless you want a zip unpacked or inline tags turned into properties.
+      - Coming from Craft, Obsidian's guide is to export Markdown from Craft's Organize or All Documents view, then bring it in as Markdown. Some of Craft's links use its own syntax, so you'll need to fix those by hand.
     docs: https://help.obsidian.md/import/markdown
     sources:
       - https://github.com/obsidianmd/obsidian-importer/blob/3.2.0/src/i18n/en.ts
+      - https://help.obsidian.md/import/craft
 
   - id: notion-api
     name: Import from Notion with an API token
@@ -420,6 +422,8 @@ import:
       - Each row becomes a note, and a base shows them all as a table.
       - One CSV at a time.
     docs: https://help.obsidian.md/import/csv
+    sources:
+      - https://github.com/obsidianmd/obsidian-importer/blob/3.2.0/src/formats/csv.ts
 
   - id: airtable
     name: Import from Airtable
@@ -432,6 +436,9 @@ import:
       - Each table becomes a folder of notes, plus a base that recreates its views.
       - Airtable doesn't say when a record changed, so importing again overwrites notes you've edited.
     docs: https://help.obsidian.md/import/airtable
+    sources:
+      - https://github.com/obsidianmd/obsidian-importer/blob/3.2.0/src/formats/airtable-api.ts
+      - https://github.com/obsidianmd/obsidian-importer/blob/3.2.0/src/i18n/en.ts
 
 delete:
   steps:
@@ -446,4 +453,4 @@ delete:
 
 verification:
   status: documented
-  checked_at: 2026-11-20
+  checked_at: 2026-12-21
