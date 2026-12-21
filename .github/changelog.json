@@ -1,6 +1,7 @@
 {
-  "commit": "6aeb25a737274e91e83aa8a26d9470bbad4b01fb",
+  "commit": "cf6255de3c972ef2bf6322c0cf63e5e76976f0bf",
   "entries": [
+    {"date":"2026-12-21","commit":"cf6255d","pr":206,"id":"bookwyrm","category":"books","name":"BookWyrm","kind":"added"},
     {"date":"2026-12-17","commit":"6aeb25a","pr":204,"id":"gnome-authenticator","category":"2fa","name":"GNOME Authenticator","kind":"updated","sections":["details"]},
     {"date":"2026-12-17","commit":"6aeb25a","pr":204,"id":"authy","category":"2fa","name":"Twilio Authy","kind":"updated","sections":["export"]},
     {"date":"2026-12-17","commit":"5cc193a","pr":203,"id":"2fas","category":"2fa","name":"2FAS Auth","kind":"updated","sections":["export","import","verification"]},
