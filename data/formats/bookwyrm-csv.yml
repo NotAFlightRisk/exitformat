@@ -1,0 +1,6 @@
+name: BookWyrm book list
+extensions: [.csv]
+standard: false
+owner: bookwyrm
+based_on: csv
+description: The CSV that BookWyrm's Export Book List writes, one row per book with its title, authors and IDs (ISBN, Open Library, Goodreads, Inventaire and more), one read's dates, your rating and review, and one shelf. Your comments, quotes and progress aren't in it.

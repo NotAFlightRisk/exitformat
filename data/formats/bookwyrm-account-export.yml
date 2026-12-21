@@ -1,0 +1,5 @@
+name: BookWyrm account export
+extensions: [.tar.gz]
+standard: false
+owner: bookwyrm
+description: The .tar.gz from Export BookWyrm Account. Inside, archive.json holds your profile, most settings, reading goals and every book you've shelved, read, reviewed, listed, commented on or quoted, with its shelves, reads and posts, plus the accounts you follow and block. Your avatar's in there too. Nothing's encrypted, and it's made for importing into another BookWyrm account.

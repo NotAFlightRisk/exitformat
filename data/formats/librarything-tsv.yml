@@ -1,0 +1,4 @@
+name: LibraryThing export (TSV)
+standard: false
+based_on: tsv
+description: LibraryThing's catalogue as tab-separated text, one row per book with its ISBNs, your rating, review, comments and private comments, tags, collections, number of copies, and the dates you started and finished it.

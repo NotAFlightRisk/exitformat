@@ -1,0 +1,4 @@
+name: Open Library reading log
+standard: false
+based_on: csv
+description: Open Library's reading log as a CSV, with each book's work and edition IDs and the shelf it's on, Want to Read, Currently Reading or Already Read.

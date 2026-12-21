@@ -1,0 +1,4 @@
+name: Openreads CSV
+standard: false
+based_on: csv
+description: The CSV that Openreads exports, one row per book with its status, your rating, tags, review and notes, and the dates you started and finished it.
