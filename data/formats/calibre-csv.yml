@@ -1,0 +1,4 @@
+name: calibre catalog (CSV)
+standard: false
+based_on: csv
+description: A catalog calibre makes of your library as a CSV, one row per book with its authors, ISBN and other IDs, tags, series, your rating and the date you added it. There's no reading status in it.

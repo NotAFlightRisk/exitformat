@@ -1,0 +1,230 @@
+name: BookWyrm
+website: https://joinbookwyrm.com/
+description: Open source, federated book tracker, where your shelves and reviews live on the BookWyrm server you join, like bookwyrm.social, or one you run yourself.
+deployment: cloud
+platforms: [web]
+source: https://github.com/bookwyrm-social/bookwyrm
+icon: https://avatars.githubusercontent.com/u/82422242?s=128&v=4
+aliases: [bookwyrm.social]
+
+export:
+  - id: book-list
+    name: Export your book list
+    method: file
+    formats: [bookwyrm-csv]
+    steps:
+      - Open Settings from the menu under your username, then select Export Book List under Data.
+      - Select Download file to save bookwyrm-export.csv.
+    data:
+      included: [library, statuses, shelves, ratings, reviews, dates-read]
+      excluded: [progress, annotations, challenges, friends, settings]
+    limitations:
+      - Each book gets one shelf, the one you put it on first, so a book on a shelf of your own as well as Read loses one of them.
+      - Only one read of each book comes out, with its start, finish or stopped date, plus your latest rating and latest review.
+      - Books you've commented on or quoted are listed, but the comments and quotes aren't in it, and neither is your reading progress.
+    docs: https://docs.joinbookwyrm.com/settings.html
+    sources:
+      - https://github.com/bookwyrm-social/bookwyrm/blob/v0.10.1/bookwyrm/views/preferences/export.py
+      - https://github.com/bookwyrm-social/bookwyrm/blob/v0.10.1/bookwyrm/templates/preferences/export.html
+      - https://github.com/bookwyrm-social/bookwyrm/blob/v0.10.1/bookwyrm/tests/data/bookwyrm.csv
+
+  - id: account
+    name: Export your BookWyrm account
+    method: account
+    formats: [bookwyrm-account-export]
+    steps:
+      - Open Settings from the menu under your username, then select Export BookWyrm Account under Data.
+      - Select Create user export file. BookWyrm lets you know when it's ready.
+      - Come back to the same page and select Download your export under Recent Exports.
+    data:
+      included: [library, statuses, shelves, ratings, reviews, dates-read, progress, annotations, challenges, friends, settings]
+    limitations:
+      - It's off unless whoever runs your server has switched it on. If they haven't, the page says "New user exports are currently disabled."
+      - Out of the box you can make one every 48 hours, and each file's deleted after 72 hours, though your server can change both.
+      - It's made for moving to another BookWyrm account. Direct messages, replies to your posts, groups and favourites aren't in it.
+      - Only the accounts you follow are in it, not your followers.
+    docs: https://docs.joinbookwyrm.com/user-migration.html
+    sources:
+      - https://github.com/bookwyrm-social/bookwyrm/blob/v0.10.1/bookwyrm/models/bookwyrm_export_job.py
+      - https://github.com/bookwyrm-social/bookwyrm/blob/v0.10.1/bookwyrm/templates/preferences/export-user.html
+      - https://github.com/bookwyrm-social/bookwyrm/blob/v0.10.1/bookwyrm/views/preferences/export.py
+      - https://github.com/bookwyrm-social/bookwyrm/blob/v0.10.1/bookwyrm/models/site.py
+
+import:
+  - id: goodreads
+    name: Import your Goodreads library
+    method: file
+    formats: [goodreads-csv]
+    steps:
+      - Export your library from Goodreads first, from My Books --> Import and export --> Export Library.
+      - In BookWyrm, open Settings from the menu under your username, then select Import Book List under Data.
+      - Pick GoodReads (CSV) as the Data source, choose the file, then select Import.
+    data:
+      included: [library, statuses, ratings, reviews, dates-read]
+      excluded: [shelves, private-notes, owned]
+    limitations:
+      - Each book goes on its Exclusive Shelf, so Read, Currently Reading, Want to Read or one of your own. Your other shelves, private notes and owned copies stay behind.
+      - Goodreads has no start dates, so for a book you're reading or have a Date Read for, BookWyrm uses the date you added it as the day you started.
+      - BookWyrm looks every book up in its own catalogue, other BookWyrm servers and sources like Open Library, so some won't be found. Those it isn't sure of wait under Review items on the import's page.
+      - Ratings and reviews come in as posts, with the privacy you pick on the import page. Untick Include reviews to leave them out.
+      - Your server can cap how many books you import in a set number of days, and the import page says so when it does.
+    docs: https://docs.joinbookwyrm.com/adding-books.html
+    sources:
+      - https://github.com/bookwyrm-social/bookwyrm/blob/v0.10.1/bookwyrm/importers/importer.py
+      - https://github.com/bookwyrm-social/bookwyrm/blob/v0.10.1/bookwyrm/importers/goodreads_import.py
+      - https://github.com/bookwyrm-social/bookwyrm/blob/v0.10.1/bookwyrm/models/import_job.py
+      - https://github.com/bookwyrm-social/bookwyrm/blob/v0.10.1/bookwyrm/templates/import/import.html
+      - https://github.com/bookwyrm-social/bookwyrm/blob/v0.10.1/bookwyrm/templates/import/import_status.html
+
+  - id: storygraph
+    name: Import your StoryGraph library
+    method: file
+    formats: [storygraph-csv]
+    steps:
+      - Export your library from StoryGraph first, from Manage Account --> User Export.
+      - In BookWyrm, open Settings from the menu under your username, then select Import Book List under Data.
+      - Pick Storygraph (CSV) as the Data source, choose the file, then select Import.
+    data:
+      included: [library, statuses, ratings, reviews, dates-read]
+      excluded: [shelves, owned]
+    limitations:
+      - Only the last date you read each book comes across, and for a book you're reading or have finished, BookWyrm uses the date you added it as the day you started. Your tags and owned books stay behind.
+      - BookWyrm looks every book up in its own catalogue, other BookWyrm servers and sources like Open Library, so some won't be found. Those it isn't sure of wait under Review items on the import's page.
+      - Ratings and reviews come in as posts, with the privacy you pick on the import page. Untick Include reviews to leave them out.
+    docs: https://docs.joinbookwyrm.com/adding-books.html
+    sources:
+      - https://github.com/bookwyrm-social/bookwyrm/blob/v0.10.1/bookwyrm/importers/importer.py
+      - https://github.com/bookwyrm-social/bookwyrm/blob/v0.10.1/bookwyrm/importers/storygraph_import.py
+      - https://github.com/bookwyrm-social/bookwyrm/blob/v0.10.1/bookwyrm/models/import_job.py
+      - https://github.com/bookwyrm-social/bookwyrm/blob/v0.10.1/bookwyrm/tests/data/storygraph.csv
+
+  - id: book-list
+    name: Import a BookWyrm book list
+    method: file
+    formats: [bookwyrm-csv]
+    steps:
+      - Export your book list from the other account first, from Settings --> Export Book List.
+      - On the new account, open Settings from the menu under your username, then select Import Book List under Data.
+      - Pick BookWyrm (CSV) as the Data source, choose the file, then select Import.
+    data:
+      included: [library, statuses, shelves, ratings, reviews, dates-read]
+    limitations:
+      - Shelves of your own come in named after their web address, like favourites-12, so you'll want to rename them.
+      - A read you stopped comes in without the date you stopped it.
+      - Ratings and reviews come in as new posts, with the privacy you pick on the import page.
+    docs: https://docs.joinbookwyrm.com/adding-books.html
+    sources:
+      - https://github.com/bookwyrm-social/bookwyrm/blob/v0.10.1/bookwyrm/importers/bookwyrm_import.py
+      - https://github.com/bookwyrm-social/bookwyrm/blob/v0.10.1/bookwyrm/importers/importer.py
+      - https://github.com/bookwyrm-social/bookwyrm/blob/v0.10.1/bookwyrm/models/import_job.py
+
+  - id: account
+    name: Import a BookWyrm account
+    method: file
+    formats: [bookwyrm-account-export]
+    steps:
+      - On the old account, go to Settings --> Aliases and add the new one (like user@example.com), so your posts can come across.
+      - Export the old account from Settings --> Export BookWyrm Account, and download the file.
+      - On the new account, go to Settings --> Import BookWyrm Account, choose the file, untick anything you don't want, then select Import.
+    data:
+      included: [library, statuses, shelves, ratings, reviews, dates-read, annotations, challenges, friends, settings]
+      excluded: [progress]
+    limitations:
+      - Ratings, reviews, comments and quotes only come across if the old account lists the new one as an alias, or has moved to it.
+      - It follows the accounts you followed again, but your followers only come along if you use Move Account on the old account.
+      - It adds to what's already there, but overwrites your profile, settings and the reading goals for each year in the file, unless you untick them.
+      - Where you'd got to in a book you're reading stays behind, and books land on their shelves dated the day you import.
+      - Out of the box you can import one account every 48 hours.
+    docs: https://docs.joinbookwyrm.com/user-migration.html
+    sources:
+      - https://github.com/bookwyrm-social/bookwyrm/blob/v0.10.1/bookwyrm/models/bookwyrm_import_job.py
+      - https://github.com/bookwyrm-social/bookwyrm/blob/v0.10.1/bookwyrm/templates/import/import_user.html
+      - https://github.com/bookwyrm-social/bookwyrm/blob/v0.10.1/bookwyrm/views/imports/import_data.py
+
+  - id: librarything
+    name: Import from LibraryThing
+    method: file
+    formats: [librarything-tsv]
+    steps:
+      - Export your LibraryThing catalogue as a tab-separated (TSV) file.
+      - In BookWyrm, open Settings from the menu under your username, then select Import Book List under Data.
+      - Pick LibraryThing (TSV) as the Data source, choose the file, then select Import.
+    data:
+      included: [library, statuses, ratings, reviews, dates-read]
+      excluded: [shelves, private-notes, owned]
+    limitations:
+      - BookWyrm works out each book's status from its dates, so it's read with a Date Read, reading with only a Date Started, and to-read otherwise. Your collections and tags stay behind.
+      - Private comments and how many copies you own stay behind too.
+    docs: https://docs.joinbookwyrm.com/adding-books.html
+    sources:
+      - https://github.com/bookwyrm-social/bookwyrm/blob/v0.10.1/bookwyrm/importers/librarything_import.py
+      - https://github.com/bookwyrm-social/bookwyrm/blob/v0.10.1/bookwyrm/importers/importer.py
+      - https://github.com/bookwyrm-social/bookwyrm/blob/v0.10.1/bookwyrm/tests/data/librarything.tsv
+
+  - id: openlibrary
+    name: Import from Open Library
+    method: file
+    formats: [openlibrary-csv]
+    steps:
+      - Export your reading log from Open Library as a CSV.
+      - In BookWyrm, open Settings from the menu under your username, then select Import Book List under Data.
+      - Pick OpenLibrary (CSV) as the Data source, choose the file, then select Import.
+    data:
+      included: [library, statuses]
+    docs: https://docs.joinbookwyrm.com/adding-books.html
+    sources:
+      - https://github.com/bookwyrm-social/bookwyrm/blob/v0.10.1/bookwyrm/importers/openlibrary_import.py
+      - https://github.com/bookwyrm-social/bookwyrm/blob/v0.10.1/bookwyrm/tests/data/openlibrary.csv
+
+  - id: openreads
+    name: Import from Openreads
+    method: file
+    formats: [openreads-csv]
+    steps:
+      - Export your books from Openreads as a CSV.
+      - In BookWyrm, open Settings from the menu under your username, then select Import Book List under Data.
+      - Pick OpenReads (CSV) as the Data source, choose the file, then select Import.
+    data:
+      included: [library, statuses, ratings, dates-read]
+      excluded: [shelves, reviews, private-notes]
+    limitations:
+      - Only one reading of each book comes across. Your tags and notes stay behind.
+      - Your reviews stay behind too, since BookWyrm looks for a column called my review and Openreads calls it my_review.
+    docs: https://docs.joinbookwyrm.com/adding-books.html
+    sources:
+      - https://github.com/bookwyrm-social/bookwyrm/blob/v0.10.1/bookwyrm/importers/openreads_import.py
+      - https://github.com/bookwyrm-social/bookwyrm/blob/v0.10.1/bookwyrm/importers/importer.py
+      - https://github.com/bookwyrm-social/bookwyrm/blob/v0.10.1/bookwyrm/tests/data/openreads-csv-example.csv
+
+  - id: calibre
+    name: Import from calibre
+    method: file
+    formats: [calibre-csv]
+    steps:
+      - In calibre, make a catalog of your library in CSV format.
+      - In BookWyrm, open Settings from the menu under your username, then select Import Book List under Data.
+      - Pick Calibre (CSV) as the Data source, choose the file, then select Import.
+    data:
+      included: [library, ratings]
+      excluded: [shelves]
+    limitations:
+      - The file has no reading status, so everything goes on To Read unless you pick another shelf under Shelve all imported books on. Your tags stay behind.
+    docs: https://docs.joinbookwyrm.com/adding-books.html
+    sources:
+      - https://github.com/bookwyrm-social/bookwyrm/blob/v0.10.1/bookwyrm/importers/calibre_import.py
+      - https://github.com/bookwyrm-social/bookwyrm/blob/v0.10.1/bookwyrm/tests/data/calibre.csv
+
+delete:
+  steps:
+    - Open Settings from the menu under your username, then select Delete Account.
+    - Under Permanently delete account, tick "I understand that my account cannot be recovered", then select Delete Account.
+  docs: https://docs.joinbookwyrm.com/settings.html
+  notes:
+    - It can't be undone, and nobody can ever register your username on that server again. Deactivate Account on the same page just hides you until you log back in.
+    - Your profile, email address and posts are wiped, and your server asks the others to delete your posts too, though some may not.
+    - BookWyrm's code keeps your shelves and reading dates in the server's database, tied to the closed account.
+    - Books you added to the catalogue stay, since everyone shares them.
+
+verification:
+  status: documented
+  checked_at: 2026-12-21
