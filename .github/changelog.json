@@ -1,6 +1,7 @@
 {
-  "commit": "63a920fac8e4568240c167e2973755619b5b1eb2",
+  "commit": "d38870bc1af9d632463fbdfba37e905e3cc367d8",
   "entries": [
+    {"date":"2026-12-23","commit":"d38870b","pr":209,"id":"mem","category":"notes","name":"Mem","kind":"updated","sections":["details","export","delete","verification"]},
     {"date":"2026-12-23","commit":"63a920f","pr":208,"id":"trakt","category":"film-and-tv","name":"Trakt","kind":"added"},
     {"date":"2026-12-21","commit":"b63b0ef","pr":207,"id":"obsidian","category":"notes","name":"Obsidian","kind":"updated","sections":["export","import","verification"]},
     {"date":"2026-12-21","commit":"cf6255d","pr":206,"id":"bookwyrm","category":"books","name":"BookWyrm","kind":"added"},
