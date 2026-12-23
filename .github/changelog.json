@@ -1,6 +1,7 @@
 {
-  "commit": "b63b0eff5e6751bcecbd38c1891a5719eb634483",
+  "commit": "63a920fac8e4568240c167e2973755619b5b1eb2",
   "entries": [
+    {"date":"2026-12-23","commit":"63a920f","pr":208,"id":"trakt","category":"film-and-tv","name":"Trakt","kind":"added"},
     {"date":"2026-12-21","commit":"b63b0ef","pr":207,"id":"obsidian","category":"notes","name":"Obsidian","kind":"updated","sections":["export","import","verification"]},
     {"date":"2026-12-21","commit":"cf6255d","pr":206,"id":"bookwyrm","category":"books","name":"BookWyrm","kind":"added"},
     {"date":"2026-12-17","commit":"6aeb25a","pr":204,"id":"gnome-authenticator","category":"2fa","name":"GNOME Authenticator","kind":"updated","sections":["details"]},
