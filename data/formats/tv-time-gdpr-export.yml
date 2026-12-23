@@ -1,0 +1,5 @@
+name: TV Time GDPR export
+extensions: [.zip, .csv]
+standard: false
+based_on: zip
+description: The copy of your data you could ask TV Time for before it shut down on 15 July 2026. It's a zip of CSVs, with your watch history in the tracking-prod-records ones, and the shows you followed, your ratings and your lists in their own files.
