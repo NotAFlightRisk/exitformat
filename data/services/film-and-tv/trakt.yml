@@ -1,0 +1,275 @@
+name: Trakt
+website: https://trakt.tv/
+description: Tracks the films and TV you watch. Everything exports as a zip of JSON, and it imports from IMDb, Letterboxd, TV Time and some streaming services.
+deployment: cloud
+platforms: [web, android, ios]
+source: https://github.com/trakt/trakt-web
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/8f/66/f1/8f66f14a-9d1f-2ebf-e6f2-c25d1ff55290/AppIcon-0-0-1x_U007epad-0-1-0-0-0-85-220.png/128x128bb.png
+aliases: [trakt.tv]
+
+export:
+  - id: raw-export
+    name: Export your data
+    method: file
+    formats: [trakt-export]
+    steps:
+      - On Trakt's website, hover over your avatar and open Settings, then Data.
+      - Select Export now next to Raw export, and keep the page open until it's done.
+      - Save the zip it makes, and check there's no _errors.json in it.
+    data:
+      included: [watched, diary, rewatches, episodes, ratings, reviews, comments, notes, watchlist, lists, collection, likes, follows, profile, settings]
+    limitations:
+      - It's JSON only. Trakt's help still mentions CSV, but that's gone, so you'll need a converter to open it in a spreadsheet.
+      - A big account comes out as hundreds of files, as each one stops at 250 entries.
+      - If part of it fails, or it takes over two hours, you still get a zip, with what's missing listed in _errors.json. Run it again before you delete anything.
+      - Smart Lists aren't in it.
+    docs: https://support.trakt.tv/articles/9354580-missing-or-deleted-data-what-can-be-recovered
+    sources:
+      - https://github.com/trakt/trakt-web/blob/826b0aa149ad0bd8ae7c3e0dc4b8d0aa9bad7248/projects/client/src/lib/sections/settings/export/runRawExport.ts
+      - https://github.com/trakt/trakt-web/blob/826b0aa149ad0bd8ae7c3e0dc4b8d0aa9bad7248/projects/client/src/lib/sections/settings/_internal/RawExport.svelte
+      - https://roadmap.trakt.tv/p/csv-exports-going-away
+
+  - id: api
+    name: Read it through the Trakt API
+    method: api
+    formats: [json]
+    requirements: [A GitHub account]
+    steps:
+      - Create an API app at app.trakt.tv/settings/apps, which means connecting a GitHub account to verify yourself.
+      - Sign in to your app with your own Trakt account to get an access token.
+      - Fetch your history, ratings, watchlist, lists and the rest yourself, or give the token to a tool that does.
+    data:
+      included: [watched, diary, rewatches, episodes, ratings, reviews, comments, notes, watchlist, lists, collection, likes, follows, profile, settings]
+    limitations:
+      - It's the developer route, so you'll need some code or a tool built on it.
+      - It's the way to back up on a schedule, as Trakt retired its own automatic backups in 2026.
+      - Requests are rate limited, and long lists come a page at a time.
+    docs: https://developer.trakt.tv/docs/create-an-app
+    sources:
+      - https://developer.trakt.tv/docs/authentication-oauth
+      - https://developer.trakt.tv/docs/rate-limiting
+      - https://github.com/trakt/trakt-api/blob/d228bb3489d00b94cbdb6d196142099e94808bf1/projects/api/src/contracts/users/index.ts
+      - https://roadmap.trakt.tv/changelog/trakt-product-roundup-march-2026
+
+import:
+  - id: imdb-ratings
+    name: Import your IMDb ratings
+    method: file
+    formats: [imdb-ratings-csv]
+    steps:
+      - On Trakt's website, hover over your avatar, open Settings, then Data, and pick IMDb under Import.
+      - Upload the .csv from IMDb's Your Ratings page. You can add your watchlist's at the same time.
+      - Check the counts it shows, switch off anything you don't want, then select Start Import.
+    data:
+      included: [ratings, watched]
+    limitations:
+      - Everything you've rated is also marked as watched, on the day you rated it. Switch off the History items before you start if you don't want that.
+    docs: https://support.trakt.tv/articles/9000123-import-your-activity-from-letterboxd-tv-time-imdb-or-a
+    sources:
+      - https://github.com/trakt/trakt-web/blob/826b0aa149ad0bd8ae7c3e0dc4b8d0aa9bad7248/projects/client/src/lib/sections/settings/import/parsers/ImdbParser.ts
+
+  - id: imdb-watchlist
+    name: Import your IMDb watchlist
+    method: file
+    formats: [imdb-list-csv]
+    steps:
+      - On Trakt's website, hover over your avatar, open Settings, then Data, and pick IMDb under Import.
+      - Upload the .csv from IMDb's Your Watchlist page.
+      - Check it says items for Watchlist, not History, then select Start Import.
+    data:
+      included: [watchlist]
+    limitations:
+      - If the first title in the file is one you've rated, Trakt takes it for a ratings file and marks your whole watchlist as watched. Move an unrated title to the top of the .csv and upload it again.
+      - It's only made for your watchlist. IMDb's check-ins and lists use the same layout, so they end up in your Trakt watchlist too.
+      - A free account holds up to 250 watchlist titles, and Trakt won't start an import with more than that unless you have VIP.
+    docs: https://support.trakt.tv/articles/9000123-import-your-activity-from-letterboxd-tv-time-imdb-or-a
+    sources:
+      - https://github.com/trakt/trakt-web/blob/826b0aa149ad0bd8ae7c3e0dc4b8d0aa9bad7248/projects/client/src/lib/sections/settings/import/parsers/ImdbParser.ts
+      - https://web.archive.org/web/20260830022618/https://forums.trakt.tv/t/updating-trakt-limits-for-2026/101592
+
+  - id: letterboxd
+    name: Import your Letterboxd data
+    method: file
+    formats: [letterboxd-export]
+    steps:
+      - On Trakt's website, hover over your avatar, open Settings, then Data, and pick Letterboxd under Import.
+      - Upload the zip Letterboxd gave you, without unzipping it.
+      - Check the counts it shows, switch off anything you don't want, then select Start Import.
+      - Under Multiple matches, pick the right film for each one, then select Import selected.
+    data:
+      included: [watched, diary, rewatches, ratings, watchlist]
+      excluded: [reviews, tags, lists, likes, comments, follows, profile]
+    limitations:
+      - Films you've watched but haven't put in your diary go in on the date you marked them as watched.
+      - Anything in the zip's deleted folder is skipped, so you don't need to clear it out first.
+      - Watched films are left out when your diary has a film with the same name, even if it's a different one. Add remakes like that by hand.
+      - Films are matched by name and year, and you can download a .csv of any it couldn't find.
+      - Ratings are doubled, as Trakt's are out of 10.
+      - A free account holds up to 250 watchlist titles, and Trakt won't start an import with more than that unless you have VIP.
+    docs: https://support.trakt.tv/articles/9000123-import-your-activity-from-letterboxd-tv-time-imdb-or-a
+    sources:
+      - https://github.com/trakt/trakt-web/blob/826b0aa149ad0bd8ae7c3e0dc4b8d0aa9bad7248/projects/client/src/lib/sections/settings/import/parsers/LetterboxdParser.ts
+      - https://web.archive.org/web/20260830022618/https://forums.trakt.tv/t/updating-trakt-limits-for-2026/101592
+
+  - id: tv-time
+    name: Import your TV Time data
+    method: file
+    formats: [tv-time-gdpr-export]
+    steps:
+      - On Trakt's website, hover over your avatar, open Settings, then Data, and pick TV Time under Import.
+      - Upload the zip TV Time gave you. If it's refused, unzip it and upload the tracking-prod-records .csv files instead.
+      - If you do that, add followed_tv_show.csv, ratings-live-votes.csv and lists-prod-lists.csv for your watchlist, ratings and lists.
+      - Check the counts it shows, switch off anything you don't want, then select Start Import.
+    data:
+      included: [watched, diary, rewatches, episodes, ratings, watchlist, lists, likes]
+      excluded: [comments, follows]
+    limitations:
+      - TV Time shut down on 15 July 2026, so it's only any use if you saved your export before then.
+      - Only your film ratings come across, not the ones you gave episodes.
+      - Shows you followed but hadn't started go in your watchlist.
+      - It reads a tvtime-export zip or TV Time Liberator's files too, but don't mix them. A tvtime-export one has no ratings or favourites in it.
+    docs: https://support.trakt.tv/articles/9000123-import-your-activity-from-letterboxd-tv-time-imdb-or-a
+    sources:
+      - https://github.com/trakt/trakt-web/blob/826b0aa149ad0bd8ae7c3e0dc4b8d0aa9bad7248/projects/client/src/lib/sections/settings/import/parsers/TvTimeGdprParser.ts
+      - https://github.com/trakt/trakt-web/blob/826b0aa149ad0bd8ae7c3e0dc4b8d0aa9bad7248/projects/client/i18n/meta/en.json
+      - https://roadmap.trakt.tv/changelog/rocket-trakt-product-update-june-and-mid-july-2026
+      - https://github.com/trakt/trakt-web/blob/826b0aa149ad0bd8ae7c3e0dc4b8d0aa9bad7248/projects/client/src/lib/sections/settings/import/parsers/TvTimeExportParser.ts
+
+  - id: simkl
+    name: Import a Simkl backup
+    method: file
+    formats: [simkl-backup]
+    steps:
+      - On Simkl's website, open Apps --> Export --> Backup and select Download Backup for the .zip with a JSON file in it.
+      - On Trakt's website, hover over your avatar, open Settings, then Data, and pick JSON File under Import.
+      - Upload the backup.
+      - Check the counts it shows, switch off anything you don't want, then select Start Import.
+    data:
+      included: [watched, diary, episodes, ratings, watchlist]
+      excluded: [notes]
+    limitations:
+      - Trakt's help doesn't mention Simkl, but its importer spots a Simkl backup and reads it.
+      - Only Plan to Watch goes in your watchlist. Shows you've dropped or put on hold keep the episodes you watched, but not the status.
+      - Simkl's CSV backup won't do, as it only has the last episode you watched of each show.
+      - A free account holds up to 250 watchlist titles, and Trakt won't start an import with more than that unless you have VIP.
+    sources:
+      - https://github.com/trakt/trakt-web/blob/826b0aa149ad0bd8ae7c3e0dc4b8d0aa9bad7248/projects/client/src/lib/sections/settings/import/parsers/SimklBackupParser.ts
+      - https://github.com/trakt/trakt-web/blob/826b0aa149ad0bd8ae7c3e0dc4b8d0aa9bad7248/projects/client/src/lib/sections/settings/import/parsers/TraktJsonParser.ts
+      - https://docs.simkl.org/how-to-use-simkl/advanced-usage/import-export-data/exporting-from-simkl/export-data-formats
+
+  - id: netflix
+    name: Sync your Netflix history
+    method: connect
+    from: [netflix]
+    requirements: [Trakt VIP]
+    steps:
+      - In a desktop browser with the Younify extension, open Settings on Trakt's website, then Streaming. In the apps, it's Automatic Tracking.
+      - Pick Netflix, sign in to it and choose the profile you want to track.
+      - If it asks about existing data, choose to sync it, or you'll only get what you watch from now on.
+    data:
+      included: [watched, episodes, diary, ratings]
+      excluded: [watchlist, rewatches]
+    limitations:
+      - Only titles you finished come across, and only ones in Netflix's US catalogue. It skips anything already in your Trakt history, so rewatches don't count.
+      - It's one account and one profile, and it keeps syncing once a day until you disconnect it.
+    docs: https://support.trakt.tv/articles/9274949-automatic-tracking-for-streaming-services-setup-and-what-gets-synced
+    sources:
+      - https://web.archive.org/web/20260902122006/https://forums.trakt.tv/t/automatically-sync-your-streaming-services/34947
+
+  - id: disney-plus
+    name: Sync your Disney+ history
+    method: connect
+    from: [disney-plus]
+    requirements: [Trakt VIP]
+    steps:
+      - In a desktop browser with the Younify extension, open Settings on Trakt's website, then Streaming. In the apps, it's Automatic Tracking.
+      - Pick Disney+, sign in to it and choose the profile you want to track.
+      - If it asks about existing data, choose to sync it, or you'll only get what you watch from now on.
+    data:
+      included: [watched, episodes]
+      excluded: [diary, watchlist, rewatches]
+      unknown: [ratings]
+    limitations:
+      - Disney+ doesn't say when you watched things, so they go in on their release date or the day they synced.
+      - Only titles you finished come across, and only ones in Disney+'s US catalogue. It skips anything already in your Trakt history, so rewatches don't count.
+      - It's one account and one profile, and it keeps syncing once a day until you disconnect it.
+    docs: https://support.trakt.tv/articles/9274949-automatic-tracking-for-streaming-services-setup-and-what-gets-synced
+    sources:
+      - https://web.archive.org/web/20260902122006/https://forums.trakt.tv/t/automatically-sync-your-streaming-services/34947
+
+  - id: hbo-max
+    name: Sync your HBO Max history
+    method: connect
+    from: [hbo-max]
+    steps:
+      - In a desktop browser with the Younify extension, open Settings on Trakt's website, then Streaming. In the apps, it's Automatic Tracking.
+      - Pick HBO Max, sign in to it and choose the profile you want to track.
+      - If it asks about existing data, choose to sync it, or you'll only get what you watch from now on.
+    data:
+      included: [watched, episodes, diary]
+      excluded: [watchlist, rewatches]
+      unknown: [ratings]
+    limitations:
+      - It's been free since March 2026, though Trakt's help still calls all of this a VIP feature.
+      - Only titles you finished come across, and only ones in HBO Max's US catalogue. It skips anything already in your Trakt history, so rewatches don't count.
+      - It's one account and one profile, and it keeps syncing once a day until you disconnect it.
+    docs: https://support.trakt.tv/articles/9274949-automatic-tracking-for-streaming-services-setup-and-what-gets-synced
+    sources:
+      - https://web.archive.org/web/20260902122006/https://forums.trakt.tv/t/automatically-sync-your-streaming-services/34947
+      - https://roadmap.trakt.tv/changelog/trakt-product-roundup-march-2026
+
+  - id: trakt-export
+    name: Import a Trakt export
+    method: file
+    formats: [trakt-export]
+    steps:
+      - On Trakt's website, hover over your avatar, open Settings, then Data, and pick JSON File under Import.
+      - Upload the zip from your other account's Raw export.
+      - Check the counts it shows, switch off anything you don't want, then select Start Import.
+    data:
+      included: [watched, diary, rewatches, episodes, ratings, watchlist]
+      excluded: [reviews, comments, notes, lists, collection, likes, follows, profile, settings]
+    limitations:
+      - Only your history, ratings and watchlist go back in, so it's not a full restore. Lists, notes, comments and your library stay in the zip.
+      - A free account holds up to 250 watchlist titles, and Trakt won't start an import with more than that unless you have VIP.
+    docs: https://support.trakt.tv/articles/9000123-import-your-activity-from-letterboxd-tv-time-imdb-or-a
+    sources:
+      - https://github.com/trakt/trakt-web/blob/826b0aa149ad0bd8ae7c3e0dc4b8d0aa9bad7248/projects/client/src/lib/sections/settings/import/parsers/TraktJsonParser.ts
+      - https://web.archive.org/web/20260830022618/https://forums.trakt.tv/t/updating-trakt-limits-for-2026/101592
+
+  - id: csv
+    name: Import your own CSV
+    method: file
+    formats: [trakt-csv]
+    steps:
+      - Give your .csv an ID column (imdb_id, tmdb_id, tvdb_id or trakt_id) and a type column with movie, show, season or episode in it.
+      - Add watched_at, watchlisted_at, rating and rated_at columns for whatever you've got.
+      - On Trakt's website, hover over your avatar, open Settings, then Data, and pick CSV File under Import.
+      - Check the counts it shows, switch off anything you don't want, then select Start Import.
+    data:
+      included: [watched, diary, rewatches, episodes, ratings, watchlist]
+    limitations:
+      - Rows with no type are treated as films. If you haven't got an ID, title and year columns can do instead.
+      - Dates need to look like 2024-10-25T20:00:00Z, or put unknown in watched_at if you don't remember.
+      - Ratings go from 1 to 10.
+      - A free account holds up to 250 watchlist titles, and Trakt won't start an import with more than that unless you have VIP.
+    docs: https://support.trakt.tv/articles/9000123-import-your-activity-from-letterboxd-tv-time-imdb-or-a
+    sources:
+      - https://github.com/trakt/trakt-web/blob/826b0aa149ad0bd8ae7c3e0dc4b8d0aa9bad7248/projects/client/src/lib/sections/settings/import/parsers/TraktCsvParser.ts
+      - https://github.com/trakt/trakt-web/blob/826b0aa149ad0bd8ae7c3e0dc4b8d0aa9bad7248/projects/client/i18n/meta/en.json
+
+delete:
+  steps:
+    - If you've got VIP, cancel it first, through Apple or Google if that's how you pay. You can't delete the account until you have.
+    - On Trakt's website, open Settings, then Advanced, and select Delete Account at the bottom.
+    - Leave the export switched on if you want a copy, type your exact username and confirm.
+  docs: https://support.trakt.tv/articles/5794995-delete-your-trakt-account
+  notes:
+    - It's permanent. Your personal information is removed, but Trakt keeps your statistics with your name taken off.
+    - Delete can stay greyed out for a few minutes after you cancel VIP.
+    - If you only want privacy, you can set your profile to private instead.
+    - Signing in with the same email afterwards makes a new, empty account.
+
+verification:
+  status: documented
+  checked_at: 2026-12-23

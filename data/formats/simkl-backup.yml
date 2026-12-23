@@ -1,0 +1,5 @@
+name: Simkl backup
+extensions: [.zip, .json]
+standard: false
+based_on: zip
+description: The full backup Simkl makes of your account. It's a zip with a JSON file of your films, shows and anime, with the episodes you've watched, your ratings and memos, and IDs from sites like IMDb and TVDB. Simkl's CSV backup is a different, shorter file.

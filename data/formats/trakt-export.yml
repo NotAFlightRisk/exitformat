@@ -1,0 +1,6 @@
+name: Trakt data export
+extensions: [.zip]
+standard: false
+owner: trakt
+based_on: zip
+description: The zip Trakt's Raw export makes. It's a set of JSON files named after what's in them, like watched-history.json and ratings-movies.json, with one for each personal list, and numbered parts when there are more than 250 entries. Anything that failed is listed in _errors.json.

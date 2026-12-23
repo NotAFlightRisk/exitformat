@@ -1,0 +1,6 @@
+name: Trakt import CSV
+extensions: [.csv]
+standard: false
+owner: trakt
+based_on: csv
+description: The CSV layout Trakt imports. It's a row per film, show, season or episode, with an ID from IMDb, TMDB, TVDB or Trakt, a type, and columns for when you watched it, added it to your watchlist or rated it, and your rating out of 10. Trakt doesn't export it any more, so it's one you make yourself or with a converter.

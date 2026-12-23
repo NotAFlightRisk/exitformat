@@ -11,7 +11,9 @@ data:
   reviews: Reviews
   tags: Tags
   lists: Lists
+  collection: Films and shows you own
   likes: Likes and favourites
   comments: Comments
+  notes: Notes
   follows: People you follow
   profile: Profile
