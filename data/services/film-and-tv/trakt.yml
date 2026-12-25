@@ -140,9 +140,8 @@ import:
     method: file
     formats: [simkl-backup]
     steps:
-      - On Simkl's website, open Apps --> Export --> Backup and select Download Backup for the .zip with a JSON file in it.
       - On Trakt's website, hover over your avatar, open Settings, then Data, and pick JSON File under Import.
-      - Upload the backup.
+      - Upload the .zip from Simkl's full backup.
       - Check the counts it shows, switch off anything you don't want, then select Start Import.
     data:
       included: [watched, diary, episodes, ratings, watchlist]
