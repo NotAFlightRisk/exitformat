@@ -1,0 +1,237 @@
+name: Simkl
+website: https://simkl.com/
+description: Tracks the TV, anime and films you watch. Your history and lists export as a zip of JSON, and it imports from Trakt, IMDb, Letterboxd and Netflix.
+deployment: cloud
+platforms: [web, android, ios, browser-extension]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/33/83/5f/33835ff4-3ac4-821c-7477-ac814c29b600/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/128x128bb.png
+
+export:
+  - id: json-backup
+    name: Download a full backup
+    method: file
+    formats: [simkl-backup]
+    steps:
+      - On Simkl's website, go to Apps --> Export --> Backup.
+      - Under .zip archive with .json files, select Download Backup.
+    data:
+      included: [watched, diary, episodes, ratings, watchlist, lists]
+      excluded: [reviews, comments, follows]
+      unknown: [notes, rewatches, likes, profile]
+    limitations:
+      - It's part of VIP, but free accounts can download one a month.
+      - Shows you've finished may only have the date you last watched them, not one for each episode. The API can give you the rest.
+      - Simkl says your memos are in it, but a backup from November 2026 had none. Check yours, or get them from the CSV or the API.
+      - VIP members can have one sent to Google Drive or their email every month.
+    docs: https://docs.simkl.org/how-to-use-simkl/advanced-usage/import-export-data/exporting-from-simkl/export-data-formats
+    sources:
+      - https://simkl.com/apps/backup/
+      - https://simkl.com/apps/import/json/
+      - https://github.com/shamar-morrison/show-seek/tree/a2cdf6a4706fc1a62d5d6d2cd18f636478a62cfb/__tests__/fixtures/simkl
+
+  - id: csv-backup
+    name: Download a CSV
+    method: file
+    formats: [simkl-csv]
+    steps:
+      - On Simkl's website, go to Apps --> Export --> Backup.
+      - Under Simple .CSV file backup, select Download Backup.
+    data:
+      included: [watched, diary, ratings, watchlist, notes]
+      excluded: [episodes, rewatches, lists, reviews, comments, follows, profile]
+      unknown: [likes]
+    limitations:
+      - Each show only has the last episode you watched, so any you skipped before it look watched.
+      - There's one date for each title, which is the last time you watched it.
+      - It may need PRO or VIP. Simkl's plans list it as a PRO perk, but the Backup page doesn't say so.
+    docs: https://docs.simkl.org/how-to-use-simkl/advanced-usage/import-export-data/exporting-from-simkl/export-data-formats
+    sources:
+      - https://simkl.com/apps/backup/
+      - https://simkl.com/apps/import/csv/
+      - https://simkl.com/vip/
+
+  - id: api
+    name: Read it through the Simkl API
+    method: api
+    formats: [json]
+    steps:
+      - Create an app at simkl.com/settings/developer to get a client ID, then sign in to it with your account for a token.
+      - Fetch /sync/all-items with extended=full, episode_watched_at=yes, include_all_episodes=yes and memos=yes.
+    data:
+      included: [watched, diary, rewatches, episodes, ratings, watchlist, notes, lists, likes, profile]
+      excluded: [reviews, comments, follows]
+    limitations:
+      - It's the developer route, so you'll need some code or a tool built on it. Every request needs your client ID, an app name and a version too.
+      - Without include_all_episodes, shows you've finished or dropped come back with no episodes.
+      - Rewatches, custom lists and favourites need PRO or VIP, and the custom lists API is still in beta.
+    docs: https://api.simkl.org/api-reference/simkl/get-all-items
+    sources:
+      - https://api.simkl.org/quickstart
+      - https://api.simkl.org/guides/rewatches
+      - https://api.simkl.org/guides/custom-lists
+      - https://api.simkl.org/api-reference/simkl/get-user-settings
+
+import:
+  - id: trakt
+    name: Import your Trakt export
+    method: file
+    formats: [trakt-export]
+    requirements: [Simkl PRO or VIP]
+    steps:
+      - On Simkl's website, go to Apps --> Import --> trakt and select Upload trakt zip export.
+      - Choose the .zip from Trakt's Raw export, without unzipping it.
+      - Pick your import mode and start the import.
+    data:
+      included: [watched, diary, rewatches, episodes, ratings, watchlist]
+      excluded: [reviews, comments, notes, lists, collection, likes, follows, profile, settings]
+    limitations:
+      - Simkl says it's only open to PRO and VIP for now.
+      - Rewatches only come across if you pick the rewatch import. It keeps up to 50 for each title, and only ones two days or more apart.
+      - Ratings you gave seasons and episodes are left out, as only films and shows keep theirs.
+      - Connecting your Trakt account doesn't import anything any more, as Trakt has blocked Simkl from its API.
+    docs: https://simkl.com/apps/import/trakt/
+    sources:
+      - https://eu.simkl.in/js/tv/apps/import/traktZip.ai.js?v=10
+      - https://simkl.com/vip/
+
+  - id: imdb-ratings
+    name: Import your IMDb ratings
+    method: file
+    formats: [imdb-ratings-csv]
+    steps:
+      - On Simkl's website, go to Apps --> Import --> IMDB.
+      - Select Browse and pick the .csv from IMDb's Your Ratings page.
+      - Leave it on Auto detect, then select Upload and start import.
+    data:
+      included: [ratings, watched]
+    limitations:
+      - Everything you've rated is also marked as watched.
+    docs: https://simkl.com/apps/import/imdb/
+
+  - id: imdb-watchlist
+    name: Import your IMDb watchlist or check-ins
+    method: file
+    formats: [imdb-list-csv]
+    steps:
+      - On Simkl's website, go to Apps --> Import --> IMDB.
+      - Select Browse and pick the .csv from IMDb's Your Watchlist or Your Check-ins page.
+      - Choose Plan to watch for your watchlist or I've seen this for check-ins, then select Upload and start import.
+    data:
+      included: [watchlist, watched]
+    limitations:
+      - Your choice goes for the whole file, so upload them one at a time.
+    docs: https://simkl.com/apps/import/imdb/
+
+  - id: imdb-list
+    name: Import an IMDb list
+    method: file
+    formats: [imdb-list-csv]
+    requirements: [Simkl PRO or VIP]
+    steps:
+      - Open simkl.com/lists, create a custom list and go to its import section.
+      - Upload the .csv IMDb made when you exported the list, then check what it matched.
+    data:
+      included: [lists]
+    limitations:
+      - It's one list at a time.
+    docs: https://docs.simkl.org/how-to-use-simkl/core-features/watchlists-and-custom-lists/custom-lists/creating-and-managing-custom-lists/importing-custom-lists/imdb
+    sources:
+      - https://simkl.com/vip/
+
+  - id: letterboxd
+    name: Import your Letterboxd data
+    method: file
+    formats: [letterboxd-export]
+    steps:
+      - On Simkl's website, go to Apps --> Import --> Letterboxd.
+      - Select Browse and pick the zip Letterboxd gave you.
+      - Select Upload and start import.
+    data:
+      included: [watched, diary, ratings]
+      excluded: [reviews, tags, lists, likes, comments, follows, profile]
+      unknown: [watchlist, rewatches]
+    limitations:
+      - Simkl only promises your watch logs and ratings, so check your watchlist made it.
+      - Films already in your Simkl account keep the date and rating they have there.
+      - To copy a public list, make a custom list on Simkl and paste in the list's Letterboxd link. Custom lists need PRO or VIP.
+    docs: https://simkl.com/apps/import/letterboxd/
+    sources:
+      - https://docs.simkl.org/how-to-use-simkl/core-features/watchlists-and-custom-lists/custom-lists/creating-and-managing-custom-lists/importing-custom-lists/letterboxd
+
+  - id: netflix
+    name: Sync your Netflix history
+    method: connect
+    from: [netflix]
+    steps:
+      - In Chrome, install Simkl's extension, and sign in to Netflix with your own profile picked.
+      - Open the extension, switch on Netflix, then Export watch history from Netflix to Simkl, and sign in to Simkl.
+    data:
+      included: [watched, diary, episodes]
+      excluded: [ratings, watchlist]
+      unknown: [rewatches]
+    limitations:
+      - It skips anything you watched less than 70% of.
+      - It only follows one Netflix profile, and it keeps syncing until you switch it off.
+    docs: https://simkl.com/apps/import/netflix/
+    sources:
+      - https://chromewebstore.google.com/detail/dbpjfmehfpcgmlpfnfilcnhbckmecmca
+
+  - id: tv-time
+    name: Import your TV Time data
+    method: file
+    formats: [tv-time-gdpr-export]
+    requirements: [Simkl PRO or VIP]
+    steps:
+      - On Simkl's website, go to Apps --> Import --> TV Time and pick Data Export.
+      - Choose the zip you saved. The password's only for one TV Time emailed you.
+      - Select Upload and start import.
+    data:
+      included: [watched, episodes]
+      unknown: [diary, rewatches, ratings, watchlist, lists, likes, comments, follows]
+    limitations:
+      - TV Time has shut down, so it's only any use if you saved your export before then.
+      - Simkl says it's only for PRO and VIP for now, and that it'll open to everyone again.
+      - It can read the two files the TV Time Out extension saved as well.
+    docs: https://simkl.com/apps/import/tvtime/
+
+  - id: json-backup
+    name: Restore a Simkl backup
+    method: file
+    formats: [simkl-backup]
+    requirements: [Simkl PRO or VIP]
+    steps:
+      - On Simkl's website, go to Apps --> Import --> .json file.
+      - Choose the .zip from your backup, then select Upload and start import.
+    limitations:
+      - Simkl says it's only for PRO and VIP for now, and that it'll open to everyone again.
+      - The zip can't be over 5MB.
+    docs: https://simkl.com/apps/import/json/
+
+  - id: csv
+    name: Import a CSV
+    method: file
+    formats: [simkl-csv]
+    steps:
+      - On Simkl's website, go to Apps --> Import --> .csv file.
+      - Use a CSV backup, or download the sample there and add your own data to it.
+      - Choose Use .csv data to go by its Watchlist column, then select Upload and start import.
+    data:
+      included: [watched, diary, ratings, watchlist, notes]
+      excluded: [episodes, rewatches]
+    limitations:
+      - It takes the last episode you watched of each show, not a date for every one.
+      - The file can't be over 5MB.
+    docs: https://simkl.com/apps/import/csv/
+
+delete:
+  steps:
+    - On Simkl's website, open Settings with the cog at the top right, then Login & Password.
+    - Select Clean or Delete My Account at the bottom, then Delete Simkl account.
+    - Follow the instructions in the email Simkl sends you to finish it.
+  docs: https://docs.simkl.org/how-to-use-simkl/faq/frequently-asked-questions/how-do-i-deactivate-or-delete-my-simkl-account-if-i-no-longer-wish-to-use-the-service
+  notes:
+    - It can't be undone. Your watch history, lists, reviews, comments and payment details all go, though some copies can stay in Simkl's backups.
+    - The same page can clear just your watch history, if you'd rather keep the account.
+
+verification:
+  status: documented
+  checked_at: 2026-12-25
