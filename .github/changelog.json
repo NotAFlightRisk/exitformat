@@ -1,6 +1,7 @@
 {
-  "commit": "c18429595b3a223f0a3ce865929d64f1e1ddea96",
+  "commit": "647183e9ab20b9f2aa7c9946f26d1ed8b11439fb",
   "entries": [
+    {"date":"2026-12-25","commit":"647183e","pr":213,"id":"trakt","category":"film-and-tv","name":"Trakt","kind":"updated","sections":["import"]},
     {"date":"2026-12-25","commit":"c184295","pr":212,"id":"aegis","category":"2fa","name":"Aegis Authenticator","kind":"updated","sections":["export","import","verification"]},
     {"date":"2026-12-25","commit":"dec141b","pr":211,"id":"simkl","category":"film-and-tv","name":"Simkl","kind":"added"},
     {"date":"2026-12-25","commit":"dec141b","pr":211,"id":"trakt","category":"film-and-tv","name":"Trakt","kind":"updated","sections":["import"]},
