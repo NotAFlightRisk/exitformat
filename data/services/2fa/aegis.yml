@@ -40,6 +40,7 @@ export:
       excluded: [icons, groups, notes, favourites]
     limitations:
       - There's no option to encrypt it, so every secret is in plain text.
+      - mOTP codes go in without their PIN, so export the vault as well if you've got any.
     sources:
       - https://github.com/beemdevelopment/Aegis/blob/v3.4.3/app/src/main/java/com/beemdevelopment/aegis/vault/VaultRepository.java
       - https://github.com/beemdevelopment/Aegis/blob/v3.4.3/app/src/main/java/com/beemdevelopment/aegis/otp/GoogleAuthInfo.java
@@ -111,9 +112,10 @@ import:
       - Pick the app the file came from (Plain text for a list of otpauth links), then choose the file.
       - Enter the file's password if it asks, then pick the entries to bring in.
     data:
-      included: [secrets, issuers, token-settings, hotp, steam, motp-yandex]
-      excluded: [icons, groups, notes, favourites]
+      included: [secrets, issuers, token-settings, hotp, steam]
+      excluded: [motp-yandex, icons, groups, notes, favourites]
     limitations:
+      - Don't import mOTP codes from a list of links, or Yandex ones with no PIN in the link. Aegis saves them without a PIN, then crashes and can't open your vault again. Leave them out when you pick the entries, and add them by hand.
       - Bitwarden files have to be unencrypted.
       - From Bitwarden's password manager, use the .csv. A .json with a secure note, card or identity in it brings in nothing, and every login in it without a code shows up as an error.
       - Bitwarden codes saved as a bare key, rather than an otpauth:// or steam:// link, fail to import from either file.
@@ -124,6 +126,8 @@ import:
       - https://github.com/beemdevelopment/Aegis/blob/v3.4.3/app/src/main/java/com/beemdevelopment/aegis/importers/DatabaseImporter.java
       - https://github.com/beemdevelopment/Aegis/blob/v3.4.3/app/src/main/java/com/beemdevelopment/aegis/importers/TwoFASImporter.java
       - https://github.com/beemdevelopment/Aegis/blob/v3.4.3/app/src/main/java/com/beemdevelopment/aegis/importers/BitwardenImporter.java
+      - https://github.com/beemdevelopment/Aegis/blob/v3.4.3/app/src/main/java/com/beemdevelopment/aegis/otp/GoogleAuthInfo.java
+      - https://github.com/beemdevelopment/Aegis/issues/1866
       - https://github.com/beemdevelopment/Aegis/issues/1674
       - https://github.com/beemdevelopment/Aegis/blob/v3.4.3/app/src/main/res/values/strings.xml
 
@@ -206,4 +210,4 @@ import:
 
 verification:
   status: documented
-  checked_at: 2026-11-20
+  checked_at: 2026-12-25
