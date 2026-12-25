@@ -146,9 +146,12 @@ import:
       - Check the counts it shows, switch off anything you don't want, then select Start Import.
     data:
       included: [watched, diary, episodes, ratings, watchlist]
-      excluded: [notes]
+      excluded: [notes, lists]
+      unknown: [rewatches]
     limitations:
       - Trakt's help doesn't mention Simkl, but its importer spots a Simkl backup and reads it.
+      - Shows the backup has no episodes for, usually ones you've finished, go in as one play of the whole show on the day you last watched it.
+      - Some anime seasons have no IMDb, TMDB or TVDB ID in the backup, and Trakt skips the episodes you watched of those.
       - Only Plan to Watch goes in your watchlist. Shows you've dropped or put on hold keep the episodes you watched, but not the status.
       - Simkl's CSV backup won't do, as it only has the last episode you watched of each show.
       - A free account holds up to 250 watchlist titles, and Trakt won't start an import with more than that unless you have VIP.

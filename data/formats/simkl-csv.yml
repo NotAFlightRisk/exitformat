@@ -1,0 +1,6 @@
+name: Simkl CSV
+extensions: [.csv]
+standard: false
+owner: simkl
+based_on: csv
+description: Simkl's simpler backup, and the layout its CSV importer reads. There's a row for each film, show or anime, with its IDs, title and year, which watchlist it's in, the last episode you watched and when, your rating and your memo.
