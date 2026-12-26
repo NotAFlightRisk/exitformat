@@ -1,6 +1,9 @@
 {
-  "commit": "8c4e18a517eb86577818694ac3442d071f660be1",
+  "commit": "3d9e5aa50d81090be8ca28079ffc7cc57f65061b",
   "entries": [
+    {"date":"2026-12-26","commit":"3d9e5aa","pr":215,"id":"apple-tv","category":"film-and-tv","name":"Apple TV","kind":"added"},
+    {"date":"2026-12-26","commit":"3d9e5aa","pr":215,"id":"prime-video","category":"film-and-tv","name":"Prime Video","kind":"updated","sections":["import"]},
+    {"date":"2026-12-26","commit":"3d9e5aa","pr":215,"id":"trakt","category":"film-and-tv","name":"Trakt","kind":"updated","sections":["import"]},
     {"date":"2026-12-26","commit":"8c4e18a","pr":214,"id":"prime-video","category":"film-and-tv","name":"Prime Video","kind":"added"},
     {"date":"2026-12-26","commit":"8c4e18a","pr":214,"id":"trakt","category":"film-and-tv","name":"Trakt","kind":"updated","sections":["import"]},
     {"date":"2026-12-25","commit":"647183e","pr":213,"id":"trakt","category":"film-and-tv","name":"Trakt","kind":"updated","sections":["import"]},
