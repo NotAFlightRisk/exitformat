@@ -1,0 +1,5 @@
+name: Prime Video data
+extensions: [.zip]
+standard: false
+owner: prime-video
+description: The Prime Video part of what Amazon sends when you request your data. It's a zip of CSVs with your viewing history, searches, purchases and rentals. The viewing history says where you were each time too, down to the postcode.
