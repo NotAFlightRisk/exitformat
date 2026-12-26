@@ -1,0 +1,5 @@
+name: Apple Media Services data
+extensions: [.zip]
+standard: false
+based_on: zip
+description: The part of the copy of your data from Apple that covers the App Store, Apple TV, Apple Music, Apple Books and Apple Podcasts. It's a zip with another zip inside it, which has a CSV or JSON file for each thing Apple keeps, like your purchases and what you've played.

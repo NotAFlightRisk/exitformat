@@ -1,0 +1,75 @@
+name: Apple TV
+website: https://www.apple.com/apple-tv/
+description: Apple's streaming service, and the app for films and shows you buy from Apple. Your viewing history and purchases are in the data you can ask Apple for.
+deployment: cloud
+platforms: [web, ios, macos, windows, android]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a2/74/61/a274610a-1537-0429-df1b-afacfad5a478/tvCalistoga-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/128x128bb.png
+aliases: [apple tv+, apple tv plus, apple tv app, itunes movies]
+
+export:
+  - id: request-your-data
+    name: Request a copy of your data from Apple
+    method: account
+    formats: [apple-media-services-data]
+    steps:
+      - Sign in at privacy.apple.com and select Request a copy of your data.
+      - Pick Apple Media Services Information, then select Continue.
+      - When Apple says it's ready, download it from the same page and open the Apple_Media_Services zip inside it.
+    data:
+      included: [watched, diary, rewatches, episodes, collection]
+      unknown: [watchlist, ratings]
+    limitations:
+      - What you've watched is in Video Play Activity.csv, but only things Apple plays itself, like Apple TV shows and films you've bought or rented. There's a new row each time you pause or skip, so one sitting can be several.
+      - In that file, a show's name is in the Content Episode Name column and the episode's own name is in Content Title, even though Apple's guide suggests it's the other way round.
+      - TV App Favorites and Activity.json also has what you watched in other apps you've connected, but only the last time you played each one and how far you got.
+      - Films and shows you've bought come as a list, with no video files.
+      - There's a file for your wish list and favourites, but Apple's guide to it is from 2019 and doesn't mention the app's Watchlist, so check yours is in there.
+      - You have 14 days to download it once it's ready, and it isn't offered in every country.
+    docs: https://support.apple.com/en-us/102208
+    sources:
+      - https://privacy.apple.com/file-guides
+      - https://github.com/adurivault/buho/blob/2c3fcead97e2af9e814411e61de734cc15e120bd/buho-app/src/lib/data/sources/appleTv/parser.ts
+      - https://github.com/abhichandra21/streamline/blob/9c81a1771d69508e83eea32eeb87bddc689d5230/recommender/ingestion/apple_tv.py
+      - https://github.com/abrignoni/RLEAPP/blob/f22642cbe9535fe1ac116e15c0f5517053c3b509/scripts/artifacts/applePrivacyExport.py
+
+import:
+  - id: prime-video
+    name: Sync films you've bought on Prime Video
+    method: connect
+    from: [prime-video]
+    requirements: [US residents aged 18 or over, A free Movies Anywhere account]
+    steps:
+      - Sign up at moviesanywhere.com, then open Settings from the arrow next to your name, or the gear icon in the app.
+      - Select Manage Retailers, then Connect next to Prime Video, and follow the steps to sign in.
+      - Do the same for Apple TV, on an iPhone, an iPad or a computer with the Apple TV app or iTunes.
+    data:
+      included: [collection]
+      excluded: [watched, diary, rewatches, episodes, watchlist, ratings]
+    limitations:
+      - It's only for films you've bought. Shows, rentals and films someone in your family bought don't come across.
+      - The film has to be one Movies Anywhere has. Disney, Lionsgate, Paramount, Sony, Universal and Warner Bros. take part, but not with every film.
+      - You can only connect one account from each shop, and can't switch to a different one for 180 days.
+      - It shares data about your films with those shops and studios, and you have to agree to that again every two years.
+      - If you connect a second Movies Anywhere account to Apple later, the films that came from the first one go from your Apple library.
+    docs: https://help.moviesanywhere.com/article/moviesanywhere-how-to-connect-or-disconnect-a-digital-retailer
+    sources:
+      - https://moviesanywhere.com/participants
+      - https://help.moviesanywhere.com/article/moviesanywhere-getting-started-with-movies-anywhere
+      - https://help.moviesanywhere.com/article/moviesanywhere-unable-to-connect-apple-tv-digital-retailer
+      - https://help.moviesanywhere.com/article/moviesanywhere-studios-currently-participating-in-movies-anywhere
+      - https://help.moviesanywhere.com/article/moviesanywhere-movies-missing-from-your-connected-itunes-account
+
+delete:
+  steps:
+    - To stop paying, open Settings on an iPhone, tap your name, then Subscriptions --> Apple TV --> Cancel Subscription.
+    - To clear what you've watched, open the Apple TV app on your TV and go to Settings --> Clear Play History.
+    - To go altogether, sign in at privacy.apple.com and select Request to delete your account.
+  docs: https://support.apple.com/en-gb/118428
+  notes:
+    - Clear Play History also empties your Watchlist, so make a note of what's on it first.
+    - If you pay through someone else, like Google Play or your mobile provider, cancel with them.
+    - Deleting your Apple Account takes everything you keep with Apple, including the films and shows you've bought.
+
+verification:
+  status: documented
+  checked_at: 2026-12-26
