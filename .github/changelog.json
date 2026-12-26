@@ -1,6 +1,7 @@
 {
-  "commit": "3d9e5aa50d81090be8ca28079ffc7cc57f65061b",
+  "commit": "7c137a05ae4e7cfc997acbad4e53db1ba4c154d9",
   "entries": [
+    {"date":"2026-12-26","commit":"7c137a0","pr":216,"id":"apple-music","category":"music","name":"Apple Music","kind":"updated","sections":["export"]},
     {"date":"2026-12-26","commit":"3d9e5aa","pr":215,"id":"apple-tv","category":"film-and-tv","name":"Apple TV","kind":"added"},
     {"date":"2026-12-26","commit":"3d9e5aa","pr":215,"id":"prime-video","category":"film-and-tv","name":"Prime Video","kind":"updated","sections":["import"]},
     {"date":"2026-12-26","commit":"3d9e5aa","pr":215,"id":"trakt","category":"film-and-tv","name":"Trakt","kind":"updated","sections":["import"]},
