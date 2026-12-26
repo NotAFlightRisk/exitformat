@@ -26,6 +26,28 @@ export:
     sources:
       - https://support.apple.com/en-gb/120030
 
+  - id: data-request
+    name: Request a copy of your data from Apple
+    method: account
+    formats: [apple-media-services-data]
+    steps:
+      - Sign in at privacy.apple.com and select Request a copy of your data.
+      - Pick Apple Media Services Information, then select Continue.
+      - When Apple says it's ready, download it from the same page and open the Apple_Media_Services zip inside it.
+    data:
+      included: [playlists, descriptions, folders, liked-songs, albums, artists, history, dislikes]
+      unknown: [followed-playlists, uploads]
+    limitations:
+      - Each playlist has its name and description, but only an ID for each song in it. To see which songs they are, look the IDs up in Apple Music Library Tracks.json.
+      - Apple Music Play Activity.csv has what you played and when, but usually not the artist, and a pause or skip starts a new row. It also has your IP address and roughly where you were.
+      - Songs come as their details, like the title, artist and album, not the music.
+      - You have 14 days to download it once it's ready, and it isn't offered in every country.
+    docs: https://support.apple.com/en-gb/102208
+    sources:
+      - https://privacy.apple.com/file-guides
+      - https://github.com/UChicagoSUPERgroup/dsar-export-schemas/tree/217dd296fbe5d8604d535d00ad3af502bb2f00c0/schemas/Apple/Apple_Media_Services/Apple%20Music%20Activity
+      - https://github.com/adurivault/buho/blob/2c3fcead97e2af9e814411e61de734cc15e120bd/buho-app/src/lib/data/sources/appleMusic/parser.ts
+
 import:
   - id: transfer
     name: Transfer Music from Other Services
