@@ -23,7 +23,7 @@ export:
       - Form views can't be exported at all.
     docs: https://www.notion.com/help/export-your-content
     sources:
-      - https://web.archive.org/web/20261119164905/https://www.notion.com/help/export-your-content
+      - https://web.archive.org/web/20261221154829/https://www.notion.com/help/export-your-content
 
   - id: pdf
     name: Export a page or database as a PDF
@@ -43,7 +43,7 @@ export:
       - Custom emojis don't show up, and if the PDF fails, Notion gives you an HTML export instead.
     docs: https://www.notion.com/help/export-your-content#export-as-pdf
     sources:
-      - https://web.archive.org/web/20261119164905/https://www.notion.com/help/export-your-content
+      - https://web.archive.org/web/20261221154829/https://www.notion.com/help/export-your-content
 
   - id: workspace
     name: Export the whole workspace
@@ -52,23 +52,24 @@ export:
     requirements: [Workspace owner, Desktop or web app]
     steps:
       - Go to Settings in the sidebar, then General under Workspace.
-      - Select Export all workspace content and pick HTML or Markdown & CSV.
+      - Select Export all workspace content and pick HTML or Markdown & CSV. If there's an Include private pages option, turn it on.
       - Download the zip from the email Notion sends. The link lasts 7 days.
     data:
       included: [text, formatting, attachments, structure, links, properties, databases]
       unknown: [comments, dates, embeds, history, sharing]
     limitations:
-      - Other people's private pages aren't included.
-      - A big workspace can take up to 30 hours to export.
+      - Include private pages only shows up if you're the only active person in the workspace (guests don't count), and it starts turned off. Miss it and your own private pages won't be in there.
+      - You get every teamspace, even private ones you haven't joined, but not other people's private pages.
+      - A big workspace can take up to 30 hours to export. If you've turned off Notion's emails, the link goes to your inbox in the app.
       - Notion said it'd drop whole-workspace PDF exports by 31 August 2026, so do PDFs a page at a time.
       - You can't rebuild a workspace by importing the zip back into Notion.
       - Windows Explorer can't open zips with very long file paths, which this one often has. 7-Zip copes fine.
-      - On Enterprise plans an owner can switch exporting off for everyone.
+      - On Enterprise plans an owner can switch exporting off for everyone. There's also an admin API, in beta, which can export just some of the teamspaces.
     docs: https://www.notion.com/help/export-your-content
     sources:
-      - https://web.archive.org/web/20261119164905/https://www.notion.com/help/export-your-content
-      - https://web.archive.org/web/20261113025133/https://www.notion.com/help/back-up-your-data
-      - https://web.archive.org/web/20261118084001/https://www.notion.com/help/workspace-settings
+      - https://web.archive.org/web/20261221154829/https://www.notion.com/help/export-your-content
+      - https://web.archive.org/web/20261218232747/https://www.notion.com/help/back-up-your-data
+      - https://web.archive.org/web/20261205100239/https://www.notion.com/help/workspace-settings
 
   - id: api
     name: Read it through the Notion API
@@ -87,13 +88,17 @@ export:
       - It's the developer route, so you'll need some code or a tool built on it.
       - Linked databases aren't available, so share the original database with the connection.
       - Blocks the API doesn't support yet, like buttons and forms, come back with nothing in them.
+      - It can also give you a page's content as Markdown, but with Notion's own tags for anything Markdown can't do, like callouts and toggles.
+      - Links to files in what it sends back expire after a short while, so download them as you go.
+      - From version 2026-12-01 of the API, querying a database only gets you the title of each page unless you ask for its other properties.
       - Requests are rate limited, so a big workspace takes a while.
     docs: https://developers.notion.com/reference/intro
     sources:
-      - https://web.archive.org/web/20261116010557/https://developers.notion.com/reference/intro
       - https://developers.notion.com/reference/block
       - https://developers.notion.com/guides/data-apis/working-with-databases
       - https://developers.notion.com/reference/request-limits
+      - https://developers.notion.com/reference/retrieve-page-markdown
+      - https://developers.notion.com/page/changelog
 
 import:
   - id: markdown
@@ -114,7 +119,7 @@ import:
       - Files can be 5 MB each on the Free plan, 50 MB on paid ones.
     docs: https://www.notion.com/help/import-data-into-notion
     sources:
-      - https://web.archive.org/web/20261110172520/https://www.notion.com/help/import-data-into-notion
+      - https://web.archive.org/web/20261210035525/https://www.notion.com/help/import-data-into-notion
 
   - id: zip
     name: Import a zip of documents
@@ -131,11 +136,12 @@ import:
     limitations:
       - Each Markdown, text, HTML, Word, EPUB or OPML file becomes a page. Spreadsheets in the same zip become databases.
       - PDFs inside the zip are skipped.
+      - The Free plan has 512 MB of file storage, and imported files count towards it. Notion brings in what fits and lists what it skipped.
       - Up to 5 GB a zip, though 10,000 files or more will probably fail.
       - Hidden files like .DS_Store can break it, so clear them out first.
     docs: https://www.notion.com/help/import-data-into-notion
     sources:
-      - https://web.archive.org/web/20261110172520/https://www.notion.com/help/import-data-into-notion
+      - https://web.archive.org/web/20261210035525/https://www.notion.com/help/import-data-into-notion
 
   - id: zip-spreadsheets
     name: Import a zip of spreadsheets
@@ -155,7 +161,7 @@ import:
       - Hidden files like .DS_Store can break it, so clear them out first.
     docs: https://www.notion.com/help/import-data-into-notion
     sources:
-      - https://web.archive.org/web/20261110172520/https://www.notion.com/help/import-data-into-notion
+      - https://web.archive.org/web/20261210035525/https://www.notion.com/help/import-data-into-notion
 
   - id: html
     name: Import HTML files
@@ -176,7 +182,7 @@ import:
       - Roughly 120 files per 12 hours, at 5 MB each on Free or 50 MB on paid plans.
     docs: https://www.notion.com/help/import-data-into-notion
     sources:
-      - https://web.archive.org/web/20261110172520/https://www.notion.com/help/import-data-into-notion
+      - https://web.archive.org/web/20261210035525/https://www.notion.com/help/import-data-into-notion
 
   - id: word
     name: Import Word documents
@@ -195,7 +201,7 @@ import:
       - Files can be 5 MB each on the Free plan, 50 MB on paid ones.
     docs: https://www.notion.com/help/import-data-into-notion
     sources:
-      - https://web.archive.org/web/20261110172520/https://www.notion.com/help/import-data-into-notion
+      - https://web.archive.org/web/20261210035525/https://www.notion.com/help/import-data-into-notion
 
   - id: pdf
     name: Import a PDF
@@ -213,7 +219,7 @@ import:
       - PDFs can be 5 MB on the Free plan, 20 MB on paid ones.
     docs: https://www.notion.com/help/import-data-into-notion
     sources:
-      - https://web.archive.org/web/20261110172520/https://www.notion.com/help/import-data-into-notion
+      - https://web.archive.org/web/20261210035525/https://www.notion.com/help/import-data-into-notion
 
   - id: csv
     name: Import a CSV as a database
@@ -232,7 +238,7 @@ import:
       - Save the CSV as UTF-8 if the characters come out garbled.
     docs: https://www.notion.com/help/import-data-into-notion
     sources:
-      - https://web.archive.org/web/20261110172520/https://www.notion.com/help/import-data-into-notion
+      - https://web.archive.org/web/20261210035525/https://www.notion.com/help/import-data-into-notion
 
   - id: confluence-zip
     name: Import a Confluence space export
@@ -294,7 +300,7 @@ import:
       - Created and updated dates may come out wrong.
     docs: https://www.notion.com/help/import-data-into-notion
     sources:
-      - https://web.archive.org/web/20261110172520/https://www.notion.com/help/import-data-into-notion
+      - https://web.archive.org/web/20261210035525/https://www.notion.com/help/import-data-into-notion
 
   - id: trello
     name: Import from Trello
@@ -309,7 +315,7 @@ import:
       - Power-Ups, automations and permissions have to be rebuilt.
     docs: https://www.notion.com/help/import-data-into-notion
     sources:
-      - https://web.archive.org/web/20261110172520/https://www.notion.com/help/import-data-into-notion
+      - https://web.archive.org/web/20261210035525/https://www.notion.com/help/import-data-into-notion
 
   - id: asana
     name: Import from Asana
@@ -319,11 +325,11 @@ import:
       - Go to Settings in the sidebar --> Import --> Third party imports --> Asana.
       - Sign in to Asana, grant access and pick the projects to bring over.
     limitations:
-      - Up to about 14,000 tasks per import.
+      - Up to about 14,000 tasks per import, and 100 to 120 attachments a day.
       - It's a one-off copy, so later changes in Asana won't follow.
     docs: https://www.notion.com/help/asana
     sources:
-      - https://web.archive.org/web/20261113004048/https://www.notion.com/help/asana
+      - https://web.archive.org/web/20261215155331/https://www.notion.com/help/asana
 
   - id: monday
     name: Import from Monday.com
@@ -356,7 +362,7 @@ import:
       - Suggestions, colours, dividers, headers and footers don't come across, and checklists become bullets.
     docs: https://www.notion.com/help/import-data-into-notion
     sources:
-      - https://web.archive.org/web/20261110172520/https://www.notion.com/help/import-data-into-notion
+      - https://web.archive.org/web/20261210035525/https://www.notion.com/help/import-data-into-notion
 
   - id: granola
     name: Import from Granola
@@ -370,7 +376,7 @@ import:
       - Guests in a workspace can't use it.
     docs: https://www.notion.com/help/import-meeting-notes-from-granola
     sources:
-      - https://web.archive.org/web/20261030163822/https://www.notion.com/help/import-meeting-notes-from-granola
+      - https://web.archive.org/web/20261203090050/https://www.notion.com/help/import-meeting-notes-from-granola
 
 delete:
   steps:
@@ -385,4 +391,4 @@ delete:
 
 verification:
   status: documented
-  checked_at: 2026-11-20
+  checked_at: 2026-12-26
