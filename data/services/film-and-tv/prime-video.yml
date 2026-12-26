@@ -32,7 +32,30 @@ export:
       - https://github.com/EMPOWER2024/prewebinars/blob/7f0b9795875abf3f9fc9d023258abd4456af2358/data/basic%20data%20folder%20description.txt
       - https://www.primevideo.com/help?nodeId=G4HUP5EWXFZDHGFC
 
-import: []
+import:
+  - id: apple-tv
+    name: Sync films you've bought from Apple
+    method: connect
+    from: [apple-tv]
+    requirements: [US residents aged 18 or over, A free Movies Anywhere account]
+    steps:
+      - Sign up at moviesanywhere.com, then open Settings from the arrow next to your name, or the gear icon in the app.
+      - Select Manage Retailers, then Connect next to Apple TV. That needs an iPhone, an iPad or a computer with the Apple TV app or iTunes.
+      - Do the same for Prime Video, and follow the steps to sign in.
+    data:
+      included: [collection]
+      excluded: [watched, diary, rewatches, episodes, watchlist]
+    limitations:
+      - It's only for films you've bought. Shows, rentals and films someone in your family bought don't come across.
+      - The film has to be one Movies Anywhere has. Disney, Lionsgate, Paramount, Sony, Universal and Warner Bros. take part, but not with every film.
+      - You can only connect one account from each shop, and can't switch to a different one for 180 days.
+      - It shares data about your films with those shops and studios, and you have to agree to that again every two years.
+    docs: https://help.moviesanywhere.com/article/moviesanywhere-how-to-connect-or-disconnect-a-digital-retailer
+    sources:
+      - https://moviesanywhere.com/participants
+      - https://help.moviesanywhere.com/article/moviesanywhere-getting-started-with-movies-anywhere
+      - https://help.moviesanywhere.com/article/moviesanywhere-unable-to-connect-apple-tv-digital-retailer
+      - https://help.moviesanywhere.com/article/moviesanywhere-studios-currently-participating-in-movies-anywhere
 
 delete:
   steps:
