@@ -1,0 +1,51 @@
+name: Prime Video
+website: https://www.primevideo.com/
+description: Amazon's streaming service and film store. If you ask, it'll send you a CSV of what you've watched and a list of what you've bought, but not the video files.
+deployment: cloud
+platforms: [web, android, ios, windows, macos]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/72/40/2a/72402a2e-2d1c-3fdc-8df0-cf763901294a/AppIcon-0-0-1x_U007epad-0-1-0-0-85-220.png/128x128bb.png
+aliases: [amazon prime video, amazon video, amazon instant video]
+
+export:
+  - id: request-your-data
+    name: Request your data from Amazon
+    method: account
+    formats: [prime-video-data]
+    steps:
+      - Go to amazon.com/hz/privacy-central/data-requests/preview.html, sign in and pick Prime Video from the list.
+      - Select Submit Request, then the validation link in the email Amazon sends you.
+      - When it's ready, Amazon emails you a link to download it.
+    data:
+      included: [watched, diary, rewatches, episodes, collection]
+      unknown: [watchlist, ratings, profile]
+    limitations:
+      - There's a row for each time something played, so trailers and things you gave up on are in there too, along with how many seconds you watched.
+      - Episodes have their name, show and season but no episode number, and nothing says whether a title's a film or a show.
+      - It covers everyone on the account. Each row only says whether it was an adult's or a child's profile, not which one.
+      - The rows have columns for the city, postcode and internet provider you were watching from, so be careful who you give it to.
+      - Your watchlist was in the zip in 2024, but newer ones may not have it, so check yours.
+      - Films and shows you've bought or rented come as a list, with no video files. You can download them in the app to watch offline, but Amazon says they can become unavailable over licensing.
+    docs: https://www.amazon.com/gp/help/customer/display.html?nodeId=TP1zlemejtTn6pwYKS
+    sources:
+      - https://github.com/MarcoPoloResearchLab/download_your_data/blob/e811250b11ecf6298aca6a48c0f62c518d8baf7e/internal/providers/primevideo/headers.json
+      - https://github.com/adurivault/buho/blob/2c3fcead97e2af9e814411e61de734cc15e120bd/buho-app/src/lib/data/sources/primeVideo/parser.ts
+      - https://github.com/EMPOWER2024/prewebinars/blob/7f0b9795875abf3f9fc9d023258abd4456af2358/data/basic%20data%20folder%20description.txt
+      - https://www.primevideo.com/help?nodeId=G4HUP5EWXFZDHGFC
+
+import: []
+
+delete:
+  steps:
+    - To stop paying, open Account & Settings on Prime Video's website and go to the Your Account tab.
+    - Select End Subscription if you only have Prime Video, or Edit on Amazon under Prime Membership if it comes with Prime.
+    - To go altogether, go to Close Your Amazon Account and tick Yes, I want to permanently close my Amazon account and delete my data.
+    - Select Close my Account, then reply to the email or text within five days to confirm.
+  docs: https://www.amazon.com/gp/help/customer/display.html?nodeId=GDK92DNLSGWTV6MP
+  notes:
+    - Closing it shuts your account on every Amazon site, takes the films and shows you bought with it, and can't be undone.
+    - If you signed up through someone else, like your mobile provider, cancel with them. Add-on subscriptions don't renew once your membership ends.
+    - You can delete single titles from your watch history on the website, but the data Amazon sends has a column for ones you've deleted, so it can still have a record of them.
+
+verification:
+  status: documented
+  checked_at: 2026-12-26

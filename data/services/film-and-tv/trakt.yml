@@ -220,6 +220,27 @@ import:
       - https://web.archive.org/web/20260902122006/https://forums.trakt.tv/t/automatically-sync-your-streaming-services/34947
       - https://roadmap.trakt.tv/changelog/trakt-product-roundup-march-2026
 
+  - id: prime-video
+    name: Sync your Prime Video history
+    method: connect
+    from: [prime-video]
+    requirements: [Trakt VIP]
+    steps:
+      - In a desktop browser with the Younify extension, open Settings on Trakt's website, then Streaming. In the apps, it's Automatic Tracking.
+      - Pick Prime Video, sign in to it and choose the profile you want to track.
+      - If it asks about existing data, choose to sync it, or you'll only get what you watch from now on.
+    data:
+      included: [watched, episodes, diary, ratings]
+      excluded: [watchlist, rewatches]
+    limitations:
+      - Ratings are your thumbs up and down, and Trakt doesn't say what score they turn into.
+      - Only titles you finished come across, and only ones in Prime Video's US catalogue. It skips anything already in your Trakt history, so rewatches don't count.
+      - It's one account and one profile, and it keeps syncing once a day until you disconnect it.
+    docs: https://support.trakt.tv/articles/9274949-automatic-tracking-for-streaming-services-setup-and-what-gets-synced
+    sources:
+      - https://web.archive.org/web/20260902122006/https://forums.trakt.tv/t/automatically-sync-your-streaming-services/34947
+      - https://www.younify.tv/docs/SampleWatchHistory.xlsx
+
   - id: trakt-export
     name: Import a Trakt export
     method: file
