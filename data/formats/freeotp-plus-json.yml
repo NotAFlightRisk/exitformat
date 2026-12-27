@@ -3,5 +3,5 @@ extensions: [.json]
 standard: false
 owner: freeotp-plus
 based_on: json
-description: The JSON export from FreeOTP+, a fork of FreeOTP for Android, with each token's settings and category plus the order they're in. It isn't encrypted.
-spec: https://github.com/helloworld1/FreeOTPPlus/blob/RELEASE-3.5/README.md#import-notes
+description: The plain JSON export from FreeOTP+, a fork of FreeOTP for Android, with each token's settings and categories plus the order they're in. It isn't encrypted.
+spec: https://github.com/helloworld1/FreeOTPPlus/blob/RELEASE-3.8/README.md#backup--import-notes
