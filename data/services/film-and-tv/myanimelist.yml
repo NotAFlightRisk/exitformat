@@ -43,7 +43,7 @@ export:
       - It's the developer route, so you'll need some code or a tool built on it.
       - It leaves most fields out unless you name them, like comments (your notes), tags, start_date and finish_date.
       - Adult titles can be left out unless you add nsfw=true.
-      - You get up to 1,000 titles at a time.
+      - Each request gets you up to 1,000 titles, so a longer list takes a few.
     docs: https://myanimelist.net/apiconfig/references/api/v2
     sources:
       - https://help.myanimelist.net/hc/en-us/articles/900003108823-API
@@ -65,9 +65,9 @@ import:
       unknown: [diary, rewatches, notes]
     limitations:
       - Only anime goes across. Your other films and shows stay on Simkl, as MyAnimeList doesn't have them.
-      - Where a title's on both, the newer progress wins. The CLONE SIMKL to MAL button overwrites MyAnimeList's either way.
+      - If a title's already on MyAnimeList, its progress only changes when Simkl's is newer. CLONE SIMKL to MAL overwrites it either way, though it never removes any titles.
       - MyAnimeList only keeps a count of the episodes you've watched, not which ones.
-      - It updates one title at a time, at a second or two each.
+      - The export does one title at a time, at a second or two each, so a long list takes a few minutes.
     docs: https://docs.simkl.org/how-to-use-simkl/advanced-usage/import-export-data/importing-to-simkl/supported-platforms/myanimelist
     sources:
       - https://simkl.com/apps/import/mal/
