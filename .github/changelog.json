@@ -1,6 +1,8 @@
 {
-  "commit": "8af8c5135384488727398be494a38efc15f4e406",
+  "commit": "dc93cca2ba5139b81de411a7c99786160cceb11a",
   "entries": [
+    {"date":"2026-12-27","commit":"dc93cca","pr":218,"id":"myanimelist","category":"film-and-tv","name":"MyAnimeList","kind":"added"},
+    {"date":"2026-12-27","commit":"dc93cca","pr":218,"id":"simkl","category":"film-and-tv","name":"Simkl","kind":"updated","sections":["import"]},
     {"date":"2026-12-26","commit":"8af8c51","pr":217,"id":"notion","category":"notes","name":"Notion","kind":"updated","sections":["export","import","verification"]},
     {"date":"2026-12-26","commit":"7c137a0","pr":216,"id":"apple-music","category":"music","name":"Apple Music","kind":"updated","sections":["export"]},
     {"date":"2026-12-26","commit":"3d9e5aa","pr":215,"id":"apple-tv","category":"film-and-tv","name":"Apple TV","kind":"added"},
