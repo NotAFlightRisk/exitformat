@@ -1,0 +1,7 @@
+name: FreeOTP+ encrypted export
+extensions: [.json]
+standard: false
+owner: freeotp-plus
+based_on: json
+description: The encrypted JSON export FreeOTP+ has had since version 3.6. Only the secrets are locked, with the encryption key you set, so everything else (account names and categories included) is still readable. It's laid out differently from the plain one, and only FreeOTP+ opens it.
+spec: https://github.com/helloworld1/FreeOTPPlus/blob/RELEASE-3.8/README.md#backup--import-notes

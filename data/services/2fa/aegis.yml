@@ -186,7 +186,7 @@ import:
       included: [secrets, issuers, token-settings, hotp, steam]
       excluded: [icons, groups, notes, favourites]
     limitations:
-      - Google Authenticator only works up to version 5.10, and Steam only before version 3.0.
+      - Google Authenticator only works up to version 5.10, Steam only before version 3.0 and FreeOTP+ only before version 2.4.
       - If your Authy tokens are encrypted, Aegis asks for your Authy backup password.
       - FreeOTP+, Stratum and TOTP Authenticator can be read this way too, though they have normal exports.
     docs: https://github.com/beemdevelopment/Aegis/blob/v3.4.3/README.md#features

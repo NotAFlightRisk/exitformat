@@ -4,82 +4,139 @@ description: Free, open source 2FA app for Android, a fork of FreeOTP with backu
 deployment: local
 platforms: [android]
 source: https://github.com/helloworld1/FreeOTPPlus
-icon: https://raw.githubusercontent.com/helloworld1/FreeOTPPlus/RELEASE-3.5/fastlane/metadata/android/en-US/images/icon.png
+icon: https://raw.githubusercontent.com/helloworld1/FreeOTPPlus/RELEASE-3.8/fastlane/metadata/android/en-US/images/icon.png
 aliases: [freeotp plus]
 
 export:
   - id: json
     name: Export to a JSON file
     method: file
-    formats: [freeotp-plus-json]
+    formats: [freeotp-plus-json, freeotp-plus-encrypted]
     steps:
-      - Open the menu (the three dots) and tap Export --> Export JSON format.
-      - Choose where to save the file, on the phone or with a provider like Google Drive.
+      - Open the menu (the three dots) and tap Export --> FreeOTP+ JSON (Preferred).
+      - Tap Export decrypted if you're moving to another app, or Export encrypted for a backup only FreeOTP+ can open.
+      - Set an encryption key if it asks for one, then choose where to save the file.
     data:
-      included: [secrets, issuers, token-settings, hotp, steam, groups, sort-order]
-      excluded: [icons, settings]
+      included: [secrets, issuers, token-settings, hotp, steam, icons, groups, sort-order]
+      excluded: [settings]
     limitations:
-      - There's no password on it, so every secret is in plain text.
-      - Icons you've picked yourself aren't in it.
-    docs: https://github.com/helloworld1/FreeOTPPlus/blob/RELEASE-3.5/README.md
+      - A decrypted one holds every secret in plain text, so delete it once you're done.
+      - An encrypted one can't be opened without its key, and account names and categories are still readable in it.
+      - Icons are only in there as the name of a built-in one. Pictures you've added yourself come out as a zip, with Export --> Token images.
+    docs: https://github.com/helloworld1/FreeOTPPlus/blob/RELEASE-3.8/README.md#backup--import-notes
     sources:
-      - https://github.com/helloworld1/FreeOTPPlus/blob/RELEASE-3.5/token-data/src/main/java/org/fedorahosted/freeotp/data/legacy/ImportExportUtil.kt
-      - https://github.com/helloworld1/FreeOTPPlus/blob/RELEASE-3.5/token-data/src/main/java/org/fedorahosted/freeotp/data/MigrationUtil.kt
-      - https://github.com/helloworld1/FreeOTPPlus/blob/RELEASE-3.5/token-data/src/main/java/org/fedorahosted/freeotp/data/legacy/Token.java
-      - https://github.com/helloworld1/FreeOTPPlus/blob/RELEASE-3.5/app/src/main/res/menu/main.xml
+      - https://github.com/helloworld1/FreeOTPPlus/blob/RELEASE-3.8/token-data/src/main/java/org/fedorahosted/freeotp/data/legacy/ImportExportUtil.kt
+      - https://github.com/helloworld1/FreeOTPPlus/blob/RELEASE-3.8/token-data/src/main/java/org/fedorahosted/freeotp/data/EncryptedExportData.kt
+      - https://github.com/helloworld1/FreeOTPPlus/blob/RELEASE-3.8/token-data/src/main/java/org/fedorahosted/freeotp/data/MigrationUtil.kt
+      - https://github.com/helloworld1/FreeOTPPlus/blob/RELEASE-3.8/token-data/src/main/java/org/fedorahosted/freeotp/data/legacy/Token.kt
+      - https://github.com/helloworld1/FreeOTPPlus/blob/RELEASE-3.8/app/src/main/java/org/fedorahosted/freeotp/ui/MainActivity.kt
+      - https://github.com/helloworld1/FreeOTPPlus/blob/RELEASE-3.8/app/src/main/res/values/strings.xml
 
   - id: key-uri
     name: Export to a key URI file
     method: file
     formats: [otpauth-uri]
     steps:
-      - Open the menu (the three dots) and tap Export --> Export key URI format.
+      - Open the menu (the three dots) and tap Export --> Key URI.
+      - If it asks, tap Export decrypted, as only FreeOTP+ can read the encrypted links.
       - Choose where to save the file.
     data:
-      included: [secrets, issuers, token-settings, hotp]
-      excluded: [steam, icons, groups, settings]
-      unknown: [sort-order]
+      included: [secrets, issuers, token-settings, hotp, icons, groups, sort-order]
+      excluded: [steam, settings]
     limitations:
       - There's no password on it, so every secret is in plain text.
       - Steam codes go out as TOTP links with Steam as the issuer, which Stratum reads as Steam but most apps don't, so they make the wrong codes.
+      - Categories and the names of built-in icons ride along in an extra bit of each link that only FreeOTP+ reads.
+    docs: https://github.com/helloworld1/FreeOTPPlus/blob/RELEASE-3.8/README.md#backup--import-notes
     sources:
-      - https://github.com/helloworld1/FreeOTPPlus/blob/RELEASE-3.5/token-data/src/main/java/org/fedorahosted/freeotp/data/OtpTokenFactory.kt
+      - https://github.com/helloworld1/FreeOTPPlus/blob/RELEASE-3.8/token-data/src/main/java/org/fedorahosted/freeotp/data/OtpTokenFactory.kt
+      - https://github.com/helloworld1/FreeOTPPlus/blob/RELEASE-3.8/token-data/src/main/java/org/fedorahosted/freeotp/data/OtpTokenDao.kt
 
 import:
   - id: json
     name: Import a FreeOTP+ JSON file
     method: file
-    formats: [freeotp-plus-json]
+    formats: [freeotp-plus-json, freeotp-plus-encrypted]
     steps:
-      - Open the menu (the three dots) and tap Import --> Import JSON format.
-      - Choose the file, then tap Ok on the warning.
+      - Open the menu (the three dots), tap Import --> FreeOTP+ JSON (Preferred) and choose the file.
+      - Enter its encryption key if it's encrypted.
+      - Pick Append to existing tokens or Replace all existing tokens, then tap Import.
     data:
-      included: [secrets, issuers, token-settings, hotp, steam, groups, sort-order]
+      included: [secrets, issuers, token-settings, hotp, steam, icons, groups, sort-order]
     limitations:
-      - It writes over tokens already in the app rather than adding to them, so import it into a fresh install.
-      - Tokens missing from the file's tokenOrder list, or with no label, are skipped without a word.
-    docs: https://github.com/helloworld1/FreeOTPPlus/blob/RELEASE-3.5/README.md#import-notes
+      - Replacing clears every token already in the app first.
+      - Your own pictures only come back if you import their zip as well, with Import --> Token images.
+      - In a decrypted file, tokens missing from its tokenOrder list, or with neither a label nor an issuer, are skipped without a word.
+    docs: https://github.com/helloworld1/FreeOTPPlus/blob/RELEASE-3.8/README.md#backup--import-notes
     sources:
-      - https://github.com/helloworld1/FreeOTPPlus/blob/RELEASE-3.5/token-data/src/main/java/org/fedorahosted/freeotp/data/MigrationUtil.kt
-      - https://github.com/helloworld1/FreeOTPPlus/blob/RELEASE-3.5/app/src/main/java/org/fedorahosted/freeotp/ui/MainActivity.kt
+      - https://github.com/helloworld1/FreeOTPPlus/blob/RELEASE-3.8/token-data/src/main/java/org/fedorahosted/freeotp/data/legacy/ImportExportUtil.kt
+      - https://github.com/helloworld1/FreeOTPPlus/blob/RELEASE-3.8/token-data/src/main/java/org/fedorahosted/freeotp/data/MigrationUtil.kt
+      - https://github.com/helloworld1/FreeOTPPlus/blob/RELEASE-3.8/token-data/src/main/java/org/fedorahosted/freeotp/data/util/TokenImageBackupUtil.kt
+      - https://github.com/helloworld1/FreeOTPPlus/blob/RELEASE-3.8/app/src/main/java/org/fedorahosted/freeotp/ui/dialogs/BackupImportDialog.kt
+
+  - id: aegis
+    name: Import an Aegis vault
+    method: file
+    formats: [aegis-vault]
+    requirements: [FreeOTP+ 3.7 or later]
+    steps:
+      - Open the menu (the three dots), tap Import --> Aegis JSON and choose the vault file.
+      - Enter the vault's password if it's encrypted.
+      - Pick Append to existing tokens or Replace all existing tokens, then tap Import.
+    data:
+      included: [secrets, issuers, token-settings, hotp, steam, icons, groups, sort-order]
+      excluded: [motp-yandex, notes, favourites]
+    limitations:
+      - mOTP and Yandex codes are skipped without a word.
+      - A code with fewer than 5 digits or more than 8 stops the whole import, unless it's a Steam one.
+      - Replacing clears every token already in the app first.
+    docs: https://github.com/helloworld1/FreeOTPPlus/blob/RELEASE-3.8/README.md#backup--import-notes
+    sources:
+      - https://github.com/helloworld1/FreeOTPPlus/blob/RELEASE-3.8/token-data/src/main/java/org/fedorahosted/freeotp/data/third_party/AegisBackupParser.kt
+      - https://github.com/helloworld1/FreeOTPPlus/blob/RELEASE-3.8/token-data/src/main/java/org/fedorahosted/freeotp/data/OtpTokenFactory.kt
+
+  - id: freeotp
+    name: Import a FreeOTP backup
+    method: file
+    formats: [freeotp-backup, freeotp-app-data]
+    requirements: [FreeOTP+ 3.7 or later]
+    steps:
+      - Open the menu (the three dots), tap Import --> FreeOTP Backup XML and choose the externalBackup file from FreeOTP.
+      - Enter your FreeOTP backup password.
+      - Pick Append to existing tokens or Replace all existing tokens, then tap Import.
+    data:
+      included: [secrets, issuers, token-settings, hotp, steam]
+      excluded: [icons]
+    limitations:
+      - One damaged token in the backup stops the whole import.
+      - FreeOTP only saves the web address of an icon, and FreeOTP+ never goes online, so it uses its own icons instead.
+      - It reads the tokens.xml from FreeOTP 1.x too, but you need root to get at that.
+      - Replacing clears every token already in the app first.
+    docs: https://github.com/helloworld1/FreeOTPPlus/blob/RELEASE-3.8/README.md#backup--import-notes
+    sources:
+      - https://github.com/helloworld1/FreeOTPPlus/blob/RELEASE-3.8/token-data/src/main/java/org/fedorahosted/freeotp/data/third_party/FreeOtpBackupParser.kt
+      - https://github.com/helloworld1/FreeOTPPlus/blob/RELEASE-3.8/token-data/src/main/java/org/fedorahosted/freeotp/data/util/TokenImageBackupUtil.kt
 
   - id: key-uri
     name: Import a list of otpauth links
     method: file
     formats: [otpauth-uri]
     steps:
-      - Open the menu (the three dots) and tap Import --> Import key URI format.
-      - Choose a text file with one otpauth:// link per line.
+      - Open the menu (the three dots) and tap Import --> Key URI.
+      - Choose a text file with one otpauth:// link per line. They're added below the tokens you've already got.
     data:
-      included: [secrets, issuers, token-settings, hotp, icons]
-      excluded: [steam, motp-yandex, groups, notes, favourites, sort-order]
+      included: [secrets, issuers, token-settings, hotp]
+      excluded: [steam, motp-yandex, icons, groups, notes, favourites]
+      unknown: [sort-order]
     limitations:
       - One line it can't read stops the whole file, and that includes the otpauth://steam/ links Aegis and Ente write, and mOTP links.
       - Steam only comes across as a TOTP link with Steam as the issuer.
+      - Categories and icons only come back from FreeOTP+'s own links.
+    docs: https://github.com/helloworld1/FreeOTPPlus/blob/RELEASE-3.8/README.md#backup--import-notes
     sources:
-      - https://github.com/helloworld1/FreeOTPPlus/blob/RELEASE-3.5/token-data/src/main/java/org/fedorahosted/freeotp/data/legacy/ImportExportUtil.kt
-      - https://github.com/helloworld1/FreeOTPPlus/blob/RELEASE-3.5/token-data/src/main/java/org/fedorahosted/freeotp/data/OtpTokenFactory.kt
+      - https://github.com/helloworld1/FreeOTPPlus/blob/RELEASE-3.8/token-data/src/main/java/org/fedorahosted/freeotp/data/legacy/ImportExportUtil.kt
+      - https://github.com/helloworld1/FreeOTPPlus/blob/RELEASE-3.8/token-data/src/main/java/org/fedorahosted/freeotp/data/OtpTokenFactory.kt
 
 verification:
   status: documented
-  checked_at: 2026-11-21
+  checked_at: 2026-12-27
