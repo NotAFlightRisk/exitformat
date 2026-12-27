@@ -1,0 +1,117 @@
+name: AniList
+website: https://anilist.co/
+description: Tracks the anime and manga you watch and read, with your scores, notes and lists kept on AniList's servers. Its phone apps are made by other people.
+deployment: cloud
+platforms: [web]
+aliases: [anilist.co]
+
+export:
+  - id: data-download
+    name: Download all your data
+    method: file
+    formats: [anilist-data]
+    steps:
+      - On AniList's website, open Settings, then Account.
+      - Under GDPR Data Download, select Download.
+    data:
+      included: [watched, diary, episodes, ratings, watchlist, rewatches, reviews, notes, lists, manga, likes, profile]
+      unknown: [comments, follows, settings]
+    limitations:
+      - AniList can't import this file, not even into another account. To move your lists somewhere else, export them with Fern instead.
+      - Titles are only AniList ID numbers, so it's hard to read by yourself.
+      - It has account details like your email and IP address in it too, so be careful who you give it to.
+      - It used to time out for some people. AniList made it faster in April and December 2026, so try again if it's failed for you before.
+    docs: https://anilist.co/settings/account
+    sources:
+      - https://anilist.co/forum/thread/3878/comment/3279365
+      - https://anilist.co/forum/thread/78045
+      - https://github.com/IgnisDa/ryot/blob/a96986e0250f1159c571464dc462aeffac91ab31/crates/services/importer/anilist/src/lib.rs
+      - https://github.com/whoswhip/anilyzer/blob/014418dbccf67c2a80e5502834a5404533582fe6/src/lib/types/gdpr/list.ts
+      - https://github.com/Hicha-m/manga-management/blob/807fe41ab1af4cafd5e0c9d43a698c2ff6999c6e/gestionnaire-mangas-docs/docs/IMPORT_FORMATS.md
+
+  - id: fern
+    name: Export your list with Fern
+    method: file
+    formats: [myanimelist-xml, csv]
+    requirements: [A public profile]
+    steps:
+      - Open fern.ignoffo.dev/export and enter your AniList username.
+      - Pick MyAnimeList to move to another app, or CSV for a spreadsheet, then Anime or Manga.
+      - Select Export, then the download icon next to your name.
+      - Select Go again! and do the same for your other list.
+    data:
+      included: [watched, diary, episodes, ratings, watchlist, rewatches, notes, manga]
+      excluded: [reviews, lists, likes, comments, follows, profile, settings]
+    limitations:
+      - AniList has no list export of its own, so it points people to Fern and MALScraper, which other people made.
+      - They only see what's public, so anything you've marked as private is left out.
+      - The MyAnimeList file skips any title MyAnimeList doesn't have. Fern shows you which ones, and lists them at the top of the file.
+      - Episodes are only a count, with one start and one finish date for each title.
+      - Scores are whole numbers out of 10 in the MyAnimeList file, but out of 100 in the CSV.
+      - Fern counts your first watch as a rewatch in the MyAnimeList file, so every title you've finished has one rewatch too many. The CSV has the right number.
+      - Anything you're rewatching right now has a blank status in the MyAnimeList file, so check where those end up.
+    docs: https://anilist.co/forum/thread/76239
+    sources:
+      - https://fern.ignoffo.dev/export
+      - https://github.com/TehNut/fern/blob/118ff8ba434031516e577b6174eb2c1c8ed5dc75/src/routes/export/_exporters/myanimelist.ts
+      - https://github.com/TehNut/fern/blob/118ff8ba434031516e577b6174eb2c1c8ed5dc75/src/routes/export/_exporters/csv.ts
+
+  - id: api
+    name: Read it through the AniList API
+    method: api
+    formats: [json]
+    steps:
+      - Open anilist.co/graphiql, or send your own requests to graphql.anilist.co.
+      - Ask for MediaListCollection with your username, once with the type ANIME and once with MANGA.
+      - Ask for reviews, favourites, follows and your profile separately, as they're not part of your lists.
+      - For your settings or private entries, create an app in Settings --> Developer and sign in to it for a token.
+    data:
+      included: [watched, diary, episodes, ratings, watchlist, rewatches, reviews, notes, lists, manga, likes, comments, follows, profile, settings]
+    limitations:
+      - It's the developer route, so you'll need to write some GraphQL or use a tool built on it.
+      - AniList's API terms don't let you use it as a backup service, or for an app that competes with AniList.
+      - MediaListCollection only gives you the 11,000 titles you updated most recently.
+      - It's limited to 30 requests a minute for now, down from the usual 90.
+    docs: https://docs.anilist.co/guide/graphql/queries/media-list
+    sources:
+      - https://docs.anilist.co/guide/terms-of-use
+      - https://docs.anilist.co/guide/rate-limiting
+      - https://docs.anilist.co/guide/auth/
+
+import:
+  - id: myanimelist-xml
+    name: Import your MyAnimeList lists
+    method: file
+    formats: [myanimelist-xml]
+    steps:
+      - Unzip the .gz files from MyAnimeList, so you've got the .xml inside.
+      - On AniList's website, open Settings, then Import Lists.
+      - To replace what's already on AniList, tick Overwrite anime already on my list, or the manga one.
+      - "Drop your files under MyAnimeList: Import Anime List and MyAnimeList: Import Manga List."
+    data:
+      included: [watched, episodes, ratings, watchlist, diary, manga]
+      unknown: [rewatches, notes, tags]
+    limitations:
+      - Anything AniList can't match is listed on the page afterwards, so you'll need to add those yourself.
+      - In 2018, people found that their MyAnimeList comments and tags both ended up in AniList's notes. The importer's been reworked since, so check yours.
+      - It takes files from other sites and apps too, as long as they're laid out like MyAnimeList's and use its IDs.
+    docs: https://anilist.co/settings/import
+    sources:
+      - https://anilist.co/forum/thread/3878/comment/3151551
+      - https://anilist.co/forum/thread/89610
+      - https://anilist.co/forum/thread/89659
+      - https://anilist.co/forum/thread/3105
+
+delete:
+  steps:
+    - Export anything you want to keep first.
+    - On AniList's website, open Settings, then Account, and select Delete User Account.
+    - Enter your password, then select OK, Delete my account.
+  docs: https://anilist.co/settings/account
+  notes:
+    - It's queued for 7 days, and AniList emails you a reminder. To change your mind, go back to the same page and select Cancel Deletion Request.
+    - After that it's permanent. AniList's privacy policy says that your personal data is removed or anonymised within 30 days.
+
+verification:
+  status: documented
+  checked_at: 2026-12-27

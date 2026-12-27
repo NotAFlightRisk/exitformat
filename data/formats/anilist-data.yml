@@ -1,0 +1,6 @@
+name: AniList data download
+extensions: [.json]
+standard: false
+owner: anilist
+based_on: json
+description: The file AniList's GDPR Data Download makes, usually called gdpr_data.json. It's one unencrypted JSON file with your anime and manga lists, reviews, favourites, activity history and account details in it. Each title is just its AniList ID number, with no name.

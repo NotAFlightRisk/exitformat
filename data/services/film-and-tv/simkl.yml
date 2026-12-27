@@ -215,6 +215,28 @@ import:
       - It takes the same kind of file from other anime sites too.
     docs: https://simkl.com/apps/import/mal-xml/
 
+  - id: anilist
+    name: Import from AniList
+    method: connect
+    from: [anilist]
+    requirements: [A public AniList profile]
+    steps:
+      - On Simkl's website, go to Apps --> Import --> Anilist.
+      - Enter your AniList username or the link to your profile, then select Import.
+      - Check the list it shows you for anything marked Not detected.
+    data:
+      included: [watched, watchlist]
+      excluded: [manga, reviews, likes, follows]
+      unknown: [diary, episodes, ratings, rewatches, notes, lists]
+    limitations:
+      - Simkl only shows you which titles it found and which list they went in, so check your scores and episodes made it too.
+      - It skips any anime that's already in your Simkl lists.
+      - Simkl doesn't do manga, so that list stays behind.
+      - If AniList's API is down, Simkl suggests exporting your list with Fern and importing it under MAL-XML instead.
+    docs: https://simkl.com/apps/import/anilist/
+    sources:
+      - https://docs.simkl.org/how-to-use-simkl/advanced-usage/import-export-data/importing-to-simkl/supported-platforms/anilist
+
   - id: tv-time
     name: Import your TV Time data
     method: file
