@@ -1,0 +1,111 @@
+name: MyAnimeList
+website: https://myanimelist.net/
+description: The big anime and manga database, with lists of everything you've watched, read and scored, kept on MyAnimeList's servers.
+deployment: cloud
+platforms: [web, android, ios]
+aliases: [mal]
+
+export:
+  - id: list
+    name: Export your anime or manga list
+    method: file
+    formats: [myanimelist-xml]
+    requirements: [A web browser]
+    steps:
+      - Sign in to MyAnimeList's website and open myanimelist.net/panel.php?go=export.
+      - Under Export my, pick your anime list or your manga list, then select Export My List and confirm.
+      - Download the .gz file, and unzip it if you need the .xml inside.
+      - Go back and do the same for your other list.
+    data:
+      included: [watched, diary, episodes, ratings, watchlist, rewatches, notes, tags, manga]
+      excluded: [reviews, lists, likes, comments, follows, profile]
+    limitations:
+      - Episodes and rewatches are only counts. There's one start and one finish date for each title, not a date for every episode.
+      - Priority, storage and rewatch value look to be blank or at their defaults in recent exports, so check yours if you use them.
+      - Your reviews, Interest Stacks and favourites aren't in it.
+    sources:
+      - https://simkl.com/apps/import/mal-xml/
+      - https://github.com/z3ath/malgo/blob/844105b90d37533981411b2467a2148fb78e0373/sample.xml
+      - https://github.com/meta-monad/mal-export-for-anilist/blob/6d350c1d2141cff224878cf95778dbff9bfef7d4/mal-standard.md
+
+  - id: api
+    name: Read it through the MyAnimeList API
+    method: api
+    formats: [json]
+    steps:
+      - Create an app in the API tab of your MyAnimeList profile settings to get a client ID, then sign in to it for a token.
+      - Fetch /users/@me/animelist and /users/@me/mangalist, asking for the list_status fields you want.
+    data:
+      included: [watched, diary, episodes, ratings, watchlist, rewatches, notes, tags, manga]
+      excluded: [reviews, lists]
+      unknown: [likes, comments, follows, profile]
+    limitations:
+      - It's the developer route, so you'll need some code or a tool built on it.
+      - It leaves most fields out unless you name them, like comments (your notes), tags, start_date and finish_date.
+      - Adult titles can be left out unless you add nsfw=true.
+      - Each request gets you up to 1,000 titles, so a longer list takes a few.
+    docs: https://myanimelist.net/apiconfig/references/api/v2
+    sources:
+      - https://help.myanimelist.net/hc/en-us/articles/900003108823-API
+      - https://github.com/mihonapp/mihon/blob/v0.21.3/app/src/main/java/eu/kanade/tachiyomi/data/track/myanimelist/MyAnimeListApi.kt
+
+import:
+  - id: simkl
+    name: Send your anime over from Simkl
+    method: connect
+    from: [simkl]
+    requirements: [Simkl VIP]
+    steps:
+      - On Simkl's website, go to Apps --> Import --> MyAnimeList, select Connect MyAnimeList, then Allow.
+      - Select Set up auto sync for both SIMKL and MAL.
+      - Under SIMKL > MAL, select Export full SIMKL list to MAL manually, one time.
+    data:
+      included: [watched, episodes, ratings, watchlist]
+      excluded: [lists, reviews]
+      unknown: [diary, rewatches, notes]
+    limitations:
+      - Only anime goes across. Your other films and shows stay on Simkl, as MyAnimeList doesn't have them.
+      - If a title's already on MyAnimeList, its progress only changes when Simkl's is newer. CLONE SIMKL to MAL overwrites it either way, though it never removes any titles.
+      - MyAnimeList only keeps a count of the episodes you've watched, not which ones.
+      - The export does one title at a time, at a second or two each, so a long list takes a few minutes.
+    docs: https://docs.simkl.org/how-to-use-simkl/advanced-usage/import-export-data/importing-to-simkl/supported-platforms/myanimelist
+    sources:
+      - https://simkl.com/apps/import/mal/
+      - https://docs.simkl.org/how-to-use-simkl/advanced-usage/import-export-data/importing-to-simkl/other-import-method/before-importing-to-simkl
+      - https://simkl.com/vip/
+
+  - id: xml
+    name: Import a MyAnimeList XML file
+    method: file
+    formats: [myanimelist-xml]
+    requirements: [A web browser]
+    steps:
+      - Unzip the file if it's a .gz, so you've got the .xml.
+      - Sign in to MyAnimeList's website and open myanimelist.net/import.php.
+      - Pick MyAnimeList Import from the dropdown, then choose your file and import it.
+    data:
+      included: [watched, episodes, ratings, watchlist]
+      unknown: [diary, rewatches, notes, tags, manga]
+    limitations:
+      - To change titles that are already on your list, open the file in a text editor first and turn each update_on_import from 0 to 1. MyAnimeList's own exports have it as 0.
+      - MyAnimeList's help shows the page saying it only takes anime, so don't count on a manga list going back in.
+      - It takes AniDB's format too, under AniDB Import.
+    docs: https://help.myanimelist.net/hc/en-us/articles/14184467292825-Importing-your-anime-list-from-AniMixPlay
+    sources:
+      - https://myanimelist.net/forum/?topicid=1877032
+
+delete:
+  steps:
+    - Export your lists first, and save anything else you want to keep.
+    - Open myanimelist.net/account_deletion in a browser and enter the email address on your account.
+    - Follow the email MyAnimeList sends you to finish it.
+  docs: https://help.myanimelist.net/hc/en-us/articles/900003178906-Account-Deletion
+  notes:
+    - It can't be undone. Your lists, messages, Supporter status and any manga you've bought all go.
+    - Forum posts stay up under "removed_user", so delete any you don't want left behind first.
+    - The form won't work if you've ever been banned, changed your email in the last 30 days, or still have MAL Supporter. Cancel Supporter first, or contact support about a ban.
+    - You can't sign up again with the same email for 30 days.
+
+verification:
+  status: documented
+  checked_at: 2026-12-27

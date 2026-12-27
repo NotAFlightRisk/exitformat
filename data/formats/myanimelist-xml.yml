@@ -1,0 +1,5 @@
+name: MyAnimeList XML
+extensions: [.xml, .xml.gz]
+standard: false
+owner: myanimelist
+description: One of your MyAnimeList lists, zipped up as a .gz with an unencrypted XML file inside. Each title has its MyAnimeList ID, status, score, progress, start and finish dates, times rewatched, tags and notes. Anime and manga come as separate files, and plenty of other anime sites use the same layout.
