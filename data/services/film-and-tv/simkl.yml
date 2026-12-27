@@ -175,6 +175,46 @@ import:
     sources:
       - https://chromewebstore.google.com/detail/dbpjfmehfpcgmlpfnfilcnhbckmecmca
 
+  - id: myanimelist
+    name: Import from MyAnimeList
+    method: connect
+    from: [myanimelist]
+    steps:
+      - On Simkl's website, go to Apps --> Import --> MyAnimeList and select Connect MyAnimeList.
+      - Select Allow on MyAnimeList's page.
+      - Back on Simkl, select Import once, without 2-way sync.
+    data:
+      included: [watched, episodes, ratings, watchlist]
+      excluded: [manga, reviews, likes, follows]
+      unknown: [diary, rewatches, notes, tags]
+    limitations:
+      - MyAnimeList only keeps a count of the episodes you've watched, so any you skipped can end up marked as watched.
+      - Simkl doesn't do manga, so export that list separately.
+      - Importing once is free, but keeping the two in sync needs VIP.
+      - To copy an Interest Stack, make a custom list on Simkl and paste in the stack's link. Custom lists need PRO or VIP.
+    docs: https://docs.simkl.org/how-to-use-simkl/advanced-usage/import-export-data/importing-to-simkl/supported-platforms/myanimelist
+    sources:
+      - https://simkl.com/apps/import/mal/
+      - https://docs.simkl.org/how-to-use-simkl/advanced-usage/import-export-data/importing-to-simkl/other-import-method/before-importing-to-simkl
+      - https://docs.simkl.org/how-to-use-simkl/core-features/watchlists-and-custom-lists/custom-lists/creating-and-managing-custom-lists/importing-custom-lists/myanimelist
+
+  - id: myanimelist-xml
+    name: Import a MyAnimeList XML file
+    method: file
+    formats: [myanimelist-xml]
+    steps:
+      - On Simkl's website, go to Apps --> Import --> MAL-XML.
+      - Select Browse and pick your anime list, as the .gz, a .zip or the .xml.
+      - Select Upload and start import.
+    data:
+      included: [watched]
+      excluded: [manga]
+      unknown: [diary, episodes, ratings, watchlist, rewatches, notes, tags]
+    limitations:
+      - Simkl only promises your anime and watch history, so check your scores and Plan to Watch titles made it.
+      - It takes the same kind of file from other anime sites too.
+    docs: https://simkl.com/apps/import/mal-xml/
+
   - id: tv-time
     name: Import your TV Time data
     method: file
