@@ -1,6 +1,8 @@
 {
-  "commit": "dc93cca2ba5139b81de411a7c99786160cceb11a",
+  "commit": "6b16236e188116e1e5ee43d747a57d28a9c24e67",
   "entries": [
+    {"date":"2026-12-27","commit":"6b16236","pr":219,"id":"aegis","category":"2fa","name":"Aegis Authenticator","kind":"updated","sections":["import"]},
+    {"date":"2026-12-27","commit":"6b16236","pr":219,"id":"freeotp-plus","category":"2fa","name":"FreeOTP+","kind":"updated","sections":["details","export","import","verification"]},
     {"date":"2026-12-27","commit":"dc93cca","pr":218,"id":"myanimelist","category":"film-and-tv","name":"MyAnimeList","kind":"added"},
     {"date":"2026-12-27","commit":"dc93cca","pr":218,"id":"simkl","category":"film-and-tv","name":"Simkl","kind":"updated","sections":["import"]},
     {"date":"2026-12-26","commit":"8af8c51","pr":217,"id":"notion","category":"notes","name":"Notion","kind":"updated","sections":["export","import","verification"]},
