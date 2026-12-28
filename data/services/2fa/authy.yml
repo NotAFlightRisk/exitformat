@@ -16,7 +16,7 @@ export:
       - In Authy's Settings, make sure Backups is on (Accounts tab). It's called Backup Password on iOS.
       - Email privacy@twilio.com for a copy of your data, including your encrypted token seeds and the salts and IVs to decrypt them.
       - Reply with the emails, phone numbers and text message code Twilio asks for, then download the CSV files it sends you a link to.
-      - Run authy-migrate on the Exported Tokens CSV and enter your backups password. You get an Aegis vault and a list of otpauth links.
+      - Run authy-migrate from GitHub on the Exported Tokens CSV with your backups password. You get an Aegis vault and a list of otpauth links.
     data:
       included: [secrets, issuers]
       excluded: [token-settings, icons, settings]
