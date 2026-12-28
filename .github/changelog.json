@@ -1,6 +1,8 @@
 {
-  "commit": "df7b3cf7d420f1b9fef7eb01536291715ad09ac9",
+  "commit": "a6d869fe017979a242bcd5d74f4aa804d72c2e2c",
   "entries": [
+    {"date":"2026-12-28","commit":"a6d869f","pr":222,"id":"kitsu","category":"film-and-tv","name":"Kitsu","kind":"added"},
+    {"date":"2026-12-28","commit":"a6d869f","pr":222,"id":"simkl","category":"film-and-tv","name":"Simkl","kind":"updated","sections":["import"]},
     {"date":"2026-12-28","commit":"df7b3cf","pr":221,"id":"aegis","category":"2fa","name":"Aegis Authenticator","kind":"updated","sections":["import"]},
     {"date":"2026-12-28","commit":"df7b3cf","pr":221,"id":"authy","category":"2fa","name":"Twilio Authy","kind":"updated","sections":["details","export","verification"]},
     {"date":"2026-12-27","commit":"ba3d772","pr":220,"id":"anilist","category":"film-and-tv","name":"AniList","kind":"added"},
