@@ -11,11 +11,11 @@ export:
     name: Read the app's data with root
     method: file
     formats: [microsoft-authenticator-app-data]
-    requirements: [Root access, Android only]
+    requirements: [Root access, Android 9 or later]
     steps:
-      - From January 2027, turn on Google backup in your phone's settings, with Other device data included. Before then, use Cloud Backup instead.
-      - Unlock the bootloader, and restore Authenticator from your Google backup while you're setting the phone up again.
-      - If you used Cloud Backup, open Authenticator and select Restore from backup before you sign in to anything.
+      - In your phone's Settings, open Google, then Backup, and turn it on with Other device data included. You'll need a screen lock.
+      - If Authenticator's own Settings still have Cloud Backup, turn that on too, and pick a personal Microsoft account to keep it in.
+      - Unlock the bootloader. Restore Authenticator from Google during setup, or select Restore from backup in it before you sign in to anything.
       - Check that your codes are back, then root the phone. Leave Authenticator installed, so the app you're moving to can read its data.
     data:
       included: [secrets, issuers]
@@ -23,9 +23,10 @@ export:
       unknown: [token-settings]
     limitations:
       - Unlocking the bootloader wipes the phone, so make sure you can get into your accounts some other way in case the backup doesn't come back.
-      - Cloud Backup is in Authenticator's own settings, and it's kept in a personal Microsoft account. Microsoft doesn't say if those backups will move to Google.
+      - Google backup takes over from Cloud Backup in January 2027. Microsoft doesn't say if your old backup will move across.
       - Google only restores Authenticator's codes while you're first setting up a phone, so you can't go back for them later.
-      - Authenticator blocks work and school accounts on a rooted phone, and they aren't in the backup either. Move those to another phone first.
+      - Authenticator blocks work and school accounts on a rooted phone, and only their names are backed up. Move those to another phone first.
+      - Google backup doesn't work for Authenticator if it's in an Android work profile.
       - Only codes that change every 30 seconds are backed up, so you'll have to set up passwordless sign-in again.
       - Microsoft's sign-in approvals aren't one-time codes, so they don't come across either.
       - Without root, the only way out is setting 2FA up again at every site with your new app.
@@ -43,7 +44,7 @@ delete:
   steps:
     - Check every site works with your new app, or turn its 2FA off, before you delete anything.
     - On Android, open Authenticator's Settings, turn off Cloud Backup and select OK to delete the backup.
-    - If yours is in your Google backup instead, turn off Other device data in your phone's Google backup settings.
+    - If it's in your Google backup, open your phone's Settings, then Google, then Backup, and turn off Other device data.
     - Remove each account from the app, then uninstall it.
   docs: https://support.microsoft.com/en-us/authenticator/back-up-your-accounts-in-microsoft-authenticator
   notes:
