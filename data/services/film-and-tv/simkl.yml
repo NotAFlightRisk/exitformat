@@ -237,6 +237,28 @@ import:
     sources:
       - https://docs.simkl.org/how-to-use-simkl/advanced-usage/import-export-data/importing-to-simkl/supported-platforms/anilist
 
+  - id: kitsu
+    name: Import from Kitsu
+    method: connect
+    from: [kitsu]
+    steps:
+      - On Simkl's website, go to Apps --> Import --> Kitsu.
+      - Enter your Kitsu username or the link to your profile, then select Import.
+      - Check the list it shows you for anything marked Not detected.
+    data:
+      included: [watched, watchlist]
+      excluded: [manga, reviews, likes, follows]
+      unknown: [diary, episodes, ratings, rewatches, notes]
+    limitations:
+      - Simkl only shows you which titles it found and which list they went in, so check your scores and episodes made it too.
+      - It doesn't sign in to Kitsu, so it can't see anything you've marked as private, or anything rated 18+.
+      - It skips any anime that's already in your Simkl lists.
+      - Simkl doesn't do manga, so that list stays behind.
+    docs: https://simkl.com/apps/import/kitsu/
+    sources:
+      - https://docs.simkl.org/how-to-use-simkl/advanced-usage/import-export-data/importing-to-simkl/supported-platforms/kitsu
+      - https://github.com/hummingbird-me/api-docs/blob/34aaf52f294ccc94c879bc8172f27102c90e58f1/blueprint/user-libraries/library-entries.apib
+
   - id: tv-time
     name: Import your TV Time data
     method: file
