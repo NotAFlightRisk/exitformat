@@ -9,7 +9,7 @@ export const exportMethods = {
   copy: 'By hand'
 } as const;
 
-export const methods = { ...exportMethods, connect: 'Sign in' } as const;
+export const methods = { ...exportMethods, connect: 'App to app' } as const;
 
 export const deployments = {
   local: 'On your device',

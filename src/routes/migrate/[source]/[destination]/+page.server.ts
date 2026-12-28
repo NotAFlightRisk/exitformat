@@ -34,10 +34,9 @@ export const entries = () =>
 /** One line on what the best route means, for under the heading */
 function meaning(path: PathView, { name: from }: Service, { name: to }: Service) {
   if (path.kind.id === 'direct') {
-    if (path.export) return `${to} has an importer made just for ${from}'s export.`;
-    return path.import.method.id === 'connect'
-      ? `${to} has an importer made just for ${from}. It signs in and pulls your data across, so there's nothing to export first.`
-      : `${to} has an importer made just for ${from} that reads its data directly, so there's nothing to export first.`;
+    return path.export
+      ? `${to} has an importer made just for ${from}'s export.`
+      : `${to} has an importer made just for ${from}, so there's no file to export first.`;
   }
   if (path.conversion) {
     const { from: was, to: becomes, tool } = path.conversion;

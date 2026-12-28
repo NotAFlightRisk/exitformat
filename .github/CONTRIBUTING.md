@@ -55,7 +55,7 @@ verification:
 
 `export` and `import` are lists of options, one for each way out or in. Each option has an `id` that's unique in its list and a `name` in sentence case, plus:
 
-- `method` - `file` (save a file or zip), `folder` (the data's already plain files, so copy the folder), `account` (ask for a copy and wait for it), `api`, `qr` or `copy` (by hand, one at a time). Imports can also be `connect`, which signs in to the other service and pulls it all across.
+- `method` - `file` (save a file or zip), `folder` (the data's already plain files, so copy the folder), `account` (ask for a copy and wait for it), `api`, `qr` or `copy` (by hand, one at a time). Imports can also be `connect`, which gets your data straight from the other app, with no file in between.
 - `formats` - ids from `data/formats/`.
 - `steps` - 2 to 4 short instructions, 140 characters at most, with labels exactly as the app shows them and menus like `Settings --> Backup --> Export`.
 - `data` - what comes out, using the ids in the category's `data` list (plus `settings`, which every category has). `included` is what you've seen it write, `excluded` is what the app has but the export drops, and `unknown` is anything you couldn't confirm. Only list things the app actually has, or every move out of it claims to lose them, and never guess - `unknown` is an honest answer.
