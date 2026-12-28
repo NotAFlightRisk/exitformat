@@ -1,6 +1,6 @@
 name: Twilio Authy
 website: https://www.authy.com/
-description: Twilio's 2FA app, tied to your phone number. It has no export, but Twilio will send you your encrypted codes if you make a data request.
+description: Twilio's 2FA app, tied to your phone number. It has no export, but people have got their encrypted codes by making a data request.
 deployment: local
 platforms: [android, ios]
 icon: https://play-lh.googleusercontent.com/zSwzBRRZ2ZRStFCCeDUnlcvdy8lhzwp6268PPQ1pgzEDDs70rzs7QjPBP7qnkD3X9s4IJMIA6nEZOHcd7PI-zg=s128
@@ -25,6 +25,7 @@ export:
       - Twilio doesn't mention this in its help. The people who've done it asked under the EU's GDPR, so what you're owed depends on where you live.
       - Twilio never sees your backups password and can't reset it, so without it you can't decrypt what it sends.
       - The CSV doesn't say how many digits a code has, so authy-migrate writes them all as 6 digits, SHA1 and 30 seconds. Any that aren't will come out wrong.
+      - If a code won't decrypt, authy-migrate leaves it out and still writes the rest, so look for a ✗ in its list.
       - Everything before the first colon in a name becomes the issuer, so check any codes you've renamed.
       - Both files have your secrets in plain text, so delete them once you've moved.
       - If you'd rather not wait, Twilio's advice is to turn 2FA off and on again at every site, scanning the new QR code with your new app.
