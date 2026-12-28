@@ -187,7 +187,8 @@ import:
       excluded: [icons, groups, notes, favourites]
     limitations:
       - Google Authenticator only works up to version 5.10, Steam only before version 3.0 and FreeOTP+ only before version 2.4.
-      - If your Authy tokens are encrypted, Aegis asks for your Authy backup password.
+      - Authy won't sign in on a rooted phone unless you hide root from it, and that doesn't work on every phone.
+      - Open your codes in Authy with your backups password before you import them, or Aegis asks for the password and tries to decrypt them itself.
       - FreeOTP+, Stratum and TOTP Authenticator can be read this way too, though they have normal exports.
     docs: https://github.com/beemdevelopment/Aegis/blob/v3.4.3/README.md#features
     sources:
