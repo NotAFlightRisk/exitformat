@@ -13,22 +13,27 @@ export:
     formats: [microsoft-authenticator-app-data]
     requirements: [Root access, Android only]
     steps:
-      - Before rooting, open Settings in Authenticator, switch on Cloud Backup and pick a personal Microsoft account to keep it in.
-      - Root the phone and reinstall Authenticator. Select Restore from backup before signing in to anything, with that same account.
-      - Leave Authenticator installed, so the app you're moving to can read its data off the phone.
+      - From January 2027, turn on Google backup in your phone's settings, with Other device data included. Before then, use Cloud Backup instead.
+      - Unlock the bootloader, and restore Authenticator from your Google backup while you're setting the phone up again.
+      - If you used Cloud Backup, open Authenticator and select Restore from backup before you sign in to anything.
+      - Check that your codes are back, then root the phone. Leave Authenticator installed, so the app you're moving to can read its data.
     data:
       included: [secrets, issuers]
       excluded: [settings]
       unknown: [token-settings]
     limitations:
-      - Unlocking the bootloader to root a phone wipes it, which is why Cloud Backup has to be on first.
-      - Only codes that change every 30 seconds come back from the backup. Passwordless sign-in and work or school accounts have to be set up again.
+      - Unlocking the bootloader wipes the phone, so make sure you can get into your accounts some other way in case the backup doesn't come back.
+      - Cloud Backup is in Authenticator's own settings, and it's kept in a personal Microsoft account. Microsoft doesn't say if those backups will move to Google.
+      - Google only restores Authenticator's codes while you're first setting up a phone, so you can't go back for them later.
+      - Authenticator blocks work and school accounts on a rooted phone, and they aren't in the backup either. Move those to another phone first.
+      - Only codes that change every 30 seconds are backed up, so you'll have to set up passwordless sign-in again.
       - Microsoft's sign-in approvals aren't one-time codes, so they don't come across either.
-      - From January 2027, Android backups go through Google One instead of a Microsoft account.
       - Without root, the only way out is setting 2FA up again at every site with your new app.
     sources:
       - https://support.microsoft.com/en-us/authenticator/back-up-your-accounts-in-microsoft-authenticator
       - https://support.microsoft.com/en-us/authenticator/restore-account-credentials-from-microsoft-authenticator
+      - https://support.microsoft.com/en-us/authenticator/jailbreak-root-detection-in-microsoft-authenticator
+      - https://mc.merill.net/message/MC1528006
       - https://source.android.com/docs/core/architecture/bootloader/locking_unlocking
       - https://github.com/beemdevelopment/Aegis/blob/v3.4.3/app/src/main/java/com/beemdevelopment/aegis/importers/MicrosoftAuthImporter.java
 
@@ -37,14 +42,16 @@ import: []
 delete:
   steps:
     - Check every site works with your new app, or turn its 2FA off, before you delete anything.
-    - On Android, open Settings, switch off Cloud Backup and select OK to delete the backup.
+    - On Android, open Authenticator's Settings, turn off Cloud Backup and select OK to delete the backup.
+    - If yours is in your Google backup instead, turn off Other device data in your phone's Google backup settings.
     - Remove each account from the app, then uninstall it.
   docs: https://support.microsoft.com/en-us/authenticator/back-up-your-accounts-in-microsoft-authenticator
   notes:
+    - Turning off Other device data affects what Google backs up from your other apps too.
     - On iOS the backup is kept in your own iCloud rather than by Microsoft.
     - Uninstalling isn't enough for Microsoft accounts. Turn off verification for the old phone under two-step verification on your Account Security page, or My Apps for work or school.
     - Microsoft doesn't say how long a deleted backup hangs around.
 
 verification:
   status: documented
-  checked_at: 2026-11-21
+  checked_at: 2026-12-28
