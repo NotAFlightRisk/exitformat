@@ -23,7 +23,6 @@
   const title = $derived(headings ? 'h3' : 'p');
   const out = $derived(path.export?.steps.length ?? 0);
   const converting = $derived(path.conversion?.steps.length ?? 0);
-  const signsIn = $derived(path.import.method.id === 'connect');
 </script>
 
 {#snippet facts(option: OptionView, formats: FormatLink[])}
@@ -71,17 +70,13 @@
         {@render facts(path.export, path.conversion ? [path.conversion.from] : path.formats)}
       {:else}
         <svelte:element this={title} class="title">
-          Nothing to export from {source.name}
+          No file to export from {source.name}
         </svelte:element>
       {/if}
     </div>
     <div class="cell">
       {#if path.export}
         <Steps steps={path.export.steps} />
-      {:else if signsIn}
-        <p class="aside">
-          {destination.name} signs in to {source.name} and pulls your data across itself.
-        </p>
       {:else}
         <p class="aside">{destination.name}'s importer gets at {source.name}'s data itself.</p>
       {/if}

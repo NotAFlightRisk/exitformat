@@ -47,7 +47,7 @@ const exportOption = option(exportMethods, ['formats', 'data'], {
   })
 });
 
-// an import that signs in to the other service has no file, so no formats either
+// an import straight from the other service has no file, so no formats either
 const importOption = {
   ...option(methods, [], {
     from: list(id, { minItems: 1 }),
