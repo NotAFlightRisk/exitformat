@@ -78,7 +78,7 @@ import:
       - People have had this fail or stay queued for years, most recently in January 2026. Check Your past imports on the same page.
       - Kitsu doesn't have tags, so they go at the end of each title's notes.
       - Anything Kitsu can't match is skipped, and it doesn't tell you which ones.
-      - If a title's already on Kitsu, whichever has the most rewatches wins, then the most episodes.
+      - If a title's already on Kitsu, the file only replaces it when it has as many episodes or more, and never if you've rewatched it on Kitsu.
     docs: https://kitsu.app/settings/imports
     sources:
       - https://github.com/hummingbird-me/kitsu-web/blob/df0f97cca3bc579002b50660922a81421ec6c3a1/app/templates/components/application/auth-onboarding/import-select.hbs
@@ -101,8 +101,8 @@ import:
       included: [watched, diary, episodes, ratings, watchlist, manga]
       excluded: [rewatches, notes, tags, reviews, lists, likes, follows]
     limitations:
-      - It leaves out your rewatches, notes and tags, so use the XML file if you want those.
-      - Anything that's already on Kitsu is overwritten with what's on MyAnimeList.
+      - It leaves out your rewatches, notes, tags and manga volumes, so use the XML file if you want those.
+      - If a title's already on Kitsu, its status, progress, score and dates are replaced, even when they're blank on MyAnimeList.
       - People said this was failing too, most recently in April 2025.
     docs: https://kitsu.app/settings/imports
     sources:
@@ -128,7 +128,7 @@ import:
       - Anything you're rewatching right now is skipped, unless it's already on Kitsu.
       - Scores out of 100 are rounded up to the nearest 5, as Kitsu scores in halves out of 10.
       - Titles in your custom lists come across, but not the lists themselves.
-      - Anything that's already on Kitsu is overwritten with what's on AniList.
+      - If a title's already on Kitsu, whatever you have for it on AniList replaces what's there.
       - Your AniList username has to be at least 3 characters long.
       - Kitsu reworked this importer in October 2024, but someone said that it still failed in April 2025.
     docs: https://kitsu.app/settings/imports
