@@ -1,6 +1,7 @@
 {
-  "commit": "a6d869fe017979a242bcd5d74f4aa804d72c2e2c",
+  "commit": "670e4c47135a32db34dac2e5d9f435237df55ef5",
   "entries": [
+    {"date":"2026-12-28","commit":"670e4c4","pr":223,"id":"microsoft-authenticator","category":"2fa","name":"Microsoft Authenticator","kind":"updated","sections":["export","delete","verification"]},
     {"date":"2026-12-28","commit":"a6d869f","pr":222,"id":"kitsu","category":"film-and-tv","name":"Kitsu","kind":"added"},
     {"date":"2026-12-28","commit":"a6d869f","pr":222,"id":"simkl","category":"film-and-tv","name":"Simkl","kind":"updated","sections":["import"]},
     {"date":"2026-12-28","commit":"df7b3cf","pr":221,"id":"aegis","category":"2fa","name":"Aegis Authenticator","kind":"updated","sections":["import"]},
