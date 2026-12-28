@@ -1,67 +1,103 @@
 name: Twilio Authy
 website: https://www.authy.com/
-description: Twilio's 2FA app, tied to your phone number. It has no export, so leaving means root on Android, a proxy on iOS or setting every code up again.
+description: Twilio's 2FA app, tied to your phone number. It has no export, but people have got their encrypted codes by making a data request.
 deployment: local
 platforms: [android, ios]
 icon: https://play-lh.googleusercontent.com/zSwzBRRZ2ZRStFCCeDUnlcvdy8lhzwp6268PPQ1pgzEDDs70rzs7QjPBP7qnkD3X9s4IJMIA6nEZOHcd7PI-zg=s128
 aliases: [authy authenticator]
 
 export:
+  - id: data-request
+    name: Ask Twilio for your codes
+    method: account
+    formats: [aegis-vault, otpauth-uri]
+    requirements: [Backups switched on, Your backups password, A computer]
+    steps:
+      - In Authy's Settings, make sure Backups is on (Accounts tab). It's called Backup Password on iOS.
+      - Email privacy@twilio.com for a copy of your data, including your encrypted token seeds and the salts and IVs to decrypt them.
+      - Reply with the emails, phone numbers and text message code Twilio asks for, then download the CSV files it sends you a link to.
+      - Run authy-migrate from GitHub on the Exported Tokens CSV with your backups password. You get an Aegis vault and a list of otpauth links.
+    data:
+      included: [secrets, issuers]
+      excluded: [token-settings, icons, settings]
+    limitations:
+      - It can take up to a month, so keep using Authy until your codes work in your new app.
+      - Twilio doesn't mention this in its help. The people who've done it asked under the EU's GDPR, so what you're owed depends on where you live.
+      - Twilio never sees your backups password and can't reset it, so without it you can't decrypt what it sends.
+      - The CSV doesn't say how many digits a code has, so authy-migrate writes them all as 6 digits, SHA1 and 30 seconds. Any that aren't will come out wrong.
+      - If a code won't decrypt, authy-migrate leaves it out and still writes the rest, so look for a ✗ in its list.
+      - Everything before the first colon in a name becomes the issuer, so check any codes you've renamed.
+      - Both files have your secrets in plain text, so delete them once you've moved.
+      - If you'd rather not wait, Twilio's advice is to turn 2FA off and on again at every site, scanning the new QR code with your new app.
+      - Older guides that pull codes out of Authy's desktop apps are out of date, as those shut down on 19 March 2024.
+    sources:
+      - https://blog.tomayac.com/2026/10/17/getting-my-totp-data-out-of-twilios-authy-app-thanks-to-the-gdpr/
+      - https://github.com/uiltondutra/authy-migrate/blob/70168301474920014fe101078ca9787337f4503f/README.md
+      - https://github.com/uiltondutra/authy-migrate/blob/70168301474920014fe101078ca9787337f4503f/authy_migrate.py
+      - https://www.twilio.com/en-us/legal/privacy
+      - https://help.twilio.com/articles/19753420684059-Export-or-Import-Tokens-in-the-Authy-app-Not-Supported
+      - https://help.twilio.com/articles/19753577267355-Enable-or-Disable-Backups-and-Sync-in-Authy
+      - https://help.twilio.com/articles/22771146070299-User-guide-End-of-Life-EOL-for-Twilio-Authy-Desktop-app
+
+  - id: ios-proxy
+    name: Capture the codes with a proxy on iOS
+    method: file
+    formats: [otpauth-uri, 2fas-backup, proton-authenticator-export]
+    requirements: [iOS only, Your backups password, A computer]
+    steps:
+      - In Authy's Settings, switch on Backup Password (Accounts tab) and Allow Multi-device (Devices tab).
+      - On a computer, run mitmweb and set it as the iPhone's Wi-Fi proxy, then install its certificate from mitm.it and give it full trust.
+      - Delete and reinstall Authy, sign in through the proxy, then download the response holding your authenticator_tokens from mitmweb.
+      - Run main.py from Authy-iOS-MiTM, give it that file and your backups password, then pick your new app.
+    data:
+      included: [secrets, issuers]
+      excluded: [icons, settings]
+      unknown: [token-settings]
+    limitations:
+      - Keep Authy signed in on a second device while you do this. Without one, getting back in means Twilio's account recovery, which takes 24 hours.
+      - It's a community tool, not anything from Twilio, and its README says that newer versions of Authy may block it.
+      - If Authy says your device doesn't meet the minimum integrity requirements, one person got past it by only turning the proxy on after entering their phone number.
+      - Don't keep retrying the sign-in, as Twilio can suspend your account after too many failed tries.
+      - You always get URIs.txt. Picking 2FA adds a .2fas file for 2FAS, and picking Proton Authenticator adds a .json.
+      - Google and Microsoft Authenticator can't import any of those, so say yes when it offers QR images, then scan them one at a time.
+      - It writes nothing at all if one of your codes can't be decrypted or doesn't have 6 digits, and it assumes that they're all SHA1 every 30 seconds.
+      - Your secrets end up in plain text files on the computer, and in any QR images you make, so delete them all and remove the mitmproxy certificate once you're done.
+    sources:
+      - https://github.com/BrenoFariasdaSilva/Authy-iOS-MiTM/blob/70a72de58980390790acccc661ee64d0b92c8c05/README.md
+      - https://github.com/BrenoFariasdaSilva/Authy-iOS-MiTM/blob/70a72de58980390790acccc661ee64d0b92c8c05/main.py
+      - https://github.com/BrenoFariasdaSilva/Authy-iOS-MiTM/blob/70a72de58980390790acccc661ee64d0b92c8c05/generate_uris.py
+      - https://github.com/BrenoFariasdaSilva/Authy-iOS-MiTM/blob/70a72de58980390790acccc661ee64d0b92c8c05/decrypt.py
+      - https://github.com/AlexTech01/Authy-iOS-MiTM/issues/8
+      - https://help.twilio.com/articles/19753646900379-Enable-or-Disable-Authy-Multi-Device
+      - https://help.twilio.com/articles/19752864972955-Reinstalling-Authy-or-Moving-to-a-New-Device
+      - https://help.twilio.com/articles/19753678752027-Authy-Login-Issues
+
   - id: root
     name: Read the app's data with root
     method: file
     formats: [authy-app-data]
-    requirements: [Root access, Android only]
+    requirements: [Android only, Root access, A spare phone]
     steps:
-      - Before rooting, open Settings in Authy and switch on Backups (Accounts tab) and Allow Multi-device (Devices tab).
-      - Root the phone, then reinstall Authy, register with your phone number and restore your codes with your backups password.
+      - On your main phone, open Settings in Authy and switch on Backups (Accounts tab) and Allow Multi-device (Devices tab).
+      - Root the spare phone and hide it well enough to pass Google's Play Integrity check, or Authy won't let you sign in.
+      - Install Authy on it from the Play Store, register with your phone number and enter your backups password so your codes show up.
       - Leave Authy installed, so the app you're moving to can read its data off the phone.
     data:
       included: [secrets, issuers]
       excluded: [settings]
       unknown: [token-settings, icons]
     limitations:
-      - Unlocking the bootloader to root a phone wipes it, which is why Backups and Multi-device have to be on first.
-      - Twilio never sees your backups password and can't reset it, so without it your backed-up codes are gone.
-      - Without root, Twilio's advice is to turn 2FA off and on again at every site, scanning the new QR code with your new app.
-      - Older guides that pull codes out of Authy's desktop apps are out of date, as those shut down on 19 March 2024.
+      - Don't root the only phone you have Authy on. Unlocking the bootloader wipes it, and Twilio says that you can't use Authy on a rooted phone, so you could lose your codes.
+      - Hiding root is fiddly and doesn't work on every phone. It can also stop working whenever Google changes its checks, so try a data request first.
+      - Don't keep retrying the sign-in, as Twilio can suspend your account after too many failed tries.
     sources:
-      - https://help.twilio.com/articles/19753420684059-Export-or-Import-Tokens-in-the-Authy-app-Not-Supported
+      - https://discuss.grapheneos.org/d/14374-authy-device-does-not-meet-integrity-requirement
+      - https://gist.github.com/ngocdangrby/e9a515956207c94122615ad7d56126d8
       - https://help.twilio.com/articles/19753577267355-Enable-or-Disable-Backups-and-Sync-in-Authy
-      - https://help.twilio.com/articles/19752864972955-Reinstalling-Authy-or-Moving-to-a-New-Device
+      - https://help.twilio.com/articles/19753646900379-Enable-or-Disable-Authy-Multi-Device
+      - https://help.twilio.com/articles/19753678752027-Authy-Login-Issues
       - https://source.android.com/docs/core/architecture/bootloader/locking_unlocking
       - https://github.com/beemdevelopment/Aegis/blob/v3.4.3/app/src/main/java/com/beemdevelopment/aegis/importers/AuthyImporter.java
-      - https://help.twilio.com/articles/22771146070299-User-guide-End-of-Life-EOL-for-Twilio-Authy-Desktop-app
-
-  - id: ios-proxy
-    name: Capture the codes with a proxy on iOS
-    method: file
-    formats: [otpauth-uri, proton-authenticator-export]
-    requirements: [iOS only, A computer]
-    steps:
-      - In Authy's Settings, switch on Backups (Accounts tab) and Allow Multi-device (Devices tab), and have your backups password handy.
-      - On a computer, run mitmweb and set it as the iPhone's Wi-Fi proxy, then install its certificate from mitm.it and give it full trust.
-      - Delete and reinstall Authy, sign in through the proxy, then download the response holding your authenticator_tokens from mitmweb.
-      - Put it in the Authy-iOS-MiTM folder, run make, enter your backups password and pick your new app. You get URIs.txt, and a .json for Proton.
-    data:
-      included: [secrets, issuers]
-      excluded: [icons, settings]
-      unknown: [token-settings]
-    limitations:
-      - It's a community tool, not anything from Twilio, and it stops working if Twilio pins its certificates in the app.
-      - Google and Microsoft Authenticator can't import URIs.txt, so let it make QR codes when it offers to run generate_qr_codes.py, then scan them one at a time.
-      - A wrong backups password doesn't stop it, it just writes the error where each secret should be, so check decrypted_tokens.json first.
-      - Your secrets end up in plain text files on the computer, and in any QR codes you make, so delete them all and remove the mitmproxy certificate once you're done.
-      - It only keeps the digits from Authy, and writes every code as SHA1 every 30 seconds.
-      - Codes Authy saved without an issuer come out without one, and names get recased (GitHub becomes Github) unless you set CAPITALIZE_NAME to False in generate_uris.py.
-    sources:
-      - https://github.com/BrenoFariasdaSilva/Authy-iOS-MiTM/blob/8a19777e280c9a2db727633cfbf52175204dd3c5/README.md
-      - https://github.com/BrenoFariasdaSilva/Authy-iOS-MiTM/blob/8a19777e280c9a2db727633cfbf52175204dd3c5/generate_uris.py
-      - https://github.com/BrenoFariasdaSilva/Authy-iOS-MiTM/blob/8a19777e280c9a2db727633cfbf52175204dd3c5/decrypt.py
-      - https://github.com/BrenoFariasdaSilva/Authy-iOS-MiTM/blob/8a19777e280c9a2db727633cfbf52175204dd3c5/generate_qr_codes.py
-      - https://github.com/AlexTech01/Authy-iOS-MiTM/blob/1cdbc3d8969907cf2d09e646c3905d6d498beb23/README.md
-      - https://github.com/protonpass/proton-pass-common/blob/2.4.0/proton-authenticator/src/entry/exporter.rs
-      - https://help.twilio.com/articles/19753646900379-Enable-or-Disable-Authy-Multi-Device
 
 import: []
 
@@ -77,4 +113,4 @@ delete:
 
 verification:
   status: documented
-  checked_at: 2026-11-21
+  checked_at: 2026-12-27
