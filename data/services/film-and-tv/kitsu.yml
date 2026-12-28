@@ -1,0 +1,154 @@
+name: Kitsu
+website: https://kitsu.app/
+description: Open source site for tracking the anime and manga you watch and read, with your scores and notes kept on Kitsu's servers. It used to be Hummingbird.
+deployment: cloud
+platforms: [web]
+source: https://github.com/hummingbird-me/kitsu-server
+icon: https://avatars.githubusercontent.com/u/7648832?s=128
+aliases: [kitsu.io, kitsu.app, hummingbird]
+
+export:
+  - id: library
+    name: Download your anime or manga library
+    method: file
+    formats: [myanimelist-xml]
+    requirements: [A web browser]
+    steps:
+      - On Kitsu's website, open Settings, then Export.
+      - Select Download Anime Library and save the .xml file.
+      - Go back and do the same with Download Manga Library.
+    data:
+      included: [watched, diary, episodes, ratings, watchlist, rewatches, notes, manga]
+      excluded: [reviews, likes, comments, follows, profile, settings]
+    limitations:
+      - Anything Kitsu can't match to a MyAnimeList page is left out, and it doesn't tell you. Compare the file with your library before you delete anything.
+      - Titles are only MyAnimeList ID numbers, so it's hard to read by yourself.
+      - Scores are whole numbers out of 10, and halves are rounded down. A 7.5 on Kitsu goes in as a 7.
+      - Episodes and rewatches are only counts, with one start and one finish date for each title.
+      - Your notes go in twice, once as notes and once as tags, unless they came from MyAnimeList with tags of their own.
+      - Titles you've marked as private go in as well, and nothing in the file says that they were.
+      - The download link has your sign-in token in it, so don't share it.
+    docs: https://kitsu.app/settings/exports
+    sources:
+      - https://github.com/hummingbird-me/kitsu-web/blob/df0f97cca3bc579002b50660922a81421ec6c3a1/app/templates/settings/exports.hbs
+      - https://github.com/hummingbird-me/kitsu-web/blob/df0f97cca3bc579002b50660922a81421ec6c3a1/app/controllers/settings/exports.js
+      - https://kitsu.app/api/edge/_flags
+      - https://github.com/hummingbird-me/kitsu-server/blob/6b556f1d92fac315e20c9fe405200d60d8a2452e/app/services/list_sync/my_anime_list/xml_generator.rb
+      - https://github.com/hummingbird-me/kitsu-server/blob/6b556f1d92fac315e20c9fe405200d60d8a2452e/app/services/list_sync/my_anime_list/xml_generator/row.rb
+      - https://kitsu.canny.io/bugs/p/mal-id-unresolved
+
+  - id: api
+    name: Read it through the Kitsu API
+    method: api
+    formats: [json]
+    steps:
+      - Find your ID number at kitsu.app/api/edge/users?filter[slug]= with your username on the end.
+      - Fetch /library-entries with filter[userId] set to it, and include=anime,manga for the titles.
+      - Fetch /favorites, /reviews and /media-reactions the same way, and /follows with filter[follower].
+      - For your private entries and settings, get a token from kitsu.app/api/oauth/token and send it too.
+    data:
+      included: [watched, diary, episodes, ratings, watchlist, rewatches, notes, manga, reviews, likes, follows, profile, settings]
+      unknown: [comments]
+    limitations:
+      - It's the developer route, so you'll need some code or a tool built on it.
+      - Without a token, it leaves out anything private and anything rated 18+.
+      - You get up to 500 library entries at a time, so follow the next link until there isn't one.
+      - Kitsu's full API guide was on Apiary, which has closed. The newer one doesn't cover libraries yet.
+    docs: https://hummingbird-me.github.io/api-docs/
+    sources:
+      - https://github.com/hummingbird-me/api-docs/blob/34aaf52f294ccc94c879bc8172f27102c90e58f1/blueprint/user-libraries/library-entries.apib
+      - https://github.com/hummingbird-me/api-docs/blob/34aaf52f294ccc94c879bc8172f27102c90e58f1/blueprint/users/favorites.apib
+      - https://github.com/hummingbird-me/api-docs/blob/34aaf52f294ccc94c879bc8172f27102c90e58f1/blueprint/users/follows.apib
+      - https://github.com/hummingbird-me/kitsu-server/blob/6b556f1d92fac315e20c9fe405200d60d8a2452e/app/resources/library_entry_resource.rb
+      - https://github.com/hummingbird-me/kitsu-server/blob/6b556f1d92fac315e20c9fe405200d60d8a2452e/app/resources/user_resource.rb
+
+import:
+  - id: myanimelist-xml
+    name: Import a MyAnimeList XML file
+    method: file
+    formats: [myanimelist-xml]
+    steps:
+      - On Kitsu's website, open Settings, then Import, and select Import Media.
+      - Pick Import MyAnimeList XML, then Select File and choose the .gz or the .xml inside it.
+      - Select Start MyAnimeList XML Import, and wait for the notification that says it's finished.
+      - Do the same for your other list.
+    data:
+      included: [watched, diary, episodes, ratings, watchlist, rewatches, notes, tags, manga]
+    limitations:
+      - People have had this fail or stay queued for years, most recently in January 2026. Check Your past imports on the same page.
+      - Kitsu doesn't have tags, so they go at the end of each title's notes.
+      - Anything Kitsu can't match is skipped, and it doesn't tell you which ones.
+      - If a title's already on Kitsu, the file only replaces it when it has as many episodes or more, and never if you've rewatched it on Kitsu.
+    docs: https://kitsu.app/settings/imports
+    sources:
+      - https://github.com/hummingbird-me/kitsu-web/blob/df0f97cca3bc579002b50660922a81421ec6c3a1/app/templates/components/application/auth-onboarding/import-select.hbs
+      - https://github.com/hummingbird-me/kitsu-web/blob/df0f97cca3bc579002b50660922a81421ec6c3a1/app/templates/components/application/auth-onboarding/import-file.hbs
+      - https://github.com/hummingbird-me/kitsu-server/blob/6b556f1d92fac315e20c9fe405200d60d8a2452e/app/models/list_import.rb
+      - https://github.com/hummingbird-me/kitsu-server/blob/6b556f1d92fac315e20c9fe405200d60d8a2452e/app/models/list_import/my_anime_list_xml/row.rb
+      - https://kitsu.canny.io/bugs/p/tem-um-bug-de-importar-o-arquivo-xml-para-salvar-os-animes
+      - https://kitsu.canny.io/bugs/p/myanimelistxml-sync-has-been-pending-the-last-few-months
+
+  - id: myanimelist
+    name: Import from your MyAnimeList account
+    method: connect
+    from: [myanimelist]
+    requirements: [A public MyAnimeList list]
+    steps:
+      - On Kitsu's website, open Settings, then Import, and select Import Media.
+      - Pick Import MyAnimeList Account and enter your MyAnimeList username.
+      - Select Start MyAnimeList Import, and wait for the notification that says it's finished.
+    data:
+      included: [watched, diary, episodes, ratings, watchlist, manga]
+      excluded: [rewatches, notes, tags, reviews, lists, likes, follows]
+    limitations:
+      - It leaves out your rewatches, notes, tags and manga volumes, so use the XML file if you want those.
+      - If a title's already on Kitsu, its status, progress, score and dates are replaced, even when they're blank on MyAnimeList.
+      - People said this was failing too, most recently in April 2025.
+    docs: https://kitsu.app/settings/imports
+    sources:
+      - https://github.com/hummingbird-me/kitsu-web/blob/df0f97cca3bc579002b50660922a81421ec6c3a1/app/templates/components/application/auth-onboarding/import-username.hbs
+      - https://github.com/hummingbird-me/kitsu-web/blob/df0f97cca3bc579002b50660922a81421ec6c3a1/app/components/application/auth-onboarding/import-username.js
+      - https://github.com/hummingbird-me/kitsu-server/blob/6b556f1d92fac315e20c9fe405200d60d8a2452e/app/models/list_import/my_anime_list.rb
+      - https://github.com/hummingbird-me/kitsu-server/blob/6b556f1d92fac315e20c9fe405200d60d8a2452e/app/models/list_import/my_anime_list/row.rb
+      - https://kitsu.canny.io/bugs/p/importing-from-other-services-doesnt-work
+
+  - id: anilist
+    name: Import from your AniList account
+    method: connect
+    from: [anilist]
+    requirements: [A public AniList profile]
+    steps:
+      - On Kitsu's website, open Settings, then Import, and select Import Media.
+      - Pick Import Anilist Account and enter your AniList username.
+      - Select Start Anilist Import, and wait for the notification that says it's finished.
+    data:
+      included: [watched, diary, episodes, ratings, watchlist, rewatches, notes, manga]
+      excluded: [reviews, lists, likes, comments, follows]
+    limitations:
+      - Anything you're rewatching right now is skipped, unless it's already on Kitsu.
+      - Scores out of 100 are rounded up to the nearest 5, as Kitsu scores in halves out of 10.
+      - Titles in your custom lists come across, but not the lists themselves.
+      - If a title's already on Kitsu, whatever you have for it on AniList replaces what's there.
+      - Your AniList username has to be at least 3 characters long.
+      - Kitsu reworked this importer in October 2024, but someone said that it still failed in April 2025.
+    docs: https://kitsu.app/settings/imports
+    sources:
+      - https://github.com/hummingbird-me/kitsu-web/blob/df0f97cca3bc579002b50660922a81421ec6c3a1/app/templates/components/application/auth-onboarding/import-username.hbs
+      - https://github.com/hummingbird-me/kitsu-server/blob/6b556f1d92fac315e20c9fe405200d60d8a2452e/app/models/list_import/anilist.rb
+      - https://github.com/hummingbird-me/kitsu-server/blob/6b556f1d92fac315e20c9fe405200d60d8a2452e/app/models/list_import/anilist/row.rb
+      - https://github.com/hummingbird-me/kitsu-server/commit/5b287860
+      - https://kitsu.canny.io/bugs/p/importing-from-other-services-doesnt-work
+
+delete:
+  steps:
+    - Download your library first.
+    - On Kitsu's website, open Settings, then Account.
+    - Select Delete Account, then Confirm.
+  docs: https://kitsu.app/settings/account
+  notes:
+    - It can't be undone. Your library, posts, comments, reviews and likes all go with it.
+    - Kitsu's privacy policy says you can email help@kitsu.app to have your personal data removed as well.
+
+verification:
+  status: documented
+  checked_at: 2026-12-28
