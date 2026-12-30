@@ -1,6 +1,8 @@
 {
-  "commit": "07f880156befaa3fcee9bb129bc8b6c12d4c42d8",
+  "commit": "f2dc5e9eab3070cd6f3a7e2bb1e2387684e578ec",
   "entries": [
+    {"date":"2026-12-30","commit":"f2dc5e9","pr":226,"id":"bitwarden-authenticator","category":"2fa","name":"Bitwarden Authenticator","kind":"updated","sections":["import"]},
+    {"date":"2026-12-30","commit":"f2dc5e9","pr":226,"id":"google-authenticator","category":"2fa","name":"Google Authenticator","kind":"updated","sections":["export","verification"]},
     {"date":"2026-12-30","commit":"07f8801","pr":225,"id":"disney-plus","category":"film-and-tv","name":"Disney+","kind":"updated","sections":["import"]},
     {"date":"2026-12-30","commit":"07f8801","pr":225,"id":"hulu","category":"film-and-tv","name":"Hulu","kind":"added"},
     {"date":"2026-12-30","commit":"07f8801","pr":225,"id":"trakt","category":"film-and-tv","name":"Trakt","kind":"updated","sections":["import"]},
