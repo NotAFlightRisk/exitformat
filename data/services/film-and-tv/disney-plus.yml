@@ -8,7 +8,31 @@ aliases: [Disney Plus]
 
 export: []
 
-import: []
+import:
+  - id: hulu
+    name: Link your Hulu profile
+    method: connect
+    from: [hulu]
+    requirements: [A Hulu subscription, A Hulu profile for someone 18 or over]
+    steps:
+      - Open the Disney+ app or DisneyPlus.com, and log in with the email address you use for Hulu.
+      - If you only have a Hulu or Live TV Only plan, you're done, as Hulu links your profiles for you.
+      - With a bundle or Hulu + Live TV, select the Hulu profile you want to link, then a new or existing Disney+ profile.
+      - Confirm or update your content rating, if it asks.
+    data:
+      included: [watched, watchlist]
+      unknown: [diary, rewatches, episodes, ratings]
+    limitations:
+      - Hulu says most of your watch history comes across, not all of it, and some of its titles aren't on Disney+ yet. It goes under Continue Watching.
+      - My Stuff goes in your Disney+ Watchlist, which may not have room for all of it. Neither service says what the limit is.
+      - Kids profiles and anyone under 18's can't be linked, and Live TV recordings don't come across.
+      - If you have a bundle and don't see the option to link, update the Disney+ app.
+      - It's one way. What you watch on Hulu afterwards shows up on Disney+, but nothing goes back to Hulu.
+    docs: https://help.hulu.com/article/hulu-link-hulu-profile
+    sources:
+      - https://help.disneyplus.com/article/disneyplus-link-hulu-profile
+      - https://help.hulu.com/article/hulu-is-hulu-going-away
+      - https://thewaltdisneycompany.com/news/hulu-disney-plus-profile-linking/
 
 delete:
   steps:
