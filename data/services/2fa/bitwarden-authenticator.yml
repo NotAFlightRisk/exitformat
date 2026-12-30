@@ -67,11 +67,13 @@ import:
       excluded: [hotp, token-settings]
     limitations:
       - Every code comes in as 6 digits, SHA1 and a 30-second timer, whatever it was set to before.
+      - On some Samsung phones, the Android app doesn't react to these QR codes. Exporting fewer accounts at a time makes them simpler, which might help.
     docs: https://bitwarden.com/help/authenticator-import-export/#import-data
     sources:
       - https://github.com/bitwarden/android/blob/v2026.12.0-bwa/authenticator/src/main/kotlin/com/bitwarden/authenticator/ui/authenticator/feature/itemlisting/ItemListingViewModel.kt
       - https://github.com/bitwarden/android/blob/v2026.12.0-bwa/authenticator/src/main/proto/google_authenticator.proto
       - https://github.com/bitwarden/ios/blob/v2026.12.0-bwa/AuthenticatorShared/Core/Vault/Services/Importers/GoogleImporter.swift
+      - https://github.com/bitwarden/android/issues/7605
 
 verification:
   status: documented
