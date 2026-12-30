@@ -1,6 +1,9 @@
 {
-  "commit": "670e4c47135a32db34dac2e5d9f435237df55ef5",
+  "commit": "07f880156befaa3fcee9bb129bc8b6c12d4c42d8",
   "entries": [
+    {"date":"2026-12-30","commit":"07f8801","pr":225,"id":"disney-plus","category":"film-and-tv","name":"Disney+","kind":"updated","sections":["import"]},
+    {"date":"2026-12-30","commit":"07f8801","pr":225,"id":"hulu","category":"film-and-tv","name":"Hulu","kind":"added"},
+    {"date":"2026-12-30","commit":"07f8801","pr":225,"id":"trakt","category":"film-and-tv","name":"Trakt","kind":"updated","sections":["import"]},
     {"date":"2026-12-28","commit":"670e4c4","pr":223,"id":"microsoft-authenticator","category":"2fa","name":"Microsoft Authenticator","kind":"updated","sections":["export","delete","verification"]},
     {"date":"2026-12-28","commit":"a6d869f","pr":222,"id":"kitsu","category":"film-and-tv","name":"Kitsu","kind":"added"},
     {"date":"2026-12-28","commit":"a6d869f","pr":222,"id":"simkl","category":"film-and-tv","name":"Simkl","kind":"updated","sections":["import"]},
