@@ -1,0 +1,54 @@
+name: Hulu
+website: https://www.hulu.com/
+description: Disney's US streaming service, which you can now watch in the Disney+ app too. If you ask, it'll send you a PDF with your watch history in it.
+deployment: cloud
+platforms: [web, android, ios, windows]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a8/77/99/a87799ae-08bd-7e07-5fa8-9d85ee57a436/HuluAppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/128x128bb.png
+aliases: [hulu + live tv, hulu live tv, hulu plus]
+
+export:
+  - id: request-your-data
+    name: Request your data from Hulu
+    method: account
+    formats: [hulu-report]
+    steps:
+      - On Hulu.com, go to your Account page and select Your US State Privacy Rights under Privacy and Settings.
+      - Under Right to Know, select Request Report and follow the instructions.
+      - Confirm it's you from the email Hulu sends, then download the report from its privacy portal when it's ready.
+    data:
+      included: [watched, diary, episodes, profile]
+      excluded: [rewatches]
+      unknown: [watchlist, ratings]
+    limitations:
+      - It's only meant to cover the last 12 months. Older titles can be missing or have no date, so check yours before you delete anything.
+      - It's a PDF, so you'll need something like Tabula to get your history into a spreadsheet. Titles that run over two lines need tidying up by hand.
+      - Each film or episode is in there once, with the last time you played it, so rewatches don't show.
+      - Episodes have their name, show and season but no episode number, and nothing says which profile watched what.
+      - It has a section for My Stuff, but we couldn't find a report with anything in that, so check that yours are listed.
+      - Your email, date of birth, devices, IP addresses and rough locations are in there too, so be careful who you give it to.
+      - It's a right that only some US states give you, and Hulu's help doesn't say if it answers everyone else.
+    docs: https://help.hulu.com/article/hulu-ccpa
+    sources:
+      - https://github.com/companionintelligence/Companion-Memory/blob/77fad81f3658376e67eebc13943cc284ed0b19c6/backend/apps/api/src/domains/import/datasources/_hulu_report.ts
+      - https://github.com/baohx2000/streamagator/blob/e040250a80303d9042cc9c7b3888431b5729a96d/src/parsers/hulu-pdf.ts
+      - https://whatyouwatched.com/
+
+import: []
+
+delete:
+  steps:
+    - Cancel your subscription or bundle first, with whoever bills you for it, or you may keep being charged.
+    - Log in to Hulu.com in a browser, select your Profile, then Account, and Delete Account under Privacy and Settings.
+    - Select Continue, enter the 6-digit code Hulu emails you and select Continue, then select Delete.
+  docs: https://help.hulu.com/article/hulu-delete-account
+  notes:
+    - Request and save your report before you start, as you need to log in to get it.
+    - It takes all your profiles and My Stuff with it, but not your Disney+ or ESPN account, or your MyDisney login.
+    - If Hulu bills you, you can watch until the billing period ends, and the account's deleted after that. If someone else does, you lose access straight away and can't manage the subscription through Hulu.
+    - If Delete Account isn't there and Hulu bills you, you've still got a subscription to cancel. If you delete by mistake, contact Hulu as soon as you can.
+    - To only clear your watch history, go to Your US State Privacy Rights on your Account page, pick Watch History under Manage Activity and select Clear Selected. It clears it for every profile.
+    - If you're leaving someone else's account and your TV says it isn't part of their Household, you can move your profile and its watch history to a new Hulu account. They have 7 days to approve it, and it doesn't work for the main profile or anyone under 18.
+
+verification:
+  status: documented
+  checked_at: 2026-12-30

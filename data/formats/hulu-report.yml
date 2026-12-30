@@ -1,0 +1,6 @@
+name: Hulu personal information report
+extensions: [.pdf]
+standard: false
+owner: hulu
+based_on: pdf
+description: The PDF Hulu makes when you ask for your personal information. It has tables of your watch history, profiles, devices and logins, along with your subscription and which brands are in your ad history.
