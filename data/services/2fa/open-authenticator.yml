@@ -19,10 +19,14 @@ export:
     limitations:
       - A backup stays in the app's own backups folder until you export it.
       - Nothing restores the backup without its password.
+      - Before 2.1.1, Export could save an empty file on Android. Update first, and check that the file isn't 0 bytes.
+      - If the app can't decrypt one of your codes, because it's from another master password, it won't make a backup until you decrypt or delete that code.
     sources:
-      - https://github.com/openauthenticator-app/openauthenticator/blob/2.1.0/lib/model/backup/backup.dart
-      - https://github.com/openauthenticator-app/openauthenticator/blob/2.1.0/lib/model/totp/totp.dart
-      - https://github.com/openauthenticator-app/openauthenticator/blob/2.1.0/lib/i18n/en/settings.json
+      - https://github.com/openauthenticator-app/openauthenticator/blob/2.1.4/lib/core/backup/backup.dart
+      - https://github.com/openauthenticator-app/openauthenticator/blob/2.1.4/lib/core/totp/json.dart
+      - https://github.com/openauthenticator-app/openauthenticator/blob/2.1.4/lib/i18n/en/settings.json
+      - https://github.com/openauthenticator-app/openauthenticator/issues/37
+      - https://github.com/openauthenticator-app/openauthenticator/commit/2977be3
 
 import:
   - id: backup
@@ -35,9 +39,9 @@ import:
     data:
       included: [secrets, issuers, token-settings, icons]
     limitations:
-      - Restoring swaps the codes you've got for the ones in the backup, rather than adding to them.
+      - Restoring swaps the codes you've got for the ones in the backup, rather than adding to them. If any code in the file is damaged, nothing's restored.
     sources:
-      - https://github.com/openauthenticator-app/openauthenticator/blob/2.1.0/lib/model/backup/backup.dart
+      - https://github.com/openauthenticator-app/openauthenticator/blob/2.1.4/lib/core/backup/backup.dart
 
 delete:
   steps:
@@ -49,4 +53,4 @@ delete:
 
 verification:
   status: documented
-  checked_at: 2026-11-21
+  checked_at: 2026-12-31
