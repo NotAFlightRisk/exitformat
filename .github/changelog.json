@@ -1,6 +1,7 @@
 {
-  "commit": "5c45bec7ce81f93f3cd9b5c0c8b95430e64bcee6",
+  "commit": "7a8bd26860707c6b6dbb3d295857f18b58fb8339",
   "entries": [
+    {"date":"2026-12-31","commit":"7a8bd26","pr":235,"id":"zoho-oneauth","category":"2fa","name":"Zoho OneAuth","kind":"added"},
     {"date":"2026-12-31","commit":"5c45bec","pr":234,"id":"duo-mobile","category":"2fa","name":"Duo Mobile","kind":"updated","sections":["export","verification"]},
     {"date":"2026-12-31","commit":"b85cc13","pr":233,"id":"crunchyroll","category":"film-and-tv","name":"Crunchyroll","kind":"added"},
     {"date":"2026-12-31","commit":"b85cc13","pr":233,"id":"simkl","category":"film-and-tv","name":"Simkl","kind":"updated","sections":["import"]},
