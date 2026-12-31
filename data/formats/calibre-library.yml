@@ -1,0 +1,4 @@
+name: calibre library folder
+standard: false
+owner: calibre
+description: The folder calibre keeps a library in, with a folder per author and one per book inside that. Each has the ebook files, the cover and a metadata.opf, and metadata.db at the top is a SQLite database with everything calibre knows about your books.

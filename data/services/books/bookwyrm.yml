@@ -202,7 +202,7 @@ import:
     method: file
     formats: [calibre-csv]
     steps:
-      - In calibre, make a catalog of your library in CSV format.
+      - In calibre, right-click Convert books, pick Create a catalog of the books in your calibre library, and set Catalog format to CSV.
       - In BookWyrm, open Settings from the menu under your username, then select Import Book List under Data.
       - Pick Calibre (CSV) as the Data source, choose the file, then select Import.
     data:
@@ -210,9 +210,11 @@ import:
       excluded: [shelves]
     limitations:
       - The file has no reading status, so everything goes on To Read unless you pick another shelf under Shelve all imported books on. Your tags stay behind.
+      - BookWyrm can't read whichever column calibre puts first. If that's Authors, Title or ISBN in calibre's list of fields, drag another one above it before you make the file.
     docs: https://docs.joinbookwyrm.com/adding-books.html
     sources:
       - https://github.com/bookwyrm-social/bookwyrm/blob/v0.10.1/bookwyrm/importers/calibre_import.py
+      - https://github.com/bookwyrm-social/bookwyrm/blob/v0.10.1/bookwyrm/views/imports/import_data.py
       - https://github.com/bookwyrm-social/bookwyrm/blob/v0.10.1/bookwyrm/tests/data/calibre.csv
 
 delete:

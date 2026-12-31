@@ -1,0 +1,4 @@
+name: calibre data export
+standard: false
+owner: calibre
+description: What calibre's Export all your calibre data writes, a folder of numbered files like part-0001.calibre-data, 1 GB each at most. They hold every library you ticked, plus your settings and plugins, and only calibre can open them.

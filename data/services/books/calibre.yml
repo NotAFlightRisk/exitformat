@@ -1,0 +1,165 @@
+name: calibre
+website: https://calibre-ebook.com/
+description: Free, open source ebook manager for your computer. Your books, tags and ratings live in a normal folder on your own disk.
+deployment: local
+platforms: [windows, macos, linux]
+source: https://github.com/kovidgoyal/calibre
+icon: https://raw.githubusercontent.com/kovidgoyal/calibre/v9.21.0/resources/images/favicon-192.png
+aliases: [calibre library, calibre ebook management]
+
+export:
+  - id: save-to-disk
+    name: Save your books to a folder
+    method: file
+    formats: [epub, files]
+    steps:
+      - Select the books you want, or press Ctrl+A for all of them (Cmd+A on a Mac).
+      - Right-click Save to disk in the toolbar and pick Save to disk, or Save single format to disk... for just one format.
+      - Choose a folder outside your calibre library.
+    data:
+      included: [library, book-files, shelves, ratings]
+      excluded: [annotations, progress, settings]
+    limitations:
+      - Each book comes with its cover and an OPF file, which has its tags, series, rating and any columns you've made.
+      - Books come out in the formats you've got, as nothing's converted. Use Convert books first if the next app needs EPUB.
+      - Highlights, bookmarks and your place in a book only come along inside EPUB files, and only calibre's own viewer looks for them there. Export your highlights separately to be safe.
+      - Books with DRM still have it, so they only open where they did before.
+    docs: https://manual.calibre-ebook.com/gui.html#save-to-disk
+    sources:
+      - https://github.com/kovidgoyal/calibre/blob/v9.21.0/src/calibre/library/save_to_disk.py
+      - https://github.com/kovidgoyal/calibre/blob/v9.21.0/src/calibre/gui2/save.py
+      - https://github.com/kovidgoyal/calibre/blob/v9.21.0/manual/viewer.rst
+
+  - id: catalog
+    name: Export your book list as a CSV
+    method: file
+    formats: [calibre-csv]
+    steps:
+      - Clear any search, then right-click Convert books and pick Create a catalog of the books in your calibre library.
+      - Set Catalog format to CSV, and tick the fields you want on the CSV/XML options tab.
+      - Select OK, then choose a folder for it once calibre's finished.
+    data:
+      included: [library, shelves, ratings]
+      excluded: [book-files, annotations, progress, settings]
+    limitations:
+      - It lists the books you can see, or only the selected ones if you've selected more than one.
+      - Your tags share one column, with commas between them.
+      - "calibre has no reading status or read dates of its own. Columns you've made for them are in it, but as names like #read that other apps won't know."
+      - The same screen makes XML, BibTeX, EPUB, MOBI and AZW3 lists too.
+    docs: https://manual.calibre-ebook.com/gui.html#convert-books
+    sources:
+      - https://github.com/kovidgoyal/calibre/blob/v9.21.0/src/calibre/library/catalogs/csv_xml.py
+      - https://github.com/kovidgoyal/calibre/blob/v9.21.0/src/calibre/gui2/catalog/catalog_csv_xml.py
+      - https://github.com/kovidgoyal/calibre/blob/v9.21.0/src/calibre/gui2/dialogs/catalog.ui
+
+  - id: highlights
+    name: Export your highlights and notes
+    method: file
+    formats: [markdown, html, txt]
+    steps:
+      - Right-click View in the toolbar and pick Browse annotations.
+      - Select the ones you want, then Export all selected.
+      - Pick Markdown, HTML or Plain text as the Format to export in, then select Save to file.
+    data:
+      included: [annotations]
+    limitations:
+      - It's only what you've highlighted, noted or bookmarked in calibre's own viewer.
+      - There's a calibre annotation collection option too, a JSON file with the exact position of each highlight.
+    docs: https://manual.calibre-ebook.com/viewer.html#highlighting-text
+    sources:
+      - https://github.com/kovidgoyal/calibre/blob/v9.21.0/src/calibre/gui2/library/annotations.py
+
+  - id: all-data
+    name: Export all your calibre data
+    method: file
+    formats: [calibre-export]
+    steps:
+      - Unplug any e-reader, then right-click the calibre icon in the toolbar and pick Export/import all calibre data.
+      - Select Export all your calibre data. Every library you've used is already selected.
+      - Select OK and choose an empty folder.
+    data:
+      included: [library, book-files, shelves, ratings, annotations, progress, settings]
+    limitations:
+      - It's made for moving calibre to another computer, and only calibre can open it.
+      - You need enough space for a second copy of every book.
+      - calibre Portable can't make one, since everything's already in its own folder. Copy that instead.
+    docs: https://manual.calibre-ebook.com/faq.html#how-do-i-move-my-calibre-data-from-one-computer-to-another
+    sources:
+      - https://github.com/kovidgoyal/calibre/blob/v9.21.0/src/calibre/utils/exim.py
+      - https://github.com/kovidgoyal/calibre/blob/v9.21.0/src/calibre/gui2/dialogs/exim.py
+      - https://github.com/kovidgoyal/calibre/blob/v9.21.0/src/calibre/gui2/actions/choose_library.py
+
+  - id: library-folder
+    name: Copy your library folder
+    method: folder
+    formats: [calibre-library]
+    steps:
+      - Click the calibre icon in the toolbar and pick Switch/create library... to see where your library is.
+      - Close calibre, so nothing changes halfway through.
+      - Copy that whole folder, with everything in it.
+    data:
+      included: [library, book-files, shelves, ratings, annotations, progress]
+      excluded: [settings]
+    limitations:
+      - Your settings and plugins live somewhere else, so use Export all your calibre data if you want those too.
+      - If you've got more than one library, each has its own folder.
+    docs: https://manual.calibre-ebook.com/faq.html#how-do-i-backup-calibre
+    sources:
+      - https://github.com/kovidgoyal/calibre/blob/v9.21.0/manual/faq.rst
+      - https://github.com/kovidgoyal/calibre/blob/v9.21.0/src/calibre/db/backend.py
+
+import:
+  - id: books
+    name: Add ebooks from a folder
+    method: folder
+    formats: [epub, pdf, docx, html, txt]
+    steps:
+      - Right-click Add books in the toolbar and pick Add from folders and sub-folders.
+      - When it asks about multi-file books, pick yes if every book is in its own folder, or no if they're all in together.
+      - Choose the folder, and calibre copies the books into your library.
+    data:
+      included: [library, book-files, documents, shelves, ratings]
+      excluded: [progress]
+      unknown: [annotations]
+    limitations:
+      - Most ebook files work, MOBI, AZW3, FB2 and comics included. A book with DRM goes in, but calibre can't open or convert it.
+      - Tags, series and ratings only come across from an OPF file next to the book, or from inside the ebook itself.
+      - Any columns of your own that are in the OPF get left out, unless the library already has them.
+    docs: https://manual.calibre-ebook.com/gui.html#add-books
+    sources:
+      - https://github.com/kovidgoyal/calibre/blob/v9.21.0/src/calibre/gui2/actions/add.py
+      - https://github.com/kovidgoyal/calibre/blob/v9.21.0/src/calibre/ebooks/__init__.py
+
+  - id: all-data
+    name: Import a calibre data export
+    method: folder
+    formats: [calibre-export]
+    steps:
+      - Copy the exported folder over and install calibre on the new computer. It doesn't matter what you pick in the Welcome wizard.
+      - Right-click the calibre icon in the toolbar and pick Export/import all calibre data --> Import previously exported data.
+      - Choose the exported folder, then an empty folder for each library, and select OK. calibre restarts when it's done.
+    data:
+      included: [library, book-files, shelves, ratings, annotations, progress, settings]
+    limitations:
+      - It replaces the new computer's calibre settings and plugins with the ones in the export.
+      - Only import one you made yourself. calibre warns that one from somebody else is a security risk.
+      - It won't start while the Content server is running, so stop that from Connect/share first.
+    docs: https://manual.calibre-ebook.com/faq.html#how-do-i-move-my-calibre-data-from-one-computer-to-another
+    sources:
+      - https://github.com/kovidgoyal/calibre/blob/v9.21.0/src/calibre/utils/exim.py
+      - https://github.com/kovidgoyal/calibre/blob/v9.21.0/src/calibre/gui2/dialogs/exim.py
+
+  - id: library-folder
+    name: Open a copied library folder
+    method: folder
+    formats: [calibre-library]
+    steps:
+      - On a new install, point the Welcome wizard at the folder you copied.
+      - If calibre's already set up, click the calibre icon in the toolbar, pick Switch/create library... and choose the folder.
+    data:
+      included: [library, book-files, shelves, ratings, annotations, progress]
+    docs: https://manual.calibre-ebook.com/faq.html#how-do-i-move-my-calibre-data-from-one-computer-to-another
+
+verification:
+  status: documented
+  checked_at: 2026-12-31
