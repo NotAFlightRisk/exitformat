@@ -1,6 +1,7 @@
 {
-  "commit": "5f59593d6b0cf0a7f8fa48cf4d1c7c062c5440b3",
+  "commit": "237fcfcb005a0c62e9c0b1f27244cff25fdc159f",
   "entries": [
+    {"date":"2026-12-31","commit":"237fcfc","pr":232,"id":"proton-authenticator","category":"2fa","name":"Proton Authenticator","kind":"updated","sections":["export","import","delete","verification"]},
     {"date":"2026-12-31","commit":"5f59593","pr":231,"id":"paramount-plus","category":"film-and-tv","name":"Paramount+","kind":"added"},
     {"date":"2026-12-31","commit":"5f59593","pr":231,"id":"trakt","category":"film-and-tv","name":"Trakt","kind":"updated","sections":["import"]},
     {"date":"2026-12-31","commit":"e2d5cfa","pr":230,"id":"yubico-authenticator","category":"2fa","name":"Yubico Authenticator","kind":"updated","sections":["import","verification"]},
