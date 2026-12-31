@@ -1,6 +1,8 @@
 {
-  "commit": "237fcfcb005a0c62e9c0b1f27244cff25fdc159f",
+  "commit": "b85cc133aae2f3e6ae167a9f8a75418d5184ef62",
   "entries": [
+    {"date":"2026-12-31","commit":"b85cc13","pr":233,"id":"crunchyroll","category":"film-and-tv","name":"Crunchyroll","kind":"added"},
+    {"date":"2026-12-31","commit":"b85cc13","pr":233,"id":"simkl","category":"film-and-tv","name":"Simkl","kind":"updated","sections":["import"]},
     {"date":"2026-12-31","commit":"237fcfc","pr":232,"id":"proton-authenticator","category":"2fa","name":"Proton Authenticator","kind":"updated","sections":["export","import","delete","verification"]},
     {"date":"2026-12-31","commit":"5f59593","pr":231,"id":"paramount-plus","category":"film-and-tv","name":"Paramount+","kind":"added"},
     {"date":"2026-12-31","commit":"5f59593","pr":231,"id":"trakt","category":"film-and-tv","name":"Trakt","kind":"updated","sections":["import"]},
