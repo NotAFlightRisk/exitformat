@@ -11,11 +11,11 @@ export:
     name: Read the app's data with root
     method: file
     formats: [duo-app-data]
-    requirements: [Root access, Android only]
+    requirements: [Android only, Root access, A spare phone]
     steps:
       - In Duo Mobile, go to Settings --> Duo Instant Restore and turn on Automatically reconnect third-party accounts from cloud.
       - Turn on Google backup with Other device data (it needs a screen lock), then tap Back up now.
-      - Root the phone, restore that backup while setting it up again, and open Duo Mobile to get your accounts back.
+      - Root the spare phone, restore that backup while setting it up, then install and open Duo Mobile to get your accounts back.
       - Leave Duo Mobile installed, so the app you're moving to can read its data off the phone.
     data:
       included: [secrets, issuers, hotp]
@@ -24,12 +24,18 @@ export:
     limitations:
       - Duo says outright that third-party accounts can't be exported, so to use them in another app it's root or setting each one up again on its site.
       - Aegis reads just the name, the secret and any HOTP counter, so codes come in with standard settings and no separate issuer.
-      - Unlocking the bootloader to root a phone wipes it, which is why the backup has to be on first.
+      - Don't root the only phone you have Duo Mobile on. Unlocking the bootloader wipes it, and Duo says that the app won't work as expected on a phone it thinks has been tampered with.
+      - If you've got work logins in Duo Mobile, talk to your IT help desk first. Restoring can move them to the spare phone and turn them off on your old one, and your company can block rooted phones.
+      - Codes for your own accounts carry on working on your old phone, so leave Duo Mobile on it until you've tried them all in your new app.
+      - The spare phone needs Android 12 or later to get the current Duo Mobile from the Play Store.
+      - If Duo Mobile has you set a recovery password, keep it safe. You might need it to restore your codes, and Duo's support can't recover it.
       - Only Google's backup works for this, not a phone maker's own (Samsung Cloud, for one).
-      - This only moves the codes for your own accounts. Duo-protected work logins stay with Duo.
+      - This only moves the codes for your own accounts. Duo-protected work logins can't leave Duo.
     sources:
       - https://guide.duo.com/third-party-accounts
       - https://guide.duo.com/duo-restore
+      - https://help.duo.com/s/article/6119
+      - https://help.duo.com/s/article/1872
       - https://source.android.com/docs/core/architecture/bootloader/locking_unlocking
       - https://github.com/beemdevelopment/Aegis/blob/v3.4.3/app/src/main/java/com/beemdevelopment/aegis/importers/DuoImporter.java
 
@@ -37,4 +43,4 @@ import: []
 
 verification:
   status: documented
-  checked_at: 2026-11-21
+  checked_at: 2026-12-31
