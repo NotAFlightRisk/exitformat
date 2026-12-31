@@ -175,6 +175,29 @@ import:
     sources:
       - https://chromewebstore.google.com/detail/dbpjfmehfpcgmlpfnfilcnhbckmecmca
 
+  - id: crunchyroll
+    name: Sync your Crunchyroll history
+    method: connect
+    from: [crunchyroll]
+    steps:
+      - In Chrome, install Simkl's extension, and log in to Crunchyroll with your own profile picked.
+      - Open the extension, switch on Crunchyroll and allow it access to the site when Chrome asks.
+      - Switch on Export watch history from Crunchyroll to Simkl, sign in to Simkl, and leave Chrome open while it runs.
+    data:
+      included: [watched, diary, episodes]
+      excluded: [rewatches, ratings, watchlist, lists, likes]
+    limitations:
+      - It skips anything you watched 70% or less of, unless Crunchyroll has it down as fully watched.
+      - Crunchyroll doesn't always save how far you got, and those episodes are skipped too. Simkl's help has a setting for that, but it's gone from the extension.
+      - It only reads episodes, so anything Crunchyroll lists as a film gets skipped.
+      - It sends one episode at a time, so a long history takes a while. If it's cut off part way, it won't go back for the older ones until you select Restart import, so check that your oldest made it.
+      - It only follows one Crunchyroll profile, and it keeps syncing whenever Chrome's open until you switch it off.
+    docs: https://simkl.com/apps/import/crunchyroll/
+    sources:
+      - https://chromewebstore.google.com/detail/dbpjfmehfpcgmlpfnfilcnhbckmecmca
+      - https://support.simkl.org/knowledgebase/articles/735615-how-can-i-import-my-watch-history-to-simkl-from-cr
+      - https://docs.simkl.org/how-to-use-simkl/advanced-usage/import-export-data/importing-to-simkl/supported-platforms/crunchyroll
+
   - id: myanimelist
     name: Import from MyAnimeList
     method: connect
