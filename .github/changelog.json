@@ -1,6 +1,7 @@
 {
-  "commit": "b85cc133aae2f3e6ae167a9f8a75418d5184ef62",
+  "commit": "5c45bec7ce81f93f3cd9b5c0c8b95430e64bcee6",
   "entries": [
+    {"date":"2026-12-31","commit":"5c45bec","pr":234,"id":"duo-mobile","category":"2fa","name":"Duo Mobile","kind":"updated","sections":["export","verification"]},
     {"date":"2026-12-31","commit":"b85cc13","pr":233,"id":"crunchyroll","category":"film-and-tv","name":"Crunchyroll","kind":"added"},
     {"date":"2026-12-31","commit":"b85cc13","pr":233,"id":"simkl","category":"film-and-tv","name":"Simkl","kind":"updated","sections":["import"]},
     {"date":"2026-12-31","commit":"237fcfc","pr":232,"id":"proton-authenticator","category":"2fa","name":"Proton Authenticator","kind":"updated","sections":["export","import","delete","verification"]},
