@@ -18,7 +18,7 @@ export:
       included: [subscriptions]
     limitations:
       - The YouTube and NewPipe files only have your main profile. Export FreeTube (.db) has every profile.
-      - Only FreeTube, Invidious and LibreTube read the .db file, and LibreTube can't if you've got more than one profile.
+      - FreeTube, Invidious and LibreTube can read the .db file, though LibreTube can't if you've got more than one profile.
       - Settings only import and export as FreeTube's own .db file, so they can only go back into FreeTube.
     docs: https://docs.freetubeapp.io/usage/importing-subscriptions/
     sources:

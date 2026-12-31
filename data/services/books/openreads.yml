@@ -22,7 +22,7 @@ export:
     limitations:
       - Covers and your reading challenges aren't in it.
       - Books you've deleted aren't either, even while they're still under Deleted books.
-      - Several tags share one column with ||||| between them, and so do all the times you've read a book, with a semicolon between them.
+      - All of a book's tags are in one column, with ||||| between them. The times you've read it are in another, with a semicolon between each.
       - The Linux app can't export a CSV or make a backup yet, so keep your main copy on a phone.
     docs: https://github.com/mateusz-bak/openreads/blob/v2.14.0/doc/csv.md
     sources:

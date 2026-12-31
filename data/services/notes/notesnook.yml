@@ -20,7 +20,7 @@ export:
       - Only Notesnook can restore it, into your account or another one.
       - It's encrypted with your account unless you turn off Backup encryption first.
       - A plain Backup leaves your images and files out. Backup with attachments keeps them.
-      - Any image or file that won't download is left out, but it still says the backup worked. Only the phone app tells you how many are missing, from version 3.4.19.
+      - Any image or file that won't download is left out, but it still says the backup worked. Only the Android app tells you how many are missing, from version 3.4.19.
       - The web app can't make backups on a schedule, it only reminds you to.
     docs: https://notesnook.com/help/backup-and-restore-notes-in-notesnook
     sources:
