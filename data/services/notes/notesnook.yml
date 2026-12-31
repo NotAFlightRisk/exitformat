@@ -20,11 +20,14 @@ export:
       - Only Notesnook can restore it, into your account or another one.
       - It's encrypted with your account unless you turn off Backup encryption first.
       - A plain Backup leaves your images and files out. Backup with attachments keeps them.
+      - Any image or file that won't download is left out, but it still says the backup worked. Only the phone app tells you how many are missing, from version 3.4.19.
       - The web app can't make backups on a schedule, it only reminds you to.
     docs: https://notesnook.com/help/backup-and-restore-notes-in-notesnook
     sources:
-      - https://github.com/streetwriters/notesnook/blob/v3.4.13/packages/core/src/database/backup.ts
-      - https://github.com/streetwriters/notesnook/blob/v3.4.13/apps/web/src/dialogs/settings/backup-export-settings.ts
+      - https://github.com/streetwriters/notesnook/blob/v3.4.15/packages/core/src/database/backup.ts
+      - https://github.com/streetwriters/notesnook/blob/v3.4.15/apps/web/src/dialogs/settings/backup-export-settings.ts
+      - https://github.com/streetwriters/notesnook/blob/v3.4.15/apps/web/src/common/index.ts
+      - https://github.com/streetwriters/notesnook/blob/3.4.19-android/apps/mobile/app/services/backup.ts
 
   - id: markdown
     name: Export as Markdown
@@ -39,13 +42,16 @@ export:
       excluded: [tags, properties, dates, history, settings]
     limitations:
       - Notebooks become folders, a note in two notebooks is saved in both, and archived notes go in an _archive folder.
+      - Exports from a phone can lose spaces and join two words together, such as where an imported note had two spaces in a row. It's much less likely on desktop or the web.
       - Tags, colours and dates aren't in the notes, though desktop and web exports give each file its note's dates. Use Markdown + Frontmatter to keep them.
       - Locked notes are left out unless you unlock the vault when it asks.
       - Reminders aren't in any export, only in backups.
     docs: https://notesnook.com/help/export-notes-from-notesnook
     sources:
-      - https://github.com/streetwriters/notesnook/blob/v3.4.13/packages/common/src/utils/export-notes.ts
-      - https://github.com/streetwriters/notesnook/blob/v3.4.13/packages/core/src/utils/templates/md.ts
+      - https://github.com/streetwriters/notesnook/blob/v3.4.15/packages/common/src/utils/export-notes.ts
+      - https://github.com/streetwriters/notesnook/blob/v3.4.15/packages/core/src/utils/templates/md.ts
+      - https://github.com/streetwriters/notesnook/blob/v3.4.15/packages/core/src/content-types/tiptap.ts
+      - https://github.com/streetwriters/notesnook/issues/10242
 
   - id: markdown-frontmatter
     name: Export as Markdown with front matter
@@ -62,12 +68,15 @@ export:
       - The title, dates, tags, and whether it's pinned, a favourite, archived or coloured go in a YAML block at the top of each note, with the title as a # heading under it too.
       - "Tags go on one line as text, like tags: \"work, ideas\", rather than as a list."
       - Notebooks become folders, a note in two notebooks is saved in both, and archived notes go in an _archive folder.
+      - Exports from a phone can lose spaces and join two words together, such as where an imported note had two spaces in a row. It's much less likely on desktop or the web.
       - Locked notes are left out unless you unlock the vault when it asks.
       - Reminders aren't in any export, only in backups.
     docs: https://notesnook.com/help/export-notes-from-notesnook
     sources:
-      - https://github.com/streetwriters/notesnook/blob/v3.4.13/packages/common/src/utils/export-notes.ts
-      - https://github.com/streetwriters/notesnook/blob/v3.4.13/packages/core/src/utils/templates/md.ts
+      - https://github.com/streetwriters/notesnook/blob/v3.4.15/packages/common/src/utils/export-notes.ts
+      - https://github.com/streetwriters/notesnook/blob/v3.4.15/packages/core/src/utils/templates/md.ts
+      - https://github.com/streetwriters/notesnook/blob/v3.4.15/packages/core/src/content-types/tiptap.ts
+      - https://github.com/streetwriters/notesnook/issues/10242
 
   - id: html
     name: Export as HTML
@@ -87,8 +96,8 @@ export:
       - Reminders aren't in any export, only in backups.
     docs: https://notesnook.com/help/export-notes-from-notesnook
     sources:
-      - https://github.com/streetwriters/notesnook/blob/v3.4.13/packages/common/src/utils/export-notes.ts
-      - https://github.com/streetwriters/notesnook/blob/v3.4.13/packages/core/src/utils/templates/html/template.ts
+      - https://github.com/streetwriters/notesnook/blob/v3.4.15/packages/common/src/utils/export-notes.ts
+      - https://github.com/streetwriters/notesnook/blob/v3.4.15/packages/core/src/utils/templates/html/template.ts
 
   - id: text
     name: Export as plain text
@@ -103,12 +112,13 @@ export:
       excluded: [formatting, attachments, links, tags, properties, dates, history, settings]
     limitations:
       - Images and files are left out, and checklists become ✅ and ☐ bullets.
+      - Long lines are split at 80 characters, so a longer paragraph comes out as several lines.
       - Notebooks become folders, and archived notes go in an _archive folder.
       - Locked notes are left out unless you unlock the vault when it asks.
     docs: https://notesnook.com/help/export-notes-from-notesnook
     sources:
-      - https://github.com/streetwriters/notesnook/blob/v3.4.13/packages/common/src/utils/export-notes.ts
-      - https://github.com/streetwriters/notesnook/blob/v3.4.13/packages/core/src/content-types/tiptap.ts
+      - https://github.com/streetwriters/notesnook/blob/v3.4.15/packages/common/src/utils/export-notes.ts
+      - https://github.com/streetwriters/notesnook/blob/v3.4.15/packages/core/src/content-types/tiptap.ts
 
   - id: pdf
     name: Export notes as PDF
@@ -125,8 +135,8 @@ export:
       - Images are kept, but other attachments aren't.
     docs: https://notesnook.com/help/export-notes-from-notesnook
     sources:
-      - https://github.com/streetwriters/notesnook/blob/v3.4.13/apps/web/src/common/export.ts
-      - https://github.com/streetwriters/notesnook/blob/v3.4.13/packages/core/src/collections/content.ts
+      - https://github.com/streetwriters/notesnook/blob/v3.4.15/apps/web/src/common/export.ts
+      - https://github.com/streetwriters/notesnook/blob/v3.4.15/packages/core/src/collections/content.ts
 
 import:
   - id: backup
@@ -247,10 +257,12 @@ import:
       - Notes in Simplenote's trash are left out.
       - Pins and tags come across, but published links and who a note was shared with don't.
       - Checklists only become checklists in notes that had Markdown turned on.
+      - In notes with Markdown turned on, single line breaks inside a paragraph become spaces, so something like an address ends up on one line.
       - It only takes a zip, so zip Android's simplenote.json before you drop it in.
     docs: https://notesnook.com/help/importing-notes/import-notes-from-simplenote
     sources:
       - https://github.com/streetwriters/notesnook-importer/blob/d06d53d2dce4d3cd6e3e4ca32cba649bacbc9480/packages/core/src/providers/simplenote/index.ts
+      - https://github.com/streetwriters/notesnook-importer/blob/d06d53d2dce4d3cd6e3e4ca32cba649bacbc9480/packages/core/src/utils/to-html.ts
 
   - id: joplin
     name: Import from Joplin
@@ -266,12 +278,15 @@ import:
       excluded: [links, properties, todos, history, plugins, settings]
     limitations:
       - Links between notes aren't converted, so they don't open anything.
+      - Single line breaks inside a paragraph become spaces, so something like an address ends up on one line.
       - To-dos come in as ordinary notes, without their tick or alarm. Checkboxes inside notes are kept.
       - Notes with nothing in them are skipped.
       - Attachments count towards your monthly storage, which is 50 MB on the free plan.
     docs: https://notesnook.com/help/importing-notes/import-notes-from-joplin
     sources:
       - https://github.com/streetwriters/notesnook-importer/blob/d06d53d2dce4d3cd6e3e4ca32cba649bacbc9480/packages/core/src/providers/joplin/index.ts
+      - https://github.com/streetwriters/notesnook-importer/blob/d06d53d2dce4d3cd6e3e4ca32cba649bacbc9480/packages/core/src/utils/to-html.ts
+      - https://github.com/streetwriters/notesnook/issues/9809
 
   - id: obsidian
     name: Import an Obsidian vault
@@ -288,6 +303,7 @@ import:
       excluded: [links, properties, databases, embeds, canvases, plugins, settings]
     limitations:
       - Each note's title is its file name, or the title in its front matter, and the first # or ## heading in it is removed.
+      - Single line breaks inside a paragraph become spaces, so something like an address ends up on one line.
       - Wikilinks stay as text, and embedded notes don't come in as part of the note.
       - Images and files have to be linked by their path from the note. One linked by name alone from another folder is left out.
       - From the front matter it only reads title, tags, pinned, favorite, color and dates under created, created_at, date created, updated, updated_at or date updated. Inline #tags stay as text.
@@ -298,6 +314,7 @@ import:
       - https://github.com/streetwriters/notesnook-importer/blob/d06d53d2dce4d3cd6e3e4ca32cba649bacbc9480/packages/core/src/providers/dummies/obsidian.ts
       - https://github.com/streetwriters/notesnook-importer/blob/d06d53d2dce4d3cd6e3e4ca32cba649bacbc9480/packages/core/src/providers/md/index.ts
       - https://github.com/streetwriters/notesnook-importer/blob/d06d53d2dce4d3cd6e3e4ca32cba649bacbc9480/packages/core/src/providers/html/index.ts
+      - https://github.com/streetwriters/notesnook-importer/blob/d06d53d2dce4d3cd6e3e4ca32cba649bacbc9480/packages/core/src/utils/to-html.ts
 
   - id: zoho-notebook
     name: Import from Zoho Notebook
@@ -339,6 +356,7 @@ import:
       excluded: [links, properties, databases, todos]
     limitations:
       - The title is the front matter's, or else the first # or ## heading, which is taken out of the note, or else the file name.
+      - Single line breaks inside a paragraph become spaces, so something like an address ends up on one line.
       - From the front matter it only reads title, tags, pinned, favorite, color and dates under created, created_at, date created, updated, updated_at or date updated, so to-do fields like Joplin's are dropped. Checklists in the text are kept.
       - Links to other notes don't become note links. A link to another .md file attaches a copy of it instead.
       - Folders in the zip become notebooks, apart from its top level folder.
@@ -346,6 +364,7 @@ import:
     sources:
       - https://github.com/streetwriters/notesnook-importer/blob/d06d53d2dce4d3cd6e3e4ca32cba649bacbc9480/packages/core/src/providers/md/index.ts
       - https://github.com/streetwriters/notesnook-importer/blob/d06d53d2dce4d3cd6e3e4ca32cba649bacbc9480/packages/core/src/providers/html/index.ts
+      - https://github.com/streetwriters/notesnook-importer/blob/d06d53d2dce4d3cd6e3e4ca32cba649bacbc9480/packages/core/src/utils/to-html.ts
 
   - id: text
     name: Import text files
@@ -397,10 +416,12 @@ import:
       excluded: [structure, links]
     limitations:
       - Notes land outside any notebook.
+      - In Markdown bundles, single line breaks inside a paragraph become spaces, so something like an address ends up on one line.
       - Tags only come from front matter in Markdown bundles, so inline #tags stay as text.
     docs: https://notesnook.com/help/importing-notes/import-notes-from-textbundle-files
     sources:
       - https://github.com/streetwriters/notesnook-importer/blob/d06d53d2dce4d3cd6e3e4ca32cba649bacbc9480/packages/core/src/providers/textbundle/index.ts
+      - https://github.com/streetwriters/notesnook-importer/blob/d06d53d2dce4d3cd6e3e4ca32cba649bacbc9480/packages/core/src/utils/to-html.ts
 
 delete:
   steps:
@@ -413,4 +434,4 @@ delete:
 
 verification:
   status: documented
-  checked_at: 2026-11-22
+  checked_at: 2026-12-31
