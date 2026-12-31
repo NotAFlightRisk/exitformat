@@ -42,7 +42,7 @@ export:
       excluded: [tags, properties, dates, history, settings]
     limitations:
       - Notebooks become folders, a note in two notebooks is saved in both, and archived notes go in an _archive folder.
-      - Exports from a phone can lose spaces and join two words together, such as where an imported note had two spaces in a row. Desktop and web exports keep them apart.
+      - Exports from a phone can lose spaces and join two words together, such as where an imported note had two spaces in a row. It's much less likely on desktop or the web.
       - Tags, colours and dates aren't in the notes, though desktop and web exports give each file its note's dates. Use Markdown + Frontmatter to keep them.
       - Locked notes are left out unless you unlock the vault when it asks.
       - Reminders aren't in any export, only in backups.
@@ -68,7 +68,7 @@ export:
       - The title, dates, tags, and whether it's pinned, a favourite, archived or coloured go in a YAML block at the top of each note, with the title as a # heading under it too.
       - "Tags go on one line as text, like tags: \"work, ideas\", rather than as a list."
       - Notebooks become folders, a note in two notebooks is saved in both, and archived notes go in an _archive folder.
-      - Exports from a phone can lose spaces and join two words together, such as where an imported note had two spaces in a row. Desktop and web exports keep them apart.
+      - Exports from a phone can lose spaces and join two words together, such as where an imported note had two spaces in a row. It's much less likely on desktop or the web.
       - Locked notes are left out unless you unlock the vault when it asks.
       - Reminders aren't in any export, only in backups.
     docs: https://notesnook.com/help/export-notes-from-notesnook
@@ -112,7 +112,7 @@ export:
       excluded: [formatting, attachments, links, tags, properties, dates, history, settings]
     limitations:
       - Images and files are left out, and checklists become ✅ and ☐ bullets.
-      - Long lines are split at 80 characters, so most paragraphs come out as several lines.
+      - Long lines are split at 80 characters, so a longer paragraph comes out as several lines.
       - Notebooks become folders, and archived notes go in an _archive folder.
       - Locked notes are left out unless you unlock the vault when it asks.
     docs: https://notesnook.com/help/export-notes-from-notesnook
@@ -257,7 +257,7 @@ import:
       - Notes in Simplenote's trash are left out.
       - Pins and tags come across, but published links and who a note was shared with don't.
       - Checklists only become checklists in notes that had Markdown turned on.
-      - In notes with Markdown turned on, single line breaks become spaces, so something like an address ends up on one line.
+      - In notes with Markdown turned on, single line breaks inside a paragraph become spaces, so something like an address ends up on one line.
       - It only takes a zip, so zip Android's simplenote.json before you drop it in.
     docs: https://notesnook.com/help/importing-notes/import-notes-from-simplenote
     sources:
@@ -278,7 +278,7 @@ import:
       excluded: [links, properties, todos, history, plugins, settings]
     limitations:
       - Links between notes aren't converted, so they don't open anything.
-      - Single line breaks become spaces, so something like an address ends up on one line.
+      - Single line breaks inside a paragraph become spaces, so something like an address ends up on one line.
       - To-dos come in as ordinary notes, without their tick or alarm. Checkboxes inside notes are kept.
       - Notes with nothing in them are skipped.
       - Attachments count towards your monthly storage, which is 50 MB on the free plan.
@@ -303,7 +303,7 @@ import:
       excluded: [links, properties, databases, embeds, canvases, plugins, settings]
     limitations:
       - Each note's title is its file name, or the title in its front matter, and the first # or ## heading in it is removed.
-      - Single line breaks become spaces, so something like an address ends up on one line.
+      - Single line breaks inside a paragraph become spaces, so something like an address ends up on one line.
       - Wikilinks stay as text, and embedded notes don't come in as part of the note.
       - Images and files have to be linked by their path from the note. One linked by name alone from another folder is left out.
       - From the front matter it only reads title, tags, pinned, favorite, color and dates under created, created_at, date created, updated, updated_at or date updated. Inline #tags stay as text.
@@ -356,7 +356,7 @@ import:
       excluded: [links, properties, databases, todos]
     limitations:
       - The title is the front matter's, or else the first # or ## heading, which is taken out of the note, or else the file name.
-      - Single line breaks become spaces, so something like an address ends up on one line.
+      - Single line breaks inside a paragraph become spaces, so something like an address ends up on one line.
       - From the front matter it only reads title, tags, pinned, favorite, color and dates under created, created_at, date created, updated, updated_at or date updated, so to-do fields like Joplin's are dropped. Checklists in the text are kept.
       - Links to other notes don't become note links. A link to another .md file attaches a copy of it instead.
       - Folders in the zip become notebooks, apart from its top level folder.
@@ -416,7 +416,7 @@ import:
       excluded: [structure, links]
     limitations:
       - Notes land outside any notebook.
-      - In Markdown bundles, single line breaks become spaces, so something like an address ends up on one line.
+      - In Markdown bundles, single line breaks inside a paragraph become spaces, so something like an address ends up on one line.
       - Tags only come from front matter in Markdown bundles, so inline #tags stay as text.
     docs: https://notesnook.com/help/importing-notes/import-notes-from-textbundle-files
     sources:
