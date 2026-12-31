@@ -1,6 +1,8 @@
 {
-  "commit": "95f3ea16d07b5fd6c75635de9c8700bad63b79c8",
+  "commit": "5d7c12bc5f9fd0e4f478b01baedf98d9633bd0e1",
   "entries": [
+    {"date":"2026-12-31","commit":"5d7c12b","pr":244,"id":"linkedin","category":"social-media","name":"LinkedIn","kind":"updated","sections":["export"]},
+    {"date":"2026-12-31","commit":"5d7c12b","pr":244,"id":"notion","category":"notes","name":"Notion","kind":"updated","sections":["export"]},
     {"date":"2026-12-31","commit":"95f3ea1","pr":243,"id":"bookwyrm","category":"books","name":"BookWyrm","kind":"updated","sections":["import"]},
     {"date":"2026-12-31","commit":"95f3ea1","pr":243,"id":"calibre","category":"books","name":"calibre","kind":"added"},
     {"date":"2026-12-31","commit":"1a0d942","pr":242,"id":"notesnook","category":"notes","name":"Notesnook","kind":"updated","sections":["export","import","verification"]},
