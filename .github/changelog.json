@@ -1,6 +1,7 @@
 {
-  "commit": "92cb1e09c515d46f4e66fc89cf013d63841d5fbd",
+  "commit": "c0dae54f60fb15747d43d8c7920f31e23cb475d9",
   "entries": [
+    {"date":"2026-12-31","commit":"c0dae54","pr":228,"id":"open-authenticator","category":"2fa","name":"Open Authenticator","kind":"updated","sections":["export","import","verification"]},
     {"date":"2026-12-31","commit":"92cb1e0","pr":227,"id":"signal","category":"messaging","name":"Signal","kind":"added"},
     {"date":"2026-12-30","commit":"f2dc5e9","pr":226,"id":"bitwarden-authenticator","category":"2fa","name":"Bitwarden Authenticator","kind":"updated","sections":["import"]},
     {"date":"2026-12-30","commit":"f2dc5e9","pr":226,"id":"google-authenticator","category":"2fa","name":"Google Authenticator","kind":"updated","sections":["export","verification"]},
