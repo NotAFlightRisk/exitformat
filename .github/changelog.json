@@ -1,6 +1,13 @@
 {
-  "commit": "5d7c12bc5f9fd0e4f478b01baedf98d9633bd0e1",
+  "commit": "0df49a620db95fd332b7cdea4502745d27375584",
   "entries": [
+    {"date":"2026-12-31","commit":"0df49a6","pr":245,"id":"freetube","category":"video","name":"FreeTube","kind":"updated","sections":["export"]},
+    {"date":"2026-12-31","commit":"0df49a6","pr":245,"id":"grayjay","category":"video","name":"Grayjay","kind":"updated","sections":["import"]},
+    {"date":"2026-12-31","commit":"0df49a6","pr":245,"id":"linkedin","category":"social-media","name":"LinkedIn","kind":"updated","sections":["export"]},
+    {"date":"2026-12-31","commit":"0df49a6","pr":245,"id":"notesnook","category":"notes","name":"Notesnook","kind":"updated","sections":["export"]},
+    {"date":"2026-12-31","commit":"0df49a6","pr":245,"id":"notion","category":"notes","name":"Notion","kind":"updated","sections":["export"]},
+    {"date":"2026-12-31","commit":"0df49a6","pr":245,"id":"openreads","category":"books","name":"Openreads","kind":"updated","sections":["export"]},
+    {"date":"2026-12-31","commit":"0df49a6","pr":245,"id":"simplenote","category":"notes","name":"Simplenote","kind":"updated","sections":["export"]},
     {"date":"2026-12-31","commit":"5d7c12b","pr":244,"id":"linkedin","category":"social-media","name":"LinkedIn","kind":"updated","sections":["export"]},
     {"date":"2026-12-31","commit":"5d7c12b","pr":244,"id":"notion","category":"notes","name":"Notion","kind":"updated","sections":["export"]},
     {"date":"2026-12-31","commit":"95f3ea1","pr":243,"id":"bookwyrm","category":"books","name":"BookWyrm","kind":"updated","sections":["import"]},
