@@ -1,6 +1,7 @@
 {
-  "commit": "2264b567098df515af7ac58f75895e0e7564696b",
+  "commit": "29edc07955d558c9398b2cb5072893a517e702bf",
   "entries": [
+    {"date":"2026-12-31","commit":"29edc07","pr":240,"id":"freetube","category":"video","name":"FreeTube","kind":"updated","sections":["export"]},
     {"date":"2026-12-31","commit":"2264b56","pr":239,"id":"freetube","category":"video","name":"FreeTube","kind":"updated","sections":["export"]},
     {"date":"2026-12-31","commit":"2264b56","pr":239,"id":"libretube","category":"video","name":"LibreTube","kind":"added"},
     {"date":"2026-12-31","commit":"1ba3c42","pr":238,"id":"grayjay","category":"video","name":"Grayjay","kind":"added"},
