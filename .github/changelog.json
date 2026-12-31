@@ -1,6 +1,8 @@
 {
-  "commit": "1a0d94269d98c53e96feda3f7193d90a5e6d9fc0",
+  "commit": "95f3ea16d07b5fd6c75635de9c8700bad63b79c8",
   "entries": [
+    {"date":"2026-12-31","commit":"95f3ea1","pr":243,"id":"bookwyrm","category":"books","name":"BookWyrm","kind":"updated","sections":["import"]},
+    {"date":"2026-12-31","commit":"95f3ea1","pr":243,"id":"calibre","category":"books","name":"calibre","kind":"added"},
     {"date":"2026-12-31","commit":"1a0d942","pr":242,"id":"notesnook","category":"notes","name":"Notesnook","kind":"updated","sections":["export","import","verification"]},
     {"date":"2026-12-31","commit":"a574a1f","pr":241,"id":"bookwyrm","category":"books","name":"BookWyrm","kind":"updated","sections":["import"]},
     {"date":"2026-12-31","commit":"a574a1f","pr":241,"id":"openreads","category":"books","name":"Openreads","kind":"added"},
