@@ -1,0 +1,6 @@
+name: Zoho OneAuth export
+extensions: [.json]
+standard: false
+owner: zoho-oneauth
+based_on: json
+description: The password-protected file Zoho OneAuth exports. It's JSON with your accounts, their secrets and their folders inside, all encrypted with your password. It's OneAuth's own format, so don't expect another app to open it.

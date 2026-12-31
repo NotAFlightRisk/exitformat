@@ -1,0 +1,107 @@
+name: Zoho OneAuth
+website: https://www.zoho.com/accounts/oneauth/
+description: Zoho's free 2FA app for phones and computers. It works without an account, or backs your codes up to Zoho, encrypted, if you sign in and set a passphrase.
+deployment: hybrid
+platforms: [android, ios, windows, macos]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/8b/fd/d4/8bfdd42d-23c9-84f1-fc26-1db7a22801df/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/128x128bb.png
+aliases: [oneauth, zoho authenticator]
+
+export:
+  - id: text-file
+    name: Export a text file
+    method: file
+    formats: [otpauth-uri]
+    steps:
+      - Open the Authenticator tab, tap the menu at the top right and pick Transfer Accounts.
+      - Under Export as file, tap Export via file (Generate file on some versions), then select your accounts and tap Generate file.
+      - Untick Secure with password, tap Proceed to export and save the file.
+    data:
+      included: [secrets, issuers, token-settings, icons]
+      excluded: [groups, settings]
+      unknown: [sort-order]
+    limitations:
+      - There's no password on it, so every secret is in plain text.
+      - This is the one to pick if you're leaving. The QR codes under Export to OneAuth, which the app recommends, only work in OneAuth.
+      - The icon's name rides along in an extra bit of each link that only OneAuth reads.
+      - It's only the codes you added for other sites. Signing in to Zoho itself with OneAuth doesn't move, so set that up again in your Zoho account.
+    docs: https://help.zoho.com/portal/en/kb/accounts/oneauth/secure-non-zoho-accounts-with-2fa/articles/export-and-import-2fa-accounts
+
+  - id: json
+    name: Export a password-protected file
+    method: file
+    formats: [zoho-oneauth-json]
+    steps:
+      - Open the Authenticator tab, tap the menu at the top right and pick Transfer Accounts.
+      - Under Export as file, tap Export via file (Generate file on some versions), then select your accounts and tap Generate file.
+      - Leave Secure with password ticked and tap Proceed to export.
+      - Set a password of at least 8 characters, tick the box to say you'll remember it, then export and save the file.
+    data:
+      included: [secrets, issuers, token-settings, icons, groups]
+      excluded: [settings]
+      unknown: [sort-order]
+    limitations:
+      - Don't count on another app opening it. It's a backup rather than a way out, so export a text file if you're moving.
+      - There's no getting into it without the password.
+    docs: https://help.zoho.com/portal/en/kb/accounts/oneauth/secure-non-zoho-accounts-with-2fa/articles/export-and-import-2fa-accounts
+
+import:
+  - id: json
+    name: Import a password-protected OneAuth file
+    method: file
+    formats: [zoho-oneauth-json]
+    steps:
+      - Open the Authenticator tab, tap the menu at the top right and pick Transfer Accounts. With no codes yet, it's under Add new.
+      - Under Import from file, tap Import via file (Import file on some versions) and choose the .json file.
+      - Enter the password you set when you exported it.
+    data:
+      included: [secrets, issuers, token-settings, icons, groups]
+      unknown: [sort-order]
+    docs: https://help.zoho.com/portal/en/kb/accounts/oneauth/secure-non-zoho-accounts-with-2fa/articles/export-and-import-2fa-accounts
+
+  - id: text-file
+    name: Import a text file of otpauth:// links
+    method: file
+    formats: [otpauth-uri]
+    steps:
+      - Open the Authenticator tab, tap the menu at the top right and pick Transfer Accounts. With no codes yet, it's under Add new.
+      - Under Import from file, tap Import via file (Import file on some versions) and choose the .txt file, with one link on each line.
+    data:
+      included: [secrets, issuers, token-settings]
+      excluded: [hotp, steam, motp-yandex, icons, groups, notes, favourites]
+      unknown: [sort-order]
+    limitations:
+      - It only takes time-based codes with 6 to 8 digits that last 15 to 90 seconds. It skips any other link, then tells you how many of them came across.
+      - Everything lands in one new folder, or one for every 100 accounts if you've got more.
+    docs: https://help.zoho.com/portal/en/kb/accounts/oneauth/secure-non-zoho-accounts-with-2fa/articles/export-and-import-2fa-accounts
+
+  - id: google-authenticator
+    name: Scan Google Authenticator's export QR codes
+    method: qr
+    formats: [otpauth-migration]
+    steps:
+      - In Google Authenticator, tap Menu --> Transfer codes --> Export codes on Android, or Menu --> Transfer accounts --> Export accounts on iOS.
+      - In OneAuth, open the Authenticator tab, tap the menu at the top right and pick Import from Google Authenticator.
+      - Scan each QR code, or use Browse QR images to pick pictures of them.
+    data:
+      included: [secrets, issuers, token-settings]
+      excluded: [hotp]
+      unknown: [sort-order]
+    limitations:
+      - Counter-based (HOTP) codes are skipped.
+      - Every code gets a 30-second timer, since Google's QR codes don't carry one.
+    docs: https://help.zoho.com/portal/en/kb/accounts/oneauth/secure-non-zoho-accounts-with-2fa/articles/import-from-google-authenticator
+
+delete:
+  steps:
+    - Check every code works in your new app, then open each one in OneAuth and tap Delete Account.
+    - To close your whole Zoho account as well, go to accounts.zoho.com, select Settings and then Close Account.
+    - Select Proceed and work through the steps it shows you. Any paid Zoho plans have to be cancelled first.
+  docs: https://help.zoho.com/portal/en/kb/accounts/manage-your-zoho-account/articles/close-your-zoho-account-and-organization
+  notes:
+    - Deleting a code in OneAuth doesn't turn off 2FA on the site itself.
+    - Closing your Zoho account deletes your data in every other Zoho app you use too.
+    - If the account belongs to an organisation, only its admin can close it.
+
+verification:
+  status: documented
+  checked_at: 2026-12-31
