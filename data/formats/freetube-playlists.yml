@@ -3,4 +3,4 @@ extensions: [.db]
 standard: false
 owner: freetube
 based_on: json
-description: The .db file FreeTube's Export Playlists writes. It's plain text, with one JSON object per line for each playlist, holding its name and every video's ID, title, channel, length and when you added it.
+description: The .db file FreeTube's Export Playlists writes. It's plain text, with one JSON object per line for each playlist, holding its name and each video's ID, title, length, when you added it and usually its channel.

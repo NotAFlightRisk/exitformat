@@ -25,6 +25,7 @@ export:
     sources:
       - https://github.com/libre-tube/LibreTube/blob/v32.1/app/src/main/java/com/github/libretube/ui/dialogs/BackupDialog.kt
       - https://github.com/libre-tube/LibreTube/blob/v32.1/app/src/main/java/com/github/libretube/obj/BackupFile.kt
+      - https://github.com/libre-tube/LibreTube/blob/v32.1/app/src/main/java/com/github/libretube/db/obj/WatchHistoryItem.kt
 
   - id: subscriptions
     name: Export subscriptions
