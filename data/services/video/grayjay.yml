@@ -21,8 +21,8 @@ export:
     requirements: [Android only]
     limitations:
       - The desktop app can't export yet. FUTO's advice is to sync it with another device, so sync with your phone and export from there.
-      - It only has the last 2,000 or so videos you watched.
-      - NewPipe, FreeTube and Invidious can't import it, though the channels and playlists inside are plain lists of links.
+      - It only has the last 2,000 videos you watched.
+      - NewPipe, FreeTube and Invidious don't read it, though the channels and playlists inside are plain lists of links.
       - Nothing in it is encrypted, so anyone with the file can see what you've watched.
     sources:
       - https://github.com/futo-org/grayjay-android/blob/421/app/src/main/java/com/futo/platformplayer/states/StateBackup.kt
@@ -40,7 +40,7 @@ export:
       included: [playlists]
     requirements: [Android only]
     limitations:
-      - It's one playlist at a time, and just its name and a link to each video, without their titles.
+      - It's one playlist at a time, and just its name, an ID and a link to each video, without their titles.
       - Share as Import, below it, makes a .json file that's only for Grayjay.
     sources:
       - https://github.com/futo-org/grayjay-android/blob/421/app/src/main/java/com/futo/platformplayer/fragment/mainactivity/main/PlaylistFragment.kt
@@ -63,7 +63,7 @@ import:
     limitations:
       - It only syncs about the last 100 videos in your history, and skips any that YouTube has no saved position for.
       - Playlists come in as copies, so changes you make on YouTube later won't show up.
-      - After the first 100 channels it slows to about one a second, and Android stops at 2,000. Run it again for the rest.
+      - After the first 100 channels it slows to about one a second, and Android stops at 2,000. Import those, then run it again for the rest.
     docs: https://grayjay.app/#faq
     sources:
       - https://github.com/futo-org/grayjay-plugin-youtube/blob/8ddf4479fae89788d14ae618e2d3bf0b50d20625/YoutubeScript.js
@@ -95,14 +95,14 @@ import:
     steps:
       - In NewPipe, on the Subscriptions tab, tap the three-dot menu --> Export to --> File.
       - In Grayjay, open Settings --> Import Data on Android, or Settings --> Import on desktop.
-      - Pick Import NewPipe Subscriptions (.json) and choose the file.
+      - Pick the NewPipe Subscriptions (.json) option and choose the file.
       - Pick the channels you want, then select Import.
     data:
       included: [subscriptions]
     limitations:
       - It skips any channel it can't load, so turn on the source for each site you follow channels on first.
       - It can't read NewPipe's Export database zip, so your playlists and history don't come across.
-      - After the first 100 channels it slows to about one a second, and Android stops at 2,000. Run it again for the rest.
+      - After the first 100 channels it slows to about one a second, and Android stops at 2,000. Import those, then run it again for the rest.
     docs: https://grayjay.app/#faq
     sources:
       - https://github.com/futo-org/grayjay-android/blob/421/app/src/main/java/com/futo/platformplayer/states/StateBackup.kt
