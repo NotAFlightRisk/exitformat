@@ -166,14 +166,18 @@ import:
     method: file
     formats: [openlibrary-csv]
     steps:
-      - Export your reading log from Open Library as a CSV.
+      - In Open Library, go to My Books --> Export your data and download your reading log as a CSV.
       - In BookWyrm, open Settings from the menu under your username, then select Import Book List under Data.
       - Pick OpenLibrary (CSV) as the Data source, choose the file, then select Import.
     data:
       included: [library, statuses]
+      excluded: [ratings]
+    limitations:
+      - Your star ratings stay behind, since Open Library calls that column My Ratings, which isn't one of the names BookWyrm looks for.
     docs: https://docs.joinbookwyrm.com/adding-books.html
     sources:
       - https://github.com/bookwyrm-social/bookwyrm/blob/v0.10.1/bookwyrm/importers/openlibrary_import.py
+      - https://github.com/bookwyrm-social/bookwyrm/blob/v0.10.1/bookwyrm/importers/importer.py
       - https://github.com/bookwyrm-social/bookwyrm/blob/v0.10.1/bookwyrm/tests/data/openlibrary.csv
 
   - id: openreads

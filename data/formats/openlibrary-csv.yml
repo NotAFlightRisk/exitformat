@@ -1,4 +1,6 @@
 name: Open Library reading log
+extensions: [.csv]
 standard: false
+owner: openlibrary
 based_on: csv
-description: Open Library's reading log as a CSV, with each book's work and edition IDs and the shelf it's on, Want to Read, Currently Reading or Already Read.
+description: The CSV of your reading log from Open Library, one row per book with its title, authors, the shelf it's on, your star rating and Open Library's own IDs for it. It has no dates and no ISBNs.
