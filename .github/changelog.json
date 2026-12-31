@@ -1,6 +1,7 @@
 {
-  "commit": "a574a1ff188c38e78e063d14737348040ade962b",
+  "commit": "1a0d94269d98c53e96feda3f7193d90a5e6d9fc0",
   "entries": [
+    {"date":"2026-12-31","commit":"1a0d942","pr":242,"id":"notesnook","category":"notes","name":"Notesnook","kind":"updated","sections":["export","import","verification"]},
     {"date":"2026-12-31","commit":"a574a1f","pr":241,"id":"bookwyrm","category":"books","name":"BookWyrm","kind":"updated","sections":["import"]},
     {"date":"2026-12-31","commit":"a574a1f","pr":241,"id":"openreads","category":"books","name":"Openreads","kind":"added"},
     {"date":"2026-12-31","commit":"29edc07","pr":240,"id":"freetube","category":"video","name":"FreeTube","kind":"updated","sections":["export"]},
