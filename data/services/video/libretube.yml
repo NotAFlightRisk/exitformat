@@ -52,11 +52,13 @@ export:
       included: [playlists]
     limitations:
       - It's only each playlist's name and a link to every video, without their titles.
-      - The FreeTube option doesn't work in version 32.1. FreeTube says it imported fine, but the playlists are empty or missing. It's been fixed for the next release.
+      - LibreTube can read it back, but Piped itself won't, as the file doesn't say it's a Piped one.
+      - The FreeTube option doesn't work in version 32.1. FreeTube says it imported fine, but the playlists are empty or missing.
     sources:
       - https://github.com/libre-tube/LibreTube/blob/v32.1/app/src/main/java/com/github/libretube/helpers/ImportHelper.kt
       - https://github.com/libre-tube/LibreTube/issues/8903
       - https://github.com/FreeTubeApp/FreeTube/issues/10053
+      - https://github.com/TeamPiped/Piped/blob/6ac2c283dd92429ca4b2ec6ccf05ea9266b60d0a/src/components/PlaylistsPage.vue
 
   - id: playlist-links
     name: Export a playlist as links
