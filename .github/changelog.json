@@ -1,6 +1,8 @@
 {
-  "commit": "0df49a620db95fd332b7cdea4502745d27375584",
+  "commit": "364076410330012c86a09d177d42c64c58042805",
   "entries": [
+    {"date":"2026-12-31","commit":"3640764","pr":246,"id":"bookwyrm","category":"books","name":"BookWyrm","kind":"updated","sections":["import"]},
+    {"date":"2026-12-31","commit":"3640764","pr":246,"id":"openlibrary","category":"books","name":"Open Library","kind":"added"},
     {"date":"2026-12-31","commit":"0df49a6","pr":245,"id":"freetube","category":"video","name":"FreeTube","kind":"updated","sections":["export"]},
     {"date":"2026-12-31","commit":"0df49a6","pr":245,"id":"grayjay","category":"video","name":"Grayjay","kind":"updated","sections":["import"]},
     {"date":"2026-12-31","commit":"0df49a6","pr":245,"id":"linkedin","category":"social-media","name":"LinkedIn","kind":"updated","sections":["export"]},
