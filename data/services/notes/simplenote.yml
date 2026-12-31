@@ -27,7 +27,7 @@ export:
       - On a Mac, it's only in the Electron version of the app, not the Mac App Store one.
     docs: https://simplenote.com/help/
     sources:
-      - https://github.com/Automattic/simplenote-electron/blob/v2.27.1/lib/utils/export/to-zip.ts
+      - https://github.com/Automattic/simplenote-electron/blob/v2.27.3/lib/utils/export/to-zip.ts
 
   - id: json
     name: Export notes as Simplenote JSON
@@ -46,7 +46,7 @@ export:
       - Links between notes point at each note's ID, which changes when you import it anywhere, Simplenote included.
     docs: https://simplenote.com/help/
     sources:
-      - https://github.com/Automattic/simplenote-electron/blob/v2.27.1/lib/utils/export/export-notes.ts
+      - https://github.com/Automattic/simplenote-electron/blob/v2.27.3/lib/utils/export/export-notes.ts
       - https://github.com/Automattic/simplenote-android/blob/2.40/Simplenote/src/main/java/com/automattic/simplenote/PreferencesFragment.java
 
 import:
@@ -66,7 +66,7 @@ import:
       - The web and desktop importer takes files up to 5 MB.
     docs: https://simplenote.com/help/
     sources:
-      - https://github.com/Automattic/simplenote-electron/blob/v2.27.1/lib/utils/import/simplenote/index.ts
+      - https://github.com/Automattic/simplenote-electron/blob/v2.27.3/lib/utils/import/simplenote/index.ts
 
   - id: text-files
     name: Import text or Markdown files
@@ -81,28 +81,34 @@ import:
       unknown: [links]
     limitations:
       - On the web or desktop, a note's dates are its file's modified time, and its file name goes on as the first line unless the note already starts with it. On Android, the dates are when you import it.
-      - The web and desktop importer skips files over 1 MB without saying.
+      - On the web or desktop, a file over 1 MB is skipped without saying, and so is every file after it. Take the big ones out first, then check your note count.
     docs: https://simplenote.com/help/
     sources:
-      - https://github.com/Automattic/simplenote-electron/blob/v2.27.1/lib/utils/import/text-files/index.ts
+      - https://github.com/Automattic/simplenote-electron/blob/v2.27.3/lib/utils/import/text-files/index.ts
+      - https://github.com/Automattic/simplenote-electron/blob/v2.27.3/lib/utils/import/multiple/index.ts
 
   - id: evernote
     name: Import from Evernote
     method: file
     formats: [enex]
-    requirements: [Desktop app]
+    requirements: [Desktop app 2.27.3 or later]
     steps:
       - Export your notebooks from Evernote as .enex files.
       - In the Simplenote desktop app, go to File --> Import Notes and pick the .enex file.
+      - Tick Enable Markdown on all notes, or your formatting shows up as plain symbols, then select Import.
     data:
       included: [text, formatting, tags, dates, todos]
       excluded: [attachments, links, properties]
     limitations:
+      - Versions 2.23.2 to 2.27.2 can't open the file you pick, so update the app first.
       - Notes are turned into Markdown, and images and attachments become a placeholder like (image/png).
+      - Spaces and commas are taken out of your tags, so "to do" turns into "todo".
     docs: https://simplenote.com/help/
     sources:
-      - https://github.com/Automattic/simplenote-electron/blob/v2.27.1/desktop/evernote-import/index.js
-      - https://github.com/Automattic/simplenote-electron/blob/v2.27.1/desktop/evernote-import/enml-to-markdown.js
+      - https://github.com/Automattic/simplenote-electron/blob/v2.27.3/desktop/evernote-import/index.js
+      - https://github.com/Automattic/simplenote-electron/blob/v2.27.3/desktop/evernote-import/enml-to-markdown.js
+      - https://github.com/Automattic/simplenote-electron/blob/v2.27.3/lib/utils/import/evernote/index.ts
+      - https://github.com/Automattic/simplenote-electron/blob/v2.27.3/lib/utils/import/index.ts
 
 delete:
   steps:
@@ -116,4 +122,4 @@ delete:
 
 verification:
   status: documented
-  checked_at: 2026-11-21
+  checked_at: 2026-12-31
