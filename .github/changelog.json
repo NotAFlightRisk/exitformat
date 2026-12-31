@@ -1,6 +1,7 @@
 {
-  "commit": "f2dc5e9eab3070cd6f3a7e2bb1e2387684e578ec",
+  "commit": "92cb1e09c515d46f4e66fc89cf013d63841d5fbd",
   "entries": [
+    {"date":"2026-12-31","commit":"92cb1e0","pr":227,"id":"signal","category":"messaging","name":"Signal","kind":"added"},
     {"date":"2026-12-30","commit":"f2dc5e9","pr":226,"id":"bitwarden-authenticator","category":"2fa","name":"Bitwarden Authenticator","kind":"updated","sections":["import"]},
     {"date":"2026-12-30","commit":"f2dc5e9","pr":226,"id":"google-authenticator","category":"2fa","name":"Google Authenticator","kind":"updated","sections":["export","verification"]},
     {"date":"2026-12-30","commit":"07f8801","pr":225,"id":"disney-plus","category":"film-and-tv","name":"Disney+","kind":"updated","sections":["import"]},
