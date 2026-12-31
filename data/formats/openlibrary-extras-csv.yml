@@ -1,0 +1,6 @@
+name: Open Library ratings, reviews, notes and lists
+extensions: [.csv]
+standard: false
+owner: openlibrary
+based_on: csv
+description: The four other CSVs you can download from Open Library, with your star ratings, review tags, book notes and lists. Only the ratings one has book titles. The rest go by Open Library's own IDs, like OL102749W.
