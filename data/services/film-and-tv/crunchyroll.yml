@@ -1,0 +1,86 @@
+name: Crunchyroll
+website: https://www.crunchyroll.com/
+description: Sony's anime streaming service. It has no export of its own, but Simkl can sync your watch history and unofficial tools can save your lists too.
+deployment: cloud
+platforms: [web, android, ios, windows]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/8c/1a/2c/8c1a2c0c-e2d3-b1f4-125d-9130f284825c/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/128x128bb.png
+aliases: [crunchy roll, crunchyroll premium]
+
+export:
+  - id: crunchyroll-migrate
+    name: Save a profile with crunchyroll-migrate
+    method: api
+    formats: [json]
+    requirements: [A Mac or Linux computer]
+    steps:
+      - Download crunchyroll-migrate from its releases page on GitHub.
+      - Log in at crunchyroll.com, press F12, and copy the etp_rt cookie's value from Application --> Cookies (Storage in Firefox).
+      - Run crunchyroll-migrate export in a terminal, paste the cookie in when it asks, and pick your profile.
+      - Keep the four JSON files it saves, which are in a folder called export.
+    data:
+      included: [watched, diary, episodes, ratings, watchlist, lists, likes]
+      excluded: [rewatches, profile, settings]
+    limitations:
+      - It's not from Crunchyroll, whose terms ban automated tools, so using it could put your account at risk.
+      - The cookie logs in to your whole account, so treat it like your password.
+      - It saves one profile at a time, always in the same folder, so move the files before you run it for another one.
+      - Each episode only has the last time you played it, so rewatches don't show. Ones you didn't finish are in there too, marked as not fully watched.
+      - It only looks up ratings for titles that are in your watchlist or history.
+      - The files are a backup, not something AniList or MyAnimeList can import. The tool can copy them into another Crunchyroll profile.
+      - There's no Windows download, so you'd have to build it with Rust.
+      - It doesn't cover Crunchyroll Manga.
+    sources:
+      - https://github.com/SeanLF/crunchyroll-migrate/blob/v0.2.0/README.md
+      - https://github.com/SeanLF/crunchyroll-migrate/blob/v0.2.0/src/export.rs
+      - https://github.com/SeanLF/crunchyroll-migrate/blob/v0.2.0/src/models.rs
+      - https://www.crunchyroll.com/tos
+
+  - id: crunchyexporter
+    name: Send your history to AniList or MyAnimeList with CrunchyExporter
+    method: api
+    formats: [json]
+    requirements: [A computer]
+    steps:
+      - Get CrunchyExporter from GitHub and open it. It has Windows and Linux downloads, and runs with Python on a Mac.
+      - Log in at crunchyroll.com, press F12, and copy the etp_rt cookie's value from Application --> Cookies (Storage in Firefox).
+      - Paste it in under Sync and select Sync Now, which saves your history as history.json in its data folder.
+      - Go to Export, untick all but AniList or MyAnimeList, select Export, and check the changes it lists before you apply them.
+    data:
+      included: [watched, diary, episodes]
+      excluded: [rewatches, ratings, watchlist, lists, likes, profile, settings]
+    limitations:
+      - It's not from Crunchyroll, whose terms ban automated tools, so using it could put your account at risk.
+      - The cookie logs in to your whole account, so treat it like your password.
+      - Leave its Local XML export unticked. The file has no MyAnimeList IDs or dates, and it marks every show as completed, even ones you've only started.
+      - You need to register an app of your own on AniList or MyAnimeList first, then paste its client ID into CrunchyExporter's Settings and sign in. Its README has the steps.
+      - Your progress is the highest episode you've played, so any you skipped or didn't finish count as watched.
+      - Shows are matched by title and season, so add any it can't find by hand. It skips any that already have the same progress or more there, status and dates included.
+      - Shows you've finished get a finish date. Only MyAnimeList gets the date you started as well.
+    sources:
+      - https://github.com/ruflas/CrunchyExporter/blob/v1.3.4/README.md
+      - https://github.com/ruflas/CrunchyExporter/blob/v1.3.4/src/storage/history_store.py
+      - https://github.com/ruflas/CrunchyExporter/blob/v1.3.4/src/exporters/mal_xml.py
+      - https://github.com/ruflas/CrunchyExporter/blob/v1.3.4/src/exporters/anilist.py
+      - https://github.com/ruflas/CrunchyExporter/blob/v1.3.4/src/exporters/mal.py
+      - https://www.crunchyroll.com/tos
+
+import: []
+
+delete:
+  steps:
+    - Cancel your Premium membership first, with whoever bills you for it. You can't ask for your account to be deleted until you have.
+    - In the phone app, go to your account settings, then Privacy --> Delete My Account, and tap Continue to Account Deletion.
+    - Pick the services you want your data deleted from, enter your account's email address and submit the form.
+    - Follow the instructions in the email Sony sends you to confirm that it's your address.
+  docs: https://help.crunchyroll.com/article/how-do-i-have-my-account-deleted
+  notes:
+    - It can't be undone, and your watch history, watchlists and settings all go, so save what you want to keep first.
+    - It can take a few business days, and you may still be able to log in until it's done.
+    - If you want a copy of what Crunchyroll has on you, ask before you delete anything, with the form for where you live at help.crunchyroll.com/article/data-privacy. It doesn't say if your watch history is in there. The forms cover the UK, the EU, Brazil and some US states.
+    - If you only want to stop paying, cancel and leave it there. Crunchyroll keeps your account, history and watchlists.
+    - To clear just your watch history, select your avatar on the website, then History, and Clear History.
+    - If you're leaving someone else's account, Transfer Profile in the avatar menu moves your history, lists and ratings to another one. The account holder has 7 days to approve it, then you finish it from the email you get. The new account needs Premium, and you can't transfer the main profile.
+
+verification:
+  status: documented
+  checked_at: 2026-12-31
