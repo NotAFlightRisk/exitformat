@@ -24,14 +24,30 @@ export:
       - View once messages aren't exported, and on WhatsApp Web, disappearing messages aren't either.
       - WhatsApp can't import it back, since it's a text file rather than a backup.
       - WhatsApp Web and the Windows and Mac apps can export too, all messages or a date range, but as a zip with no media.
+      - The account report you can ask for (Settings --> Account --> Request account info) only has your account details and settings, so no messages.
     docs: https://faq.whatsapp.com/1180414079177245
     sources:
       - https://web.archive.org/web/20261015131355/https://faq.whatsapp.com/1180414079177245/?locale=en_US&cms_platform=iphone
       - https://web.archive.org/web/20260617041714/https://faq.whatsapp.com/1180414079177245/?cms_platform=android&ref=neovise.me
       - https://web.archive.org/web/20261121152710/https://faq.whatsapp.com/1180414079177245/?cms_platform=web
+      - https://faq.whatsapp.com/526463418847093
       - https://telegram.org/blog/move-history
 
 import: []
+
+delete:
+  steps:
+    - On Android, tap More options --> Settings --> Account --> Delete my account.
+    - On iPhone, tap Settings (or your profile picture) --> Account --> Delete My Account.
+    - Enter your phone number in full international format, then tap Delete account (Delete My Account on iPhone).
+    - On Android, pick a reason and tap Delete account again.
+  docs: https://faq.whatsapp.com/2138577903196467
+  notes:
+    - Export any chats you want first. It can't be undone, and a backup made before you delete can't be restored afterwards.
+    - You have to do it on your main phone, not a linked device.
+    - It takes you out of all your groups, and deletes any channel you made that has no other admins.
+    - Deleting your information can take up to 90 days, and copies may stay in WhatsApp's disaster recovery backups after that.
+    - Accounts are generally deleted after 120 days without use anyway (365 days in the US).
 
 verification:
   status: documented
