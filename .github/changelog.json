@@ -1,6 +1,8 @@
 {
-  "commit": "1ba3c42e891241624068ed22d6e808d220acafac",
+  "commit": "2264b567098df515af7ac58f75895e0e7564696b",
   "entries": [
+    {"date":"2026-12-31","commit":"2264b56","pr":239,"id":"freetube","category":"video","name":"FreeTube","kind":"updated","sections":["export"]},
+    {"date":"2026-12-31","commit":"2264b56","pr":239,"id":"libretube","category":"video","name":"LibreTube","kind":"added"},
     {"date":"2026-12-31","commit":"1ba3c42","pr":238,"id":"grayjay","category":"video","name":"Grayjay","kind":"added"},
     {"date":"2026-12-31","commit":"106b877","pr":237,"id":"simplenote","category":"notes","name":"Simplenote","kind":"updated","sections":["export","import","verification"]},
     {"date":"2026-12-31","commit":"12000ad","pr":236,"id":"tiktok","category":"social-media","name":"TikTok","kind":"added"},
