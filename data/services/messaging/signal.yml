@@ -1,0 +1,59 @@
+name: Signal
+website: https://signal.org/
+description: An encrypted messaging app that keeps your chats on your own devices. It can export all of them at once, as JSON.
+deployment: local
+platforms: [android, ios, windows, macos, linux]
+source: https://github.com/signalapp/Signal-Android
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/70/07/bb/7007bb1c-84d7-91f3-da43-ca58b43ea303/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-0-85-220.png/128x128bb.png
+aliases: [signal messenger, signal private messenger, signal desktop]
+
+export:
+  - id: export-chat-history
+    name: Export your chat history
+    method: folder
+    formats: [signal-export]
+    requirements: [Signal 8.35 or later on iPhone]
+    steps:
+      - Go to Settings --> Chats, then Export chat history on Android or a computer, or Export Chats on iPhone.
+      - Choose whether to include media, and unlock with your fingerprint, face or passcode when it asks.
+      - Pick a folder to save it in, and wait for Signal to say it's complete.
+      - Open the new signal-export folder. Your messages are in main.jsonl, and any media is in files.
+    data:
+      included: [chats, groups, media, voice, stickers, dates, contacts, profile, settings]
+      excluded: [stories]
+    limitations:
+      - Disappearing messages are left out, however long their timer is. So are the photos and videos in view-once messages.
+      - It isn't encrypted, so anyone who gets hold of the folder can read all of it. Keep it out of anything that syncs to a cloud.
+      - It's every chat or none, and it's made for other software to read. There's no web page or PDF version.
+      - It only has what's on the device you export from. A computer has the chats from when you linked it, plus any history you moved over then, usually with the last 45 days of media.
+      - Media that isn't on the device isn't in it, like photos you never downloaded or ones that Optimize Signal Storage moved to your backup. Nor are your contacts' and groups' pictures, or your own.
+      - Media files have long codes for names, not dates or senders. Each one is its message's plaintextHash from main.jsonl, turned from Base64 into hex.
+      - On Android, Signal turns this on from its servers, so if you can't see it, update the app and open it again while you're online.
+      - Signal can't import it. To move to a new phone, use Settings --> Backups instead, which makes encrypted backups that only Signal can open.
+      - Your account data, under Settings --> Account, is a separate report with no messages or media in it.
+    sources:
+      - https://github.com/signalapp/Signal-Android/blob/v8.39.5/feature/app-settings/src/main/java/org/signal/appsettings/chats/ChatsSettingsScreen.kt
+      - https://github.com/signalapp/Signal-Android/blob/v8.39.5/app/src/main/java/org/thoughtcrime/securesms/backup/v2/local/LocalArchiver.kt
+      - https://github.com/signalapp/Signal-Android/issues/14754#issuecomment-4992437447
+      - https://github.com/signalapp/Signal-iOS/blob/8.41.0.2075/SignalServiceKit/Backups/PlaintextTakeout/PlaintextTakeoutManager.swift
+      - https://github.com/signalapp/Signal-Desktop/blob/v8.39.3/ts/services/backups/policy.std.ts
+      - https://github.com/signalapp/libsignal/blob/v0.109.3/rust/message-backup/src/json/sanitize.rs
+      - https://support.signal.org/hc/en-us/articles/360007320551-Linked-Devices
+      - https://support.signal.org/hc/en-us/articles/360007059752-Backup-and-Restore-Messages
+      - https://support.signal.org/hc/en-us/articles/5538911756954-Requesting-your-account-data
+
+import: []
+
+delete:
+  steps:
+    - On the phone you set Signal up with, go to Settings --> Account --> Delete account.
+    - Enter your phone number, then confirm.
+  docs: https://support.signal.org/hc/en-us/articles/360007061192-Delete-Account
+  notes:
+    - It deletes your account info, your profile and every message on that phone, so export first. Signal can't do it for you by email.
+    - Signal Desktop keeps its own copy. Clear it from Preferences --> General --> Delete application data, with Delete data.
+    - If you don't have the phone any more, the account goes by itself once none of your devices has connected for 120 days.
+
+verification:
+  status: documented
+  checked_at: 2026-12-31

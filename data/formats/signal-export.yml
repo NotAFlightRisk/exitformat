@@ -1,0 +1,7 @@
+name: Signal chat export
+extensions: [.jsonl]
+standard: false
+owner: signal
+based_on: json
+description: Signal's export of every chat, unencrypted. It's a folder with your contacts, groups, chats and messages in main.jsonl, one JSON record to a line, plus a files folder of photos, videos, voice messages and stickers if you included media. Inside, it's laid out like Signal's own backups, minus the keys.
+spec: https://github.com/signalapp/libsignal/blob/v0.109.3/rust/message-backup/src/proto/backup.proto
