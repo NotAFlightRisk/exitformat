@@ -1,0 +1,230 @@
+name: LibreTube
+website: https://libretube.dev/
+description: Android app for watching YouTube without a Google account, with its own subscriptions, playlists and history kept on your phone.
+deployment: local
+platforms: [android]
+source: https://github.com/libre-tube/LibreTube
+icon: https://raw.githubusercontent.com/libre-tube/LibreTube/v32.1/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+aliases: [libre tube]
+
+export:
+  - id: backup
+    name: Back up everything
+    method: file
+    formats: [libretube-backup]
+    steps:
+      - Open Settings --> Backup and restore --> Backup.
+      - Leave everything you want ticked, tap Backup and choose where to save the .json file.
+    data:
+      included: [subscriptions, playlists, history, searches, settings]
+    limitations:
+      - It's made for LibreTube. For another app, use Export subscriptions and Export playlists instead.
+      - It only has what's saved on your phone, so if you sign in to a Piped account, your subscriptions and playlists there aren't in it.
+      - Your history is in order, but without the dates you watched things.
+      - Nothing in it is encrypted, so anyone with the file can see what you've watched and searched for.
+    sources:
+      - https://github.com/libre-tube/LibreTube/blob/v32.1/app/src/main/java/com/github/libretube/ui/dialogs/BackupDialog.kt
+      - https://github.com/libre-tube/LibreTube/blob/v32.1/app/src/main/java/com/github/libretube/obj/BackupFile.kt
+
+  - id: subscriptions
+    name: Export subscriptions
+    method: file
+    formats: [newpipe-subscriptions]
+    steps:
+      - Open Settings --> Backup and restore --> Export subscriptions.
+      - Pick NewPipe, tap OK and choose where to save the .json file.
+    data:
+      included: [subscriptions]
+    limitations:
+      - Pick NewPipe even if you're moving to FreeTube, which reads it fine. The FreeTube option leaves out details FreeTube needs, so that file won't import.
+    sources:
+      - https://github.com/libre-tube/LibreTube/blob/v32.1/app/src/main/java/com/github/libretube/helpers/ImportHelper.kt
+      - https://github.com/FreeTubeApp/FreeTube/blob/v0.26.1-beta/src/renderer/components/DataSettings/DataSettings.vue
+
+  - id: playlists
+    name: Export playlists
+    method: file
+    formats: [piped-playlists]
+    steps:
+      - Open Settings --> Backup and restore --> Export playlists.
+      - Pick Piped, tap OK and choose where to save the .json file.
+    data:
+      included: [playlists]
+    limitations:
+      - It's only each playlist's name and a link to every video, without their titles.
+      - The FreeTube option doesn't work in version 32.1. FreeTube says it imported fine, but the playlists are empty or missing. It's been fixed for the next release.
+    sources:
+      - https://github.com/libre-tube/LibreTube/blob/v32.1/app/src/main/java/com/github/libretube/helpers/ImportHelper.kt
+      - https://github.com/libre-tube/LibreTube/issues/8903
+      - https://github.com/FreeTubeApp/FreeTube/issues/10053
+
+  - id: playlist-links
+    name: Export a playlist as links
+    method: file
+    formats: [txt]
+    steps:
+      - Open the playlist's menu and tap Export playlist.
+      - Pick List of URLs or video IDs, tap OK and choose where to save the .txt file.
+    data:
+      included: [playlists]
+    limitations:
+      - It's one playlist at a time, as a list of YouTube links with no titles.
+    sources:
+      - https://github.com/libre-tube/LibreTube/blob/v32.1/app/src/main/java/com/github/libretube/ui/sheets/PlaylistOptionsBottomSheet.kt
+      - https://github.com/libre-tube/LibreTube/blob/v32.1/app/src/main/java/com/github/libretube/helpers/ImportHelper.kt
+
+import:
+  - id: youtube-subscriptions
+    name: Import subscriptions from YouTube
+    method: file
+    formats: [youtube-subscriptions-csv]
+    steps:
+      - Unzip your YouTube Takeout and find subscriptions.csv.
+      - Open Settings --> Backup and restore --> Import subscriptions, pick YouTube (CSV) and tap OK.
+      - Choose subscriptions.csv.
+    data:
+      included: [subscriptions]
+    limitations:
+      - If a channel's been deleted you'll get a Failed to import message with its ID, but the rest still come in.
+      - It looks up every channel on YouTube as it goes, so a long list takes a while.
+    docs: https://libretube.dev/#faq
+    sources:
+      - https://github.com/libre-tube/LibreTube/blob/v32.1/app/src/main/java/com/github/libretube/repo/LocalSubscriptionsRepository.kt
+      - https://github.com/libre-tube/LibreTube/issues/8509
+
+  - id: youtube-playlists
+    name: Import playlists from YouTube
+    method: file
+    formats: [youtube-playlists-csv]
+    steps:
+      - Unzip your YouTube Takeout and find the playlists folder, with a CSV for each one.
+      - Open Settings --> Backup and restore --> Import playlists, pick YouTube (CSV) and tap OK.
+      - Choose the CSVs you want. You can pick more than one.
+    data:
+      included: [playlists]
+    limitations:
+      - Each playlist is named after its file.
+      - It leaves out any video it can't load, like ones that have been taken down, without telling you.
+      - It carries on after the menu closes, with no progress bar, and stops if you close the app. Do big playlists one at a time.
+    sources:
+      - https://github.com/libre-tube/LibreTube/blob/v32.1/app/src/main/java/com/github/libretube/helpers/ImportHelper.kt
+      - https://github.com/libre-tube/LibreTube/blob/v32.1/app/src/main/java/com/github/libretube/repo/LocalPlaylistsRepository.kt
+      - https://github.com/libre-tube/LibreTube/issues/8998
+
+  - id: youtube-history
+    name: Import YouTube watch history
+    method: file
+    formats: [youtube-history-json]
+    steps:
+      - Download your YouTube history with Takeout as JSON, and find watch-history.json in its history folder.
+      - Open Settings --> Backup and restore --> Import watch history, pick YouTube and tap OK.
+      - Choose watch-history.json.
+    data:
+      included: [history]
+    limitations:
+      - Videos come in without the dates you watched them.
+      - It only reads YouTube's JSON, so a Takeout left on HTML won't import.
+      - It skips videos with no channel in the file, like ones that have been taken down.
+    sources:
+      - https://github.com/libre-tube/LibreTube/blob/v32.1/app/src/main/java/com/github/libretube/helpers/ImportHelper.kt
+
+  - id: newpipe
+    name: Import subscriptions from NewPipe
+    method: file
+    formats: [newpipe-subscriptions]
+    steps:
+      - In NewPipe, on the Subscriptions tab, tap the three-dot menu --> Export to --> File.
+      - In LibreTube, open Settings --> Backup and restore --> Import subscriptions, pick NewPipe and tap OK.
+      - Choose the .json file.
+    data:
+      included: [subscriptions]
+    limitations:
+      - It only takes YouTube channels, so anything from SoundCloud, PeerTube and the rest is left out.
+      - It can't read NewPipe's Export database zip, so your playlists and history don't come across.
+      - If a channel's been deleted you'll get a Failed to import message with its ID, but the rest still come in.
+    sources:
+      - https://github.com/libre-tube/LibreTube/blob/v32.1/app/src/main/java/com/github/libretube/helpers/ImportHelper.kt
+      - https://github.com/libre-tube/LibreTube/blob/v32.1/app/src/main/java/com/github/libretube/repo/LocalSubscriptionsRepository.kt
+
+  - id: freetube-subscriptions
+    name: Import subscriptions from FreeTube
+    method: file
+    formats: [freetube-db]
+    steps:
+      - In FreeTube, open Settings --> Data, select Export Subscriptions and pick Export FreeTube (.db).
+      - Copy the file to your phone. In LibreTube, open Settings --> Backup and restore --> Import subscriptions.
+      - Pick FreeTube, tap OK and choose the .db file.
+    data:
+      included: [subscriptions]
+    limitations:
+      - It only works if you've got one profile in FreeTube. With more, pick Export NewPipe (.json) in FreeTube and NewPipe in LibreTube instead.
+      - If a channel's been deleted you'll get a Failed to import message with its ID, but the rest still come in.
+    sources:
+      - https://github.com/libre-tube/LibreTube/blob/v32.1/app/src/main/java/com/github/libretube/helpers/ImportHelper.kt
+      - https://github.com/Kotlin/kotlinx.serialization/blob/v1.11.0/formats/json/commonMain/src/kotlinx/serialization/json/internal/JsonStreams.kt
+
+  - id: freetube-playlists
+    name: Import playlists from FreeTube
+    method: file
+    formats: [freetube-playlists]
+    steps:
+      - In FreeTube, open Settings --> Data and select Export Playlists.
+      - Copy the file to your phone. In LibreTube, open Settings --> Backup and restore --> Import playlists.
+      - Pick FreeTube, tap OK and choose the .db file.
+    data:
+      included: [playlists]
+    limitations:
+      - If you get Nothing here, a video in there is probably missing its channel, which FreeTube does with some Shorts. One of those stops the whole file.
+      - It leaves out any video it can't load, like ones that have been taken down, without telling you.
+      - It carries on after the menu closes, with no progress bar, and stops if you close the app, so give a big file time.
+    sources:
+      - https://github.com/libre-tube/LibreTube/blob/v32.1/app/src/main/java/com/github/libretube/obj/FreeTubeVideo.kt
+      - https://github.com/FreeTubeApp/FreeTube/blob/v0.26.1-beta/src/renderer/components/DataSettings/DataSettings.vue
+      - https://github.com/libre-tube/LibreTube/issues/8493
+
+  - id: playlist-links
+    name: Import a playlist from a list of links
+    method: file
+    formats: [txt]
+    steps:
+      - Put the YouTube links or video IDs in a .txt file, one on each line.
+      - Open Settings --> Backup and restore --> Import playlists, pick List of URLs or video IDs and tap OK.
+      - Choose the file, then rename the new playlist.
+    data:
+      included: [playlists]
+    limitations:
+      - Each file comes in as one playlist, named with the date and time.
+      - It only takes YouTube links, and skips anything else in the file.
+    sources:
+      - https://github.com/libre-tube/LibreTube/blob/v32.1/app/src/main/java/com/github/libretube/helpers/ImportHelper.kt
+
+  - id: piped-playlists
+    name: Import playlists from Piped
+    method: file
+    formats: [piped-playlists]
+    steps:
+      - Export your playlists from Piped, or from another copy of LibreTube with the Piped option.
+      - Open Settings --> Backup and restore --> Import playlists, pick Piped and tap OK.
+      - Choose the .json file.
+    data:
+      included: [playlists]
+    sources:
+      - https://github.com/libre-tube/LibreTube/blob/v32.1/app/src/main/java/com/github/libretube/helpers/ImportHelper.kt
+
+  - id: restore
+    name: Restore a LibreTube backup
+    method: file
+    formats: [libretube-backup]
+    steps:
+      - Open Settings --> Backup and restore --> Restore and choose your backup.
+      - Restart LibreTube when it asks.
+    data:
+      included: [subscriptions, playlists, history, searches, settings]
+    limitations:
+      - It adds to what's already there, but your settings are replaced. Playlists come in as new copies, so restoring twice doubles them up.
+    sources:
+      - https://github.com/libre-tube/LibreTube/blob/v32.1/app/src/main/java/com/github/libretube/helpers/BackupHelper.kt
+
+verification:
+  status: documented
+  checked_at: 2026-12-31
