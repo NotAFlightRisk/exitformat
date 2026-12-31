@@ -1,0 +1,6 @@
+name: TikTok JSON export
+extensions: [.zip]
+standard: false
+owner: tiktok
+based_on: zip
+description: The zip you get when you download your TikTok data and pick JSON. Everything's in one file, user_data_tiktok.json, with your posts as links to download each video or photo rather than the files themselves. Older ones called it user_data.json, and TikTok has renamed some of its sections since, so a tool made for one might not read the other.

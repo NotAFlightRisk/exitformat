@@ -1,0 +1,66 @@
+name: TikTok
+website: https://www.tiktok.com/
+description: ByteDance's short video app. Your posts, messages and watch history live on TikTok's servers, and you can ask for a copy of most of it.
+deployment: cloud
+platforms: [android, ios, web]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/6f/68/66/6f686648-0461-6a4b-03dc-aefd10ff85e1/TikTok_AppIcon26-0-0-1x_U007epad-0-1-0-85-220.png/128x128bb.png
+aliases: [tik tok, musical.ly]
+
+export:
+  - id: download-your-data
+    name: Download your data
+    method: account
+    formats: [tiktok-json, tiktok-txt]
+    steps:
+      - Go to Profile, tap the Menu button at the top, then Settings and privacy --> Account --> Download your data.
+      - Choose what to include, pick JSON for another app or TXT to read it yourself, and tap Request data.
+      - When TikTok says it's ready, which can take a few days, go back to Download your data and tap Download data --> Download.
+      - Unzip it and open the download link next to each of your posts to save the video or photos.
+    data:
+      included: [profile, posts, comments, likes, messages, followers, following, saved, blocks, settings]
+      excluded: [photos]
+      unknown: [stories]
+    limitations:
+      - Your videos and photos aren't in it, just a link to download each one. TikTok doesn't say how long those links last, so save everything straight away.
+      - You've got 4 days to download it once it's ready, then you have to ask again.
+      - Videos you've liked, saved or watched are only links to them on TikTok, so they're no use once somebody deletes theirs.
+      - The last day or two of some things might be missing, so ask again later if you need them.
+      - Anything that affects somebody else's privacy can be left out.
+    docs: https://support.tiktok.com/en/account-and-privacy/personalized-ads-and-data/requesting-your-data
+    sources:
+      - https://developers.tiktok.com/docs/en/data-portability-data-types
+
+  - id: save-posts
+    name: Save your posts one at a time
+    method: copy
+    formats: [photos-and-videos]
+    steps:
+      - Open one of your videos in the app, tap Share and then Download. It goes to your phone's gallery.
+      - For a photo post, tap Share --> Save photo, pick the ones you want (or Select all) and tap Save.
+    data:
+      included: [photos]
+      excluded: [profile, posts, comments, likes, messages, followers, following, saved, blocks, settings]
+      unknown: [stories]
+    limitations:
+      - It's one post at a time, and the video can come with TikTok's watermark and your username on it.
+      - TikTok says you can always download your own. If Download isn't there, turn on Video downloads in Settings and privacy --> Downloads, though you can't with a private account or if you're under 16.
+      - Drafts can be saved from their own Share menu, but only with a watermark unless you post them first.
+    docs: https://support.tiktok.com/en/using-tiktok/exploring-videos/download-content
+    sources:
+      - https://support.tiktok.com/en/account-and-privacy/account-privacy-settings/video-downloads
+
+import: []
+
+delete:
+  steps:
+    - Go to Profile, tap the Menu button at the top, then Settings and privacy --> Account.
+    - Tap Deactivate or delete account, choose to delete it and follow the instructions.
+  docs: https://support.tiktok.com/en/account-and-privacy/deleting-an-account/deleting-an-account
+  notes:
+    - Download your data and save your videos first.
+    - Deactivating only hides your account. TikTok keeps your data in case you come back, and people can still see messages you've sent them and their Duets and Stitches of your videos.
+    - It's the same account as TikTok Studio, so that goes too.
+
+verification:
+  status: documented
+  checked_at: 2026-12-31
