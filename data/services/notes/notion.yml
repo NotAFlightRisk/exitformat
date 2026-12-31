@@ -61,7 +61,7 @@ export:
       - Include private pages only shows up if you're the only active person in the workspace (guests don't count), and it starts turned off. Miss it and your own private pages won't be in there.
       - You get every teamspace, even private ones you haven't joined, but not other people's private pages.
       - A big workspace can take up to 30 hours to export. If you've turned off Notion's emails, the link goes to your inbox in the app.
-      - Notion said it'd drop whole-workspace PDF exports by 31 August 2026, so do PDFs a page at a time.
+      - You can't get a whole workspace as PDFs any more, so do those a page or database at a time.
       - You can't rebuild a workspace by importing the zip back into Notion.
       - Windows Explorer can't open zips with very long file paths, which this one often has. 7-Zip copes fine.
       - On Enterprise plans an owner can switch exporting off for everyone. There's also an admin API, in beta, which can export just some of the teamspaces.

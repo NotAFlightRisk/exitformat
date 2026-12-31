@@ -23,7 +23,7 @@ export:
       - It's only on the website, not the apps.
       - A few kinds of data come within minutes, but the larger archive can take up to 48 hours, and its link only works for 72 hours.
       - Photos, videos and documents you shared come as links, not the files, so save any you want while you can still sign in.
-      - From 20 December 2026 your connections come with just their names, profile links and when you connected, without their email addresses, companies or job titles. Until then, email addresses only come when they've allowed it.
+      - Your connections come with their names, profile links and when you connected. LinkedIn says it stopped including their email addresses, companies and job titles on 20 December 2026.
       - Who's viewed your profile and People You May Know aren't in it. LinkedIn's Data Access Request Form is for anything that's missing.
       - LinkedIn says its CSV files can't hold every character, so names written in Chinese, Japanese or Hebrew may not come out right.
     docs: https://www.linkedin.com/help/linkedin/answer/a1339364
