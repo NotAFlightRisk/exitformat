@@ -1,6 +1,7 @@
 {
-  "commit": "106b8779447c55633a560b4629b2dcbc659e5fde",
+  "commit": "1ba3c42e891241624068ed22d6e808d220acafac",
   "entries": [
+    {"date":"2026-12-31","commit":"1ba3c42","pr":238,"id":"grayjay","category":"video","name":"Grayjay","kind":"added"},
     {"date":"2026-12-31","commit":"106b877","pr":237,"id":"simplenote","category":"notes","name":"Simplenote","kind":"updated","sections":["export","import","verification"]},
     {"date":"2026-12-31","commit":"12000ad","pr":236,"id":"tiktok","category":"social-media","name":"TikTok","kind":"added"},
     {"date":"2026-12-31","commit":"7a8bd26","pr":235,"id":"zoho-oneauth","category":"2fa","name":"Zoho OneAuth","kind":"added"},
