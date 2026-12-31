@@ -181,14 +181,15 @@ import:
     method: file
     formats: [openreads-csv]
     steps:
-      - Export your books from Openreads as a CSV.
+      - In Openreads, go to Settings --> Backup and restore --> Export books as a CSV file.
       - In BookWyrm, open Settings from the menu under your username, then select Import Book List under Data.
       - Pick OpenReads (CSV) as the Data source, choose the file, then select Import.
     data:
       included: [library, statuses, ratings, dates-read]
       excluded: [shelves, reviews, private-notes]
     limitations:
-      - Only one reading of each book comes across. Your tags and notes stay behind.
+      - Only the latest reading of each book comes across. Your tags and notes stay behind.
+      - BookWyrm goes by dates before status, so a book you gave up on lands on Read if it has a finish date, or Currently Reading if it only has a start date.
       - Your reviews stay behind too, since BookWyrm looks for a column called my review and Openreads calls it my_review.
     docs: https://docs.joinbookwyrm.com/adding-books.html
     sources:
