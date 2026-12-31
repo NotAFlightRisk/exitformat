@@ -26,8 +26,8 @@ export:
       - It isn't encrypted, so anyone who gets hold of the folder can read all of it. Keep it out of anything that syncs to a cloud.
       - It's every chat or none, and it's made for other software to read. There's no web page or PDF version.
       - It only has what's on the device you export from. A computer has the chats from when you linked it, plus any history you moved over then, usually with the last 45 days of media.
-      - Media that isn't on the device isn't in it, like photos you never downloaded or ones that Optimize Signal Storage moved to your backup.
-      - Media files have long codes for names. To match one to its message, look for the same code as plaintextHash in main.jsonl, where it's in Base64 rather than hex.
+      - Media that isn't on the device isn't in it, like photos you never downloaded or ones that Optimize Signal Storage moved to your backup. Nor are your contacts' and groups' pictures, or your own.
+      - Media files have long codes for names, not dates or senders. Each one is its message's plaintextHash from main.jsonl, turned from Base64 into hex.
       - On Android, Signal turns this on from its servers, so if you can't see it, update the app and open it again while you're online.
       - Signal can't import it. To move to a new phone, use Settings --> Backups instead, which makes encrypted backups that only Signal can open.
       - Your account data, under Settings --> Account, is a separate report with no messages or media in it.
@@ -51,7 +51,7 @@ delete:
   docs: https://support.signal.org/hc/en-us/articles/360007061192-Delete-Account
   notes:
     - It deletes your account info, your profile and every message on that phone, so export first. Signal can't do it for you by email.
-    - Signal Desktop keeps its own copy. Clear it from Preferences --> General --> Delete application data.
+    - Signal Desktop keeps its own copy. Clear it from Preferences --> General --> Delete application data, with Delete data.
     - If you don't have the phone any more, the account goes by itself once none of your devices has connected for 120 days.
 
 verification:
