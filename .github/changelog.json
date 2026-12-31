@@ -1,6 +1,8 @@
 {
-  "commit": "29edc07955d558c9398b2cb5072893a517e702bf",
+  "commit": "a574a1ff188c38e78e063d14737348040ade962b",
   "entries": [
+    {"date":"2026-12-31","commit":"a574a1f","pr":241,"id":"bookwyrm","category":"books","name":"BookWyrm","kind":"updated","sections":["import"]},
+    {"date":"2026-12-31","commit":"a574a1f","pr":241,"id":"openreads","category":"books","name":"Openreads","kind":"added"},
     {"date":"2026-12-31","commit":"29edc07","pr":240,"id":"freetube","category":"video","name":"FreeTube","kind":"updated","sections":["export"]},
     {"date":"2026-12-31","commit":"2264b56","pr":239,"id":"freetube","category":"video","name":"FreeTube","kind":"updated","sections":["export"]},
     {"date":"2026-12-31","commit":"2264b56","pr":239,"id":"libretube","category":"video","name":"LibreTube","kind":"added"},
