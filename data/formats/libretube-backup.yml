@@ -1,0 +1,6 @@
+name: LibreTube backup
+extensions: [.json]
+standard: false
+owner: libretube
+based_on: json
+description: The JSON file LibreTube's Backup makes, named libretube-backup and the date. It has whichever parts you ticked, from your subscriptions, channel groups, playlists and bookmarks to your watch and search history and settings. Nothing's encrypted.

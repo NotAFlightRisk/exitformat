@@ -18,7 +18,7 @@ export:
       included: [subscriptions]
     limitations:
       - The YouTube and NewPipe files only have your main profile. Export FreeTube (.db) has every profile, and only FreeTube and Invidious read it.
-      - Playlists and settings only import and export as FreeTube's own .db files, so they can only go back into FreeTube.
+      - Settings only import and export as FreeTube's own .db file, so they can only go back into FreeTube.
     docs: https://docs.freetubeapp.io/usage/importing-subscriptions/
     sources:
       - https://github.com/FreeTubeApp/FreeTube/blob/v0.26.0-beta/src/renderer/components/DataSettings/DataSettings.vue
@@ -48,6 +48,20 @@ export:
       included: [searches]
     sources:
       - https://github.com/FreeTubeApp/FreeTube/blob/v0.26.0-beta/src/renderer/components/DataSettings/DataSettings.vue
+
+  - id: playlists
+    name: Export playlists
+    method: file
+    formats: [freetube-playlists]
+    steps:
+      - Open Settings --> Data and select Export Playlists.
+      - Choose where to save the .db file.
+    data:
+      included: [playlists]
+    limitations:
+      - It's always FreeTube's own .db file, which LibreTube can read too.
+    sources:
+      - https://github.com/FreeTubeApp/FreeTube/blob/v0.26.1-beta/src/renderer/components/DataSettings/DataSettings.vue
 
 import:
   - id: subscriptions
