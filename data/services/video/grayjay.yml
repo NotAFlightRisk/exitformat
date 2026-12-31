@@ -55,7 +55,7 @@ import:
       - On the Sources tab, open YouTube, select Login and sign in to your account.
       - Select Import Subscriptions, pick the channels you want, then select Import.
       - Go back and do the same with Import Playlists.
-      - For your history, turn on Sync Remote History on the same page.
+      - For your history, turn on Sync Remote History on the same page. On desktop, it won't sync until you reopen Grayjay.
     data:
       included: [subscriptions, playlists, history]
       excluded: [likes]
@@ -70,6 +70,7 @@ import:
       - https://github.com/futo-org/grayjay-android/blob/421/app/src/main/java/com/futo/platformplayer/fragment/mainactivity/main/SourceDetailFragment.kt
       - https://github.com/futo-org/grayjay-android/blob/421/app/src/main/java/com/futo/platformplayer/fragment/mainactivity/main/ImportSubscriptionsFragment.kt
       - https://github.com/futo-org/grayjay-android/blob/421/app/src/main/java/com/futo/platformplayer/states/StateHistory.kt
+      - https://github.com/futo-org/Grayjay.Desktop/blob/29/Grayjay.ClientServer/States/StateApp.cs
 
   - id: twitch
     name: Import from Twitch

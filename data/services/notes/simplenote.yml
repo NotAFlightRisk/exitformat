@@ -21,7 +21,7 @@ export:
       included: [text, formatting, dates, todos]
       excluded: [links, tags, properties, sharing, history, settings]
     limitations:
-      - Each file ends with a Tags list as plain text, which normally comes in as part of the note when you import it elsewhere.
+      - If a note has tags, they're listed at the end of its file as plain text, which normally comes in as part of the note when you import it elsewhere.
       - A file's date is when its note last changed. The created date is only in the JSON.
       - Trashed notes are in a trash folder inside the zip.
       - On a Mac, it's only in the Electron version of the app, not the Mac App Store one.
