@@ -1,6 +1,7 @@
 {
-  "commit": "dd4e119a9a2a14d93a2955afbe2f2ce07dc63b9f",
+  "commit": "e2d5cfa8c9e433e220db467fb22ed7b5437ae5e7",
   "entries": [
+    {"date":"2026-12-31","commit":"e2d5cfa","pr":230,"id":"yubico-authenticator","category":"2fa","name":"Yubico Authenticator","kind":"updated","sections":["import","verification"]},
     {"date":"2026-12-31","commit":"dd4e119","pr":229,"id":"whatsapp","category":"messaging","name":"WhatsApp","kind":"updated","sections":["export","delete"]},
     {"date":"2026-12-31","commit":"c0dae54","pr":228,"id":"open-authenticator","category":"2fa","name":"Open Authenticator","kind":"updated","sections":["export","import","verification"]},
     {"date":"2026-12-31","commit":"92cb1e0","pr":227,"id":"signal","category":"messaging","name":"Signal","kind":"added"},
