@@ -1,0 +1,6 @@
+name: TikTok text export
+extensions: [.zip]
+standard: false
+owner: tiktok
+based_on: zip
+description: The zip you get when you download your TikTok data and pick TXT. Your data's written out as plain text files, for you to read rather than for another app to import.
