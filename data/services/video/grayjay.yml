@@ -1,0 +1,132 @@
+name: Grayjay
+website: https://grayjay.app/
+description: FUTO's app for following creators on YouTube, Twitch, PeerTube, Odysee and more in one place. Your subscriptions, playlists and history stay on your device.
+deployment: local
+platforms: [android, windows, macos, linux]
+source: https://github.com/futo-org/grayjay-android
+icon: https://raw.githubusercontent.com/futo-org/grayjay-android/421/app/src/main/ic_launcher-playstore.png
+aliases: [gray jay, futo grayjay]
+
+export:
+  - id: export-data
+    name: Export Data
+    method: file
+    formats: [grayjay-export]
+    steps:
+      - Open Settings --> Backup and tap Export Data.
+      - Tap Share to send the .zip to another app, or File to choose where to save it.
+    data:
+      included: [subscriptions, playlists, watch-later, history, settings]
+      excluded: [searches]
+    requirements: [Android only]
+    limitations:
+      - The desktop app can't export yet. FUTO's advice is to sync it with another device, so sync with your phone and export from there.
+      - It only has the last 2,000 or so videos you watched.
+      - NewPipe, FreeTube and Invidious can't import it, though the channels and playlists inside are plain lists of links.
+      - Nothing in it is encrypted, so anyone with the file can see what you've watched.
+    sources:
+      - https://github.com/futo-org/grayjay-android/blob/421/app/src/main/java/com/futo/platformplayer/states/StateBackup.kt
+      - https://github.com/futo-org/grayjay-android/blob/421/app/src/main/java/com/futo/platformplayer/Settings.kt
+      - https://github.com/futo-org/Grayjay.Desktop/issues/317
+
+  - id: playlist-text
+    name: Share a playlist as text
+    method: file
+    formats: [txt]
+    steps:
+      - Open the playlist and tap its share button.
+      - Tap Share as Text, then pick an app to save it in, like your notes.
+    data:
+      included: [playlists]
+    requirements: [Android only]
+    limitations:
+      - It's one playlist at a time, and just its name and a link to each video, without their titles.
+      - Share as Import, below it, makes a .json file that's only for Grayjay.
+    sources:
+      - https://github.com/futo-org/grayjay-android/blob/421/app/src/main/java/com/futo/platformplayer/fragment/mainactivity/main/PlaylistFragment.kt
+      - https://github.com/futo-org/grayjay-android/blob/421/app/src/main/java/com/futo/platformplayer/states/StatePlaylists.kt
+
+import:
+  - id: youtube
+    name: Import from YouTube
+    method: connect
+    from: [youtube]
+    steps:
+      - On the Sources tab, open YouTube, select Login and sign in to your account.
+      - Select Import Subscriptions, pick the channels you want, then select Import.
+      - Go back and do the same with Import Playlists.
+      - For your history, turn on Sync Remote History on the same page.
+    data:
+      included: [subscriptions, playlists, history]
+      excluded: [likes]
+      unknown: [watch-later]
+    limitations:
+      - It only syncs about the last 100 videos in your history, and skips any that YouTube has no saved position for.
+      - Playlists come in as copies, so changes you make on YouTube later won't show up.
+      - After the first 100 channels it slows to about one a second, and Android stops at 2,000. Run it again for the rest.
+    docs: https://grayjay.app/#faq
+    sources:
+      - https://github.com/futo-org/grayjay-plugin-youtube/blob/8ddf4479fae89788d14ae618e2d3bf0b50d20625/YoutubeScript.js
+      - https://github.com/futo-org/grayjay-android/blob/421/app/src/main/java/com/futo/platformplayer/fragment/mainactivity/main/SourceDetailFragment.kt
+      - https://github.com/futo-org/grayjay-android/blob/421/app/src/main/java/com/futo/platformplayer/fragment/mainactivity/main/ImportSubscriptionsFragment.kt
+      - https://github.com/futo-org/grayjay-android/blob/421/app/src/main/java/com/futo/platformplayer/states/StateHistory.kt
+
+  - id: twitch
+    name: Import from Twitch
+    method: connect
+    from: [twitch]
+    steps:
+      - On the Sources tab, open Twitch, select Login and sign in to your account.
+      - Select Import Subscriptions, pick the channels you want, then select Import.
+    data:
+      included: [subscriptions]
+    limitations:
+      - These are the channels you follow, whether or not you pay to subscribe to them.
+      - Twitch can block it from reading a long list, and then you only get your newest 100 and oldest 100 follows.
+    docs: https://grayjay.app/#faq
+    sources:
+      - https://github.com/futo-org/grayjay-plugin-twitch/blob/64056151b714a2bca08d12d5c4f3ef4113e822d1/TwitchScript.js
+      - https://github.com/futo-org/grayjay-android/blob/421/app/src/main/java/com/futo/platformplayer/fragment/mainactivity/main/SourceDetailFragment.kt
+
+  - id: newpipe
+    name: Import NewPipe subscriptions
+    method: file
+    formats: [newpipe-subscriptions]
+    steps:
+      - In NewPipe, on the Subscriptions tab, tap the three-dot menu --> Export to --> File.
+      - In Grayjay, open Settings --> Import Data on Android, or Settings --> Import on desktop.
+      - Pick Import NewPipe Subscriptions (.json) and choose the file.
+      - Pick the channels you want, then select Import.
+    data:
+      included: [subscriptions]
+    limitations:
+      - It skips any channel it can't load, so turn on the source for each site you follow channels on first.
+      - It can't read NewPipe's Export database zip, so your playlists and history don't come across.
+      - After the first 100 channels it slows to about one a second, and Android stops at 2,000. Run it again for the rest.
+    docs: https://grayjay.app/#faq
+    sources:
+      - https://github.com/futo-org/grayjay-android/blob/421/app/src/main/java/com/futo/platformplayer/states/StateBackup.kt
+      - https://github.com/futo-org/grayjay-android/blob/421/app/src/main/java/com/futo/platformplayer/dialogs/ImportOptionsDialog.kt
+      - https://github.com/futo-org/Grayjay.Desktop/blob/29/Grayjay.ClientServer/Controllers/ImportController.cs
+
+  - id: grayjay
+    name: Import a Grayjay export
+    method: file
+    formats: [grayjay-export]
+    steps:
+      - Open Settings --> Import Data on Android, or Settings --> Import on desktop.
+      - Pick Import Grayjay export (.zip) and choose the file.
+      - Say yes to each part you want, and to turning on all your sources while it imports.
+    data:
+      included: [subscriptions, playlists, watch-later, history, settings]
+    limitations:
+      - On desktop, only your subscriptions, playlists and source settings come in. It lists your history, Watch Later and app settings too, but skips them without saying so.
+      - Your logins aren't in the file, so you'll need to sign in to each source again.
+    sources:
+      - https://github.com/futo-org/grayjay-android/blob/421/app/src/main/java/com/futo/platformplayer/states/StateBackup.kt
+      - https://github.com/futo-org/Grayjay.Desktop/blob/29/Grayjay.ClientServer/Dialogs/ImportStructureDialog.cs
+      - https://github.com/futo-org/Grayjay.Desktop/issues/794
+
+verification:
+  status: documented
+  checked_at: 2026-12-31
