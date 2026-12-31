@@ -1,0 +1,6 @@
+name: Openreads backup
+extensions: [.backup]
+standard: false
+owner: openreads
+based_on: zip
+description: The backup file Openreads makes, a zip with your books and reading challenges as JSON and your covers as JPGs. It isn't encrypted.

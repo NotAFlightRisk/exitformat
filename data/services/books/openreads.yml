@@ -1,0 +1,155 @@
+name: Openreads
+website: https://github.com/mateusz-bak/openreads
+description: Free, open source book tracker with no account to sign up for. Your books, ratings and reviews stay on your own device.
+deployment: local
+platforms: [android, ios, linux]
+source: https://github.com/mateusz-bak/openreads
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/6e/ca/97/6eca9761-87b5-db10-4998-6347bce07389/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/128x128bb.png
+
+export:
+  - id: csv
+    name: Export your books as a CSV
+    method: file
+    formats: [openreads-csv]
+    requirements: [Android or iOS app]
+    steps:
+      - Open Settings from the menu on the home screen, then Backup and restore.
+      - Tap Export books as a CSV file.
+      - On Android, pick a folder to save it in. On iOS, save it from the share sheet.
+    data:
+      included: [library, statuses, shelves, ratings, reviews, dates-read, private-notes]
+      excluded: [challenges, settings]
+    limitations:
+      - Covers and your reading challenges aren't in it.
+      - Books you've deleted aren't either, even while they're still under Deleted books.
+      - Several tags share one column with ||||| between them, and so do all the times you've read a book, with a semicolon between them.
+      - The Linux app can't export a CSV or make a backup yet, so keep your main copy on a phone.
+    docs: https://github.com/mateusz-bak/openreads/blob/v2.14.0/doc/csv.md
+    sources:
+      - https://github.com/mateusz-bak/openreads/blob/v2.14.0/lib/core/helpers/backup/csv_export.dart
+      - https://github.com/mateusz-bak/openreads/blob/v2.14.0/lib/ui/settings_screen/settings_backup_screen.dart
+      - https://github.com/mateusz-bak/openreads/issues/917
+
+  - id: backup
+    name: Create a backup
+    method: file
+    formats: [openreads-backup]
+    requirements: [Android or iOS app]
+    steps:
+      - Open Settings from the menu on the home screen, then Backup and restore.
+      - Tap Create local backup, and pick a folder on Android or save it from the share sheet on iOS.
+      - If it won't save, tap Create cloud backup instead, which shares the same file to another app.
+    data:
+      included: [library, statuses, shelves, ratings, reviews, dates-read, private-notes, challenges]
+      excluded: [settings]
+    limitations:
+      - It has your covers and reading challenges too, but it's only made for Openreads. Use the CSV for another app.
+      - Books you've deleted aren't in it, even while they're still under Deleted books.
+      - Despite the name, Create cloud backup only opens the share sheet, so nothing's backed up by itself.
+      - The Linux app can't make one, though it can restore one.
+    sources:
+      - https://github.com/mateusz-bak/openreads/blob/v2.14.0/lib/core/helpers/backup/backup_export.dart
+      - https://github.com/mateusz-bak/openreads/blob/v2.14.0/lib/ui/settings_screen/settings_backup_screen.dart
+      - https://github.com/mateusz-bak/openreads/blob/v2.14.0/lib/model/book.dart
+      - https://github.com/mateusz-bak/openreads/issues/695
+
+import:
+  - id: goodreads
+    name: Import your Goodreads library
+    method: file
+    formats: [goodreads-csv]
+    requirements: [Android or iOS app]
+    steps:
+      - Export your library from Goodreads first, from My Books --> Import and export --> Export Library.
+      - In Openreads, go to Settings --> Backup and restore --> Import Goodreads CSV, and pick the file.
+      - If it asks you to choose a shelf with not finished books, tap the one you use for books you gave up on.
+    data:
+      included: [library, statuses, shelves, ratings, reviews, dates-read]
+      excluded: [private-notes, owned]
+    limitations:
+      - Your shelves become tags. If you've made more than one exclusive shelf of your own, only the one you pick goes under Unfinished, and books on the others come in as Finished.
+      - Formatting in your reviews shows up as HTML, like <br/> for a new line.
+      - Goodreads only exports one finish date per book, so start dates and rereads don't come across.
+      - Import the same file twice and you'll have every book twice, as it doesn't check for ones you've already got.
+    docs: https://github.com/mateusz-bak/openreads/blob/v2.14.0/README.md
+    sources:
+      - https://github.com/mateusz-bak/openreads/blob/v2.14.0/lib/core/helpers/backup/csv_import_goodreads.dart
+      - https://github.com/mateusz-bak/openreads/blob/v2.14.0/lib/logic/cubit/book_cubit.dart
+
+  - id: storygraph
+    name: Import your StoryGraph library
+    method: file
+    formats: [storygraph-csv]
+    requirements: [Android or iOS app, Openreads 2.13.0 or later]
+    steps:
+      - Export your library from StoryGraph first, from Manage Account --> User Export.
+      - In Openreads, go to Settings --> Backup and restore --> Import StoryGraph CSV, and pick the file.
+    data:
+      included: [library, statuses, shelves, ratings, reviews, dates-read]
+      excluded: [owned]
+    limitations:
+      - Ratings are rounded to the nearest half star, so 4.25 becomes 4.5.
+      - Every time you've read a book comes across, but its moods and pace don't, and neither does which books you own.
+      - Import the same file twice and you'll have every book twice, as it doesn't check for ones you've already got.
+    sources:
+      - https://github.com/mateusz-bak/openreads/blob/v2.14.0/lib/core/helpers/backup/csv_import_storygraph.dart
+      - https://github.com/mateusz-bak/openreads/blob/v2.14.0/test/core/helpers/backup/csv_import_storygraph_test.dart
+      - https://github.com/mateusz-bak/openreads/releases/tag/v2.13.0
+
+  - id: bookwyrm
+    name: Import your BookWyrm book list
+    method: file
+    formats: [bookwyrm-csv]
+    requirements: [Android or iOS app, Openreads 2.12.0 or later]
+    steps:
+      - Export your book list from BookWyrm first, from Settings --> Export Book List.
+      - In Openreads, go to Settings --> Backup and restore --> Import BookWyrm CSV, and pick the file.
+    data:
+      included: [library, statuses, ratings, reviews, dates-read]
+      excluded: [shelves]
+    limitations:
+      - Shelves of your own don't come across. Openreads goes by the dates for a book on one of those, so without any it lands under For later.
+      - Review titles and content warnings stay behind, as Openreads only has room for the review itself.
+      - Import the same file twice and you'll have every book twice, as it doesn't check for ones you've already got.
+    docs: https://github.com/mateusz-bak/openreads/blob/v2.14.0/README.md
+    sources:
+      - https://github.com/mateusz-bak/openreads/blob/v2.14.0/lib/core/helpers/backup/csv_import_bookwyrm.dart
+      - https://github.com/mateusz-bak/openreads/pull/844
+
+  - id: csv
+    name: Import an Openreads CSV
+    method: file
+    formats: [openreads-csv]
+    requirements: [Android or iOS app]
+    steps:
+      - Go to Settings --> Backup and restore --> Import Openreads CSV, and pick the file.
+      - Tap Yes when it offers to download the missing covers, as they aren't in the file.
+    data:
+      included: [library, statuses, shelves, ratings, reviews, dates-read, private-notes]
+    limitations:
+      - It adds to the books you've already got without checking for ones that are there already.
+      - You can lay out a spreadsheet of your own this way, but it needs all the columns in Openreads' CSV guide, even the ones you leave empty, or the books won't import.
+    docs: https://github.com/mateusz-bak/openreads/blob/v2.14.0/doc/csv.md
+    sources:
+      - https://github.com/mateusz-bak/openreads/blob/v2.14.0/lib/core/helpers/backup/csv_import_openreads.dart
+      - https://github.com/mateusz-bak/openreads/issues/834
+
+  - id: backup
+    name: Restore a backup
+    method: file
+    formats: [openreads-backup]
+    steps:
+      - Go to Settings --> Backup and restore --> Restore backup.
+      - Tap Yes to confirm, then pick the .backup file.
+    data:
+      included: [library, statuses, shelves, ratings, reviews, dates-read, private-notes, challenges]
+    limitations:
+      - It deletes the books and challenges already in the app first, so back those up if you want them.
+      - Backups from before version 1.14.2 won't restore.
+    sources:
+      - https://github.com/mateusz-bak/openreads/blob/v2.14.0/lib/core/helpers/backup/backup_import.dart
+      - https://github.com/mateusz-bak/openreads/blob/v2.14.0/assets/translations/en-US.json
+
+verification:
+  status: documented
+  checked_at: 2026-12-31
