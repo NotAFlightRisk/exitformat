@@ -1,0 +1,6 @@
+name: Grayjay export
+extensions: [.zip]
+standard: false
+owner: grayjay
+based_on: zip
+description: The zip Grayjay's Export Data makes. Its stores folder has your subscriptions as channel links, your playlists and Watch Later as video links, and your history with dates and how far you got. Next to that are your settings, your sources and a cache of video and channel details. Nothing's encrypted.
