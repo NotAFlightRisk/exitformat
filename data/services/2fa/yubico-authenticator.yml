@@ -22,14 +22,20 @@ import:
     data:
       included: [secrets, issuers, token-settings, hotp]
     limitations:
+      - On a computer, Scan QR code reads the screen, not a camera. The code's on your phone, so you'll need a picture of it on the computer, and should delete that afterwards.
+      - On Linux, scanning didn't work with Wayland on GNOME 49 and later until 7.5.2.
+      - If your YubiKey has a password, unlock it first. You can't save anything to it until then.
       - Yubico's guide says the iOS app can't read these QR codes, though the codes work on any device once they're on the key.
       - The secrets can't be copied off the key, so a spare YubiKey needs every account adding to it from the same QR codes.
       - A YubiKey holds 32 accounts, or 64 from firmware 5.7, and Save won't go through until the ones you've picked fit.
     docs: https://docs.yubico.com/software/yubikey/tools/authenticator/auth-guide/oath.html
     sources:
-      - https://github.com/Yubico/yubioath-flutter/blob/7.5.0/lib/oath/models.dart
-      - https://github.com/Yubico/yubioath-flutter/blob/7.5.0/lib/l10n/app_en.arb
+      - https://github.com/Yubico/yubioath-flutter/blob/7.5.2/lib/oath/models.dart
+      - https://github.com/Yubico/yubioath-flutter/blob/7.5.2/lib/l10n/app_en.arb
+      - https://github.com/Yubico/yubioath-flutter/blob/7.5.2/lib/oath/views/add_multi_account_page.dart
+      - https://github.com/Yubico/yubioath-flutter/blob/7.5.2/helper/src/qr.rs
+      - https://github.com/Yubico/yubioath-flutter/releases/tag/7.5.2
 
 verification:
   status: documented
-  checked_at: 2026-11-21
+  checked_at: 2026-12-31
