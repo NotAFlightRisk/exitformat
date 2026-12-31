@@ -20,7 +20,7 @@ export:
       - A backup stays in the app's own backups folder until you export it.
       - Nothing restores the backup without its password.
       - Before 2.1.1, Export could save an empty file on Android. Update first, and check that the file isn't 0 bytes.
-      - If the app can't decrypt one of your codes, because it's from another master password, it won't make a backup until you decrypt or delete that code.
+      - If one of your codes can't be decrypted with your current master password, the app won't make a backup until you decrypt or delete that code.
     sources:
       - https://github.com/openauthenticator-app/openauthenticator/blob/2.1.4/lib/core/backup/backup.dart
       - https://github.com/openauthenticator-app/openauthenticator/blob/2.1.4/lib/core/totp/json.dart
