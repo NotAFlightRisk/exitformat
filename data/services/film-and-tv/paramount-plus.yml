@@ -1,0 +1,30 @@
+name: Paramount+
+website: https://www.paramountplus.com/
+description: Skydance's streaming service for CBS, Paramount and Showtime. There's no download of your watch history, just a privacy request that doesn't say what you'd get.
+deployment: cloud
+platforms: [web, android, ios]
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/f9/55/54/f9555407-af3e-ee36-4be4-dee2100b3929/P_U002bAppIcon-0-0-1x_U007emarketing-0-8-0-0-85-220.png/128x128bb.png
+aliases: [paramount plus, cbs all access, paramount+ with showtime]
+
+export: []
+
+import: []
+
+delete:
+  steps:
+    - Cancel your subscription first, on your Account page or with whoever bills you, like Apple, Google, Amazon or Roku.
+    - Go to privacy.paramount.com/consumer, enter your country and pick Delete, or Delete my personal data in the UK, then submit the form.
+    - Check your email, as Paramount may send you one to confirm the request was yours.
+    - Open Contact Us at help.paramountplus.com, or support.paramountplus.com outside the US, and ask them to delete your account too.
+  docs: https://privacy.paramount.com/en/privacyrightscenter
+  notes:
+    - If you want a copy of your data, ask for it before you delete anything. It's the same form, but pick Access, or Access my personal data in the UK. Each request can only be for one thing.
+    - The form covers the data Paramount holds on you. To delete an account it sends you to customer support, but its help has no steps for that and doesn't say how long it takes.
+    - Deleting the app doesn't cancel your subscription.
+    - My List can't be downloaded, so write down what's on it before you go. It only holds 50 titles.
+    - Paramount keeps some records afterwards, including your email address and what you've paid for. It says that's for legal reasons and to prevent fraud.
+    - If you share the account, you can delete any profile but the main one from Manage Profiles on the website.
+
+verification:
+  status: documented
+  checked_at: 2026-12-31
