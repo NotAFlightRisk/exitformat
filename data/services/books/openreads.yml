@@ -4,7 +4,7 @@ description: Free, open source book tracker with no account to sign up for. Your
 deployment: local
 platforms: [android, ios, linux]
 source: https://github.com/mateusz-bak/openreads
-icon: https://raw.githubusercontent.com/mateusz-bak/openreads/v2.14.0/assets/icons/icon.png
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/6e/ca/97/6eca9761-87b5-db10-4998-6347bce07389/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/128x128bb.png
 
 export:
   - id: csv
@@ -43,7 +43,7 @@ export:
       included: [library, statuses, shelves, ratings, reviews, dates-read, private-notes, challenges]
       excluded: [settings]
     limitations:
-      - It has your covers and reading challenges too, but only Openreads can restore it. Use the CSV for another app.
+      - It has your covers and reading challenges too, but it's only made for Openreads. Use the CSV for another app.
       - Books you've deleted aren't in it, even while they're still under Deleted books.
       - Despite the name, Create cloud backup only opens the share sheet, so nothing's backed up by itself.
       - The Linux app can't make one, though it can restore one.
@@ -69,7 +69,7 @@ import:
     limitations:
       - Your shelves become tags. If you've made more than one exclusive shelf of your own, only the one you pick goes under Unfinished, and books on the others come in as Finished.
       - Formatting in your reviews shows up as HTML, like <br/> for a new line.
-      - Goodreads has no start dates and only one date per book, so that's all you'll get.
+      - Goodreads only exports one finish date per book, so start dates and rereads don't come across.
       - Import the same file twice and you'll have every book twice, as it doesn't check for ones you've already got.
     docs: https://github.com/mateusz-bak/openreads/blob/v2.14.0/README.md
     sources:
