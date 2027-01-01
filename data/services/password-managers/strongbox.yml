@@ -101,8 +101,8 @@ import:
       included: [logins, groups, history, dates]
       excluded: [secrets, custom-fields, attachments]
     limitations:
-      - It doesn't show one-time codes, custom fields or attachments you added in Password Safe, so set the codes up again and save the attachments first.
-      - It stays a Password Safe file. On a Mac, File --> Export --> Export Database... and KeePass turns it into a .kdbx.
+      - It doesn't show one-time codes, custom fields or attachments you added in Password Safe, so copy those over by hand.
+      - It stays a Password Safe file. On a Mac, File --> Export --> Export Database... and KeePass turns it into a .kdbx, without anything Strongbox doesn't show.
     docs: https://strongbox.reamaze.com/kb/migrate-your-data/how-to-convert-your-database-from-password-safe-to-keepass-format
     sources:
       - https://github.com/strongbox-password-safe/Strongbox/blob/c70fc7b021d9dfa2b18a6d7e13406e717dd5251a/model/pwsafe/Field.h
