@@ -8,7 +8,7 @@ data:
   projects: Projects
   memory: Memory
   instructions: Custom instructions
-  assistants: Custom GPTs and Gems
+  assistants: Custom GPTs, Gems and characters
   artifacts: Artifacts and canvases
   shared-links: Shared links
   voice: Voice and video recordings
