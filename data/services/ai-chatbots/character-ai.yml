@@ -22,15 +22,16 @@ export:
     limitations:
       - It can take 3 to 4 weeks to arrive, so don't delete your account until you've got it. If there's a chat you can't wait for, open it, scroll up until the oldest messages load, and copy the text out.
       - The sale was due to close around 31 December 2026. Its terms say that the new owner has to keep letting people download their chats, but Character.AI's posts about it don't say whether an export you've already asked for will still turn up, so copy out anything you can't lose as well.
+      - If you're an adult, the buyer says you'll get a pop-up before 18 February 2027 asking if you want to keep your old chats. Saying no deletes them for good, so wait until you've got your export.
       - If your account's gone read-only, you have to verify your age to keep it.
-      - On 22 December 2026, the buyer said that anyone confirmed as under 18 would lose the app in the coming weeks, with a limited time to ask for an export. Their accounts and chats don't go to the new owner.
+      - On 31 December 2026, the buyer said that anyone confirmed as under 18 would lose the app in the coming weeks, with a limited time to ask for an export. Their accounts and chats don't go to the new owner.
       - Your messages come with their text, time and a chat ID, but nothing says who wrote each one or which character it was to.
       - The messages in a chat can be out of order, so sort them by create_time.
       - People who've opened theirs say that it only lists characters they made, not other people's that they'd chatted to.
       - If your computer can't open the zip even with the right password, try 7-Zip or another unzip app.
     docs: https://support.character.ai/hc/en-us/articles/56967715028891-How-do-I-download-my-data
     sources:
-      - https://blog.character.ai/answers-to-frequently-asked-questions-from-smirks-and-pangs/
+      - https://blog.character.ai/faq-smirks-and-pangs/
       - https://blog.character.ai/character-ai-receives-court-approval-for-sales-to-smirks-and-pangs-and-disney/
       - https://blog.character.ai/character-ai-announces-successful-completion-of-section-363-sales-auction/
       - https://aiinsightsnews.net/how-to-export-character-ai-chat/
@@ -48,7 +49,7 @@ delete:
   docs: https://support.character.ai/hc/en-us/articles/15063461160475-How-do-I-delete-my-account
   notes:
     - Its privacy policy doesn't say how long it keeps your data. A character that you've made public can stay up after your account's gone.
-    - California's attorney general says that under the sale terms, the new owner has to store an adult's old chats separately until they choose to keep them, and delete them if they say no or don't answer within three years.
+    - The sale terms mean that the new owner has to store an adult's old chats separately until they choose to keep them, and delete them if they say no or don't answer within three years. The buyer says it'll start asking before 18 February 2027, but that you can still choose after that.
     - Under the same terms, chats with characters that pose as doctors, therapists, lawyers or financial advisers don't go to the new owner, and nor does anything from accounts known to be under 18.
 
 verification:
