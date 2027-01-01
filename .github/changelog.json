@@ -1,6 +1,11 @@
 {
-  "commit": "95ca29159b88f2f10a85a07d1d03e9f2f2fd0343",
+  "commit": "2a1c3b00c2ca2083ae92ad8baf7a522ad372e044",
   "entries": [
+    {"date":"2027-01-01","commit":"2a1c3b0","pr":253,"id":"bitwarden","category":"password-managers","name":"Bitwarden","kind":"updated","sections":["import"]},
+    {"date":"2027-01-01","commit":"2a1c3b0","pr":253,"id":"enpass","category":"password-managers","name":"Enpass","kind":"updated","sections":["import"]},
+    {"date":"2027-01-01","commit":"2a1c3b0","pr":253,"id":"keepass","category":"password-managers","name":"KeePass","kind":"updated","sections":["import"]},
+    {"date":"2027-01-01","commit":"2a1c3b0","pr":253,"id":"password-safe","category":"password-managers","name":"Password Safe","kind":"added"},
+    {"date":"2027-01-01","commit":"2a1c3b0","pr":253,"id":"strongbox","category":"password-managers","name":"Strongbox","kind":"updated","sections":["import"]},
     {"date":"2027-01-01","commit":"95ca291","pr":252,"id":"character-ai","category":"ai-chatbots","name":"Character.AI","kind":"updated","sections":["export","delete"]},
     {"date":"2027-01-01","commit":"93b7eba","pr":251,"id":"character-ai","category":"ai-chatbots","name":"Character.AI","kind":"updated","sections":["export"]},
     {"date":"2027-01-01","commit":"c4f01df","pr":248,"id":"character-ai","category":"ai-chatbots","name":"Character.AI","kind":"added"},
