@@ -11,10 +11,10 @@ export:
     method: file
     formats: [bitwarden-json]
     steps:
-      - On the web, select Tools --> Export. In the browser extension, it's Settings --> Vault options --> Export vault.
+      - On the web, select Settings --> Export, or Tools --> Export if you self-host. In the extension, it's Settings --> Vault options --> Export.
       - On a phone, tap Settings --> Vault --> Export vault, then Export vault to a file on iOS. On desktop, select Export in the navigation menu.
       - Pick .json as the File format.
-      - Select Export (Export vault outside the web app) and confirm with your master password or an emailed code.
+      - Select Export (Export vault on a phone) and confirm with your master password or an emailed code.
     data:
       included:
         [
@@ -33,26 +33,26 @@ export:
         ]
       excluded: [attachments, shared-vaults, settings]
     limitations:
-      - Items in an organisation's collections aren't in it. Pick the organisation under Export from to get the collections you manage.
+      - Items in a shared vault (an organisation, in the older layout) aren't in it. Pick that vault under Export from to get the shared folders you manage.
       - The trash, your Sends and any item type your organisation has switched off never go into an export.
       - Every password's in plain text, so delete the file once you've imported it.
       - Passkeys saved before Bitwarden 2024.3.1 keep a use counter that sites can check, so an old export of them may stop working.
       - On iOS 26 or later, Export vault to another app hands everything straight to an app that supports Credential Exchange, with no file. On Android, you start that from the other app.
     docs: https://bitwarden.com/help/export-your-data/
     sources:
-      - https://github.com/bitwarden/clients/blob/web-v2026.11.0/libs/tools/export-vault-core/src/services/individual-vault-export.service.ts
-      - https://github.com/bitwarden/clients/blob/web-v2026.11.0/libs/common/src/models/export/cipher.export.ts
-      - https://github.com/bitwarden/clients/blob/web-v2026.11.0/libs/common/src/models/export/login.export.ts
+      - https://github.com/bitwarden/clients/blob/web-v2026.11.6/libs/tools/export-vault-core/src/services/individual-vault-export.service.ts
+      - https://github.com/bitwarden/clients/blob/web-v2026.11.6/libs/common/src/models/export/cipher.export.ts
+      - https://github.com/bitwarden/clients/blob/web-v2026.11.6/libs/common/src/models/export/login.export.ts
 
   - id: encrypted
     name: Export an encrypted backup
     method: file
     formats: [bitwarden-encrypted-json]
     steps:
-      - On the web, select Tools --> Export. In the browser extension, it's Settings --> Vault options --> Export vault.
+      - On the web, select Settings --> Export, or Tools --> Export if you self-host. In the extension, it's Settings --> Vault options --> Export.
       - On a phone, tap Settings --> Vault --> Export vault, then Export vault to a file on iOS. On desktop, select Export in the navigation menu.
       - Pick .json (Encrypted) and Password protected, then set a password. On a phone, it's .json (Password protected).
-      - Select Export (Export vault outside the web app) and confirm with your master password or an emailed code.
+      - Select Export (Export vault on a phone) and confirm with your master password or an emailed code.
     data:
       included:
         [
@@ -72,20 +72,20 @@ export:
       excluded: [attachments, shared-vaults, settings]
     limitations:
       - An Account restricted file only goes back into the account that made it, and stops opening if you rotate that account's encryption key. Use Password protected to move accounts.
-      - Items in an organisation's collections aren't in it, and nor are the trash or your Sends.
+      - Items in a shared vault aren't in it, and nor are the trash or your Sends.
     docs: https://bitwarden.com/help/encrypted-export/
     sources:
-      - https://github.com/bitwarden/clients/blob/web-v2026.11.0/libs/tools/export-vault-core/src/services/individual-vault-export.service.ts
+      - https://github.com/bitwarden/clients/blob/web-v2026.11.6/libs/tools/export-vault-core/src/services/individual-vault-export.service.ts
 
   - id: csv
     name: Export your vault as CSV
     method: file
     formats: [bitwarden-csv]
     steps:
-      - On the web, select Tools --> Export. In the browser extension, it's Settings --> Vault options --> Export vault.
+      - On the web, select Settings --> Export, or Tools --> Export if you self-host. In the extension, it's Settings --> Vault options --> Export.
       - On a phone, tap Settings --> Vault --> Export vault, then Export vault to a file on iOS. On desktop, select Export in the navigation menu.
       - Pick .csv as the File format.
-      - Select Export (Export vault outside the web app) and confirm with your master password or an emailed code.
+      - Select Export (Export vault on a phone) and confirm with your master password or an emailed code.
     data:
       included: [logins, secrets, secure-notes, custom-fields, groups, favourites]
       excluded:
@@ -106,18 +106,18 @@ export:
       - It's never encrypted, so delete it once you've imported it.
     docs: https://bitwarden.com/help/export-your-data/
     sources:
-      - https://github.com/bitwarden/clients/blob/web-v2026.11.0/libs/tools/export-vault-core/src/services/individual-vault-export.service.ts
-      - https://github.com/bitwarden/clients/blob/web-v2026.11.0/libs/tools/export-vault-core/src/services/base-vault-export.service.ts
+      - https://github.com/bitwarden/clients/blob/web-v2026.11.6/libs/tools/export-vault-core/src/services/individual-vault-export.service.ts
+      - https://github.com/bitwarden/clients/blob/web-v2026.11.6/libs/tools/export-vault-core/src/services/base-vault-export.service.ts
 
   - id: zip
     name: Export your vault with attachments
     method: file
     formats: [bitwarden-zip]
     steps:
-      - On the web, select Tools --> Export. In the browser extension, it's Settings --> Vault options --> Export vault.
+      - On the web, select Settings --> Export, or Tools --> Export if you self-host. In the extension, it's Settings --> Vault options --> Export.
       - On desktop, select Export in the navigation menu.
       - Pick .zip (with attachments) as the File format.
-      - Select Export (Export vault outside the web app) and confirm with your master password or an emailed code.
+      - Select Export and confirm with your master password or an emailed code.
     data:
       included:
         [
@@ -138,17 +138,17 @@ export:
       excluded: [shared-vaults, settings]
     limitations:
       - The phone apps can't make one.
-      - Items in an organisation aren't in it, and there's no zip for an organisation's attachments at all.
+      - Items in a shared vault aren't in it, and there's no zip for a shared vault's attachments at all.
       - Bitwarden only imports the data.json inside it, so you add each attachment back by hand.
       - Nothing in it is encrypted.
       - Attachments that won't download are left out, and Bitwarden tells you how many.
     docs: https://bitwarden.com/help/export-your-data/
     sources:
-      - https://github.com/bitwarden/clients/blob/web-v2026.11.0/libs/tools/export-vault-core/src/services/individual-vault-export.service.ts
-      - https://github.com/bitwarden/clients/blob/web-v2026.11.0/libs/tools/export-vault-core/src/services/org-vault-export.service.ts
+      - https://github.com/bitwarden/clients/blob/web-v2026.11.6/libs/tools/export-vault-core/src/services/individual-vault-export.service.ts
+      - https://github.com/bitwarden/clients/blob/web-v2026.11.6/libs/tools/export-vault-core/src/services/org-vault-export.service.ts
 
   - id: organization
-    name: Export an organisation's vault
+    name: Export a shared vault (organisation)
     method: file
     formats: [bitwarden-json]
     requirements: [Owner, admin or custom role with export rights]
@@ -174,13 +174,13 @@ export:
       excluded: [attachments, groups, settings]
       unknown: [favourites]
     limitations:
-      - It has the collections and what's in them, but not who can see each one.
+      - It has the shared folders (they used to be called collections) and what's in them, but not who can see each one.
       - There's a .json (Encrypted) for a backup only Bitwarden opens, and a .csv with just logins and secure notes.
-      - Members with the Manage collection permission can export those collections from the normal export instead, under Export from.
-    docs: https://bitwarden.com/help/export-organization-items/
+      - Members with the Manage permission on a shared folder can get it from the normal export instead, under Export from.
+    docs: https://bitwarden.com/help/export-shared-vaults/
     sources:
-      - https://github.com/bitwarden/clients/blob/web-v2026.11.0/libs/tools/export-vault-core/src/services/org-vault-export.service.ts
-      - https://github.com/bitwarden/clients/blob/web-v2026.11.0/libs/common/src/models/export/collection.export.ts
+      - https://github.com/bitwarden/clients/blob/web-v2026.11.6/libs/tools/export-vault-core/src/services/org-vault-export.service.ts
+      - https://github.com/bitwarden/clients/blob/web-v2026.11.6/libs/common/src/models/export/collection.export.ts
 
 import:
   - id: bitwarden-json
@@ -188,9 +188,9 @@ import:
     method: file
     formats: [bitwarden-json, bitwarden-encrypted-json]
     steps:
-      - On the web, select Tools --> Import, or Import on desktop. In the extension, it's Settings --> Vault options --> Import items.
+      - On the web or desktop, select Import in All items (Tools if you self-host). In the extension, it's Settings --> Vault options --> Import.
       - Pick Bitwarden (json) as the File format and choose the file.
-      - Select Import (Import data outside the web app), and enter the file's password if it's password protected.
+      - Select Import, and enter the file's password if it's password protected.
     data:
       included:
         [
@@ -212,34 +212,34 @@ import:
       - Every item is dated the day you import it, since the import doesn't send the old dates.
       - A file with over 40,000 items or 2,000 folders is turned away whole, so split it up.
       - Each item keeps five of its old passwords and drops the rest.
-      - Collections only come back when you import into an organisation.
+      - Shared folders (collections, in the older layout) only come back when you import into a shared vault.
       - If your organisation doesn't allow an item type, items of that type are skipped.
       - The phone apps can't import a file, so use the web app in your phone's browser.
       - Apps that support Credential Exchange can hand a vault straight over with no file. On iOS 26 you start in the other app, and on Android 14 it's Import from another app.
     docs: https://bitwarden.com/help/import-data/
     sources:
-      - https://github.com/bitwarden/clients/blob/web-v2026.11.0/libs/importer/src/importers/bitwarden/bitwarden-json-importer.ts
-      - https://github.com/bitwarden/clients/blob/web-v2026.11.0/libs/importer/src/importers/bitwarden/bitwarden-password-protected-importer.ts
-      - https://github.com/bitwarden/clients/blob/web-v2026.11.0/libs/importer/src/services/import.service.ts
-      - https://github.com/bitwarden/clients/blob/web-v2026.11.0/libs/common/src/vault/models/request/cipher.request.ts
+      - https://github.com/bitwarden/clients/blob/web-v2026.11.6/libs/importer/src/importers/bitwarden/bitwarden-json-importer.ts
+      - https://github.com/bitwarden/clients/blob/web-v2026.11.6/libs/importer/src/importers/bitwarden/bitwarden-password-protected-importer.ts
+      - https://github.com/bitwarden/clients/blob/web-v2026.11.6/libs/importer/src/services/import.service.ts
+      - https://github.com/bitwarden/clients/blob/web-v2026.11.6/libs/common/src/vault/models/request/cipher.request.ts
 
   - id: bitwarden-csv
     name: Import a Bitwarden .csv export
     method: file
     formats: [bitwarden-csv]
     steps:
-      - On the web, select Tools --> Import, or Import on desktop. In the extension, it's Settings --> Vault options --> Import items.
+      - On the web or desktop, select Import in All items (Tools if you self-host). In the extension, it's Settings --> Vault options --> Import.
       - Pick Bitwarden (csv) as the File format and choose the file.
-      - Select Import (Import data outside the web app).
+      - Select Import.
     data:
       included: [logins, secrets, secure-notes, custom-fields, groups, favourites]
     limitations:
       - Every custom field comes in as a plain text field.
-      - Into an organisation, folders become collections and favourites are dropped.
+      - Into a shared vault, folders become shared folders and favourites are dropped.
       - Importing a file twice gives you two of everything.
     docs: https://bitwarden.com/help/condition-bitwarden-import/
     sources:
-      - https://github.com/bitwarden/clients/blob/web-v2026.11.0/libs/importer/src/importers/bitwarden/bitwarden-csv-importer.ts
+      - https://github.com/bitwarden/clients/blob/web-v2026.11.6/libs/importer/src/importers/bitwarden/bitwarden-csv-importer.ts
 
   - id: 1password
     name: Import a 1Password export
@@ -247,9 +247,9 @@ import:
     formats: [1password-1pux]
     steps:
       - Export everything from 1Password 8 as a .1pux file. You get one for each account.
-      - On the web, select Tools --> Import, or Import on desktop. In the extension, it's Settings --> Vault options --> Import items.
+      - On the web or desktop, select Import in All items (Tools if you self-host). In the extension, it's Settings --> Vault options --> Import.
       - Pick 1Password (1pux/json) as the File format and choose the file.
-      - Select Import (Import data outside the web app).
+      - Select Import.
     data:
       included:
         [
@@ -274,8 +274,34 @@ import:
       - Importing a file twice gives you two of everything.
     docs: https://bitwarden.com/help/import-from-1password/
     sources:
-      - https://github.com/bitwarden/clients/blob/web-v2026.11.0/libs/importer/src/importers/onepassword/onepassword-1pux-importer.ts
-      - https://github.com/bitwarden/clients/blob/web-v2026.11.0/libs/importer/src/importers/base-importer.ts
+      - https://github.com/bitwarden/clients/blob/web-v2026.11.6/libs/importer/src/importers/onepassword/onepassword-1pux-importer.ts
+      - https://github.com/bitwarden/clients/blob/web-v2026.11.6/libs/importer/src/importers/base-importer.ts
+
+  - id: 1password-direct
+    name: Import straight from 1Password
+    method: connect
+    from: [1password]
+    requirements: [Bitwarden desktop app or browser extension]
+    steps:
+      - On desktop, select Import in All items. In the browser extension, it's Settings --> Vault options --> Import.
+      - Pick 1Password (direct) as the File format, then enter your 1Password email and sign-in address.
+      - Select Import, then enter your Secret Key, password and two-factor code as it asks, or sign in with SSO.
+    data:
+      included: [logins, secrets, secure-notes, cards, identities, other-items, custom-fields]
+      excluded: [passkeys, attachments, tags, shared-vaults, history, favourites, dates]
+    limitations:
+      - Each vault becomes a folder, without who it's shared with. An item's tags go into a custom field called tags.
+      - Old passwords and favourites are left behind, and both come across if you import a .1pux file instead.
+      - Attached files and the files in Document items don't come across, so add those by hand.
+      - Servers, databases, API credentials, email accounts and routers come in as logins. SSH keys stay SSH keys, and other types become secure notes with their details as fields.
+      - Anything in the trash is skipped. So is anything it can't read, and Bitwarden tells you how many of those there were.
+      - Importing twice gives you two of everything.
+    docs: https://bitwarden.com/help/import-from-1password/
+    sources:
+      - https://github.com/bitwarden/sdk-internal/blob/42c83915711d555a032d577a8f6b05f1efafde8a/crates/bitwarden-importers/src/importers/onepassword/convert/mod.rs
+      - https://github.com/bitwarden/sdk-internal/blob/42c83915711d555a032d577a8f6b05f1efafde8a/crates/bitwarden-importers/src/importers/onepassword/convert/field.rs
+      - https://github.com/bitwarden/sdk-internal/blob/42c83915711d555a032d577a8f6b05f1efafde8a/crates/bitwarden-importers/src/importers/onepassword/access/model.rs
+      - https://github.com/bitwarden/clients/blob/web-v2026.11.6/libs/importer/src/components/import.component.ts
 
   - id: lastpass
     name: Import a LastPass export
@@ -283,9 +309,9 @@ import:
     formats: [lastpass-csv]
     steps:
       - Export your vault from LastPass's web vault as a .csv.
-      - On the web, select Tools --> Import, or Import on desktop. In the extension, it's Settings --> Vault options --> Import items.
-      - Pick LastPass as the File format and choose the file.
-      - Select Import (Import data outside the web app).
+      - On the web or desktop, select Import in All items (Tools if you self-host). In the extension, it's Settings --> Vault options --> Import.
+      - Pick LastPass as the File format. On desktop and in the extension, pick Import from CSV too, then choose the file.
+      - Select Import.
     data:
       included:
         [
@@ -302,13 +328,50 @@ import:
       excluded: [shared-vaults]
     limitations:
       - Other item types, like SSH keys, Wi-Fi and software licences, come in as plain secure notes with their details as text.
-      - Shared folders become ordinary folders, and favourites are dropped going into an organisation.
+      - Shared folders become ordinary folders, and favourites are dropped going into a shared vault.
       - LastPass's on-screen export can turn &, < and > in passwords into HTML codes like &amp;, so check any with those in.
-      - The desktop app and browser extension can also sign in to LastPass and pull it straight across, though attachments and the trash still need adding by hand.
+      - LastPass leaves one-time codes out of its exports, so sign in to LastPass from Bitwarden instead if you've got any.
       - Importing a file twice gives you two of everything.
     docs: https://bitwarden.com/help/import-from-lastpass/
     sources:
-      - https://github.com/bitwarden/clients/blob/web-v2026.11.0/libs/importer/src/importers/lastpass/lastpass-csv-importer.ts
+      - https://github.com/bitwarden/clients/blob/web-v2026.11.6/libs/importer/src/importers/lastpass/lastpass-csv-importer.ts
+
+  - id: lastpass-direct
+    name: Import straight from LastPass
+    method: connect
+    from: [lastpass]
+    requirements: [Bitwarden desktop app or browser extension]
+    steps:
+      - On desktop, select Import in All items. In the browser extension, it's Settings --> Vault options --> Import.
+      - Pick LastPass as the File format, then Import directly from LastPass.
+      - Enter your LastPass email, and tick Include shared folders if you want those too.
+      - Select Import, then sign in to LastPass when it asks.
+    data:
+      included:
+        [
+          logins,
+          secrets,
+          secure-notes,
+          cards,
+          identities,
+          other-items,
+          groups,
+          favourites
+        ]
+      excluded: [passkeys, custom-fields, attachments, shared-vaults, history, dates]
+    limitations:
+      - It keeps your one-time codes, which LastPass's own .csv export leaves out.
+      - Shared folders become ordinary folders, and favourites are dropped going into a shared vault.
+      - Other item types, like SSH keys, Wi-Fi and software licences, come in as plain secure notes with their details as text.
+      - Attachments and anything in the trash need adding by hand.
+      - If you sign in to LastPass with SSO, your LastPass admin has to set it up first. With Duo, only approving it in the app works.
+      - Importing twice gives you two of everything.
+    docs: https://bitwarden.com/help/import-from-lastpass/
+    sources:
+      - https://github.com/bitwarden/clients/blob/web-v2026.11.6/libs/importer/src/importers/lastpass/access/services/parser.ts
+      - https://github.com/bitwarden/clients/blob/web-v2026.11.6/libs/importer/src/importers/lastpass/access/models/exported-account.ts
+      - https://github.com/bitwarden/clients/blob/web-v2026.11.6/libs/importer/src/importers/lastpass/lastpass-csv-importer.ts
+      - https://github.com/bitwarden/clients/blob/web-v2026.11.6/libs/importer/src/components/import.component.html
 
   - id: passbolt
     name: Import a Passbolt export
@@ -317,8 +380,8 @@ import:
     from: [passbolt]
     steps:
       - In Passbolt, select your passwords, select Export and choose csv (lastpass).
-      - On the web, select Tools --> Import, or Import on desktop. In the extension, it's Settings --> Vault options --> Import items.
-      - Pick Passbolt (csv) as the File format, choose the file and select Import (Import data outside the web app).
+      - On the web or desktop, select Import in All items (Tools if you self-host). In the extension, it's Settings --> Vault options --> Import.
+      - Pick Passbolt (csv) as the File format, choose the file and select Import.
     data:
       included: [logins, secrets, groups]
       excluded: [shared-vaults]
@@ -327,8 +390,8 @@ import:
       - Importing a file twice gives you two of everything.
     docs: https://bitwarden.com/help/import-data/
     sources:
-      - https://github.com/bitwarden/clients/blob/web-v2026.11.0/libs/importer/src/services/import.service.ts
-      - https://github.com/bitwarden/clients/blob/web-v2026.11.0/libs/importer/src/importers/lastpass/lastpass-csv-importer.ts
+      - https://github.com/bitwarden/clients/blob/web-v2026.11.6/libs/importer/src/services/import.service.ts
+      - https://github.com/bitwarden/clients/blob/web-v2026.11.6/libs/importer/src/importers/lastpass/lastpass-csv-importer.ts
 
   - id: roboform
     name: Import a RoboForm export
@@ -336,8 +399,8 @@ import:
     formats: [roboform-csv]
     steps:
       - Export a .csv from RoboForm's browser extension or desktop app.
-      - On the web, select Tools --> Import, or Import on desktop. In the extension, it's Settings --> Vault options --> Import items.
-      - Pick RoboForm (csv) as the File format, choose the file and select Import (Import data outside the web app).
+      - On the web or desktop, select Import in All items (Tools if you self-host). In the extension, it's Settings --> Vault options --> Import.
+      - Pick RoboForm (csv) as the File format, choose the file and select Import.
     data:
       included: [logins, secrets, secure-notes, custom-fields, groups]
       excluded: [passkeys]
@@ -346,7 +409,7 @@ import:
       - Importing a file twice gives you two of everything.
     docs: https://bitwarden.com/help/import-data/
     sources:
-      - https://github.com/bitwarden/clients/blob/web-v2026.11.0/libs/importer/src/importers/roboform-csv-importer.ts
+      - https://github.com/bitwarden/clients/blob/web-v2026.11.6/libs/importer/src/importers/roboform-csv-importer.ts
 
   - id: proton-pass
     name: Import a Proton Pass export
@@ -354,9 +417,9 @@ import:
     formats: [proton-pass-zip]
     steps:
       - Export from Proton Pass without PGP encryption.
-      - On the web, select Tools --> Import, or Import on desktop. In the extension, it's Settings --> Vault options --> Import items.
+      - On the web or desktop, select Import in All items (Tools if you self-host). In the extension, it's Settings --> Vault options --> Import.
       - Pick ProtonPass (zip/json) as the File format and choose the file.
-      - Select Import (Import data outside the web app).
+      - Select Import.
     data:
       included:
         [
@@ -378,17 +441,17 @@ import:
       - Importing a file twice gives you two of everything.
     docs: https://bitwarden.com/help/import-data/
     sources:
-      - https://github.com/bitwarden/clients/blob/web-v2026.11.0/libs/importer/src/importers/protonpass/protonpass-json-importer.ts
+      - https://github.com/bitwarden/clients/blob/web-v2026.11.6/libs/importer/src/importers/protonpass/protonpass-json-importer.ts
 
   - id: kdbx
     name: Import a KeePass database
     method: file
     formats: [kdbx]
     steps:
-      - On the web, select Tools --> Import, or Import on desktop. In the extension, it's Settings --> Vault options --> Import items.
+      - On the web or desktop, select Import in All items (Tools if you self-host). In the extension, it's Settings --> Vault options --> Import.
       - Pick KeePass (kdbx) as the File format and choose the .kdbx file.
       - Enter its master password, and select Add key file if it uses one.
-      - Select Import (Import data outside the web app).
+      - Select Import.
     data:
       included: [logins, secrets, custom-fields, groups]
       excluded: [passkeys, attachments, tags, history, dates, settings]
@@ -400,7 +463,7 @@ import:
       - Importing a file twice gives you two of everything.
     docs: https://bitwarden.com/help/import-from-keepass/
     sources:
-      - https://github.com/bitwarden/clients/blob/web-v2026.11.0/libs/importer/src/sdk/importers/kdbx-sdk-importer.ts
+      - https://github.com/bitwarden/clients/blob/web-v2026.11.6/libs/importer/src/sdk/importers/kdbx-sdk-importer.ts
       - https://github.com/bitwarden/sdk-internal/blob/5b7fbb413cf0eff108b0abdbc22607945cc36d8b/crates/bitwarden-importers/src/importers/kdbx.rs
 
   - id: keepass-xml
@@ -409,9 +472,9 @@ import:
     formats: [keepass-xml]
     steps:
       - Export the database from KeePass or KeePassXC as XML.
-      - On the web, select Tools --> Import, or Import on desktop. In the extension, it's Settings --> Vault options --> Import items.
+      - On the web or desktop, select Import in All items (Tools if you self-host). In the extension, it's Settings --> Vault options --> Import.
       - Pick KeePass 2 (xml) as the File format and choose the file.
-      - Select Import (Import data outside the web app).
+      - Select Import.
     data:
       included: [logins, secrets, custom-fields, groups]
       excluded: [passkeys, attachments, tags, history, dates, settings]
@@ -421,7 +484,7 @@ import:
       - Importing a file twice gives you two of everything.
     docs: https://bitwarden.com/help/import-from-keepass/
     sources:
-      - https://github.com/bitwarden/clients/blob/web-v2026.11.0/libs/importer/src/importers/keepass2-xml-importer.ts
+      - https://github.com/bitwarden/clients/blob/web-v2026.11.6/libs/importer/src/importers/keepass2-xml-importer.ts
 
   - id: keepassxc-csv
     name: Import a KeePassXC .csv export
@@ -429,9 +492,9 @@ import:
     formats: [keepassxc-csv]
     steps:
       - Export the database from KeePassXC as a .csv.
-      - On the web, select Tools --> Import, or Import on desktop. In the extension, it's Settings --> Vault options --> Import items.
+      - On the web or desktop, select Import in All items (Tools if you self-host). In the extension, it's Settings --> Vault options --> Import.
       - Pick KeePassX (csv) as the File format and choose the file.
-      - Select Import (Import data outside the web app).
+      - Select Import.
     data:
       included: [logins, secrets, groups]
       excluded: [dates]
@@ -441,7 +504,7 @@ import:
       - Importing a file twice gives you two of everything.
     docs: https://bitwarden.com/help/import-from-keepass/
     sources:
-      - https://github.com/bitwarden/clients/blob/web-v2026.11.0/libs/importer/src/importers/keepassx-csv-importer.ts
+      - https://github.com/bitwarden/clients/blob/web-v2026.11.6/libs/importer/src/importers/keepassx-csv-importer.ts
       - https://github.com/keepassxreboot/keepassxc/blob/2.8.0/src/format/CsvExporter.cpp
 
   - id: chrome
@@ -451,9 +514,9 @@ import:
     from: [google-password-manager, microsoft-password-manager, brave-password-manager, opera-password-manager, vivaldi-password-manager]
     steps:
       - Export your passwords as a .csv from the browser's password settings.
-      - On the web, select Tools --> Import, or Import on desktop. In the extension, it's Settings --> Vault options --> Import items.
+      - On the web or desktop, select Import in All items (Tools if you self-host). In the extension, it's Settings --> Vault options --> Import.
       - Pick your browser (Chrome, Edge, Opera, Brave, Vivaldi or Arc) as the File format and choose the file.
-      - Select Import (Import data outside the web app).
+      - Select Import.
     data:
       included: [logins]
     limitations:
@@ -461,7 +524,7 @@ import:
       - Importing a file twice gives you two of everything.
     docs: https://bitwarden.com/help/import-from-chrome/
     sources:
-      - https://github.com/bitwarden/clients/blob/web-v2026.11.0/libs/importer/src/importers/chrome-csv-importer.ts
+      - https://github.com/bitwarden/clients/blob/web-v2026.11.6/libs/importer/src/importers/chrome-csv-importer.ts
 
   - id: firefox
     name: Import from Firefox
@@ -469,9 +532,9 @@ import:
     formats: [firefox-csv]
     steps:
       - In Firefox, open about:logins and export your passwords as a .csv.
-      - On the web, select Tools --> Import, or Import on desktop. In the extension, it's Settings --> Vault options --> Import items.
+      - On the web or desktop, select Import in All items (Tools if you self-host). In the extension, it's Settings --> Vault options --> Import.
       - Pick Firefox (csv) as the File format and choose the file.
-      - Select Import (Import data outside the web app).
+      - Select Import.
     data:
       included: [logins]
       excluded: [dates]
@@ -480,7 +543,7 @@ import:
       - Importing a file twice gives you two of everything.
     docs: https://bitwarden.com/help/import-from-firefox/
     sources:
-      - https://github.com/bitwarden/clients/blob/web-v2026.11.0/libs/importer/src/importers/firefox-csv-importer.ts
+      - https://github.com/bitwarden/clients/blob/web-v2026.11.6/libs/importer/src/importers/firefox-csv-importer.ts
 
   - id: apple-passwords
     name: Import from Apple Passwords or Safari
@@ -488,16 +551,16 @@ import:
     formats: [apple-passwords-csv]
     steps:
       - Export your passwords as a .csv from Apple's Passwords app or Safari. Safari's comes in a .zip, so unzip it.
-      - On the web, select Tools --> Import, or Import on desktop. In the extension, it's Settings --> Vault options --> Import items.
+      - On the web or desktop, select Import in All items (Tools if you self-host). In the extension, it's Settings --> Vault options --> Import.
       - Pick Safari and macOS (csv) as the File format and choose the Passwords.csv.
-      - Select Import (Import data outside the web app).
+      - Select Import.
     data:
       included: [logins, secrets]
     limitations:
       - Importing a file twice gives you two of everything.
     docs: https://bitwarden.com/help/import-from-safari/
     sources:
-      - https://github.com/bitwarden/clients/blob/web-v2026.11.0/libs/importer/src/importers/safari-csv-importer.ts
+      - https://github.com/bitwarden/clients/blob/web-v2026.11.6/libs/importer/src/importers/safari-csv-importer.ts
 
   - id: keeper-json
     name: Import a Keeper JSON export
@@ -505,19 +568,18 @@ import:
     formats: [keeper-json]
     steps:
       - Export from Keeper's Web Vault as JSON.
-      - On the web, select Tools --> Import, or Import on desktop. In the extension, it's Settings --> Vault options --> Import items.
-      - Pick Keeper (json) as the File format, choose the file and select Import (Import data outside the web app).
+      - On the web or desktop, select Import in All items (Tools if you self-host). In the extension, it's Settings --> Vault options --> Import.
+      - Pick Keeper as the File format and Json as the Method, choose the file and select Import.
     data:
       included: [logins, secrets, secure-notes, cards, identities, other-items, custom-fields, groups]
       excluded: [passkeys, attachments, shared-vaults, dates]
     limitations:
       - Passkeys come in as a text field with the key in it, not as passkeys you can sign in with.
-      - Shared folders come in as ordinary folders, or collections in an organisation, without who they're shared with.
-      - The desktop app and browser extension can also sign in to Keeper and import straight from it.
+      - Shared folders come in as ordinary folders, or as shared ones in a shared vault, without who they're shared with.
       - Importing a file twice gives you two of everything.
     docs: https://bitwarden.com/help/import-from-keeper/
     sources:
-      - https://github.com/bitwarden/clients/blob/web-v2026.11.0/libs/importer/src/importers/keeper/keeper-json-importer.ts
+      - https://github.com/bitwarden/clients/blob/web-v2026.11.6/libs/importer/src/importers/keeper/keeper-json-importer.ts
 
   - id: keeper-csv
     name: Import a Keeper CSV export
@@ -525,8 +587,8 @@ import:
     formats: [keeper-csv]
     steps:
       - Export from Keeper's Web Vault as CSV.
-      - On the web, select Tools --> Import, or Import on desktop. In the extension, it's Settings --> Vault options --> Import items.
-      - Pick Keeper (csv) as the File format, choose the file and select Import (Import data outside the web app).
+      - On the web or desktop, select Import in All items (Tools if you self-host). In the extension, it's Settings --> Vault options --> Import.
+      - Pick Keeper as the File format and CSV as the Method, choose the file and select Import.
     data:
       included: [logins, secrets, other-items, custom-fields, groups]
       excluded: [shared-vaults]
@@ -537,7 +599,42 @@ import:
       - Importing a file twice gives you two of everything.
     docs: https://bitwarden.com/help/import-from-keeper/
     sources:
-      - https://github.com/bitwarden/clients/blob/web-v2026.11.0/libs/importer/src/importers/keeper/keeper-csv-importer.ts
+      - https://github.com/bitwarden/clients/blob/web-v2026.11.6/libs/importer/src/importers/keeper/keeper-csv-importer.ts
+
+  - id: keeper-direct
+    name: Import straight from Keeper
+    method: connect
+    from: [keeper]
+    requirements: [Bitwarden desktop app or browser extension]
+    steps:
+      - On desktop, select Import in All items. In the browser extension, it's Settings --> Vault options --> Import.
+      - Pick Keeper as the File format and Direct importer as the Method.
+      - Enter your Keeper email and pick your Data center location, which is the region you sign in to Keeper with.
+      - Select Import, approve the new device, then enter your Keeper Master Password or sign in with SSO.
+    data:
+      included:
+        [
+          logins,
+          secrets,
+          secure-notes,
+          cards,
+          identities,
+          other-items,
+          custom-fields,
+          groups
+        ]
+      excluded: [passkeys, attachments, shared-vaults, history, favourites, dates]
+    limitations:
+      - Passkeys don't come in as passkeys you can sign in with, so make new ones before you leave Keeper.
+      - Files and photos are skipped, so download those from Keeper first.
+      - Shared folders come in as ordinary folders, without who they're shared with.
+      - Two-factor only works by text message, authenticator app or Keeper DNA, and SSO only through Keeper SSO Connect Cloud.
+      - Importing twice gives you two of everything.
+    docs: https://bitwarden.com/help/import-from-keeper/
+    sources:
+      - https://github.com/bitwarden/clients/blob/web-v2026.11.6/libs/importer/src/importers/keeper/keeper-direct-importer.ts
+      - https://github.com/bitwarden/clients/blob/web-v2026.11.6/libs/importer/src/importers/keeper/access/vault.ts
+      - https://github.com/bitwarden/clients/blob/web-v2026.11.6/libs/importer/src/components/keeper/import-keeper.component.ts
 
   - id: nordpass
     name: Import a NordPass export
@@ -545,8 +642,8 @@ import:
     formats: [nordpass-csv]
     steps:
       - Export a .csv from NordPass's desktop app or web vault.
-      - On the web, select Tools --> Import, or Import on desktop. In the extension, it's Settings --> Vault options --> Import items.
-      - Pick NordPass (csv) as the File format, choose the file and select Import (Import data outside the web app).
+      - On the web or desktop, select Import in All items (Tools if you self-host). In the extension, it's Settings --> Vault options --> Import.
+      - Pick Nordpass (csv) as the File format, choose the file and select Import.
     data:
       included: [logins, secure-notes, cards, identities, custom-fields, groups]
     limitations:
@@ -554,7 +651,7 @@ import:
       - Importing a file twice gives you two of everything.
     docs: https://bitwarden.com/help/import-data/
     sources:
-      - https://github.com/bitwarden/clients/blob/web-v2026.11.0/libs/importer/src/importers/nordpass-csv-importer.ts
+      - https://github.com/bitwarden/clients/blob/web-v2026.11.6/libs/importer/src/importers/nordpass-csv-importer.ts
 
   - id: zoho-vault
     name: Import a Zoho Vault export
@@ -562,8 +659,8 @@ import:
     formats: [zoho-vault-csv]
     steps:
       - Export from Zoho Vault as Zoho Vault CSV.
-      - On the web, select Tools --> Import, or Import on desktop. In the extension, it's Settings --> Vault options --> Import items.
-      - Pick Zoho Vault (csv) as the File format, choose the file and select Import (Import data outside the web app).
+      - On the web or desktop, select Import in All items (Tools if you self-host). In the extension, it's Settings --> Vault options --> Import.
+      - Pick Zoho Vault (csv) as the File format, choose the file and select Import.
     data:
       included: [logins, secrets, secure-notes, custom-fields, groups, favourites]
       excluded: [tags]
@@ -573,7 +670,7 @@ import:
       - Importing a file twice gives you two of everything.
     docs: https://bitwarden.com/help/import-data/
     sources:
-      - https://github.com/bitwarden/clients/blob/web-v2026.11.0/libs/importer/src/importers/zohovault-csv-importer.ts
+      - https://github.com/bitwarden/clients/blob/web-v2026.11.6/libs/importer/src/importers/zohovault-csv-importer.ts
 
   - id: dashlane
     name: Import a Dashlane export
@@ -581,8 +678,8 @@ import:
     formats: [dashlane-csv]
     steps:
       - Export from Dashlane as CSV, then unzip what it gives you.
-      - On the web, select Tools --> Import, or Import on desktop. In the extension, it's Settings --> Vault options --> Import items.
-      - Pick Dashlane (csv) as the File format, choose one of the .csv files and select Import (Import data outside the web app).
+      - On the web or desktop, select Import in All items (Tools if you self-host). In the extension, it's Settings --> Vault options --> Import.
+      - Pick Dashlane (csv) as the File format, choose one of the .csv files and select Import.
       - Do the same for each of the other .csv files.
     data:
       included:
@@ -602,7 +699,7 @@ import:
       - Importing a file twice gives you two of everything.
     docs: https://bitwarden.com/help/import-from-dashlane/
     sources:
-      - https://github.com/bitwarden/clients/blob/web-v2026.11.0/libs/importer/src/importers/dashlane/dashlane-csv-importer.ts
+      - https://github.com/bitwarden/clients/blob/web-v2026.11.6/libs/importer/src/importers/dashlane/dashlane-csv-importer.ts
 
   - id: password-safe
     name: Import a Password Safe export
@@ -610,9 +707,8 @@ import:
     formats: [password-safe-xml]
     steps:
       - Export from Password Safe with File --> Export To --> XML format...
-      - On the web or desktop, select Import in All items, or Tools --> Import in the older web layout.
-      - In the extension, select Settings --> Vault options --> Import items.
-      - Pick Password Safe - pwsafe.org (xml) as the File format, choose the file and select Import (Import data outside the web app).
+      - On the web or desktop, select Import in All items (Tools if you self-host). In the extension, it's Settings --> Vault options --> Import.
+      - Pick Password Safe - pwsafe.org (xml) as the File format, choose the file and select Import.
     data:
       included: [logins, groups]
       excluded: [secrets, custom-fields, history, dates]
@@ -633,8 +729,8 @@ import:
     formats: [enpass-json]
     steps:
       - Export each vault from the Enpass desktop app with File --> Export, choosing .json.
-      - On the web, select Tools --> Import, or Import on desktop. In the extension, it's Settings --> Vault options --> Import items.
-      - Pick Enpass (json) as the File format, choose the file and select Import (Import data outside the web app).
+      - On the web or desktop, select Import in All items (Tools if you self-host). In the extension, it's Settings --> Vault options --> Import.
+      - Pick Enpass (json) as the File format, choose the file and select Import.
     data:
       included:
         [
@@ -655,8 +751,8 @@ import:
       - Importing a file twice gives you two of everything.
     docs: https://bitwarden.com/help/import-data/
     sources:
-      - https://github.com/bitwarden/clients/blob/web-v2026.11.0/libs/importer/src/importers/enpass/enpass-json-importer.ts
-      - https://github.com/bitwarden/clients/blob/web-v2026.11.0/libs/importer/src/importers/enpass/types/enpass-json-type.ts
+      - https://github.com/bitwarden/clients/blob/web-v2026.11.6/libs/importer/src/importers/enpass/enpass-json-importer.ts
+      - https://github.com/bitwarden/clients/blob/web-v2026.11.6/libs/importer/src/importers/enpass/types/enpass-json-type.ts
 
   - id: safeincloud
     name: Import a SafeInCloud export
@@ -664,8 +760,8 @@ import:
     formats: [safeincloud-xml]
     steps:
       - Export from the SafeInCloud desktop app with File --> Export --> As XML.
-      - On the web, select Tools --> Import, or Import on desktop. In the extension, it's Settings --> Vault options --> Import items.
-      - Pick SafeInCloud (xml) as the File format, choose the file and select Import (Import data outside the web app).
+      - On the web or desktop, select Import in All items (Tools if you self-host). In the extension, it's Settings --> Vault options --> Import.
+      - Pick SafeInCloud (xml) as the File format, choose the file and select Import.
     data:
       included: [logins, secrets, secure-notes, cards, custom-fields, favourites]
       excluded: [tags]
@@ -677,8 +773,8 @@ import:
       - Importing a file twice gives you two of everything.
     docs: https://bitwarden.com/help/import-data/
     sources:
-      - https://github.com/bitwarden/clients/blob/web-v2026.11.0/libs/importer/src/importers/safeincloud-xml-importer.ts
-      - https://github.com/bitwarden/clients/blob/web-v2026.11.0/libs/importer/src/importers/spec-data/safeincloud/test-data.xml.ts
+      - https://github.com/bitwarden/clients/blob/web-v2026.11.6/libs/importer/src/importers/safeincloud-xml-importer.ts
+      - https://github.com/bitwarden/clients/blob/web-v2026.11.6/libs/importer/src/importers/spec-data/safeincloud/test-data.xml.ts
 
   - id: msecure
     name: Import an mSecure export
@@ -686,8 +782,8 @@ import:
     formats: [msecure-csv]
     steps:
       - Export a CSV from the mSecure Mac or Windows app.
-      - On the web, select Tools --> Import, or Import on desktop. In the extension, it's Settings --> Vault options --> Import items.
-      - Pick mSecure (csv) as the File format, choose the file and select Import (Import data outside the web app).
+      - On the web or desktop, select Import in All items (Tools if you self-host). In the extension, it's Settings --> Vault options --> Import.
+      - Pick mSecure (csv) as the File format, choose the file and select Import.
     data:
       included: [logins, secure-notes, cards, groups]
       excluded: [custom-fields, tags]
@@ -699,7 +795,7 @@ import:
       - Importing a file twice gives you two of everything.
     docs: https://bitwarden.com/help/import-data/
     sources:
-      - https://github.com/bitwarden/clients/blob/web-v2026.11.0/libs/importer/src/importers/msecure-csv-importer.ts
+      - https://github.com/bitwarden/clients/blob/web-v2026.11.6/libs/importer/src/importers/msecure-csv-importer.ts
 
   - id: avira
     name: Import an Avira Password Manager export
@@ -707,8 +803,8 @@ import:
     formats: [avira-csv]
     steps:
       - Export a .csv from Avira's web dashboard with Settings --> MY DATA --> Export data --> Export CSV.
-      - On the web, select Tools --> Import, or Import on desktop. In the extension, it's Settings --> Vault options --> Import items.
-      - Pick Avira (csv) as the File format, choose the file and select Import (Import data outside the web app).
+      - On the web or desktop, select Import in All items (Tools if you self-host). In the extension, it's Settings --> Vault options --> Import.
+      - Pick Avira (csv) as the File format, choose the file and select Import.
     data:
       included: [logins]
     limitations:
@@ -716,7 +812,7 @@ import:
       - Importing a file twice gives you two of everything.
     docs: https://bitwarden.com/help/import-data/
     sources:
-      - https://github.com/bitwarden/clients/blob/web-v2026.11.0/libs/importer/src/importers/avira-csv-importer.ts
+      - https://github.com/bitwarden/clients/blob/web-v2026.11.6/libs/importer/src/importers/avira-csv-importer.ts
 
 delete:
   steps:
@@ -727,9 +823,9 @@ delete:
   notes:
     - Everything goes straight away, since Bitwarden doesn't soft delete anything.
     - It doesn't cancel a paid plan, so cancel that first.
-    - If you're an organisation's only owner, add another owner or delete the organisation first.
+    - If you're a shared vault's only owner, add another owner or delete the shared vault first.
     - Lost your master password? The recover-delete page on your vault's address (vault.bitwarden.com/#/recover-delete, or .eu) emails you a link to delete the account.
 
 verification:
   status: documented
-  checked_at: 2026-11-24
+  checked_at: 2027-01-01
