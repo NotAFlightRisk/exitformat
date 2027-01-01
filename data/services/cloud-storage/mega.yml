@@ -104,6 +104,7 @@ import:
   - id: box
     name: Import from Box
     method: connect
+    from: [box]
     requirements: [Desktop web browser]
     steps:
       - On mega.nz, select Upload at the top of your Cloud drive, then Import from another cloud service and I understand.
