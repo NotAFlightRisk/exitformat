@@ -1,6 +1,8 @@
 {
-  "commit": "2a1c3b00c2ca2083ae92ad8baf7a522ad372e044",
+  "commit": "a350807c2499040b778a260baceb96cdd7c35a38",
   "entries": [
+    {"date":"2027-01-01","commit":"a350807","pr":254,"id":"box","category":"cloud-storage","name":"Box","kind":"added"},
+    {"date":"2027-01-01","commit":"a350807","pr":254,"id":"mega","category":"cloud-storage","name":"MEGA","kind":"updated","sections":["import"]},
     {"date":"2027-01-01","commit":"2a1c3b0","pr":253,"id":"bitwarden","category":"password-managers","name":"Bitwarden","kind":"updated","sections":["import"]},
     {"date":"2027-01-01","commit":"2a1c3b0","pr":253,"id":"enpass","category":"password-managers","name":"Enpass","kind":"updated","sections":["import"]},
     {"date":"2027-01-01","commit":"2a1c3b0","pr":253,"id":"keepass","category":"password-managers","name":"KeePass","kind":"updated","sections":["import"]},
