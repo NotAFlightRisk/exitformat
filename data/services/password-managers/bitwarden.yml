@@ -151,7 +151,7 @@ export:
     name: Export a shared vault (organisation)
     method: file
     formats: [bitwarden-json]
-    requirements: [Owner, admin or custom role with export rights]
+    requirements: ['Owner, admin or custom role with export rights']
     steps:
       - In the web app, open the Admin Console from the product switcher.
       - Select Settings --> Export, pick .json as the File format and select Confirm format.

@@ -35,7 +35,7 @@ export:
     name: Export a note as Markdown
     method: file
     formats: [markdown]
-    requirements: [iOS 26 or macOS 26, or later]
+    requirements: ['iOS 26 or macOS 26, or later']
     steps:
       - On iPhone, open the note and tap Share --> Export as Markdown (under View More if it's hidden), then pick where it goes.
       - On a Mac, select the note, choose File --> Export To and pick Markdown, then select Save.

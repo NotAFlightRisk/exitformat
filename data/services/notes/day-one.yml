@@ -31,7 +31,7 @@ export:
     name: Export as a PDF
     method: file
     formats: [pdf]
-    requirements: [iPhone, iPad, Mac or Android app]
+    requirements: ['iPhone, iPad, Mac or Android app']
     steps:
       - On iPhone or iPad, open Settings --> Import/Export, pick the journal and dates, then choose PDF.
       - On a Mac, use File --> Export and choose PDF. On Android, open Settings --> Export and choose PDF.
@@ -46,7 +46,7 @@ export:
     name: Export as plain text or Markdown
     method: file
     formats: [markdown, txt]
-    requirements: [iPhone, iPad, Mac or Android app]
+    requirements: ['iPhone, iPad, Mac or Android app']
     steps:
       - On iPhone or iPad, open Settings --> Import/Export, pick the journal and dates, then choose Plain Text / Markdown.
       - On a Mac, use File --> Export and choose Plain Text / Markdown. On Android, open Settings --> Export and choose Plain Text.
@@ -64,7 +64,7 @@ export:
     name: Export as CSV
     method: file
     formats: [csv]
-    requirements: [iPhone, iPad or Android app]
+    requirements: ['iPhone, iPad or Android app']
     steps:
       - On iPhone or iPad, open Settings --> Import/Export, pick the journal and dates, then choose CSV.
       - On Android, open Settings --> Export and choose CSV.

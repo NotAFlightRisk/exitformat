@@ -40,7 +40,7 @@ import:
     name: Import from Google Drive
     method: connect
     from: [google-drive]
-    requirements: [Google integration app, set up by your admin]
+    requirements: ['Google integration app, set up by your admin']
     steps:
       - Open Personal settings --> Data migration and select Sign in with Google.
       - Under Drive, pick the Google documents import format and an Import directory. To bring files shared with you, untick Ignore shared files.

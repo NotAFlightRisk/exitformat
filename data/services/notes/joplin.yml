@@ -116,7 +116,7 @@ import:
     method: folder
     formats: [markdown, markdown-frontmatter]
     from: [obsidian]
-    requirements: [Desktop app 3.7.16 or later, or terminal app 3.7.1 or later]
+    requirements: ['Desktop app 3.7.16 or later, or terminal app 3.7.1 or later']
     steps:
       - Go to File --> Import --> OBSIDIAN - Obsidian Vault.
       - Choose the top folder of your vault.
