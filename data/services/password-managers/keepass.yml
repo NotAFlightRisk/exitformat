@@ -244,6 +244,26 @@ import:
     sources:
       - https://downloads.sourceforge.net/project/keepass/KeePass%202.x/2.62/KeePass-2.62-Source.zip
 
+  - id: password-safe
+    name: Import a Password Safe export
+    method: file
+    formats: [password-safe-xml]
+    steps:
+      - Export from Password Safe with File --> Export To --> XML format...
+      - In KeePass, open or create a database, select File --> Import... and pick Password Safe XML under Format.
+      - Choose the file under Source and select OK.
+    data:
+      included: [logins, groups, history, dates]
+      excluded: [secrets, custom-fields]
+    limitations:
+      - One-time codes and custom fields are left behind, so copy those over by hand.
+      - Each entry's email goes in a field called E-Mail.
+      - Aliases and shortcuts come in with text like [[group:title:user]] as their password.
+      - It isn't encrypted, so delete the file once it's in.
+    docs: https://keepass.info/help/base/importexport.html
+    sources:
+      - https://downloads.sourceforge.net/project/keepass/KeePass%202.x/2.62/KeePass-2.62-Source.zip
+
   - id: chrome
     name: Import from Chrome
     method: file
