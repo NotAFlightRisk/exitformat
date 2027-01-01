@@ -70,7 +70,6 @@ import:
     limitations:
       - It reads one-time codes from KeePassXC's otp field, KeePass's TimeOtp fields or an otpauth link in the notes.
       - Strongbox works on the file where it is. To move it onto Strongbox Sync, long-tap it (right-click it in the Database Manager on a Mac) and pick Copy To....
-      - It opens Password Safe (.psafe3) files the same way.
     docs: https://strongbox.reamaze.com/kb/getting-started/add-an-existing-database-to-strongbox
     sources:
       - https://strongbox.reamaze.com/kb/migrate-your-data/move-your-keepass-database-to-strongbox
@@ -89,6 +88,25 @@ import:
     limitations:
       - It stays a KeePass 1 file, with no room for custom fields, tags or old versions, so one-time codes you add go in the notes as a link. On a Mac, exporting it as KeePass turns it into a .kdbx.
     docs: https://strongbox.reamaze.com/kb/migrate-your-data/move-your-keepass-database-to-strongbox
+
+  - id: password-safe
+    name: Open a Password Safe database
+    method: file
+    formats: [password-safe-db]
+    steps:
+      - Put the .psafe3 file somewhere your iPhone, iPad or Mac can reach, like iCloud Drive or a cloud drive.
+      - On iPhone or iPad, tap + --> Add Existing, pick where it's stored and choose it. On a Mac, select Add Database... in the Database Manager.
+      - Unlock it with its master password.
+    data:
+      included: [logins, groups, history, dates]
+      excluded: [secrets, custom-fields, attachments]
+    limitations:
+      - It doesn't show one-time codes, custom fields or attachments you added in Password Safe, so copy those over by hand.
+      - It stays a Password Safe file. On a Mac, File --> Export --> Export Database... and KeePass turns it into a .kdbx, without anything Strongbox doesn't show.
+    docs: https://strongbox.reamaze.com/kb/migrate-your-data/how-to-convert-your-database-from-password-safe-to-keepass-format
+    sources:
+      - https://github.com/strongbox-password-safe/Strongbox/blob/c70fc7b021d9dfa2b18a6d7e13406e717dd5251a/model/pwsafe/Field.h
+      - https://github.com/strongbox-password-safe/Strongbox/blob/c70fc7b021d9dfa2b18a6d7e13406e717dd5251a/model/pwsafe/PwSafeDatabase.m
 
   - id: 1password
     name: Import a 1Password export

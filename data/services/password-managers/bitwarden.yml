@@ -604,6 +604,29 @@ import:
     sources:
       - https://github.com/bitwarden/clients/blob/web-v2026.11.0/libs/importer/src/importers/dashlane/dashlane-csv-importer.ts
 
+  - id: password-safe
+    name: Import a Password Safe export
+    method: file
+    formats: [password-safe-xml]
+    steps:
+      - Export from Password Safe with File --> Export To --> XML format...
+      - On the web or desktop, select Import in All items, or Tools --> Import in the older web layout.
+      - In the extension, select Settings --> Vault options --> Import items.
+      - Pick Password Safe - pwsafe.org (xml) as the File format, choose the file and select Import (Import data outside the web app).
+    data:
+      included: [logins, groups]
+      excluded: [secrets, custom-fields, history, dates]
+    limitations:
+      - One-time codes, custom fields and old passwords are left behind, so copy those over by hand.
+      - An entry's email becomes its user name if it doesn't have one, or goes in the notes if it does.
+      - Aliases and shortcuts come in with text like [[group:title:user]] as their password.
+      - Bitwarden's own guide to Password Safe is mostly about a different app with the same name, which exports .csv files.
+      - Importing a file twice gives you two of everything.
+    docs: https://bitwarden.com/help/import-from-passwordsafe/
+    sources:
+      - https://github.com/bitwarden/clients/blob/web-v2026.11.6/libs/importer/src/importers/passwordsafe-xml-importer.ts
+      - https://github.com/bitwarden/clients/blob/web-v2026.11.6/libs/importer/src/models/import-options.ts
+
   - id: enpass
     name: Import an Enpass export
     method: file
