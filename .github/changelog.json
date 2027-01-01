@@ -1,6 +1,7 @@
 {
-  "commit": "364076410330012c86a09d177d42c64c58042805",
+  "commit": "c4f01dfd90eec87c5c53e7942636d06a0c5e6743",
   "entries": [
+    {"date":"2027-01-01","commit":"c4f01df","pr":248,"id":"character-ai","category":"ai-chatbots","name":"Character.AI","kind":"added"},
     {"date":"2026-12-31","commit":"3640764","pr":246,"id":"bookwyrm","category":"books","name":"BookWyrm","kind":"updated","sections":["import"]},
     {"date":"2026-12-31","commit":"3640764","pr":246,"id":"openlibrary","category":"books","name":"Open Library","kind":"added"},
     {"date":"2026-12-31","commit":"0df49a6","pr":245,"id":"freetube","category":"video","name":"FreeTube","kind":"updated","sections":["export"]},
