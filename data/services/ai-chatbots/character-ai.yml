@@ -21,7 +21,9 @@ export:
       unknown: [generated, memory, voice]
     limitations:
       - It can take 3 to 4 weeks to arrive, so don't delete your account until you've got it. If there's a chat you can't wait for, open it, scroll up until the oldest messages load, and copy the text out.
-      - On 22 December 2026, the buyer said that anyone confirmed as under 18 would lose the app in the coming weeks, with a limited time to ask for an export.
+      - The sale was due to close around 31 December 2026. Its terms say that the new owner has to keep letting people download their chats, but Character.AI's posts about it don't say whether an export you've already asked for will still turn up, so copy out anything you can't lose as well.
+      - If your account's gone read-only, you have to verify your age to keep it.
+      - On 22 December 2026, the buyer said that anyone confirmed as under 18 would lose the app in the coming weeks, with a limited time to ask for an export. Their accounts and chats don't go to the new owner.
       - Your messages come with their text, time and a chat ID, but nothing says who wrote each one or which character it was to.
       - The messages in a chat can be out of order, so sort them by create_time.
       - People who've opened theirs say that it only lists characters they made, not other people's that they'd chatted to.
@@ -30,6 +32,7 @@ export:
     sources:
       - https://blog.character.ai/answers-to-frequently-asked-questions-from-smirks-and-pangs/
       - https://blog.character.ai/character-ai-receives-court-approval-for-sales-to-smirks-and-pangs-and-disney/
+      - https://blog.character.ai/character-ai-announces-successful-completion-of-section-363-sales-auction/
       - https://aiinsightsnews.net/how-to-export-character-ai-chat/
       - https://github.com/smithdavedesign/botchelor/blob/feb3d49b974da36c7d1052fb0770b1765fc7759c/lib/cai-export.ts
       - https://oag.ca.gov/node/634605
