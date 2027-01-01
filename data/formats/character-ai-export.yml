@@ -1,0 +1,6 @@
+name: Character.AI data export
+extensions: [.zip]
+standard: false
+owner: character-ai
+based_on: zip
+description: The zip Character.AI sends you when you export your data, locked with your account's email address in lowercase. In December 2026 it had three JSON files in it. message.json is all your messages in one list, each with its text (raw_content), time and chat ID, character.json is the characters you made, and user.json is a few account details. Character.AI doesn't document it, so that could change.
