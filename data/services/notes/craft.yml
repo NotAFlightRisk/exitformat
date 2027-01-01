@@ -45,7 +45,7 @@ export:
     name: Export daily notes
     method: file
     formats: [markdown]
-    requirements: [Mac, iPhone or iPad]
+    requirements: ['Mac, iPhone or iPad']
     steps:
       - Open All Docs and select Export As --> Export Daily Notes from the three-dot menu, or Export Daily Notes in the Calendar view.
       - Choose All, or Select Dates... and set the start and end dates, then select Export.
@@ -60,7 +60,7 @@ export:
     name: Export a collection's items as Markdown
     method: file
     formats: [markdown-frontmatter]
-    requirements: [Mac, iPhone or iPad]
+    requirements: ['Mac, iPhone or iPad']
     steps:
       - Open the collection menu with the sliders button at the top of the collection.
       - Select Export, then Export Items as Markdown, and choose where the files go.
@@ -233,7 +233,7 @@ import:
     name: Import Markdown or TextBundle files in the app
     method: file
     formats: [markdown, textbundle]
-    requirements: [Mac, iPhone, iPad or the web]
+    requirements: ['Mac, iPhone, iPad or the web']
     steps:
       - Select Import at the bottom of the sidebar, or Import from the three-dot menu at the top right of the document list.
       - Choose Markdown files or TextBundle files and select them.

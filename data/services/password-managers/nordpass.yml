@@ -83,7 +83,7 @@ import:
     name: Import a CSV laid out like NordPass's template
     method: file
     formats: [nordpass-csv, csv]
-    requirements: [Desktop app, web vault or browser extension]
+    requirements: ['Desktop app, web vault or browser extension']
     steps:
       - Download NordPass's CSV template and fill it in, or move your file's columns into it.
       - Open Settings with the cog icon, select Import Items under Import and Export, then Spreadsheet at the bottom.

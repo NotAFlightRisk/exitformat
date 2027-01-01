@@ -123,7 +123,7 @@ import:
     name: Import from Diaro
     method: file
     formats: [diaro-zip]
-    requirements: [Android, iPhone, iPad or Mac Catalyst app]
+    requirements: ['Android, iPhone, iPad or Mac Catalyst app']
     steps:
       - Back up your entries in Diaro with encryption turned off.
       - Open Settings --> Data & Cloud Services (Preferences on iPhone, iPad and Mac Catalyst), pick the cloud service, then Import.

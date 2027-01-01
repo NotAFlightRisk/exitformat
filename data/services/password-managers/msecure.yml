@@ -34,7 +34,7 @@ import:
     name: Import from 1Password
     method: file
     formats: [1password-1pux, 1password-1pif]
-    requirements: [iPhone, iPad or Mac]
+    requirements: ['iPhone, iPad or Mac']
     steps:
       - On a Mac, select File --> Import. On an iPhone or iPad, tap the menu icon, then Settings --> Import under Sync & Backup.
       - Pick 1Password 1PUX for a .1pux file or 1Password 1PIF for a .1pif, then choose the file.
@@ -67,7 +67,7 @@ import:
     name: Import a CSV in mSecure's layout
     method: file
     formats: [msecure-csv]
-    requirements: [iPhone, iPad or Mac]
+    requirements: ['iPhone, iPad or Mac']
     steps:
       - Start the file with the line mSecure6 CSV export file, then one row per record in mSecure's layout.
       - Create any record types and tags the rows use in mSecure first.

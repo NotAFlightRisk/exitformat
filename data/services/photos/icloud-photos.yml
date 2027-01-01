@@ -165,7 +165,7 @@ import:
     name: Import into the Photos app
     method: file
     formats: [photos-and-videos]
-    requirements: [Mac, iPhone or iPad]
+    requirements: ['Mac, iPhone or iPad']
     steps:
       - On a Mac, choose File --> Import in Photos, select your files, then select Review for Import.
       - Tick Keep Folder Organization for a folder of folders, then select Import All New Photos.
