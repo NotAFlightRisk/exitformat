@@ -1,6 +1,17 @@
 {
-  "commit": "687d54941e9675d91f835ae95c4558ae8cea084b",
+  "commit": "3a8e60253d544573f19a55facc17f978f08b0299",
   "entries": [
+    {"date":"2027-01-01","commit":"3a8e602","pr":256,"id":"1password","category":"password-managers","name":"1Password","kind":"updated","sections":["export","import"]},
+    {"date":"2027-01-01","commit":"3a8e602","pr":256,"id":"apple-notes","category":"notes","name":"Apple Notes","kind":"updated","sections":["export"]},
+    {"date":"2027-01-01","commit":"3a8e602","pr":256,"id":"bitwarden","category":"password-managers","name":"Bitwarden","kind":"updated","sections":["export"]},
+    {"date":"2027-01-01","commit":"3a8e602","pr":256,"id":"craft","category":"notes","name":"Craft","kind":"updated","sections":["export","import"]},
+    {"date":"2027-01-01","commit":"3a8e602","pr":256,"id":"day-one","category":"notes","name":"Day One","kind":"updated","sections":["export"]},
+    {"date":"2027-01-01","commit":"3a8e602","pr":256,"id":"icloud-photos","category":"photos","name":"iCloud Photos","kind":"updated","sections":["import"]},
+    {"date":"2027-01-01","commit":"3a8e602","pr":256,"id":"joplin","category":"notes","name":"Joplin","kind":"updated","sections":["import"]},
+    {"date":"2027-01-01","commit":"3a8e602","pr":256,"id":"journey","category":"notes","name":"Journey","kind":"updated","sections":["import"]},
+    {"date":"2027-01-01","commit":"3a8e602","pr":256,"id":"msecure","category":"password-managers","name":"mSecure","kind":"updated","sections":["import"]},
+    {"date":"2027-01-01","commit":"3a8e602","pr":256,"id":"nextcloud","category":"cloud-storage","name":"Nextcloud","kind":"updated","sections":["import"]},
+    {"date":"2027-01-01","commit":"3a8e602","pr":256,"id":"nordpass","category":"password-managers","name":"NordPass","kind":"updated","sections":["import"]},
     {"date":"2027-01-01","commit":"687d549","pr":255,"id":"bitwarden","category":"password-managers","name":"Bitwarden","kind":"updated","sections":["export","import","delete","verification"]},
     {"date":"2027-01-01","commit":"a350807","pr":254,"id":"box","category":"cloud-storage","name":"Box","kind":"added"},
     {"date":"2027-01-01","commit":"a350807","pr":254,"id":"mega","category":"cloud-storage","name":"MEGA","kind":"updated","sections":["import"]},
