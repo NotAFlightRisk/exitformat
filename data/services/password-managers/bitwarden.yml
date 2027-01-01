@@ -188,7 +188,7 @@ import:
     method: file
     formats: [bitwarden-json, bitwarden-encrypted-json]
     steps:
-      - On the web or desktop, select Import in All items (Tools if you self-host). In the extension, it's Settings --> Vault options --> Import.
+      - Select Import in All items, or the side menu if you self-host (Tools on the web). In the extension, it's in Settings --> Vault options.
       - Pick Bitwarden (json) as the File format and choose the file.
       - Select Import, and enter the file's password if it's password protected.
     data:
@@ -228,7 +228,7 @@ import:
     method: file
     formats: [bitwarden-csv]
     steps:
-      - On the web or desktop, select Import in All items (Tools if you self-host). In the extension, it's Settings --> Vault options --> Import.
+      - Select Import in All items, or the side menu if you self-host (Tools on the web). In the extension, it's in Settings --> Vault options.
       - Pick Bitwarden (csv) as the File format and choose the file.
       - Select Import.
     data:
@@ -247,7 +247,7 @@ import:
     formats: [1password-1pux]
     steps:
       - Export everything from 1Password 8 as a .1pux file. You get one for each account.
-      - On the web or desktop, select Import in All items (Tools if you self-host). In the extension, it's Settings --> Vault options --> Import.
+      - Select Import in All items, or the side menu if you self-host (Tools on the web). In the extension, it's in Settings --> Vault options.
       - Pick 1Password (1pux/json) as the File format and choose the file.
       - Select Import.
     data:
@@ -283,7 +283,7 @@ import:
     from: [1password]
     requirements: [Bitwarden desktop app or browser extension]
     steps:
-      - On desktop, select Import in All items. In the browser extension, it's Settings --> Vault options --> Import.
+      - On desktop, select Import in All items, or the side menu if you self-host. In the extension, it's in Settings --> Vault options.
       - Pick 1Password (direct) as the File format, then enter your 1Password email and sign-in address.
       - Select Import, then enter your Secret Key, password and two-factor code as it asks, or sign in with SSO.
     data:
@@ -292,7 +292,7 @@ import:
     limitations:
       - Each vault becomes a folder, without who it's shared with. An item's tags go into a custom field called tags.
       - Old passwords and favourites are left behind, and both come across if you import a .1pux file instead.
-      - Attached files and the files in Document items don't come across, so add those by hand.
+      - Attached files and the files in Document items don't come across. You get a field or a note saying what's missing, so add those by hand.
       - Servers, databases, API credentials, email accounts and routers come in as logins. SSH keys stay SSH keys, and other types become secure notes with their details as fields.
       - Anything in the trash is skipped. So is anything it can't read, and Bitwarden tells you how many of those there were.
       - Importing twice gives you two of everything.
@@ -309,7 +309,7 @@ import:
     formats: [lastpass-csv]
     steps:
       - Export your vault from LastPass's web vault as a .csv.
-      - On the web or desktop, select Import in All items (Tools if you self-host). In the extension, it's Settings --> Vault options --> Import.
+      - Select Import in All items, or the side menu if you self-host (Tools on the web). In the extension, it's in Settings --> Vault options.
       - Pick LastPass as the File format. On desktop and in the extension, pick Import from CSV too, then choose the file.
       - Select Import.
     data:
@@ -328,7 +328,7 @@ import:
       excluded: [shared-vaults]
     limitations:
       - Other item types, like SSH keys, Wi-Fi and software licences, come in as plain secure notes with their details as text.
-      - Shared folders become ordinary folders, and favourites are dropped going into a shared vault.
+      - Shared folders become ordinary folders. If you import into a shared vault, they stay shared folders, but favourites are dropped.
       - LastPass's on-screen export can turn &, < and > in passwords into HTML codes like &amp;, so check any with those in.
       - LastPass leaves one-time codes out of its exports, so sign in to LastPass from Bitwarden instead if you've got any.
       - Importing a file twice gives you two of everything.
@@ -342,7 +342,7 @@ import:
     from: [lastpass]
     requirements: [Bitwarden desktop app or browser extension]
     steps:
-      - On desktop, select Import in All items. In the browser extension, it's Settings --> Vault options --> Import.
+      - On desktop, select Import in All items, or the side menu if you self-host. In the extension, it's in Settings --> Vault options.
       - Pick LastPass as the File format, then Import directly from LastPass.
       - Enter your LastPass email, and tick Include shared folders if you want those too.
       - Select Import, then sign in to LastPass when it asks.
@@ -361,7 +361,7 @@ import:
       excluded: [passkeys, custom-fields, attachments, shared-vaults, history, dates]
     limitations:
       - It keeps your one-time codes, which LastPass's own .csv export leaves out.
-      - Shared folders become ordinary folders, and favourites are dropped going into a shared vault.
+      - Shared folders become ordinary folders. If you import into a shared vault, they stay shared folders, but favourites are dropped.
       - Other item types, like SSH keys, Wi-Fi and software licences, come in as plain secure notes with their details as text.
       - Attachments and anything in the trash need adding by hand.
       - If you sign in to LastPass with SSO, your LastPass admin has to set it up first. With Duo, only approving it in the app works.
@@ -380,7 +380,7 @@ import:
     from: [passbolt]
     steps:
       - In Passbolt, select your passwords, select Export and choose csv (lastpass).
-      - On the web or desktop, select Import in All items (Tools if you self-host). In the extension, it's Settings --> Vault options --> Import.
+      - Select Import in All items, or the side menu if you self-host (Tools on the web). In the extension, it's in Settings --> Vault options.
       - Pick Passbolt (csv) as the File format, choose the file and select Import.
     data:
       included: [logins, secrets, groups]
@@ -399,7 +399,7 @@ import:
     formats: [roboform-csv]
     steps:
       - Export a .csv from RoboForm's browser extension or desktop app.
-      - On the web or desktop, select Import in All items (Tools if you self-host). In the extension, it's Settings --> Vault options --> Import.
+      - Select Import in All items, or the side menu if you self-host (Tools on the web). In the extension, it's in Settings --> Vault options.
       - Pick RoboForm (csv) as the File format, choose the file and select Import.
     data:
       included: [logins, secrets, secure-notes, custom-fields, groups]
@@ -417,7 +417,7 @@ import:
     formats: [proton-pass-zip]
     steps:
       - Export from Proton Pass without PGP encryption.
-      - On the web or desktop, select Import in All items (Tools if you self-host). In the extension, it's Settings --> Vault options --> Import.
+      - Select Import in All items, or the side menu if you self-host (Tools on the web). In the extension, it's in Settings --> Vault options.
       - Pick ProtonPass (zip/json) as the File format and choose the file.
       - Select Import.
     data:
@@ -448,7 +448,7 @@ import:
     method: file
     formats: [kdbx]
     steps:
-      - On the web or desktop, select Import in All items (Tools if you self-host). In the extension, it's Settings --> Vault options --> Import.
+      - Select Import in All items, or the side menu if you self-host (Tools on the web). In the extension, it's in Settings --> Vault options.
       - Pick KeePass (kdbx) as the File format and choose the .kdbx file.
       - Enter its master password, and select Add key file if it uses one.
       - Select Import.
@@ -472,7 +472,7 @@ import:
     formats: [keepass-xml]
     steps:
       - Export the database from KeePass or KeePassXC as XML.
-      - On the web or desktop, select Import in All items (Tools if you self-host). In the extension, it's Settings --> Vault options --> Import.
+      - Select Import in All items, or the side menu if you self-host (Tools on the web). In the extension, it's in Settings --> Vault options.
       - Pick KeePass 2 (xml) as the File format and choose the file.
       - Select Import.
     data:
@@ -492,7 +492,7 @@ import:
     formats: [keepassxc-csv]
     steps:
       - Export the database from KeePassXC as a .csv.
-      - On the web or desktop, select Import in All items (Tools if you self-host). In the extension, it's Settings --> Vault options --> Import.
+      - Select Import in All items, or the side menu if you self-host (Tools on the web). In the extension, it's in Settings --> Vault options.
       - Pick KeePassX (csv) as the File format and choose the file.
       - Select Import.
     data:
@@ -514,7 +514,7 @@ import:
     from: [google-password-manager, microsoft-password-manager, brave-password-manager, opera-password-manager, vivaldi-password-manager]
     steps:
       - Export your passwords as a .csv from the browser's password settings.
-      - On the web or desktop, select Import in All items (Tools if you self-host). In the extension, it's Settings --> Vault options --> Import.
+      - Select Import in All items, or the side menu if you self-host (Tools on the web). In the extension, it's in Settings --> Vault options.
       - Pick your browser (Chrome, Edge, Opera, Brave, Vivaldi or Arc) as the File format and choose the file.
       - Select Import.
     data:
@@ -532,7 +532,7 @@ import:
     formats: [firefox-csv]
     steps:
       - In Firefox, open about:logins and export your passwords as a .csv.
-      - On the web or desktop, select Import in All items (Tools if you self-host). In the extension, it's Settings --> Vault options --> Import.
+      - Select Import in All items, or the side menu if you self-host (Tools on the web). In the extension, it's in Settings --> Vault options.
       - Pick Firefox (csv) as the File format and choose the file.
       - Select Import.
     data:
@@ -551,7 +551,7 @@ import:
     formats: [apple-passwords-csv]
     steps:
       - Export your passwords as a .csv from Apple's Passwords app or Safari. Safari's comes in a .zip, so unzip it.
-      - On the web or desktop, select Import in All items (Tools if you self-host). In the extension, it's Settings --> Vault options --> Import.
+      - Select Import in All items, or the side menu if you self-host (Tools on the web). In the extension, it's in Settings --> Vault options.
       - Pick Safari and macOS (csv) as the File format and choose the Passwords.csv.
       - Select Import.
     data:
@@ -568,7 +568,7 @@ import:
     formats: [keeper-json]
     steps:
       - Export from Keeper's Web Vault as JSON.
-      - On the web or desktop, select Import in All items (Tools if you self-host). In the extension, it's Settings --> Vault options --> Import.
+      - Select Import in All items, or the side menu if you self-host (Tools on the web). In the extension, it's in Settings --> Vault options.
       - Pick Keeper as the File format and Json as the Method, choose the file and select Import.
     data:
       included: [logins, secrets, secure-notes, cards, identities, other-items, custom-fields, groups]
@@ -587,7 +587,7 @@ import:
     formats: [keeper-csv]
     steps:
       - Export from Keeper's Web Vault as CSV.
-      - On the web or desktop, select Import in All items (Tools if you self-host). In the extension, it's Settings --> Vault options --> Import.
+      - Select Import in All items, or the side menu if you self-host (Tools on the web). In the extension, it's in Settings --> Vault options.
       - Pick Keeper as the File format and CSV as the Method, choose the file and select Import.
     data:
       included: [logins, secrets, other-items, custom-fields, groups]
@@ -607,7 +607,7 @@ import:
     from: [keeper]
     requirements: [Bitwarden desktop app or browser extension]
     steps:
-      - On desktop, select Import in All items. In the browser extension, it's Settings --> Vault options --> Import.
+      - On desktop, select Import in All items, or the side menu if you self-host. In the extension, it's in Settings --> Vault options.
       - Pick Keeper as the File format and Direct importer as the Method.
       - Enter your Keeper email and pick your Data center location, which is the region you sign in to Keeper with.
       - Select Import, approve the new device, then enter your Keeper Master Password or sign in with SSO.
@@ -627,7 +627,7 @@ import:
     limitations:
       - Passkeys don't come in as passkeys you can sign in with, so make new ones before you leave Keeper.
       - Files and photos are skipped, so download those from Keeper first.
-      - Shared folders come in as ordinary folders, without who they're shared with.
+      - Shared folders come in as ordinary folders, or as shared ones in a shared vault, without who they're shared with.
       - Two-factor only works by text message, authenticator app or Keeper DNA, and SSO only through Keeper SSO Connect Cloud.
       - Importing twice gives you two of everything.
     docs: https://bitwarden.com/help/import-from-keeper/
@@ -642,7 +642,7 @@ import:
     formats: [nordpass-csv]
     steps:
       - Export a .csv from NordPass's desktop app or web vault.
-      - On the web or desktop, select Import in All items (Tools if you self-host). In the extension, it's Settings --> Vault options --> Import.
+      - Select Import in All items, or the side menu if you self-host (Tools on the web). In the extension, it's in Settings --> Vault options.
       - Pick Nordpass (csv) as the File format, choose the file and select Import.
     data:
       included: [logins, secure-notes, cards, identities, custom-fields, groups]
@@ -659,7 +659,7 @@ import:
     formats: [zoho-vault-csv]
     steps:
       - Export from Zoho Vault as Zoho Vault CSV.
-      - On the web or desktop, select Import in All items (Tools if you self-host). In the extension, it's Settings --> Vault options --> Import.
+      - Select Import in All items, or the side menu if you self-host (Tools on the web). In the extension, it's in Settings --> Vault options.
       - Pick Zoho Vault (csv) as the File format, choose the file and select Import.
     data:
       included: [logins, secrets, secure-notes, custom-fields, groups, favourites]
@@ -678,7 +678,7 @@ import:
     formats: [dashlane-csv]
     steps:
       - Export from Dashlane as CSV, then unzip what it gives you.
-      - On the web or desktop, select Import in All items (Tools if you self-host). In the extension, it's Settings --> Vault options --> Import.
+      - Select Import in All items, or the side menu if you self-host (Tools on the web). In the extension, it's in Settings --> Vault options.
       - Pick Dashlane (csv) as the File format, choose one of the .csv files and select Import.
       - Do the same for each of the other .csv files.
     data:
@@ -707,7 +707,7 @@ import:
     formats: [password-safe-xml]
     steps:
       - Export from Password Safe with File --> Export To --> XML format...
-      - On the web or desktop, select Import in All items (Tools if you self-host). In the extension, it's Settings --> Vault options --> Import.
+      - Select Import in All items, or the side menu if you self-host (Tools on the web). In the extension, it's in Settings --> Vault options.
       - Pick Password Safe - pwsafe.org (xml) as the File format, choose the file and select Import.
     data:
       included: [logins, groups]
@@ -729,7 +729,7 @@ import:
     formats: [enpass-json]
     steps:
       - Export each vault from the Enpass desktop app with File --> Export, choosing .json.
-      - On the web or desktop, select Import in All items (Tools if you self-host). In the extension, it's Settings --> Vault options --> Import.
+      - Select Import in All items, or the side menu if you self-host (Tools on the web). In the extension, it's in Settings --> Vault options.
       - Pick Enpass (json) as the File format, choose the file and select Import.
     data:
       included:
@@ -760,7 +760,7 @@ import:
     formats: [safeincloud-xml]
     steps:
       - Export from the SafeInCloud desktop app with File --> Export --> As XML.
-      - On the web or desktop, select Import in All items (Tools if you self-host). In the extension, it's Settings --> Vault options --> Import.
+      - Select Import in All items, or the side menu if you self-host (Tools on the web). In the extension, it's in Settings --> Vault options.
       - Pick SafeInCloud (xml) as the File format, choose the file and select Import.
     data:
       included: [logins, secrets, secure-notes, cards, custom-fields, favourites]
@@ -782,7 +782,7 @@ import:
     formats: [msecure-csv]
     steps:
       - Export a CSV from the mSecure Mac or Windows app.
-      - On the web or desktop, select Import in All items (Tools if you self-host). In the extension, it's Settings --> Vault options --> Import.
+      - Select Import in All items, or the side menu if you self-host (Tools on the web). In the extension, it's in Settings --> Vault options.
       - Pick mSecure (csv) as the File format, choose the file and select Import.
     data:
       included: [logins, secure-notes, cards, groups]
@@ -803,7 +803,7 @@ import:
     formats: [avira-csv]
     steps:
       - Export a .csv from Avira's web dashboard with Settings --> MY DATA --> Export data --> Export CSV.
-      - On the web or desktop, select Import in All items (Tools if you self-host). In the extension, it's Settings --> Vault options --> Import.
+      - Select Import in All items, or the side menu if you self-host (Tools on the web). In the extension, it's in Settings --> Vault options.
       - Pick Avira (csv) as the File format, choose the file and select Import.
     data:
       included: [logins]
