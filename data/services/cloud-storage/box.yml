@@ -14,7 +14,7 @@ export:
     steps:
       - On box.com, Shift-click the files and folders you want, or press Ctrl + A for everything, then select Download.
       - A folder or several files come down as one ZIP, so unzip it once it's saved.
-      - Open each Box Note, select More Options --> Print and save it as a PDF. For a Canvas, it's More Options --> Export --> Export PNG.
+      - Open each Box Note, select More Options --> Print and save it as a PDF. For a Canvas, it's More Options --> Export, then Export PNG.
       - On iPhone, open a file and tap the leftmost icon at the bottom, then Open in... --> Save to Files.
     data:
       included: [files, folders, shared-with-you, modified]
@@ -40,6 +40,8 @@ export:
       - https://docs.box.com/en/box-canvas/working-together-in-box-canvas/creating-and-sharing-box-canvas
       - https://docs.box.com/en/box-mobile/box-for-ios/manage-your-content-with-box-for-ios
       - https://support.box.com/hc/en-us/articles/43374437409043--Zip-Download-Unable-to-open-a-zip-archive-on-Windows-File-Explorer
+      - https://support.box.com/hc/en-us/articles/360043695674-Using-Box-Drive-with-Google-Workspace
+      - https://support.box.com/hc/en-us/articles/360043696554-Using-Box-for-Google-Workspace
       - https://github.com/alexwennerberg/boxnotes2html/blob/8b29eedfcc8fecf1530d0b30ef3e44f745cd977b/README.md
       - https://github.com/docling-project/docling/blob/v2.159.2/docling/backend/boxnote_backend.py
 
@@ -49,15 +51,15 @@ export:
     formats: [files]
     steps:
       - Install Box Drive on Windows or a Mac and sign in.
-      - Right-click each folder in your Box folder and select Always keep on this device (Always keep on device on a Mac).
-      - Once they've all downloaded, copy and paste them somewhere outside the Box folder.
+      - Right-click each folder in your Box folder and select Always keep on this device. Some versions call it Always keep on device.
+      - Wait until every orange Pending icon has turned green, then copy and paste the folders somewhere outside the Box folder.
     data:
       included: [files, folders, shared-with-you, modified]
       excluded: [cloud-docs, sharing, history]
       unknown: [created, comments, properties]
     limitations:
       - Copy and paste rather than dragging, as dragging a folder out can move it, which takes it out of Box too.
-      - Box Notes, and any Google Docs, Sheets and Slides stored in Box, are online only, so they never download. Get those out on the web.
+      - Box Notes, and any Google Docs, Sheets and Slides stored in Box, are online only, so they never download. Copying a Google one out only gets you a shortcut to it.
       - Files you've only got preview access to don't download, and show up as problem items.
       - Box says that Box Drive isn't meant for moving lots of files at once, so go a few folders at a time.
       - Your computer needs room for everything you keep on it, and logging out of Box Drive deletes those copies.
@@ -66,6 +68,7 @@ export:
       - https://support.box.com/hc/en-us/articles/29475996910867-Box-Drive-Frequently-Asked-Questions
       - https://support.box.com/hc/en-us/articles/360043696454-General-Limitations-When-Using-Box-Drive
       - https://docs.box.com/en/box-drive/getting-started-with-box-drive/new-box-drive-for-windows-built-on-a-new-architecture
+      - https://support.box.com/hc/en-us/articles/360043695674-Using-Box-Drive-with-Google-Workspace
       - https://docs.box.com/en/box-fundamentals/for-users/staying-organized/organizing-and-tracking-content/understanding-box-file-timestamps
 
   - id: cli
@@ -106,11 +109,13 @@ import:
       - Each file can be up to 250 MB on a free account, 5 GB on Personal Pro and 2 GB to 500 GB on the business plans. In a shared folder, it's the owner's limit that counts.
       - Files keep their modified date, and it goes in as the created date too. Folders get the date you uploaded them for both.
       - Folder Upload takes one folder at a time, and a free account holds 10 GB in all.
+      - A file with the same name as one that's already in the folder replaces it, as a new version. Free accounts only keep one old version.
     docs: https://docs.box.com/en/box-fundamentals/for-users/uploads-and-downloads/uploading-and-downloading-files-and-folders-to-box/upload-to-box-with-the-file-browser
     sources:
       - https://docs.box.com/en/box-fundamentals/for-users/uploads-and-downloads/uploading-and-downloading-files-and-folders-to-box/drag-and-drop-files-into-box
       - https://support.box.com/hc/en-us/articles/360043691354-Preserving-your-Files-Before-Account-Downgrade
       - https://docs.box.com/en/box-fundamentals/for-users/uploads-and-downloads/uploading-and-downloading-files-and-folders-to-box/understand-the-maximum-file-size-you-can-upload-to-box
+      - https://docs.box.com/en/box-fundamentals/for-users/staying-organized/organizing-and-tracking-content/accessing-version-history
       - https://docs.box.com/en/box-fundamentals/for-users/staying-organized/organizing-and-tracking-content/understanding-box-file-timestamps
 
   - id: desktop
@@ -151,8 +156,11 @@ import:
     limitations:
       - It's only for Google Workspace. With a personal Google account, download your files and upload them to Box instead.
       - Google Docs, Sheets and Slides become .docx, .xlsx and .pptx files and Drawings become .svg. Forms, Maps and Sites don't come across.
+      - Files owned by anyone outside your organisation are left behind.
+      - Pick whole accounts and shared drives rather than folders inside them, as files with the same name as another can get missed otherwise.
       - Sharing only comes with Migrate Data with Permissions, and never for people outside your organisation. Box doesn't say what happens to share links.
       - Pick All Versions on the first run, since a later one can't go back for older versions. Box only keeps as many as your plan allows, which is 50 on Business.
+      - Everyone you're moving files to has to accept their Box invitation first.
       - Leave Mirror Deletions off. It deletes anything in the Box folder that isn't in Google Drive.
       - Plans include 10 TB of transfers per contract year, or 20 TB from Enterprise Plus up.
     docs: https://docs.box.com/en/box-shuttle/configuring-source-systems/google-drive
@@ -182,6 +190,7 @@ import:
       - Sharing only comes with Migrate Data with Permissions, and never for people outside your organisation. Box doesn't say what happens to share links.
       - Team folders need Migrate Data with Permissions too, and the admin who signs in needs edit access to each one.
       - Pick All Versions on the first run, since a later one can't go back for older versions. Box only keeps as many as your plan allows, which is 50 on Business.
+      - Everyone you're moving files to has to accept their Box invitation first.
       - Leave Mirror Deletions off. It deletes anything in the Box folder that isn't in Dropbox.
       - Plans include 10 TB of transfers per contract year, or 20 TB from Enterprise Plus up.
     docs: https://docs.box.com/en/box-shuttle/configuring-source-systems/dropbox-for-business
