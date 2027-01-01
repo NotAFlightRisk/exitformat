@@ -1,6 +1,7 @@
 {
-  "commit": "93b7eba869286ecdb6d98f0281f0a4d721b5f594",
+  "commit": "95ca29159b88f2f10a85a07d1d03e9f2f2fd0343",
   "entries": [
+    {"date":"2027-01-01","commit":"95ca291","pr":252,"id":"character-ai","category":"ai-chatbots","name":"Character.AI","kind":"updated","sections":["export","delete"]},
     {"date":"2027-01-01","commit":"93b7eba","pr":251,"id":"character-ai","category":"ai-chatbots","name":"Character.AI","kind":"updated","sections":["export"]},
     {"date":"2027-01-01","commit":"c4f01df","pr":248,"id":"character-ai","category":"ai-chatbots","name":"Character.AI","kind":"added"},
     {"date":"2026-12-31","commit":"3640764","pr":246,"id":"bookwyrm","category":"books","name":"BookWyrm","kind":"updated","sections":["import"]},
